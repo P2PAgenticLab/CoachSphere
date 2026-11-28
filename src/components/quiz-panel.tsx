@@ -69,8 +69,8 @@ export function QuizPanel({
       {lesson.quiz.map((question, index) => {
         const graded = result?.results.find((item) => item.questionId === question.id);
         return (
-          <fieldset key={question.id} className="rounded-2xl border border-line bg-card p-5">
-            <legend className="px-1 text-base font-semibold">
+          <fieldset key={question.id} className="min-w-0 rounded-2xl border border-line bg-card p-4 sm:p-5">
+            <legend className="px-1 text-base font-semibold break-words">
               {index + 1}. {question.prompt}
             </legend>
             {question.type === "scenario" ? <p className="mt-3 text-sm leading-6 text-muted">{question.scenario}</p> : null}

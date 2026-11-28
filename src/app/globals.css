@@ -38,6 +38,17 @@ body {
 .lesson-prose {
   font-size: 1.05rem;
   line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .lesson-prose {
+    font-size: 1rem;
+  }
+
+  .lesson-prose h1 {
+    font-size: 1.65rem;
+  }
 }
 
 .lesson-prose h1,
