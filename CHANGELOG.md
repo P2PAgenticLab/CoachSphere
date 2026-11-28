@@ -22,3 +22,4 @@
 - The two applied Python lessons now have 10-question quiz banks.
 - A Pega BSA module teaches case design and DCO, with 10-question banks and a Salesforce BSA gap test.
 - A four-week plan has a Friday checkpoint each week and a final assessment that passes at 80 percent.
+- A passing final assessment issues a P2P Agentic AI certificate PDF and a public verify page.
