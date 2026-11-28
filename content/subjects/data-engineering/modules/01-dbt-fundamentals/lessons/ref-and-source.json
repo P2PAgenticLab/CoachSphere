@@ -1,0 +1,61 @@
+{
+  "id": "ref-and-source",
+  "title": "ref and source",
+  "summary": "ref selects a model and declares a dependency. source selects raw data dbt does not build.",
+  "durationMinutes": 16,
+  "objectives": [
+    "Choose ref for models and source for raw tables",
+    "Explain why a hardcoded database name breaks dev",
+    "Join two models with ref"
+  ],
+  "exercise": true,
+  "lab": {
+    "status": "planned",
+    "runtime": "dbt",
+    "summary": "Phase 2 will compile the join and fail the lab if either parent is referenced by a hardcoded schema."
+  },
+  "trackNotes": {
+    "employee": "Harbor & Co. dev and prod do not share a database name. A hardcoded RAW.PROD in a model will fail review even if the select is otherwise right.",
+    "client": "Your raw orders table can keep its current name. Models refer to it through a source, so a future schema move does not become a hunt through SQL.",
+    "student": "A common interview follow-up is: what is the difference between ref and source? ref builds an edge to a model. source names raw data dbt does not create."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "ref-and-source-1",
+        "type": "multiple_choice",
+        "prompt": "What does ref('stg_orders') do besides return a relation name?",
+        "choices": [
+          { "id": "a", "text": "It loads the raw file into Snowflake" },
+          { "id": "b", "text": "It declares that stg_orders is a parent and must be built first" },
+          { "id": "c", "text": "It turns the model into a Python function" },
+          { "id": "d", "text": "It grants SELECT on the table to PUBLIC" }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "ref resolves the database and schema for this target and adds an edge in the DAG. It does not load files and it does not grant privileges."
+      },
+      {
+        "id": "ref-and-source-2",
+        "type": "multiple_choice",
+        "prompt": "Which object should be declared as a source rather than selected with ref?",
+        "choices": [
+          { "id": "a", "text": "A staging model in the same project" },
+          { "id": "b", "text": "A mart built by this project" },
+          { "id": "c", "text": "A raw table loaded by Snowpipe, which dbt does not create" },
+          { "id": "d", "text": "A macro in the macros folder" }
+        ],
+        "correctChoiceId": "c",
+        "explanation": "Sources point at data dbt does not build. Models in the project, including staging and marts, are selected with ref. Macros are not relations."
+      },
+      {
+        "id": "ref-and-source-3",
+        "type": "short_answer",
+        "prompt": "Write the from/join portion of int_orders so it reads stg_orders and stg_customers with ref and joins on customer_id. Aliases are fine.",
+        "rubric": "Both parents are selected with ref, not a hardcoded database name, and the join predicate uses customer_id.",
+        "sampleAnswer": "from {{ ref('stg_orders') }} as orders inner join {{ ref('stg_customers') }} as customers on orders.customer_id = customers.customer_id",
+        "keywords": ["ref('stg_orders')", "ref('stg_customers')", "customer_id"],
+        "explanation": "Each ref is both a table reference and a DAG edge. The join key has to be the renamed customer_id both staging models expose, not the raw user_id."
+      }
+    ]
+  }
+}

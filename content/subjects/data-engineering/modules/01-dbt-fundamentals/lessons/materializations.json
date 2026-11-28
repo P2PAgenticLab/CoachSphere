@@ -1,0 +1,61 @@
+{
+  "id": "materializations",
+  "title": "Materializations",
+  "summary": "View, table, incremental, and ephemeral decide what Snowflake stores. Merge needs a unique key.",
+  "durationMinutes": 18,
+  "objectives": [
+    "Match view, table, incremental, and ephemeral to a workload",
+    "Explain why a merge incremental model needs a unique key",
+    "Choose a materialization for a large fact that receives updates"
+  ],
+  "exercise": true,
+  "lab": {
+    "status": "planned",
+    "runtime": "dbt",
+    "summary": "Phase 2 will run the payments fact twice in a sandbox and check that an updated payment replaces the stored row."
+  },
+  "trackNotes": {
+    "employee": "On Harbor & Co., staging stays a view unless a profiler says otherwise. Facts that finance re-reads all morning do not stay views.",
+    "client": "A view saves build time and spends that time again on every dashboard refresh. A table does the opposite. The choice is a cost choice, not a style choice.",
+    "student": "Be ready to say why incremental is not the default: it is extra logic, and a wrong unique key silently duplicates or drops updates."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "materializations-1",
+        "type": "multiple_choice",
+        "prompt": "What is the default materialization when a model sets none?",
+        "choices": [
+          { "id": "a", "text": "table" },
+          { "id": "b", "text": "incremental" },
+          { "id": "c", "text": "view" },
+          { "id": "d", "text": "ephemeral" }
+        ],
+        "correctChoiceId": "c",
+        "explanation": "dbt's default materialization is a view. Table, incremental, and ephemeral are explicit choices."
+      },
+      {
+        "id": "materializations-2",
+        "type": "multiple_choice",
+        "prompt": "Why does the merge incremental strategy need a unique key?",
+        "choices": [
+          { "id": "a", "text": "The warehouse uses it to match an incoming row to the stored row it should update" },
+          { "id": "b", "text": "It tells dbt which folder the model lives in" },
+          { "id": "c", "text": "It grants ownership of the table to SYSADMIN" },
+          { "id": "d", "text": "It disables the view that incremental models always create first" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Merge matches on the unique key. Without it, dbt cannot tell an update from a new row, and you either fail the run or insert duplicates depending on the adapter and version."
+      },
+      {
+        "id": "materializations-3",
+        "type": "short_answer",
+        "prompt": "For fct_payments, name the materialization, the unique key, and the column that marks a new or changed row.",
+        "rubric": "The answer chooses incremental, uses payment_id as the unique key, and names updated_at (or an equivalent change timestamp) as the filter column.",
+        "sampleAnswer": "Use materialized incremental, unique_key payment_id, and filter on updated_at so a changed payment merges instead of duplicating.",
+        "keywords": ["incremental", "payment_id", "updated_at"],
+        "explanation": "A full table rebuild is the wrong cost for a large fact that only changes at the edge. Merge needs the business key, and the filter needs a column that moves when a row changes, which the id does not."
+      }
+    ]
+  }
+}

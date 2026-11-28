@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-source), "Source Sans 3", sans-serif;
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --color-ink: #1c1915;
+  --color-muted: #5e574e;
+  --color-paper: #f3efe4;
+  --color-paper-deep: #e6dece;
+  --color-card: #fffdf8;
+  --color-line: #ddd4c4;
+  --color-spruce: #143f3c;
+  --color-spruce-deep: #0c2c29;
+  --color-mist: #e4f0ee;
+  --color-copper: #c4622d;
+  --color-copper-deep: #8d3f16;
+  --color-good: #1c6b45;
+  --color-bad: #9a3412;
+}
+
+html {
+  background: var(--color-paper);
+}
+
+body {
+  background:
+    radial-gradient(circle at top left, rgba(196, 98, 45, 0.08), transparent 28rem),
+    var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-copper);
+  outline-offset: 2px;
+}
+
+.lesson-prose {
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+.lesson-prose h1,
+.lesson-prose h2,
+.lesson-prose h3 {
+  font-family: var(--font-serif);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.lesson-prose h1 {
+  margin-bottom: 0.9rem;
+  font-size: 2.15rem;
+}
+
+.lesson-prose h2 {
+  margin-top: 1.6rem;
+  margin-bottom: 0.5rem;
+  font-size: 1.45rem;
+}
+
+.lesson-prose h3 {
+  margin-top: 1.3rem;
+  margin-bottom: 0.4rem;
+  font-size: 1.2rem;
+}
+
+.lesson-prose p,
+.lesson-prose ul,
+.lesson-prose ol {
+  margin: 0.75rem 0;
+}
+
+.lesson-prose ul,
+.lesson-prose ol {
+  padding-left: 1.25rem;
+}
+
+.lesson-prose ul {
+  list-style: disc;
+}
+
+.lesson-prose li + li {
+  margin-top: 0.3rem;
+}
+
+.lesson-prose a {
+  color: var(--color-copper-deep);
+  text-decoration: underline;
+}
+
+.lesson-prose :not(pre) > code {
+  border-radius: 0.3rem;
+  background: var(--color-mist);
+  padding: 0.05rem 0.35rem;
+  font-size: 0.92em;
+}
+
+.lesson-prose pre {
+  margin: 1rem 0;
+  overflow-x: auto;
+  border-radius: 0.9rem;
+  background: var(--color-spruce-deep);
+  padding: 0.95rem 1rem;
+  color: #f6f1e6;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.lesson-prose strong {
+  font-weight: 700;
+}

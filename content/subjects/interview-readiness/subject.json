@@ -1,0 +1,44 @@
+{
+  "id": "interview-readiness",
+  "title": "Interview and job readiness",
+  "summary": "Outlined subject. SQL drills, design questions, and how to tell a project story. Not taught in Phase 1.",
+  "status": "outlined",
+  "level": "Beginner to intermediate",
+  "order": 4,
+  "modules": [
+    {
+      "id": "sql-drills",
+      "title": "SQL interview drills",
+      "summary": "Windows, grains, and the joins that show up in take-homes.",
+      "lessons": [
+        {
+          "id": "grain",
+          "title": "State the grain first",
+          "summary": "Say what one row means before you write the select."
+        },
+        {
+          "id": "windows",
+          "title": "Window functions you will be asked to write",
+          "summary": "Ranking, running totals, and the partition that changes the answer."
+        }
+      ]
+    },
+    {
+      "id": "tell-the-story",
+      "title": "Tell a project story",
+      "summary": "A short way to explain a dbt project to someone who will hire you.",
+      "lessons": [
+        {
+          "id": "portfolio-readme",
+          "title": "A portfolio README",
+          "summary": "What the project does, how to run it, and which model to open first."
+        },
+        {
+          "id": "design-question",
+          "title": "A warehouse design question",
+          "summary": "Separate storage, compute, and access without reciting a product brochure."
+        }
+      ]
+    }
+  ]
+}

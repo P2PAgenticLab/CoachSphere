@@ -1,0 +1,13 @@
+{
+  "id": "data-engineering",
+  "title": "Data engineering with dbt and Snowflake",
+  "summary": "Learn to transform data in Snowflake with dbt, from a first model through roles, loading, and time travel.",
+  "status": "published",
+  "level": "Beginner to intermediate",
+  "order": 1,
+  "modules": [
+    "01-dbt-fundamentals",
+    "02-snowflake-fundamentals",
+    "03-analytics-engineering"
+  ]
+}

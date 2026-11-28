@@ -1,0 +1,61 @@
+{
+  "id": "time-travel",
+  "title": "Time Travel and fail-safe",
+  "summary": "AT and BEFORE read a recent version of a table. Fail-safe is seven days, not queryable, and only for permanent tables.",
+  "durationMinutes": 16,
+  "objectives": [
+    "Query a table at an offset or a timestamp",
+    "Distinguish Time Travel retention from fail-safe",
+    "Choose permanent tables for marts that must be restorable"
+  ],
+  "exercise": true,
+  "lab": {
+    "status": "planned",
+    "runtime": "snowflake",
+    "summary": "Phase 2 will update a sandbox table and ask the learner to read the previous version with AT."
+  },
+  "trackNotes": {
+    "employee": "Harbor & Co. marts stay permanent with an explicit retention. Dev scratch schemas can be transient so we are not paying fail-safe on experiments.",
+    "client": "Time Travel is how we undo a bad build inside the retention window. It is not the history report your finance team asked to keep for seven years.",
+    "student": "Interviewers mix up Time Travel and fail-safe. You can query Time Travel. You cannot query fail-safe."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "time-travel-1",
+        "type": "multiple_choice",
+        "prompt": "Who can read data that is in fail-safe?",
+        "choices": [
+          { "id": "a", "text": "Any role with SELECT, using AT" },
+          { "id": "b", "text": "Only Snowflake support, and only for permanent tables after Time Travel has ended" },
+          { "id": "c", "text": "The dbt service role, using UNDROP" },
+          { "id": "d", "text": "PUBLIC, for seven days" }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "Fail-safe is not queryable and is not available through UNDROP. It starts after Time Travel retention ends, lasts seven days, and applies to permanent tables. Snowflake support handles restores from it."
+      },
+      {
+        "id": "time-travel-2",
+        "type": "multiple_choice",
+        "prompt": "What does AT (OFFSET => -3600) mean?",
+        "choices": [
+          { "id": "a", "text": "Read the table as it was 3600 seconds ago" },
+          { "id": "b", "text": "Keep the table for 3600 days" },
+          { "id": "c", "text": "Skip 3600 rows" },
+          { "id": "d", "text": "Suspend the warehouse after 3600 seconds" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "OFFSET is a negative number of seconds from now. -3600 is one hour ago. Retention days are a different setting, DATA_RETENTION_TIME_IN_DAYS."
+      },
+      {
+        "id": "time-travel-3",
+        "type": "short_answer",
+        "prompt": "Write a query that selects every column from analytics.marts.customers as of three hours ago using AT OFFSET.",
+        "rubric": "The query selects from analytics.marts.customers and uses AT (OFFSET => -10800).",
+        "sampleAnswer": "select * from analytics.marts.customers at (offset => -10800)",
+        "keywords": ["analytics.marts.customers", "offset", "-10800"],
+        "explanation": "Three hours is 10800 seconds, and the offset is negative. The Time Travel clause is what reads history. A WHERE on a timestamp column is a different question."
+      }
+    ]
+  }
+}

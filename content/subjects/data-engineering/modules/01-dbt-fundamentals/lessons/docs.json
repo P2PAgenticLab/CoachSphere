@@ -1,0 +1,56 @@
+{
+  "id": "docs",
+  "title": "Documentation",
+  "summary": "Descriptions live next to the model. dbt docs generate builds the manifest, the catalog, and the lineage graph.",
+  "durationMinutes": 14,
+  "objectives": [
+    "Write a model description that states the grain",
+    "Distinguish the manifest from the catalog",
+    "Say what persist_docs copies into Snowflake"
+  ],
+  "exercise": false,
+  "trackNotes": {
+    "employee": "Harbor & Co. reviewers reject a new mart whose description does not state the grain. Lineage is how we answer who breaks before we merge.",
+    "client": "The description is the sentence your analysts see before they trust a number. Grain first, caveats second, column trivia last.",
+    "student": "If you are asked how dbt documents a project, say YAML descriptions plus dbt docs generate, and mention that the graph comes from ref and source."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "docs-1",
+        "type": "multiple_choice",
+        "prompt": "What does the manifest produced by dbt docs generate describe?",
+        "choices": [
+          { "id": "a", "text": "The project: models, parents, tests, and descriptions" },
+          { "id": "b", "text": "Only the warehouse login stored in profiles.yml" },
+          { "id": "c", "text": "The credit consumption of each warehouse" },
+          { "id": "d", "text": "A backup of every row in the mart" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The manifest is the project's structure and metadata. The catalog is what the warehouse reports about the built objects. Neither file is a backup of the rows, and profiles.yml is not copied into the docs."
+      },
+      {
+        "id": "docs-2",
+        "type": "multiple_choice",
+        "prompt": "What does persist_docs do?",
+        "choices": [
+          { "id": "a", "text": "Copies descriptions onto Snowflake table and column comments" },
+          { "id": "b", "text": "Schedules the project every hour" },
+          { "id": "c", "text": "Replaces singular tests with YAML" },
+          { "id": "d", "text": "Stores profiles.yml inside the docs site" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "persist_docs pushes the descriptions you already wrote to the warehouse object comments. It does not schedule runs, rewrite tests, or publish credentials."
+      },
+      {
+        "id": "docs-3",
+        "type": "short_answer",
+        "prompt": "Write a one-sentence model description for a customers mart that is one row per customer and excludes deleted accounts.",
+        "rubric": "The sentence states the grain (one row per customer) and the deletion caveat.",
+        "sampleAnswer": "One row per customer, excluding accounts deleted in the source application.",
+        "keywords": ["one row per customer", "delet"],
+        "explanation": "Grain plus the caveat is the description a downstream user needs. Naming the model 'customers' does not say whether deleted accounts are still in the table."
+      }
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "databases-and-schemas",
+  "title": "Databases, schemas, and objects",
+  "summary": "Database, schema, object. The warehouse is not in that list. dbt's profile picks the target.",
+  "durationMinutes": 14,
+  "objectives": [
+    "Read and write a three-part object name",
+    "Keep raw data and marts in different schemas",
+    "Leave environment names in the profile, not in the model"
+  ],
+  "exercise": false,
+  "trackNotes": {
+    "employee": "Harbor & Co. raw stays in RAW.APP. dbt writes analytics_dev or analytics_prod based on the target. A model that names the environment is a review comment.",
+    "client": "We will not rename the schema your loaders already use. We will add a schema for the tables your analysts should query.",
+    "student": "Practice saying analytics.marts.orders out loud. Interviewers listen for whether you put the warehouse name in that string. You should not."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "databases-and-schemas-1",
+        "type": "multiple_choice",
+        "prompt": "Which name is a fully qualified Snowflake table?",
+        "choices": [
+          { "id": "a", "text": "transforming.analytics.marts.orders" },
+          { "id": "b", "text": "analytics.marts.orders" },
+          { "id": "c", "text": "marts.orders" },
+          { "id": "d", "text": "orders" }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "The three parts are database, schema, and object. A warehouse name does not belong in the identifier. Two parts or one part depend on the session's current database and schema."
+      },
+      {
+        "id": "databases-and-schemas-2",
+        "type": "multiple_choice",
+        "prompt": "Where should the dev versus prod database name live?",
+        "choices": [
+          { "id": "a", "text": "In the dbt profile target, not hardcoded in each model" },
+          { "id": "b", "text": "In every from clause, so reviewers can see the environment" },
+          { "id": "c", "text": "In the warehouse name only" },
+          { "id": "d", "text": "Inside a singular test and nowhere else" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The target database and schema come from the profile, and ref resolves them. Hardcoding the environment in SQL is how dev runs accidentally write to prod, or fail because prod is not the current database."
+      },
+      {
+        "id": "databases-and-schemas-3",
+        "type": "short_answer",
+        "prompt": "Write the three-part name of a table called customers in schema staging in database analytics_dev.",
+        "rubric": "The answer is analytics_dev.staging.customers, in that order.",
+        "sampleAnswer": "analytics_dev.staging.customers",
+        "keywords": ["analytics_dev", "staging.customers"],
+        "explanation": "Database, then schema, then object. Reversing schema and database is a different object, or an error."
+      }
+    ]
+  }
+}

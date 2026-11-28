@@ -1,0 +1,14 @@
+{
+  "id": "dbt-fundamentals",
+  "title": "dbt fundamentals",
+  "summary": "Models, ref and source, materializations, tests, and docs. The daily vocabulary of an analytics engineer.",
+  "status": "published",
+  "lessons": [
+    "what-is-dbt",
+    "models",
+    "ref-and-source",
+    "materializations",
+    "tests",
+    "docs"
+  ]
+}
