@@ -1,0 +1,248 @@
+{
+  "id": "guardrails-and-security",
+  "title": "Guardrails and security",
+  "summary": "Access groups, roles, and privileges decide who may do the work. A guardrail warning is a design comment, not a suggestion to click through.",
+  "durationMinutes": 30,
+  "objectives": [
+    "Name the design choice an LSA review would ask for",
+    "Point at the check that would catch a wrong reuse or grant"
+  ],
+  "exercise": true,
+  "skillIds": [
+    "pega-security",
+    "pega-certification"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P design review, name the layer that owns the rule and the guardrail a warning is pointing at.",
+    "client": "Your lead should be able to say which ruleset a shared rule lives in and who may call it.",
+    "student": "An LSA answer names reuse, the report grain, or the access group, not a screen name alone."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "guardrails-and-security-1",
+        "type": "multiple_choice",
+        "prompt": "What does an access group package?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The application, the portal, and the roles"
+          },
+          {
+            "id": "b",
+            "text": "Only a password"
+          },
+          {
+            "id": "c",
+            "text": "Only a report definition"
+          },
+          {
+            "id": "d",
+            "text": "The enterprise ruleset name"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The access group is what the operator wears."
+      },
+      {
+        "id": "guardrails-and-security-2",
+        "type": "multiple_choice",
+        "prompt": "Where should a privilege be granted?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "On a role that the access group includes"
+          },
+          {
+            "id": "b",
+            "text": "On each person by name"
+          },
+          {
+            "id": "c",
+            "text": "On the report chart"
+          },
+          {
+            "id": "d",
+            "text": "On the branch ruleset"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "People change. The role stays."
+      },
+      {
+        "id": "guardrails-and-security-3",
+        "type": "multiple_choice",
+        "prompt": "Why is hiding a button not enough?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The action must refuse an operator who lacks the privilege"
+          },
+          {
+            "id": "b",
+            "text": "Buttons cannot be hidden"
+          },
+          {
+            "id": "c",
+            "text": "Privileges only affect reports"
+          },
+          {
+            "id": "d",
+            "text": "The access group ignores actions"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Security is on the action, not the pixels."
+      },
+      {
+        "id": "guardrails-and-security-4",
+        "type": "multiple_choice",
+        "prompt": "Which access group should a worker use in production?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The worker access group for their portal and cases"
+          },
+          {
+            "id": "b",
+            "text": "The administrator access group"
+          },
+          {
+            "id": "c",
+            "text": "The builder access group"
+          },
+          {
+            "id": "d",
+            "text": "No access group"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Administrator access is not a shortcut for daily work."
+      },
+      {
+        "id": "guardrails-and-security-5",
+        "type": "multiple_choice",
+        "prompt": "What is a guardrail warning?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A design comment you read, fix, or explicitly accept"
+          },
+          {
+            "id": "b",
+            "text": "A score to raise by suppressing every warning"
+          },
+          {
+            "id": "c",
+            "text": "A privilege"
+          },
+          {
+            "id": "d",
+            "text": "A circumstance"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Suppressing a warning does not make the design clean."
+      },
+      {
+        "id": "guardrails-and-security-6",
+        "type": "multiple_choice",
+        "prompt": "Who may check out a rule in production?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A builder access group, not the production worker"
+          },
+          {
+            "id": "b",
+            "text": "Every worker"
+          },
+          {
+            "id": "c",
+            "text": "The report insight"
+          },
+          {
+            "id": "d",
+            "text": "Public"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Production operators run work. They do not edit rules."
+      },
+      {
+        "id": "guardrails-and-security-7",
+        "type": "multiple_choice",
+        "prompt": "A test of security should include what besides the happy path?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "One refusal by an operator who lacks the privilege"
+          },
+          {
+            "id": "b",
+            "text": "Only the chart color"
+          },
+          {
+            "id": "c",
+            "text": "A copied rule"
+          },
+          {
+            "id": "d",
+            "text": "A larger blob"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Show the action saying no."
+      },
+      {
+        "id": "guardrails-and-security-8",
+        "type": "multiple_choice",
+        "prompt": "What sentence is the security design?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Which access group, which cases they open, and what they cannot edit"
+          },
+          {
+            "id": "b",
+            "text": "The screen list alone"
+          },
+          {
+            "id": "c",
+            "text": "The branch name"
+          },
+          {
+            "id": "d",
+            "text": "The database size"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Write the access group and the boundary."
+      },
+      {
+        "id": "guardrails-and-security-9",
+        "type": "short_answer",
+        "prompt": "Why grant a privilege to a role instead of a person?",
+        "rubric": "The answer names the decision and uses both keywords.",
+        "sampleAnswer": "Grant the privilege to a role so the access stays when a person leaves the team.",
+        "keywords": [
+          "role",
+          "person"
+        ],
+        "explanation": "Grant the privilege to a role so the access stays when a person leaves the team."
+      },
+      {
+        "id": "guardrails-and-security-10",
+        "type": "short_answer",
+        "prompt": "What must an action do if the button is hidden?",
+        "rubric": "The answer names the decision and uses both keywords.",
+        "sampleAnswer": "The action must still refuse an operator who lacks the privilege. Hiding the button is not the check.",
+        "keywords": [
+          "privilege",
+          "refuse"
+        ],
+        "explanation": "The action must still refuse an operator who lacks the privilege. Hiding the button is not the check."
+      }
+    ]
+  }
+}

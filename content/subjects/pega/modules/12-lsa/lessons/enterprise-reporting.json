@@ -1,0 +1,247 @@
+{
+  "id": "enterprise-reporting",
+  "title": "Enterprise reporting",
+  "summary": "A report definition has a grain, exposed properties, and a data page when the same query serves more than one insight.",
+  "durationMinutes": 30,
+  "objectives": [
+    "Name the design choice an LSA review would ask for",
+    "Point at the check that would catch a wrong reuse or grant"
+  ],
+  "exercise": true,
+  "skillIds": [
+    "pega-reporting"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P design review, name the layer that owns the rule and the guardrail a warning is pointing at.",
+    "client": "Your lead should be able to say which ruleset a shared rule lives in and who may call it.",
+    "student": "An LSA answer names reuse, the report grain, or the access group, not a screen name alone."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "enterprise-reporting-1",
+        "type": "multiple_choice",
+        "prompt": "What do you decide before the columns?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The grain of the row"
+          },
+          {
+            "id": "b",
+            "text": "The chart color"
+          },
+          {
+            "id": "c",
+            "text": "The operator password"
+          },
+          {
+            "id": "d",
+            "text": "The branch name"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A wrong grain makes every total wrong."
+      },
+      {
+        "id": "enterprise-reporting-2",
+        "type": "multiple_choice",
+        "prompt": "Why expose a property used in a daily dashboard?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "So the report filters a column instead of scanning the blob"
+          },
+          {
+            "id": "b",
+            "text": "So the insight can ignore access"
+          },
+          {
+            "id": "c",
+            "text": "So the case type is circumstanced"
+          },
+          {
+            "id": "d",
+            "text": "So the ruleset can be skipped"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "An all-day report should not scan the blob."
+      },
+      {
+        "id": "enterprise-reporting-3",
+        "type": "multiple_choice",
+        "prompt": "What is a report definition?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The query"
+          },
+          {
+            "id": "b",
+            "text": "The chart theme"
+          },
+          {
+            "id": "c",
+            "text": "The access role"
+          },
+          {
+            "id": "d",
+            "text": "The enterprise layer name"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The definition is the query. The insight presents it."
+      },
+      {
+        "id": "enterprise-reporting-4",
+        "type": "multiple_choice",
+        "prompt": "When should several insights share one definition?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When parameters can express the filter differences"
+          },
+          {
+            "id": "b",
+            "text": "When each chart needs a copied query"
+          },
+          {
+            "id": "c",
+            "text": "When the blob should be scanned"
+          },
+          {
+            "id": "d",
+            "text": "When access should be bypassed"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Parameters keep one query."
+      },
+      {
+        "id": "enterprise-reporting-5",
+        "type": "multiple_choice",
+        "prompt": "What is an insight?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A presentation of a report a user can explore"
+          },
+          {
+            "id": "b",
+            "text": "A ruleset"
+          },
+          {
+            "id": "c",
+            "text": "A privilege"
+          },
+          {
+            "id": "d",
+            "text": "A circumstance"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The insight is how a person explores the query."
+      },
+      {
+        "id": "enterprise-reporting-6",
+        "type": "multiple_choice",
+        "prompt": "Who should a production report run as?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The operator, with that person's access"
+          },
+          {
+            "id": "b",
+            "text": "A privileged requestor that sees every case"
+          },
+          {
+            "id": "c",
+            "text": "The database owner only"
+          },
+          {
+            "id": "d",
+            "text": "Public"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The report inherits the operator's cases."
+      },
+      {
+        "id": "enterprise-reporting-7",
+        "type": "multiple_choice",
+        "prompt": "A data page is useful in reporting when?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Several readers need the same list and should not each invent a query"
+          },
+          {
+            "id": "b",
+            "text": "You want to hide the grain"
+          },
+          {
+            "id": "c",
+            "text": "The property must stay unexposed"
+          },
+          {
+            "id": "d",
+            "text": "The chart needs a new color"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Reuse the read. Keep one query."
+      },
+      {
+        "id": "enterprise-reporting-8",
+        "type": "multiple_choice",
+        "prompt": "How do you show a total is the one you meant?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A known case, traced, with the grain written down"
+          },
+          {
+            "id": "b",
+            "text": "A screenshot alone"
+          },
+          {
+            "id": "c",
+            "text": "A larger warehouse"
+          },
+          {
+            "id": "d",
+            "text": "A copied report"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The grain plus a known case is the check."
+      },
+      {
+        "id": "enterprise-reporting-9",
+        "type": "short_answer",
+        "prompt": "What is the grain of a report?",
+        "rubric": "The answer names the decision and uses both keywords.",
+        "sampleAnswer": "The grain is what one row means, such as one row per case, before any chart is drawn.",
+        "keywords": [
+          "grain",
+          "row"
+        ],
+        "explanation": "The grain is what one row means, such as one row per case, before any chart is drawn."
+      },
+      {
+        "id": "enterprise-reporting-10",
+        "type": "short_answer",
+        "prompt": "Why expose a property a dashboard filters every day?",
+        "rubric": "The answer names the decision and uses both keywords.",
+        "sampleAnswer": "Expose it so the report reads a column instead of scanning the blob on every refresh.",
+        "keywords": [
+          "expose",
+          "blob"
+        ],
+        "explanation": "Expose it so the report reads a column instead of scanning the blob on every refresh."
+      }
+    ]
+  }
+}
