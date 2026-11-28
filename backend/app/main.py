@@ -3,15 +3,19 @@ from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.requests import Request
 from starlette.responses import Response
+from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import get_settings
-from app.db import init_db
-from app.logging_config import configure_logging
+from app.db import get_db, init_db
+from app.llm import usage_summary
+from app.logging_config import RequestIdMiddleware, configure_logging
+from app.models import User
+from app.security import current_admin
 from app.routers.accounts import router as accounts_router
 from app.routers.coach import router as coach_router
 
@@ -52,7 +56,9 @@ app.add_middleware(
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
+    expose_headers=["X-Request-ID"],
 )
+app.add_middleware(RequestIdMiddleware)
 app.include_router(accounts_router)
 app.include_router(coach_router)
 
@@ -60,3 +66,13 @@ app.include_router(coach_router)
 @app.get("/healthz")
 async def healthz() -> dict:
     return {"status": "ok"}
+
+
+@app.get("/metrics")
+async def metrics(_: User = Depends(current_admin), db: AsyncSession = Depends(get_db)) -> Response:
+    lines = ["# CoachSphere tokens and cost per learner per day"]
+    for row in await usage_summary(db):
+        email = str(row["email"]).replace("\\", "").replace('"', "")
+        lines.append(f'coachsphere_llm_tokens{{email="{email}",day="{row["day"]}"}} {row["tokens"]}')
+        lines.append(f'coachsphere_llm_cost_usd{{email="{email}",day="{row["day"]}"}} {row["costUsd"]}')
+    return Response("\n".join(lines) + "\n", media_type="text/plain")
