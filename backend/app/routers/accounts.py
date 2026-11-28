@@ -12,6 +12,7 @@ from app.certificate_pdf import render_certificate_pdf
 from app.config import get_settings
 from app.dashboard import build_dashboard
 from app.db import get_db
+from app.export import learners_to_csv
 from app.linkedin import authorize_url, build_state, fetch_basic_profile, linkedin_configured, read_state
 from app.models import Certificate, Intake, LearningPlan, QuizResult, StudySession, User
 from app.rate_limit import allow
@@ -305,8 +306,7 @@ async def my_dashboard(user: User = Depends(current_user), db: AsyncSession = De
     return await _dashboard_for(user, db)
 
 
-@router.get("/admin/learners")
-async def admin_learners(_: User = Depends(current_admin), db: AsyncSession = Depends(get_db)) -> dict:
+async def _learner_rows(db: AsyncSession) -> list[dict]:
     users = list(await db.scalars(select(User).order_by(User.email)))
     rows = []
     for user in users:
@@ -322,7 +322,22 @@ async def admin_learners(_: User = Depends(current_admin), db: AsyncSession = De
                 "certificate": None if dashboard["certificate"] is None else dashboard["certificate"]["title"],
             }
         )
-    return {"learners": rows}
+    return rows
+
+
+@router.get("/admin/learners")
+async def admin_learners(_: User = Depends(current_admin), db: AsyncSession = Depends(get_db)) -> dict:
+    return {"learners": await _learner_rows(db)}
+
+
+@router.get("/admin/learners.csv")
+async def admin_learners_csv(_: User = Depends(current_admin), db: AsyncSession = Depends(get_db)) -> Response:
+    body = learners_to_csv(await _learner_rows(db))
+    return Response(
+        content=body,
+        media_type="text/csv",
+        headers={"Content-Disposition": "attachment; filename=learners.csv"},
+    )
 
 
 async def _dashboard_for(user: User, db: AsyncSession) -> dict:
