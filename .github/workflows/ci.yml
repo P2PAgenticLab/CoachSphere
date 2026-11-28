@@ -35,6 +35,35 @@ jobs:
         working-directory: backend
         run: python -m pytest
 
+  e2e:
+    name: End-to-end
+    runs-on: ubuntu-latest
+    env:
+      PLAYWRIGHT_HOST_PLATFORM_OVERRIDE: ubuntu24.04-x64
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - run: npm ci
+      - run: pip install -r backend/requirements.txt
+      - name: Install Chromium system libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libnss3 libnspr4 libatk1.0-0t64 libatk-bridge2.0-0t64 libcups2t64 \
+            libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 \
+            libgbm1 libasound2t64 libpango-1.0-0 libcairo2 libx11-xcb1 libxcb1 \
+            libxext6 fonts-liberation
+      - run: npx playwright install chromium
+      - run: npm run test:e2e
+
   python-postgres:
     name: API tests on Postgres
     runs-on: ubuntu-latest

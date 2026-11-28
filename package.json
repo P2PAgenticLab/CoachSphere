@@ -10,7 +10,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "tsx --test src/lib/content/*.test.ts src/lib/grading/*.test.ts src/lib/tutor/*.test.ts src/lib/plan/*.test.ts src/lib/taxonomy/*.test.ts src/lib/ci/*.test.ts"
+    "test": "tsx --test src/lib/content/*.test.ts src/lib/grading/*.test.ts src/lib/tutor/*.test.ts src/lib/plan/*.test.ts src/lib/taxonomy/*.test.ts src/lib/ci/*.test.ts",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@ai-sdk/anthropic": "^4.0.111",
@@ -26,6 +27,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@playwright/test": "^1.57.0",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",

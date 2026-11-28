@@ -15,5 +15,6 @@ describe("pull request CI", () => {
     assert.match(workflow, /python-version: "3.12"/);
     assert.match(workflow, /image: postgres:16/);
     assert.match(workflow, /postgresql\+asyncpg:\/\//);
+    assert.match(workflow, /npm run test:e2e/);
   });
 });

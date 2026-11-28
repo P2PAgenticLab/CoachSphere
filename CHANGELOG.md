@@ -46,3 +46,4 @@
 - Text on copper meets WCAG AA contrast. The track control is labeled, a skip link targets the lesson, and the lesson tabs move with the arrow keys.
 - A daily reminder email stays off until SMTP_HOST is set. The reminder route returns the message without sending when SMTP is empty.
 - A plan can be shared with a LinkedIn compose URL that carries the summary, and downloaded as a PDF. Neither path posts to the LinkedIn API.
+- Playwright walks sign-up, conversational intake, a lesson quiz, the dashboard, and a certificate. The dashboard can issue the certificate after an 80 percent final.
