@@ -44,6 +44,33 @@ export function DashboardScreen() {
       .catch((reason: Error) => setError(reason.message));
   }, [router]);
 
+  async function downloadExport() {
+    const response = await apiFetch("/v1/me/export");
+    if (!response.ok) {
+      setError("The export could not be downloaded.");
+      return;
+    }
+    const payload = await response.json();
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "coachsphere-export.json";
+    link.click();
+    URL.revokeObjectURL(url);
+  }
+
+  async function removeAccount() {
+    if (!window.confirm("Delete this account and its learning data?")) return;
+    const response = await apiFetch("/v1/me", { method: "DELETE" });
+    if (!response.ok && response.status !== 204) {
+      setError("The account could not be deleted.");
+      return;
+    }
+    clearToken();
+    router.push("/");
+  }
+
   if (error) return <p className="px-6 py-16 text-bad">{error}</p>;
   if (!board) return <p className="px-6 py-16 text-muted">Opening your dashboard…</p>;
 
@@ -55,16 +82,32 @@ export function DashboardScreen() {
           <h1 className="mt-2 font-serif text-4xl tracking-tight">{board.learner}</h1>
           <p className="mt-2 text-muted">{board.planTitle ?? "No active plan yet. Build one from Plan."}</p>
         </div>
-        <button
-          type="button"
-          className="text-sm font-semibold text-copper-deep"
-          onClick={() => {
-            clearToken();
-            router.push("/login");
-          }}
-        >
-          Sign out
-        </button>
+        <div className="flex gap-4">
+          <button
+            type="button"
+            className="text-sm font-semibold text-copper-deep"
+            onClick={() => void downloadExport()}
+          >
+            Download my data
+          </button>
+          <button
+            type="button"
+            className="text-sm font-semibold text-bad"
+            onClick={() => void removeAccount()}
+          >
+            Delete account
+          </button>
+          <button
+            type="button"
+            className="text-sm font-semibold text-copper-deep"
+            onClick={() => {
+              clearToken();
+              router.push("/login");
+            }}
+          >
+            Sign out
+          </button>
+        </div>
       </div>
       <section className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Stat label="Plan complete" value={`${Math.round(board.percentComplete * 100)}%`} />

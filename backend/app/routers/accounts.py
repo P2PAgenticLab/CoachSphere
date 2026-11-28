@@ -14,7 +14,7 @@ from app.dashboard import build_dashboard
 from app.db import get_db
 from app.export import learners_to_csv
 from app.linkedin import authorize_url, build_state, fetch_basic_profile, linkedin_configured, read_state
-from app.models import Certificate, Intake, LabResult, LearningPlan, QuizResult, StudySession, User
+from app.models import Certificate, Intake, LabResult, LearningPlan, LlmUsage, QuizResult, StudySession, User
 from app.reminders import deliver_reminder
 from app.rate_limit import allow
 from app.seed import DEMO_PASSWORD
@@ -209,6 +209,22 @@ async def logout(response: Response) -> dict:
 @router.get("/me")
 async def me(user: User = Depends(current_user)) -> dict:
     return _public_user(user)
+
+
+@router.get("/me/export")
+async def export_account(user: User = Depends(current_user), db: AsyncSession = Depends(get_db)) -> dict:
+    return await _export_payload(user, db)
+
+
+@router.delete("/me", status_code=204)
+async def delete_account(
+    response: Response,
+    user: User = Depends(current_user),
+    db: AsyncSession = Depends(get_db),
+) -> Response:
+    await _delete_account(db, user)
+    response.delete_cookie("coachsphere_session", path="/")
+    return Response(status_code=204)
 
 
 @router.put("/me/intake")
@@ -455,6 +471,50 @@ def _latest_labs(rows: list[LabResult]) -> list[dict]:
         }
         for item in latest.values()
     ]
+
+
+async def _export_payload(user: User, db: AsyncSession) -> dict:
+    intake = await db.get(Intake, user.id)
+    plans = list(await db.scalars(select(LearningPlan).where(LearningPlan.user_id == user.id)))
+    quizzes = list(await db.scalars(select(QuizResult).where(QuizResult.user_id == user.id)))
+    sessions = list(await db.scalars(select(StudySession).where(StudySession.user_id == user.id)))
+    labs = list(await db.scalars(select(LabResult).where(LabResult.user_id == user.id)))
+    certificates = list(await db.scalars(select(Certificate).where(Certificate.user_id == user.id)))
+    usage = list(await db.scalars(select(LlmUsage).where(LlmUsage.user_id == user.id)))
+    return {
+        "learner": {
+            "id": user.id,
+            "email": user.email,
+            "displayName": user.display_name,
+            "orgId": user.org_id,
+            "cohortId": user.cohort_id,
+        },
+        "intake": None if intake is None else intake.answers,
+        "plans": [{"id": item.id, "title": item.title, "body": item.body} for item in plans],
+        "quizzes": [
+            {"topic": item.topic, "correct": item.correct, "total": item.total, "score": item.score, "dayLabel": item.day_label}
+            for item in quizzes
+        ],
+        "study": [{"topic": item.topic, "minutes": item.minutes} for item in sessions],
+        "labs": [{"lessonId": item.lesson_id, "labId": item.lab_id, "passed": item.passed, "total": item.total} for item in labs],
+        "certificates": [{"id": item.id, "title": item.title, "score": item.score} for item in certificates],
+        "usage": [
+            {"kind": item.kind, "inputTokens": item.input_tokens, "outputTokens": item.output_tokens, "costUsd": item.cost_usd}
+            for item in usage
+        ],
+    }
+
+
+async def _delete_account(db: AsyncSession, user: User) -> None:
+    intake = await db.get(Intake, user.id)
+    if intake is not None:
+        await db.delete(intake)
+    for model in (LearningPlan, QuizResult, StudySession, LabResult, LlmUsage, Certificate):
+        rows = list(await db.scalars(select(model).where(model.user_id == user.id)))
+        for row in rows:
+            await db.delete(row)
+    await db.delete(user)
+    await db.commit()
 
 
 def _set_cookie(response: Response, token: str) -> None:
