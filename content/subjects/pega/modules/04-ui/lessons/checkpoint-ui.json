@@ -80,6 +80,93 @@
           "fork"
         ],
         "explanation": "Mixing UI architectures doubles the test and breaks the design system."
+      },
+      {
+        "id": "checkpoint-ui-4",
+        "type": "multiple_choice",
+        "prompt": "New case types this quarter use which UI?",
+        "choices": [
+          { "id": "a", "text": "Constellation" },
+          { "id": "b", "text": "A new harness for every field" },
+          { "id": "c", "text": "Absolute-positioned sections only" },
+          { "id": "d", "text": "One portal with half the fields hidden" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The organization decided new case types use Constellation. Onboarding is a view change."
+      },
+      {
+        "id": "checkpoint-ui-5",
+        "type": "multiple_choice",
+        "prompt": "The older claims case still uses which UI?",
+        "choices": [
+          { "id": "a", "text": "Harnesses and sections" },
+          { "id": "b", "text": "Constellation views only" },
+          { "id": "c", "text": "A script that hides a div" },
+          { "id": "d", "text": "A data page" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Claims stays on harnesses and sections. You do not rebuild claims on Constellation in the same story."
+      },
+      {
+        "id": "checkpoint-ui-6",
+        "type": "multiple_choice",
+        "prompt": "How do you add the onboarding field?",
+        "choices": [
+          { "id": "a", "text": "As a view change" },
+          { "id": "b", "text": "By creating a section and embedding it" },
+          { "id": "c", "text": "By rebuilding claims first" },
+          { "id": "d", "text": "By copying the claims harness" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The onboarding field is a view change. You do not create a section and embed it."
+      },
+      {
+        "id": "checkpoint-ui-7",
+        "type": "multiple_choice",
+        "prompt": "What single rule type hides the contractor field in both UIs?",
+        "choices": [
+          { "id": "a", "text": "A when rule used by the view and by the section" },
+          { "id": "b", "text": "Two scripts, one per UI" },
+          { "id": "c", "text": "A skin" },
+          { "id": "d", "text": "A node-scoped data page" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Both fields are hidden unless the worker picked contractor. That condition is one when rule, not two scripts."
+      },
+      {
+        "id": "checkpoint-ui-8",
+        "type": "multiple_choice",
+        "prompt": "What will you not do in this story?",
+        "choices": [
+          { "id": "a", "text": "Embed a section inside the Constellation onboarding case" },
+          { "id": "b", "text": "Change the onboarding view" },
+          { "id": "c", "text": "Change the claims section" },
+          { "id": "d", "text": "Use one when rule for the contractor field" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Do not embed a section in the Constellation case, and do not rebuild claims on Constellation in the same story."
+      },
+      {
+        "id": "checkpoint-ui-9",
+        "type": "multiple_choice",
+        "prompt": "Why keep claims on sections for this story?",
+        "choices": [
+          { "id": "a", "text": "Rebuilding claims on Constellation is a different story" },
+          { "id": "b", "text": "Sections cannot show a contractor field" },
+          { "id": "c", "text": "Constellation cannot hide a field" },
+          { "id": "d", "text": "A when rule only works in a harness" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The claims field is a section change. Rebuilding the whole case on Constellation is not this story."
+      },
+      {
+        "id": "checkpoint-ui-10",
+        "type": "short_answer",
+        "prompt": "Which UI does each case use, and what hides the contractor field in both?",
+        "rubric": "Onboarding uses a Constellation view, claims uses a section, and one when rule hides the field in both.",
+        "sampleAnswer": "Onboarding uses a Constellation view. Claims uses a section. One when rule hides the contractor field in both.",
+        "keywords": ["view", "when"],
+        "explanation": "Keep each case on its UI. Share the visibility policy through one when rule."
       }
     ]
   }

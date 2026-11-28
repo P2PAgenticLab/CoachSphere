@@ -81,6 +81,93 @@
           "not in the layout"
         ],
         "explanation": "Policy stays in a when rule. The layout only consults it."
+      },
+      {
+        "id": "sections-and-constellation-4",
+        "type": "multiple_choice",
+        "prompt": "In traditional Pega UI, what is a harness?",
+        "choices": [
+          { "id": "a", "text": "The frame around the work: headers and navigation" },
+          { "id": "b", "text": "The layout of fields inside the frame" },
+          { "id": "c", "text": "A when rule" },
+          { "id": "d", "text": "A data page source" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A harness is the frame. A section is the layout of fields and buttons inside that frame."
+      },
+      {
+        "id": "sections-and-constellation-5",
+        "type": "multiple_choice",
+        "prompt": "What does a section do?",
+        "choices": [
+          { "id": "a", "text": "Lays out fields and buttons inside the harness" },
+          { "id": "b", "text": "Chooses the portal for every user" },
+          { "id": "c", "text": "Stores the customer system of record" },
+          { "id": "d", "text": "Decides gold-customer policy by itself" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A section is the layout inside the frame. Visibility when rules decide which field appears. The section only calls the when rule."
+      },
+      {
+        "id": "sections-and-constellation-6",
+        "type": "multiple_choice",
+        "prompt": "How does a Constellation view get case data?",
+        "choices": [
+          { "id": "a", "text": "It binds to the case and to data pages through the DX API" },
+          { "id": "b", "text": "You drop a free-form section onto the case" },
+          { "id": "c", "text": "You position fields at absolute coordinates" },
+          { "id": "d", "text": "You hide a div in a script" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "You configure a view. It binds through the DX API. You do not drop a free-form section into a Constellation case."
+      },
+      {
+        "id": "sections-and-constellation-7",
+        "type": "multiple_choice",
+        "prompt": "Where should labels come from so a language change is not a layout edit?",
+        "choices": [
+          { "id": "a", "text": "Field values or the view configuration" },
+          { "id": "b", "text": "Hard-coded text in a script" },
+          { "id": "c", "text": "The operator password record" },
+          { "id": "d", "text": "A second portal" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Labels come from field values or the view configuration so a language change is not a layout edit."
+      },
+      {
+        "id": "sections-and-constellation-8",
+        "type": "multiple_choice",
+        "prompt": "A screen is wrong. Which question comes before a new layout?",
+        "choices": [
+          { "id": "a", "text": "Is this a Constellation view or a traditional section, which page is it bound to, and which when rule hides the field?" },
+          { "id": "b", "text": "Which database vendor holds the rows?" },
+          { "id": "c", "text": "Can we hide half the portal with more when rules?" },
+          { "id": "d", "text": "Should we rebuild every case type today?" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Ask which UI, which page, and which when rule. The tracer and the clipboard answer the third. A new layout does not."
+      },
+      {
+        "id": "sections-and-constellation-9",
+        "type": "multiple_choice",
+        "prompt": "Why is one portal with half of it hidden by when rules a bad design?",
+        "choices": [
+          { "id": "a", "text": "A case worker portal is not a manager portal, and hiding half of one portal becomes a maze" },
+          { "id": "b", "text": "When rules cannot be called from a section" },
+          { "id": "c", "text": "Constellation requires absolute coordinates" },
+          { "id": "d", "text": "A skin can only style one field" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Portals are the channel. The harness or the Constellation portal definition is where that choice is made."
+      },
+      {
+        "id": "sections-and-constellation-10",
+        "type": "short_answer",
+        "prompt": "What is the difference between a harness and a section?",
+        "rubric": "A harness is the frame around the work. A section is the layout of fields inside that frame.",
+        "sampleAnswer": "A harness is the frame around the work. A section lays out the fields and buttons inside that frame.",
+        "keywords": ["harness", "section"],
+        "explanation": "People mix these up. The harness is the shell. The section is the layout inside it."
       }
     ]
   }
