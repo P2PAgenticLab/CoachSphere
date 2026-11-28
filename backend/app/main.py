@@ -13,6 +13,7 @@ from app.config import get_settings
 from app.db import init_db
 from app.logging_config import configure_logging
 from app.routers.accounts import router as accounts_router
+from app.routers.coach import router as coach_router
 
 configure_logging()
 settings = get_settings()
@@ -53,6 +54,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 app.include_router(accounts_router)
+app.include_router(coach_router)
 
 
 @app.get("/healthz")

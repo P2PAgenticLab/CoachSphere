@@ -24,6 +24,7 @@ class Settings(BaseSettings):
     ai_gateway_api_key: str = ""
     openai_api_key: str = ""
     anthropic_api_key: str = ""
+    gemini_api_key: str = ""
     linkedin_client_id: str = ""
     linkedin_client_secret: str = ""
     linkedin_redirect_uri: str = "http://127.0.0.1:3000/login"
@@ -47,7 +48,11 @@ class Settings(BaseSettings):
             return not self.openai_api_key
         if provider == "anthropic":
             return not self.anthropic_api_key
-        return not (self.ai_gateway_api_key or self.openai_api_key or self.anthropic_api_key)
+        if provider == "gemini":
+            return not self.gemini_api_key
+        return not (
+            self.ai_gateway_api_key or self.openai_api_key or self.anthropic_api_key or self.gemini_api_key
+        )
 
     @property
     def admin_email_set(self) -> set[str]:
