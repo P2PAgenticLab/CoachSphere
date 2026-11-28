@@ -5,6 +5,7 @@
   "status": "published",
   "lessons": [
     "rest-connectors",
-    "checkpoint-integrations"
+    "checkpoint-integrations",
+    "connector-failure-practice"
   ]
 }

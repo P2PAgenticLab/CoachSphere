@@ -5,6 +5,7 @@
   "status": "published",
   "lessons": [
     "async-typing-performance",
-    "checkpoint-advanced"
+    "checkpoint-advanced",
+    "async-deep-dive"
   ]
 }

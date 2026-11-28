@@ -36,3 +36,4 @@
 - Admins can download cohort progress as CSV. Other learners cannot.
 - Python fundamentals and intermediate each add a lesson, and a Pega developer module covers CSA build practice and CSSA design, each with a 10-question bank.
 - The API coach returns structured plans and quizzes from OpenAI, Anthropic, or Gemini. With no key it stays on the demo plan. Each learner has a daily token cap, and live calls log their cost.
+- Pega decisioning and integrations each add a practice lesson, and Python adds async and pytest deep-dives, each with a 10-question bank.

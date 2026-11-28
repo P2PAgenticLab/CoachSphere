@@ -6,6 +6,7 @@
   "lessons": [
     "objects-files-tests",
     "checkpoint-intermediate",
-    "packaging-and-tests"
+    "packaging-and-tests",
+    "pytest-deep-dive"
   ]
 }

@@ -1,0 +1,248 @@
+{
+  "id": "async-deep-dive",
+  "title": "Async deep dive",
+  "summary": "Use async for waiting on I/O, and keep a blocking call off the event loop.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Await I/O instead of blocking the loop",
+    "Keep CPU work and blocking libraries off the event loop"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "python"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, write the choice, the reason, and what you will not do.",
+    "client": "For your team, a reviewer who missed the meeting should still be able to check the answer.",
+    "student": "In an interview, give the definition first, then one small example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "async-deep-dive-1",
+        "type": "multiple_choice",
+        "prompt": "What is async for?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Making a CPU loop faster"
+          },
+          {
+            "id": "b",
+            "text": "Skipping the test"
+          },
+          {
+            "id": "c",
+            "text": "Hiding a secret"
+          },
+          {
+            "id": "d",
+            "text": "Waiting on I/O"
+          }
+        ],
+        "correctChoiceId": "d",
+        "explanation": "Await the wait. It does not speed up a calculation."
+      },
+      {
+        "id": "async-deep-dive-2",
+        "type": "multiple_choice",
+        "prompt": "What freezes the event loop?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "asyncio.gather of independent waits"
+          },
+          {
+            "id": "b",
+            "text": "A timeout on a wait"
+          },
+          {
+            "id": "c",
+            "text": "A blocking call such as time.sleep"
+          },
+          {
+            "id": "d",
+            "text": "An awaited database call"
+          }
+        ],
+        "correctChoiceId": "c",
+        "explanation": "The loop is one thread. A blocking call stops every task."
+      },
+      {
+        "id": "async-deep-dive-3",
+        "type": "multiple_choice",
+        "prompt": "How do you call a blocking library?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Ignore the library"
+          },
+          {
+            "id": "b",
+            "text": "asyncio.to_thread, then await that"
+          },
+          {
+            "id": "c",
+            "text": "Add async to the signature and call it with no await"
+          },
+          {
+            "id": "d",
+            "text": "time.sleep inside the coroutine"
+          }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "Move the blocking work off the loop and await the thread."
+      },
+      {
+        "id": "async-deep-dive-4",
+        "type": "multiple_choice",
+        "prompt": "When do you use asyncio.gather?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "For independent waits"
+          },
+          {
+            "id": "b",
+            "text": "For steps that must run in order"
+          },
+          {
+            "id": "c",
+            "text": "For a shared list you mutate from every task"
+          },
+          {
+            "id": "d",
+            "text": "For a secret"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Gather work that does not depend on the other results."
+      },
+      {
+        "id": "async-deep-dive-5",
+        "type": "multiple_choice",
+        "prompt": "Where does a timeout belong?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "After you treat an empty body as success"
+          },
+          {
+            "id": "b",
+            "text": "Inside a print"
+          },
+          {
+            "id": "c",
+            "text": "On the CPU total"
+          },
+          {
+            "id": "d",
+            "text": "On the wait, with asyncio.wait_for"
+          }
+        ],
+        "correctChoiceId": "d",
+        "explanation": "Cancel the task and record that it did not finish."
+      },
+      {
+        "id": "async-deep-dive-6",
+        "type": "multiple_choice",
+        "prompt": "What is an empty result after a timeout?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A reason to skip the test"
+          },
+          {
+            "id": "b",
+            "text": "A default password"
+          },
+          {
+            "id": "c",
+            "text": "Not a successful response"
+          },
+          {
+            "id": "d",
+            "text": "Proof the call worked"
+          }
+        ],
+        "correctChoiceId": "c",
+        "explanation": "Record the timeout. Do not invent a payload."
+      },
+      {
+        "id": "async-deep-dive-7",
+        "type": "multiple_choice",
+        "prompt": "Which test is too weak?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "One that asserts the result"
+          },
+          {
+            "id": "b",
+            "text": "One that calls the coroutine and forgets to await it"
+          },
+          {
+            "id": "c",
+            "text": "One that awaits the coroutine"
+          },
+          {
+            "id": "d",
+            "text": "One that uses asyncio.run"
+          }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "A forgotten await never runs the body."
+      },
+      {
+        "id": "async-deep-dive-8",
+        "type": "multiple_choice",
+        "prompt": "What will you not add to a blocking function and then call directly?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "async, with no await at the call"
+          },
+          {
+            "id": "b",
+            "text": "await on a real I/O call"
+          },
+          {
+            "id": "c",
+            "text": "a timeout"
+          },
+          {
+            "id": "d",
+            "text": "a thread for the blocking library"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The signature does not make the call non-blocking."
+      },
+      {
+        "id": "async-deep-dive-9",
+        "type": "short_answer",
+        "prompt": "What do you await, and what do you move off the loop?",
+        "rubric": "Await I/O. Move a blocking call to a thread.",
+        "sampleAnswer": "Await the network or database call, and move a blocking library call onto asyncio.to_thread.",
+        "keywords": [
+          "await",
+          "thread"
+        ],
+        "explanation": "Waiting is async. Blocking work leaves the loop."
+      },
+      {
+        "id": "async-deep-dive-10",
+        "type": "short_answer",
+        "prompt": "What should a timeout record?",
+        "rubric": "That the call did not finish.",
+        "sampleAnswer": "Record that the call did not finish. An empty body is not a successful response.",
+        "keywords": [
+          "timeout",
+          "finish"
+        ],
+        "explanation": "Cancel the wait and keep the failure visible."
+      }
+    ]
+  }
+}

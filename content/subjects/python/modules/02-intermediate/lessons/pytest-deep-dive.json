@@ -1,0 +1,249 @@
+{
+  "id": "pytest-deep-dive",
+  "title": "Pytest deep dive",
+  "summary": "Assert a result, share setup with a fixture, and do not stop at a test that only checks nothing raised.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Assert an input and an expected result",
+    "Use a fixture for shared setup"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "python",
+    "testing"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, write the choice, the reason, and what you will not do.",
+    "client": "For your team, a reviewer who missed the meeting should still be able to check the answer.",
+    "student": "In an interview, give the definition first, then one small example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "pytest-deep-dive-1",
+        "type": "multiple_choice",
+        "prompt": "What does pytest discover?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Any function that prints"
+          },
+          {
+            "id": "b",
+            "text": "Only files named main"
+          },
+          {
+            "id": "c",
+            "text": "The project title"
+          },
+          {
+            "id": "d",
+            "text": "Functions whose names start with test_"
+          }
+        ],
+        "correctChoiceId": "d",
+        "explanation": "The name is how discovery finds the test."
+      },
+      {
+        "id": "pytest-deep-dive-2",
+        "type": "multiple_choice",
+        "prompt": "Which test is weak?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "One that uses a fixture for the input"
+          },
+          {
+            "id": "b",
+            "text": "One that parametrizes three cases"
+          },
+          {
+            "id": "c",
+            "text": "One that only checks that nothing raised"
+          },
+          {
+            "id": "d",
+            "text": "One that asserts an expected count"
+          }
+        ],
+        "correctChoiceId": "c",
+        "explanation": "A wrong count can still raise nothing."
+      },
+      {
+        "id": "pytest-deep-dive-3",
+        "type": "multiple_choice",
+        "prompt": "What should a fixture hold?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The result of the assert"
+          },
+          {
+            "id": "b",
+            "text": "Shared setup, such as the sample input"
+          },
+          {
+            "id": "c",
+            "text": "The expected answer, hidden from the test"
+          },
+          {
+            "id": "d",
+            "text": "A secret"
+          }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "The assert stays in the test, next to the input."
+      },
+      {
+        "id": "pytest-deep-dive-4",
+        "type": "multiple_choice",
+        "prompt": "When do you parametrize?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When several cases share the same assertion"
+          },
+          {
+            "id": "b",
+            "text": "When each case needs a different story"
+          },
+          {
+            "id": "c",
+            "text": "When you want to hide a failure"
+          },
+          {
+            "id": "d",
+            "text": "When the test must run second"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "One function, several inputs, the same kind of assert."
+      },
+      {
+        "id": "pytest-deep-dive-5",
+        "type": "multiple_choice",
+        "prompt": "What is a silent skip?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A case with a reason you can read"
+          },
+          {
+            "id": "b",
+            "text": "A failing assert"
+          },
+          {
+            "id": "c",
+            "text": "A fixture"
+          },
+          {
+            "id": "d",
+            "text": "A gap a reviewer cannot see"
+          }
+        ],
+        "correctChoiceId": "d",
+        "explanation": "Write the reason. Do not skip in silence."
+      },
+      {
+        "id": "pytest-deep-dive-6",
+        "type": "multiple_choice",
+        "prompt": "What does an independent test avoid?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A fixture"
+          },
+          {
+            "id": "b",
+            "text": "A name that starts with test_"
+          },
+          {
+            "id": "c",
+            "text": "Needing another test to have run first"
+          },
+          {
+            "id": "d",
+            "text": "An assert"
+          }
+        ],
+        "correctChoiceId": "c",
+        "explanation": "Order between tests is not a dependency you should need."
+      },
+      {
+        "id": "pytest-deep-dive-7",
+        "type": "multiple_choice",
+        "prompt": "What does a private import path mean?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Assert is optional"
+          },
+          {
+            "id": "b",
+            "text": "The package is not what the test imported"
+          },
+          {
+            "id": "c",
+            "text": "pytest cannot count"
+          },
+          {
+            "id": "d",
+            "text": "Fixtures are forbidden"
+          }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "If it only works after a hand-set path, it is not packaged."
+      },
+      {
+        "id": "pytest-deep-dive-8",
+        "type": "multiple_choice",
+        "prompt": "Where does the expected result belong?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "In the test, next to the input"
+          },
+          {
+            "id": "b",
+            "text": "Only inside the fixture"
+          },
+          {
+            "id": "c",
+            "text": "In a print"
+          },
+          {
+            "id": "d",
+            "text": "In a skip"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A reviewer should see the input and the expected result together."
+      },
+      {
+        "id": "pytest-deep-dive-9",
+        "type": "short_answer",
+        "prompt": "What does a useful test assert?",
+        "rubric": "An input and an expected result.",
+        "sampleAnswer": "Call the function with a known input and check the count you expect.",
+        "keywords": [
+          "assert",
+          "result"
+        ],
+        "explanation": "Do not stop at a test that only checks nothing crashed."
+      },
+      {
+        "id": "pytest-deep-dive-10",
+        "type": "short_answer",
+        "prompt": "What does the fixture build, and what stays in the test?",
+        "rubric": "The fixture builds the input. The assert stays in the test.",
+        "sampleAnswer": "The fixture builds the shared input, and the expected result stays beside the assert in the test.",
+        "keywords": [
+          "fixture",
+          "assert"
+        ],
+        "explanation": "Setup is shared. The expected answer is not hidden."
+      }
+    ]
+  }
+}

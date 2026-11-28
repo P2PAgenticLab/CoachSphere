@@ -1,0 +1,248 @@
+{
+  "id": "decision-table-practice",
+  "title": "Decision table practice",
+  "summary": "Place a changeable policy in a decision table and say what you will not bury in an activity.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Choose a decision table when the business can change the answer",
+    "Keep the condition and the result visible"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "pega-decisioning"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, write the choice, the reason, and what you will not do.",
+    "client": "For your team, a reviewer who missed the meeting should still be able to check the answer.",
+    "student": "In an interview, give the definition first, then one small example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "decision-table-practice-1",
+        "type": "multiple_choice",
+        "prompt": "Where does a changeable discount belong?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "In a long activity"
+          },
+          {
+            "id": "b",
+            "text": "In a pasted password"
+          },
+          {
+            "id": "c",
+            "text": "In a screenshot"
+          },
+          {
+            "id": "d",
+            "text": "In a decision table the business can read"
+          }
+        ],
+        "correctChoiceId": "d",
+        "explanation": "If the business can change the answer, it is a decision."
+      },
+      {
+        "id": "decision-table-practice-2",
+        "type": "multiple_choice",
+        "prompt": "What is a process step, not a decision?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Which route to use"
+          },
+          {
+            "id": "b",
+            "text": "Which approval limit applies"
+          },
+          {
+            "id": "c",
+            "text": "Create the child case"
+          },
+          {
+            "id": "d",
+            "text": "Which discount applies"
+          }
+        ],
+        "correctChoiceId": "c",
+        "explanation": "Creating a case is a flow step. The table answers a question."
+      },
+      {
+        "id": "decision-table-practice-3",
+        "type": "multiple_choice",
+        "prompt": "What should a column be named?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "As a font name"
+          },
+          {
+            "id": "b",
+            "text": "In the business's words"
+          },
+          {
+            "id": "c",
+            "text": "As a property path only a developer knows"
+          },
+          {
+            "id": "d",
+            "text": "As a password"
+          }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "A reviewer should be able to read the column."
+      },
+      {
+        "id": "decision-table-practice-4",
+        "type": "multiple_choice",
+        "prompt": "What is the otherwise row?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The answer when no row matches"
+          },
+          {
+            "id": "b",
+            "text": "A second copy of the first row"
+          },
+          {
+            "id": "c",
+            "text": "A way to skip tracing"
+          },
+          {
+            "id": "d",
+            "text": "A secret"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Leave the unmatched answer explicit."
+      },
+      {
+        "id": "decision-table-practice-5",
+        "type": "multiple_choice",
+        "prompt": "Why is an empty otherwise dangerous?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "It makes the table faster"
+          },
+          {
+            "id": "b",
+            "text": "It deletes the case"
+          },
+          {
+            "id": "c",
+            "text": "It rotates a password"
+          },
+          {
+            "id": "d",
+            "text": "It can look like success and take the wrong path"
+          }
+        ],
+        "correctChoiceId": "d",
+        "explanation": "An unmatched row needs a visible result."
+      },
+      {
+        "id": "decision-table-practice-6",
+        "type": "multiple_choice",
+        "prompt": "What do you trace before you add a third row?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The portal color"
+          },
+          {
+            "id": "b",
+            "text": "A question number"
+          },
+          {
+            "id": "c",
+            "text": "Two rows with numbers you can say out loud"
+          },
+          {
+            "id": "d",
+            "text": "Every property on the case"
+          }
+        ],
+        "correctChoiceId": "c",
+        "explanation": "Point at the row that fired."
+      },
+      {
+        "id": "decision-table-practice-7",
+        "type": "multiple_choice",
+        "prompt": "When is the table not ready?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When the flow calls the table"
+          },
+          {
+            "id": "b",
+            "text": "When you cannot point at the row that fired"
+          },
+          {
+            "id": "c",
+            "text": "When the otherwise row is explicit"
+          },
+          {
+            "id": "d",
+            "text": "When the column uses a business word"
+          }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "If you cannot point at the row, you cannot defend the result."
+      },
+      {
+        "id": "decision-table-practice-8",
+        "type": "multiple_choice",
+        "prompt": "What will you not bury in an activity?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A discount the business can change"
+          },
+          {
+            "id": "b",
+            "text": "The step that creates a child case"
+          },
+          {
+            "id": "c",
+            "text": "A trace of one row"
+          },
+          {
+            "id": "d",
+            "text": "The otherwise result"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A changeable policy is a table, not an activity."
+      },
+      {
+        "id": "decision-table-practice-9",
+        "type": "short_answer",
+        "prompt": "What question does the table answer, and what stays out of an activity?",
+        "rubric": "The table answers the policy question. The activity does not hold the changeable answer.",
+        "sampleAnswer": "The table answers which discount applies. The activity does not hold that changeable answer.",
+        "keywords": [
+          "discount",
+          "activity"
+        ],
+        "explanation": "The question is the table. The changeable answer stays out of the activity."
+      },
+      {
+        "id": "decision-table-practice-10",
+        "type": "short_answer",
+        "prompt": "What does the otherwise row return?",
+        "rubric": "The result when no row matches.",
+        "sampleAnswer": "The otherwise row returns the result used when no condition row matches.",
+        "keywords": [
+          "otherwise",
+          "match"
+        ],
+        "explanation": "Unmatched input needs an explicit result."
+      }
+    ]
+  }
+}
