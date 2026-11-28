@@ -83,6 +83,10 @@ Create `content/subjects/<id>/subject.json`. Use `"status": "outlined"` and inli
 
 `npm test` loads the whole catalog and will fail if the new files do not match the schema.
 
+## Skill plan
+
+Open **Plan**, pick a goal (the full data engineering path, or one module), and build a plan. The plan is stored in this browser next to the learner profile. The coach reads the current step. Outlined lessons stay on the plan as later steps and are not marked current.
+
 ## Progress
 
 Phase 1 stores the learner profile in the browser under `coachsphere.learner.v1`. `createBrowserLearnerStore` and `createMemoryLearnerStore` implement the same `LearnerStore` interface. A later database-backed store can replace the browser one without changing lessons or the coach.

@@ -13,6 +13,11 @@ export type MockTutorInput = {
   completedCount: number;
   publishedCount: number;
   history: MockTurn[];
+  plan?: {
+    goalTitle: string;
+    currentTitle?: string;
+    remainingPublished: number;
+  };
 };
 
 export function buildMockTutorReply(input: MockTutorInput): string {
@@ -32,10 +37,18 @@ export function buildMockTutorReply(input: MockTutorInput): string {
     return gradeMockChoice(input.lesson, text, opener);
   }
 
+  if (/\b(skill plan|my plan|what should i (study|learn) next)\b/.test(text.toLowerCase())) {
+    if (!input.plan) {
+      return `${opener} You do not have a skill plan yet. Open Plan, pick a goal such as the dbt fundamentals module, and I will coach the current step.`;
+    }
+    return `${opener} Your plan is “${input.plan.goalTitle}.” ${input.plan.currentTitle ? `The current step is ${input.plan.currentTitle}.` : "The published steps are done."} ${input.plan.remainingPublished} published lesson${input.plan.remainingPublished === 1 ? "" : "s"} still ahead.`;
+  }
+
   if (intent === "progress") {
     return [
       opener,
       `You have marked ${input.completedCount} of ${input.publishedCount} published lessons complete.`,
+      input.plan?.currentTitle ? `Your plan’s current step is ${input.plan.currentTitle}.` : "",
       input.lesson
         ? `You are on “${input.lesson.title}.” ${input.lesson.exercise ? "This one has an exercise, so I will hint rather than hand you the finished SQL." : "Ask me to quiz you when you want to check it."}`
         : "Open a lesson from the data engineering subject when you want to go deeper. The other subjects are outlined and not written yet.",

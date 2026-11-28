@@ -1,0 +1,156 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import type { PublicCatalog } from "@/lib/content/types";
+import {
+  buildSkillPlan,
+  currentStep,
+  listPlanGoals,
+  planStats,
+  withProgress,
+  PLAN_EVENT,
+  type SkillPlan,
+} from "@/lib/plan/build";
+import { createBrowserPlanStore } from "@/lib/plan/storage";
+import { TopBar } from "./top-bar";
+import { useLearner } from "./use-learner";
+
+export function PlanScreen({ catalog }: { catalog: PublicCatalog }) {
+  const learner = useLearner();
+  const [plan, setPlan] = useState<SkillPlan | null | undefined>(undefined);
+  const goals = listPlanGoals(catalog);
+  const [goalId, setGoalId] = useState(goals[0]?.id ?? "data-engineering");
+
+  useEffect(() => {
+    const store = createBrowserPlanStore();
+    const sync = () => setPlan(store.read());
+    sync();
+    window.addEventListener(PLAN_EVENT, sync);
+    window.addEventListener("storage", sync);
+    return () => {
+      window.removeEventListener(PLAN_EVENT, sync);
+      window.removeEventListener("storage", sync);
+    };
+  }, []);
+
+  if (!learner.ready || plan === undefined) {
+    return <p className="px-6 py-16 text-muted">Opening your plan…</p>;
+  }
+  if (!learner.profile) {
+    return (
+      <main className="mx-auto max-w-xl px-6 py-16">
+        <h1 className="font-serif text-4xl">Choose a track first</h1>
+        <Link href="/" className="mt-6 inline-block font-semibold text-copper-deep">
+          Set up a learner
+        </Link>
+      </main>
+    );
+  }
+
+  const profile = learner.profile;
+  const active = plan ? withProgress(plan, profile.completedLessonIds) : null;
+  const focus = active ? currentStep(active) : undefined;
+  const stats = active ? planStats(active) : null;
+
+  return (
+    <>
+      <TopBar catalog={catalog} profile={profile} onTrackChange={learner.setTrack} />
+      <main className="mx-auto max-w-4xl px-4 py-8 lg:px-6">
+        <p className="text-xs uppercase tracking-[0.16em] text-muted">Skill plan</p>
+        <h1 className="mt-2 font-serif text-4xl tracking-tight">Build the path, then follow it.</h1>
+        <p className="mt-3 max-w-2xl text-muted">
+          A plan is an ordered set of lessons for one goal. Finished lessons stay done. The first unfinished published lesson is the one the coach treats as current.
+        </p>
+
+        <form
+          className="mt-8 rounded-2xl border border-line bg-card p-5"
+          onSubmit={(event) => {
+            event.preventDefault();
+            const next = buildSkillPlan({
+              catalog,
+              trackId: profile.trackId,
+              goalId,
+              completedLessonIds: profile.completedLessonIds,
+            });
+            createBrowserPlanStore().write(next);
+          }}
+        >
+          <label htmlFor="plan-goal" className="text-sm font-semibold">
+            Goal
+          </label>
+          <select
+            id="plan-goal"
+            value={goalId}
+            onChange={(event) => setGoalId(event.target.value)}
+            className="mt-2 w-full rounded-xl border border-line bg-paper px-3 py-2"
+          >
+            {goals.map((goal) => (
+              <option key={goal.id} value={goal.id}>
+                {goal.title}
+              </option>
+            ))}
+          </select>
+          <p className="mt-2 text-sm text-muted">{goals.find((goal) => goal.id === goalId)?.summary}</p>
+          <button type="submit" className="mt-4 rounded-full bg-copper px-5 py-2.5 font-semibold text-paper">
+            {active ? "Replace my plan" : "Build my plan"}
+          </button>
+        </form>
+
+        {active && stats ? (
+          <section className="mt-8">
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <h2 className="font-serif text-3xl">{active.goalTitle}</h2>
+                <p className="mt-1 text-sm text-muted">
+                  {stats.done} of {stats.published} published lessons done
+                  {stats.outlined ? ` · ${stats.outlined} outlined for later` : ""}
+                  {stats.minutesRemaining ? ` · about ${stats.minutesRemaining} min left` : ""}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => createBrowserPlanStore().clear()}
+                className="text-sm font-semibold text-copper-deep"
+              >
+                Clear plan
+              </button>
+            </div>
+            {focus ? (
+              <p className="mt-4 rounded-2xl bg-spruce px-4 py-3 text-paper">
+                Current step: {focus.title}.{" "}
+                <Link href={`/learn/${focus.subjectId}/${focus.lessonId}`} className="font-semibold underline">
+                  Open it
+                </Link>
+              </p>
+            ) : (
+              <p className="mt-4 rounded-2xl bg-mist px-4 py-3 text-sm">
+                Every published lesson in this plan is done. Outlined steps are waiting on the next writing pass.
+              </p>
+            )}
+            <ol className="mt-4 space-y-2">
+              {active.steps.map((step, index) => (
+                <li key={step.id} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-card px-4 py-3">
+                  <div>
+                    <p className="text-xs uppercase tracking-[0.14em] text-muted">
+                      {index + 1} · {step.state}
+                    </p>
+                    {step.lessonStatus === "published" ? (
+                      <Link href={`/learn/${step.subjectId}/${step.lessonId}`} className="font-semibold hover:text-copper-deep">
+                        {step.title}
+                      </Link>
+                    ) : (
+                      <p className="font-semibold text-muted">{step.title}</p>
+                    )}
+                    <p className="text-sm text-muted">{step.summary}</p>
+                  </div>
+                  <span className="text-sm text-muted">{step.durationMinutes} min</span>
+                </li>
+              ))}
+            </ol>
+          </section>
+        ) : null}
+      </main>
+    </>
+  );
+}
