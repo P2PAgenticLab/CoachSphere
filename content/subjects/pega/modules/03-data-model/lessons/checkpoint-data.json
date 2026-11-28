@@ -80,6 +80,93 @@
           "not a full copy"
         ],
         "explanation": "Reference data stays in its system. The case points at it."
+      },
+      {
+        "id": "checkpoint-data-4",
+        "type": "multiple_choice",
+        "prompt": "The plan list is the same for every worker and is published each morning. What scope fits?",
+        "choices": [
+          { "id": "a", "text": "Node scope, refreshed on a timer" },
+          { "id": "b", "text": "Thread scope for one operator's cart" },
+          { "id": "c", "text": "A property group pasted onto the case" },
+          { "id": "d", "text": "Requestor scope that never refreshes" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A shared catalog published each morning can be node scoped and refreshed on a timer."
+      },
+      {
+        "id": "checkpoint-data-5",
+        "type": "multiple_choice",
+        "prompt": "The member address must be the address as of this request because mail is about to go out. What scope fits?",
+        "choices": [
+          { "id": "a", "text": "Requestor or thread scope, read when the case needs it" },
+          { "id": "b", "text": "Node scope cached for hours" },
+          { "id": "c", "text": "A copy pasted onto every old case" },
+          { "id": "d", "text": "No read, because the screen can guess" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Mail needs the address as of this request. Requestor or thread scope, read when the case needs it."
+      },
+      {
+        "id": "checkpoint-data-6",
+        "type": "multiple_choice",
+        "prompt": "What should you not do to make the screen easy?",
+        "choices": [
+          { "id": "a", "text": "Paste the address field list onto the case" },
+          { "id": "b", "text": "Name the scope and the source" },
+          { "id": "c", "text": "Let the case store the work" },
+          { "id": "d", "text": "Read the address when the case needs it" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Neither read is a property group you paste onto the case so the screen is easy."
+      },
+      {
+        "id": "checkpoint-data-7",
+        "type": "multiple_choice",
+        "prompt": "What kind of source fits the member address?",
+        "choices": [
+          { "id": "a", "text": "A connector to the customer system" },
+          { "id": "b", "text": "A node-scoped timer of branch addresses" },
+          { "id": "c", "text": "A database vendor name" },
+          { "id": "d", "text": "A copied field list in the answer" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The address comes from a customer system. A connector is the source. Do not name a database vendor."
+      },
+      {
+        "id": "checkpoint-data-8",
+        "type": "multiple_choice",
+        "prompt": "What does this checkpoint tell you not to include?",
+        "choices": [
+          { "id": "a", "text": "A database vendor and a copied address field list" },
+          { "id": "b", "text": "The scope of each read" },
+          { "id": "c", "text": "The kind of source" },
+          { "id": "d", "text": "What the case itself stores" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Write the scope and the kind of source. Do not name a database vendor or copy the address field list."
+      },
+      {
+        "id": "checkpoint-data-9",
+        "type": "multiple_choice",
+        "prompt": "Why is a hours-long cache wrong for the member address?",
+        "choices": [
+          { "id": "a", "text": "Mail is about to go out and needs the address as of this request" },
+          { "id": "b", "text": "Node scope cannot hold a list" },
+          { "id": "c", "text": "The plan list changes for every worker" },
+          { "id": "d", "text": "The case is the customer database" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The address must be current because mail is about to go out. A morning catalog can wait. This address cannot."
+      },
+      {
+        "id": "checkpoint-data-10",
+        "type": "short_answer",
+        "prompt": "Give the scope and source for the plan list and for the member address.",
+        "rubric": "Plan list is node scoped and refreshed on a timer. The address is requestor or thread scoped and read from the customer system.",
+        "sampleAnswer": "The plan list is node scoped and refreshed on a timer. The address is thread scoped and read from a connector to the customer system.",
+        "keywords": ["node", "thread"],
+        "explanation": "Shared morning data can be node scoped. The address for this mailing is thread or requestor scoped."
       }
     ]
   }
