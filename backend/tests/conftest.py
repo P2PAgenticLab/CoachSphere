@@ -32,11 +32,19 @@ def _prepare_database() -> None:
 _prepare_database()
 
 from app.config import get_settings
-from app.db import init_db
+from app.db import dispose_db, init_db
 from app.main import app
 
 get_settings.cache_clear()
 init_db(os.environ["DATABASE_URL"])
+
+
+@pytest.fixture(autouse=True)
+async def _engine_per_test():
+    await dispose_db()
+    init_db(os.environ["DATABASE_URL"])
+    yield
+    await dispose_db()
 
 
 @pytest.fixture
