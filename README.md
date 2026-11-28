@@ -29,6 +29,22 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000). Enter a name, pick a track, and open a lesson. With no API key the coach runs in **demo mode**: replies are grounded in the lesson on the page, quizzes still grade, and the coach withholds exercise answers.
 
+## API in Docker
+
+Build the API image and run it on port 8080. `SEED_DEMO=1` creates one learner, Koteswar, with a 4-week Pega BSA plan, an 80 percent final, and a certificate. The password is `super-secret`. This does not deploy to Google Cloud.
+
+```bash
+docker build -t coachsphere .
+docker run --rm -p 8080:8080 -e SEED_DEMO=1 coachsphere
+```
+
+```bash
+curl -s http://127.0.0.1:8080/healthz
+curl -s -X POST http://127.0.0.1:8080/v1/auth/login \
+  -H 'content-type: application/json' \
+  -d '{"email":"koteswar@p2psofttek.com","password":"super-secret"}'
+```
+
 ```bash
 npm test
 npm run lint

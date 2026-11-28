@@ -1,3 +1,6 @@
+import os
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI
@@ -14,7 +17,19 @@ if settings.database_url.startswith("sqlite"):
     Path("data").mkdir(parents=True, exist_ok=True)
 init_db()
 
-app = FastAPI(title="CoachSphere API", version="0.1.0")
+@asynccontextmanager
+async def _lifespan(_app: FastAPI) -> AsyncIterator[None]:
+    if os.environ.get("SEED_DEMO") == "1":
+        from app.db import _sessionmaker
+        from app.seed import seed_demo
+
+        assert _sessionmaker is not None
+        async with _sessionmaker() as session:
+            await seed_demo(session)
+    yield
+
+
+app = FastAPI(title="CoachSphere API", version="0.1.0", lifespan=_lifespan)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origin_list,

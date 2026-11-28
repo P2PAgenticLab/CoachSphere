@@ -30,3 +30,4 @@
 - Each sprint day shows its lesson, a Pega Academy link, and a 10-question quiz. A score under 70 percent repeats that topic the next day and can be saved on the dashboard.
 - A two-year SQL background still needs Python and FastAPI, and two new lessons teach that path.
 - API tests check that a plan, intake, quiz trend, and certificate stay on the learner who created them.
+- SEED_DEMO=1 creates the Koteswar demo learner, and the README shows docker run for the API.
