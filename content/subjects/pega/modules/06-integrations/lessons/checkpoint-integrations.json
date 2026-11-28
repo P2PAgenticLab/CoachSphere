@@ -80,6 +80,168 @@
           "connector"
         ],
         "explanation": "Secrets and clients belong in an authentication profile, not in the connector steps."
+      },
+      {
+        "id": "checkpoint-integrations-4",
+        "type": "multiple_choice",
+        "prompt": "What reads the member before approval?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A data page"
+          },
+          {
+            "id": "b",
+            "text": "The approval step, which also stores the URL"
+          },
+          {
+            "id": "c",
+            "text": "A section"
+          },
+          {
+            "id": "d",
+            "text": "Service REST"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The approval step cannot be the thing that knows the URL. The read is a data page."
+      },
+      {
+        "id": "checkpoint-integrations-5",
+        "type": "multiple_choice",
+        "prompt": "What is the data page source?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Connect REST"
+          },
+          {
+            "id": "b",
+            "text": "Connect SOAP, because a template said SOAP"
+          },
+          {
+            "id": "c",
+            "text": "An activity that continues on timeout"
+          },
+          {
+            "id": "d",
+            "text": "The OAuth password pasted on the case"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The API is REST. The data page source is Connect REST."
+      },
+      {
+        "id": "checkpoint-integrations-6",
+        "type": "multiple_choice",
+        "prompt": "Where does the OAuth client live?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "An authentication profile"
+          },
+          {
+            "id": "b",
+            "text": "The approval assignment"
+          },
+          {
+            "id": "c",
+            "text": "The JSON field list"
+          },
+          {
+            "id": "d",
+            "text": "The case status"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The API uses OAuth. The OAuth client is an authentication profile."
+      },
+      {
+        "id": "checkpoint-integrations-7",
+        "type": "multiple_choice",
+        "prompt": "What should the case do if the call times out?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Wait or stop in a status a person can find"
+          },
+          {
+            "id": "b",
+            "text": "Continue into approval with an empty member"
+          },
+          {
+            "id": "c",
+            "text": "Invent the JSON fields"
+          },
+          {
+            "id": "d",
+            "text": "Switch the connector to SOAP"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The case does not continue into approval with an empty member. It waits or stops in a status a person can find."
+      },
+      {
+        "id": "checkpoint-integrations-8",
+        "type": "multiple_choice",
+        "prompt": "What are the three rule types this checkpoint asks for?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The data page, Connect REST, and the authentication profile"
+          },
+          {
+            "id": "b",
+            "text": "Section, harness, and skin"
+          },
+          {
+            "id": "c",
+            "text": "When rule, decision table, and activity"
+          },
+          {
+            "id": "d",
+            "text": "Service REST, SOAP, and a pasted password"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Name the caller, the connector, and the place the OAuth client lives."
+      },
+      {
+        "id": "checkpoint-integrations-9",
+        "type": "multiple_choice",
+        "prompt": "What will you not invent in the answer?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The JSON fields"
+          },
+          {
+            "id": "b",
+            "text": "The data page"
+          },
+          {
+            "id": "c",
+            "text": "The connector type"
+          },
+          {
+            "id": "d",
+            "text": "What happens on timeout"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Name the three rule types and the timeout behavior. Do not invent the JSON fields."
+      },
+      {
+        "id": "checkpoint-integrations-10",
+        "type": "short_answer",
+        "prompt": "Name the caller, the connector, and where the OAuth client lives.",
+        "rubric": "A data page calls Connect REST, and the OAuth client is an authentication profile.",
+        "sampleAnswer": "A data page calls Connect REST. The OAuth client lives in an authentication profile.",
+        "keywords": [
+          "data page",
+          "authentication profile"
+        ],
+        "explanation": "The read is shared. The secret stays in the profile. The connector is Connect REST."
       }
     ]
   }

@@ -81,6 +81,168 @@
           "call in"
         ],
         "explanation": "Direction matters. Connectors leave. Services are the door in."
+      },
+      {
+        "id": "rest-connectors-4",
+        "type": "multiple_choice",
+        "prompt": "What chooses Connect REST versus Connect SOAP?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The other system's contract"
+          },
+          {
+            "id": "b",
+            "text": "A preference for newer acronyms"
+          },
+          {
+            "id": "c",
+            "text": "Whichever template is open"
+          },
+          {
+            "id": "d",
+            "text": "The access group name"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Connect REST talks HTTP and JSON. Connect SOAP talks XML to a WSDL. The choice is the other system's contract."
+      },
+      {
+        "id": "rest-connectors-5",
+        "type": "multiple_choice",
+        "prompt": "Where do OAuth credentials belong?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "In an authentication profile the connector references"
+          },
+          {
+            "id": "b",
+            "text": "Pasted into the connector as a password"
+          },
+          {
+            "id": "c",
+            "text": "In the section that shows the response"
+          },
+          {
+            "id": "d",
+            "text": "In the case status label"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "An authentication profile holds the OAuth client, basic credentials, or certificate. Rotating a secret is a profile change."
+      },
+      {
+        "id": "rest-connectors-6",
+        "type": "multiple_choice",
+        "prompt": "Why call the connector from a data page?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Every screen and automation share the same read"
+          },
+          {
+            "id": "b",
+            "text": "The case flow is the only place that should know the URL"
+          },
+          {
+            "id": "c",
+            "text": "A data page replaces error handling"
+          },
+          {
+            "id": "d",
+            "text": "Service REST and Connect REST are the same rule"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A data page whose source is the connector gives every screen and automation the same read. The flow should not be the only place that knows the URL."
+      },
+      {
+        "id": "rest-connectors-7",
+        "type": "multiple_choice",
+        "prompt": "What is a reasonable case response to a timeout?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A retry or a wait with an SLA"
+          },
+          {
+            "id": "b",
+            "text": "Continue the primary path with an empty member"
+          },
+          {
+            "id": "c",
+            "text": "Swallow the error and approve"
+          },
+          {
+            "id": "d",
+            "text": "Rename the connector to Service REST"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A timeout may be transient. A retry or a wait with an SLA is honest. Swallowing the error creates cases that look approved and were never checked."
+      },
+      {
+        "id": "rest-connectors-8",
+        "type": "multiple_choice",
+        "prompt": "What is Service REST?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "An API Pega exposes so someone else can call in"
+          },
+          {
+            "id": "b",
+            "text": "A connector that calls out"
+          },
+          {
+            "id": "c",
+            "text": "An authentication profile"
+          },
+          {
+            "id": "d",
+            "text": "A response data transform"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A connector calls out. A service lets someone call in. Mixing the names means the picture is backwards."
+      },
+      {
+        "id": "rest-connectors-9",
+        "type": "multiple_choice",
+        "prompt": "The response page is empty after a known payload. Where do you look first?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The mapping or the error handling"
+          },
+          {
+            "id": "b",
+            "text": "A new section"
+          },
+          {
+            "id": "c",
+            "text": "The operator password"
+          },
+          {
+            "id": "d",
+            "text": "A SOAP wrapper around the REST call"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Trace the connector once. The clipboard shows the response page. If it is empty, the failure is the mapping or the error handling, not the section."
+      },
+      {
+        "id": "rest-connectors-10",
+        "type": "short_answer",
+        "prompt": "Why map only the fields the application uses?",
+        "rubric": "Mapping unused fields means a rename in the other system can break a case that did not need them.",
+        "sampleAnswer": "Map only the fields you use. Extra fields mean a rename in the other system can break a case that never showed them.",
+        "keywords": [
+          "map",
+          "fields"
+        ],
+        "explanation": "The response data transform maps the payload into the properties the application actually uses."
       }
     ]
   }
