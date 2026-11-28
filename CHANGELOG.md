@@ -50,3 +50,4 @@
 - Quizzes can include a scenario and a multi-select question. Daily sets are ordered from a seed and avoid repeating the previous day's questions when the bank allows it.
 - Pega BSA adds a requirements workshop and a DCO practice, and Python adds a pandas lesson. Each has a 10-question bank.
 - An Agentic AI starter publishes lessons on model calls, retrieval, tools, agents, and evaluation, each with a 10-question bank, and maps them to the AI engineer role.
+- Mock interviews for Pega BSA, Pega CSA, and Python backend score from a rubric and stay in demo mode without a model key.
