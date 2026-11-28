@@ -83,6 +83,12 @@ Create `content/subjects/<id>/subject.json`. Use `"status": "outlined"` and inli
 
 `npm test` loads the whole catalog and will fail if the new files do not match the schema.
 
+## Skills taxonomy and LinkedIn intake
+
+`content/taxonomy/` holds the skills library as data: `levels.json`, `skills.json`, and `roles.json`. Each skill has an area, a description, prerequisites, resources, recommended lessons, and observable criteria at five levels: beginner, intermediate, senior, architect/principal, and research. Roles map to a target level on each skill. Areas include data engineering, AI and agentic AI, cloud and DevOps, interview readiness, coding, senior engineering, application architecture, solution architecture, principal work, and research.
+
+Open **Intake**, paste LinkedIn About and experience text, and pick a target role. The match stays in the browser. CoachSphere does not call LinkedIn. `npm test` checks the schema, role links, lesson ids, and a sample profile.
+
 ## Skill plan
 
 Open **Plan**, pick a goal (the full data engineering path, or one module), and build a plan. The plan is stored in this browser next to the learner profile. The coach reads the current step. Outlined lessons stay on the plan as later steps and are not marked current.

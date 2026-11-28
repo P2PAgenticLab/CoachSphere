@@ -1,0 +1,27 @@
+[
+  {
+    "id": "beginner",
+    "label": "Beginner",
+    "rank": 1
+  },
+  {
+    "id": "intermediate",
+    "label": "Intermediate",
+    "rank": 2
+  },
+  {
+    "id": "senior",
+    "label": "Senior",
+    "rank": 3
+  },
+  {
+    "id": "principal",
+    "label": "Architect / principal",
+    "rank": 4
+  },
+  {
+    "id": "research",
+    "label": "Research",
+    "rank": 5
+  }
+]
