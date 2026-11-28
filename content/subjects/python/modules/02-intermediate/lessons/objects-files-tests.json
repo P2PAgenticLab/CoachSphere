@@ -82,6 +82,93 @@
           "dependencies"
         ],
         "explanation": "pyproject.toml is the current packaging file. setup.py is the older path."
+      },
+      {
+        "id": "objects-files-tests-4",
+        "type": "multiple_choice",
+        "prompt": "When is a class the wrong tool?",
+        "choices": [
+          { "id": "a", "text": "When the data has no invariant and a function plus a dict are enough" },
+          { "id": "b", "text": "When a Quiz needs a method that counts passing scores" },
+          { "id": "c", "text": "When several operations must keep the same data honest" },
+          { "id": "d", "text": "When you have one module and one test file" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A class bundles data and the operations that keep it honest. If there is no invariant, a function and a dict are enough."
+      },
+      {
+        "id": "objects-files-tests-5",
+        "type": "multiple_choice",
+        "prompt": "Why open a file with a with statement?",
+        "choices": [
+          { "id": "a", "text": "The file closes when the block ends, including when an exception fires" },
+          { "id": "b", "text": "It declares the project dependencies" },
+          { "id": "c", "text": "It makes pytest discover the test" },
+          { "id": "d", "text": "It sets PYTHONPATH" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "with closes the file on the way out, including on an exception."
+      },
+      {
+        "id": "objects-files-tests-6",
+        "type": "multiple_choice",
+        "prompt": "Which mode is for text?",
+        "choices": [
+          { "id": "a", "text": "Text mode, with utf-8 unless you have a written reason" },
+          { "id": "b", "text": "Binary mode for every file" },
+          { "id": "c", "text": "Print mode" },
+          { "id": "d", "text": "Editable install mode" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Text mode is for text. Binary mode is for bytes. Encoding is utf-8 unless you have a reason written down."
+      },
+      {
+        "id": "objects-files-tests-7",
+        "type": "multiple_choice",
+        "prompt": "What makes a test weak?",
+        "choices": [
+          { "id": "a", "text": "It only checks that no exception was raised" },
+          { "id": "b", "text": "It calls the function and asserts an expected count" },
+          { "id": "c", "text": "It uses a fixture for shared input" },
+          { "id": "d", "text": "It is named test_" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Give the test an input and an expected count. A test that only checks that nothing crashed is weak."
+      },
+      {
+        "id": "objects-files-tests-8",
+        "type": "multiple_choice",
+        "prompt": "What does pip install -e . do?",
+        "choices": [
+          { "id": "a", "text": "Installs your package in editable mode so tests import it the way a user will" },
+          { "id": "b", "text": "Sets PYTHONPATH for one folder" },
+          { "id": "c", "text": "Runs only the tests that print" },
+          { "id": "d", "text": "Writes the expected answer into the source file" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "An editable install lets tests import the package the way a user will. A script that only runs after you set PYTHONPATH is not packaged."
+      },
+      {
+        "id": "objects-files-tests-9",
+        "type": "multiple_choice",
+        "prompt": "What is the intermediate bar?",
+        "choices": [
+          { "id": "a", "text": "One module, one class or a few functions, a test file, and a pyproject" },
+          { "id": "b", "text": "A web framework and a database" },
+          { "id": "c", "text": "Forty methods on one class" },
+          { "id": "d", "text": "A test that only prints the result" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "If those four exist, the advanced topics have something to stand on."
+      },
+      {
+        "id": "objects-files-tests-10",
+        "type": "short_answer",
+        "prompt": "Why use pathlib instead of concatenating slashes in a path?",
+        "rubric": "Says a Path joins pieces without you concatenating slashes.",
+        "sampleAnswer": "A Path joins path pieces without concatenating slashes by hand.",
+        "keywords": ["path", "join"],
+        "explanation": "pathlib knows how to join pieces. Hand-built slash strings break across systems."
       }
     ]
   }

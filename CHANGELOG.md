@@ -12,3 +12,4 @@
 - A saved intake skips plan questions the profile already answered, including the target role and rated skills.
 - The two Pega data-model lessons now have 10-question quiz banks.
 - The two Pega UI lessons now have 10-question quiz banks.
+- The two Python intermediate lessons now have 10-question quiz banks.
