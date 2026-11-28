@@ -1,0 +1,248 @@
+{
+  "id": "access-when-practice",
+  "title": "Access When practice",
+  "summary": "Keep daily work off Administrator and let an Access When rule hide what the worker must not open.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Give daily work an access group that is not Administrator",
+    "Hide a case or action with an Access When rule"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "pega-security"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, write the choice, the reason, and what you will not do.",
+    "client": "For your team, a reviewer who missed the meeting should still be able to check the answer.",
+    "student": "In an interview, give the definition first, then one small example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "access-when-practice-1",
+        "type": "multiple_choice",
+        "prompt": "What does daily work sign in as?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Administrator"
+          },
+          {
+            "id": "b",
+            "text": "A pasted password"
+          },
+          {
+            "id": "c",
+            "text": "A screenshot"
+          },
+          {
+            "id": "d",
+            "text": "An access group for that job, not Administrator"
+          }
+        ],
+        "correctChoiceId": "d",
+        "explanation": "Administrator is not the daily operator."
+      },
+      {
+        "id": "access-when-practice-2",
+        "type": "multiple_choice",
+        "prompt": "What decides whether this operator may open this case?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The portal color"
+          },
+          {
+            "id": "b",
+            "text": "The database vendor"
+          },
+          {
+            "id": "c",
+            "text": "An Access When rule"
+          },
+          {
+            "id": "d",
+            "text": "A script hidden in the layout"
+          }
+        ],
+        "correctChoiceId": "c",
+        "explanation": "The button consults the rule."
+      },
+      {
+        "id": "access-when-practice-3",
+        "type": "multiple_choice",
+        "prompt": "How do you prove the rule?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Hide the button with a script"
+          },
+          {
+            "id": "b",
+            "text": "Sign in as the worker who should pass and the worker who should be refused"
+          },
+          {
+            "id": "c",
+            "text": "Sign in only as Administrator"
+          },
+          {
+            "id": "d",
+            "text": "Skip the refusal"
+          }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "Both sides of the condition need a session."
+      },
+      {
+        "id": "access-when-practice-4",
+        "type": "multiple_choice",
+        "prompt": "Where do you add a privilege?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "On the role your team ships, in the team's ruleset"
+          },
+          {
+            "id": "b",
+            "text": "On a locked platform role you do not own"
+          },
+          {
+            "id": "c",
+            "text": "In the operator password"
+          },
+          {
+            "id": "d",
+            "text": "In a report filter"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Your role, your ruleset."
+      },
+      {
+        "id": "access-when-practice-5",
+        "type": "multiple_choice",
+        "prompt": "What is a privilege?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The whole access group"
+          },
+          {
+            "id": "b",
+            "text": "A case status"
+          },
+          {
+            "id": "c",
+            "text": "A font"
+          },
+          {
+            "id": "d",
+            "text": "A specific action"
+          }
+        ],
+        "correctChoiceId": "d",
+        "explanation": "The access group names roles. A privilege is one action."
+      },
+      {
+        "id": "access-when-practice-6",
+        "type": "multiple_choice",
+        "prompt": "What does Administrator passing both tests fail to prove?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "That the ruleset exists"
+          },
+          {
+            "id": "b",
+            "text": "That the case has a stage"
+          },
+          {
+            "id": "c",
+            "text": "That the worker is refused"
+          },
+          {
+            "id": "d",
+            "text": "That the server is up"
+          }
+        ],
+        "correctChoiceId": "c",
+        "explanation": "The unrestricted session can see what the worker must not."
+      },
+      {
+        "id": "access-when-practice-7",
+        "type": "multiple_choice",
+        "prompt": "What should the condition say?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A question number"
+          },
+          {
+            "id": "b",
+            "text": "Who may open the case, in the business's words"
+          },
+          {
+            "id": "c",
+            "text": "A property path with no meaning"
+          },
+          {
+            "id": "d",
+            "text": "A secret"
+          }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "A reviewer should be able to read the condition."
+      },
+      {
+        "id": "access-when-practice-8",
+        "type": "multiple_choice",
+        "prompt": "What will you not use to hide a button?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A script buried in the layout"
+          },
+          {
+            "id": "b",
+            "text": "An Access When rule"
+          },
+          {
+            "id": "c",
+            "text": "The worker's access group"
+          },
+          {
+            "id": "d",
+            "text": "A privilege on the team's role"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The layout consults the rule. It does not invent one."
+      },
+      {
+        "id": "access-when-practice-9",
+        "type": "short_answer",
+        "prompt": "What access group does daily work use?",
+        "rubric": "The job's access group, not Administrator.",
+        "sampleAnswer": "Daily work uses the job's access group. It does not sign in as Administrator.",
+        "keywords": [
+          "access group",
+          "administrator"
+        ],
+        "explanation": "Name the group the worker actually has."
+      },
+      {
+        "id": "access-when-practice-10",
+        "type": "short_answer",
+        "prompt": "How do you show the rule refuses the wrong operator?",
+        "rubric": "Sign in as that operator and record the refusal.",
+        "sampleAnswer": "Sign in as the operator who should be refused and record the refusal you see.",
+        "keywords": [
+          "refuse",
+          "operator"
+        ],
+        "explanation": "Administrator is not the proof."
+      }
+    ]
+  }
+}

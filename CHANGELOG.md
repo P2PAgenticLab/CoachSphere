@@ -41,3 +41,4 @@
 - `POST /v1/coach/chat` streams a lesson tutor over SSE and cites excerpts from that lesson. Demo mode still answers with no key.
 - A mocked-LLM eval walks Pega BSA, Pega CSA, Python backend, and data engineer intake goals into a four-week plan.
 - Each request gets a JSON log line with a request id. Admins can read tokens and cost per learner per day from `/v1/admin/usage` and `/metrics`.
+- Pega reporting and security each add a practice lesson, and Python adds OOP and typing practice, each with a 10-question bank.

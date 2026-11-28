@@ -3,14 +3,14 @@ import { describe, it } from "node:test";
 import { loadCatalog } from "./load";
 
 describe("reporting quiz bank", () => {
-  it("gives both reporting lessons ten questions", () => {
+  it("gives the reporting lessons ten questions", () => {
     const catalog = loadCatalog();
     const pega = catalog.subjects.find((subject) => subject.id === "pega");
     const course = pega?.modules.find((courseModule) => courseModule.id === "reporting");
     assert.ok(course);
     assert.deepEqual(
       course.lessons.map((lesson) => lesson.id),
-      ["report-definitions", "checkpoint-reporting"],
+      ["report-definitions", "checkpoint-reporting", "report-filter-practice"],
     );
     for (const lesson of course.lessons) {
       assert.equal(lesson.status, "published");

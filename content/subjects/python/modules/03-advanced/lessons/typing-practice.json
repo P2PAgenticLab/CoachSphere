@@ -1,0 +1,248 @@
+{
+  "id": "typing-practice",
+  "title": "Typing practice",
+  "summary": "Annotate the values that cross a boundary, and do not silence the checker to make a test pass.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Annotate function arguments and return values",
+    "Prefer a precise type over Any when the caller can name it"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "python"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, write the choice, the reason, and what you will not do.",
+    "client": "For your team, a reviewer who missed the meeting should still be able to check the answer.",
+    "student": "In an interview, give the definition first, then one small example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "typing-practice-1",
+        "type": "multiple_choice",
+        "prompt": "Where do annotations matter most?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "On every temporary name"
+          },
+          {
+            "id": "b",
+            "text": "Only in a comment"
+          },
+          {
+            "id": "c",
+            "text": "On a print"
+          },
+          {
+            "id": "d",
+            "text": "On arguments and return values another module calls"
+          }
+        ],
+        "correctChoiceId": "d",
+        "explanation": "The boundary is where a caller can pass the wrong value."
+      },
+      {
+        "id": "typing-practice-2",
+        "type": "multiple_choice",
+        "prompt": "What is Any?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A way to hide an error you have not read"
+          },
+          {
+            "id": "b",
+            "text": "A return type for every function"
+          },
+          {
+            "id": "c",
+            "text": "An escape you use when the value really can be anything, with a reason"
+          },
+          {
+            "id": "d",
+            "text": "The default for a list of scores"
+          }
+        ],
+        "correctChoiceId": "c",
+        "explanation": "Name the reason. Otherwise use a precise type."
+      },
+      {
+        "id": "typing-practice-3",
+        "type": "multiple_choice",
+        "prompt": "What type is a list of scores?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A password"
+          },
+          {
+            "id": "b",
+            "text": "list[int]"
+          },
+          {
+            "id": "c",
+            "text": "Any"
+          },
+          {
+            "id": "d",
+            "text": "A string"
+          }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "The caller should not pass an arbitrary object."
+      },
+      {
+        "id": "typing-practice-4",
+        "type": "multiple_choice",
+        "prompt": "How do you represent a missing score?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "int | None"
+          },
+          {
+            "id": "b",
+            "text": "The number zero"
+          },
+          {
+            "id": "c",
+            "text": "Any"
+          },
+          {
+            "id": "d",
+            "text": "An empty string"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Missing is not zero. The annotation should say so."
+      },
+      {
+        "id": "typing-practice-5",
+        "type": "multiple_choice",
+        "prompt": "When is cast acceptable?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Whenever a test is red"
+          },
+          {
+            "id": "b",
+            "text": "To avoid reading the error"
+          },
+          {
+            "id": "c",
+            "text": "On every return"
+          },
+          {
+            "id": "d",
+            "text": "When the next line says why the checker cannot see the type"
+          }
+        ],
+        "correctChoiceId": "d",
+        "explanation": "A cast without a reason is a silenced error."
+      },
+      {
+        "id": "typing-practice-6",
+        "type": "multiple_choice",
+        "prompt": "What has to agree?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The test name and the class name"
+          },
+          {
+            "id": "b",
+            "text": "Any and every call"
+          },
+          {
+            "id": "c",
+            "text": "The annotation and the value the function returns"
+          },
+          {
+            "id": "d",
+            "text": "The font and the file name"
+          }
+        ],
+        "correctChoiceId": "c",
+        "explanation": "If the annotation says int, do not return None unless the annotation allows it."
+      },
+      {
+        "id": "typing-practice-7",
+        "type": "multiple_choice",
+        "prompt": "Where do you run the checker?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "After the release"
+          },
+          {
+            "id": "b",
+            "text": "In the same job as the tests"
+          },
+          {
+            "id": "c",
+            "text": "Only on a laptop, turned off in CI"
+          },
+          {
+            "id": "d",
+            "text": "Never"
+          }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "A green suite with the checker off does not make the annotations true."
+      },
+      {
+        "id": "typing-practice-8",
+        "type": "multiple_choice",
+        "prompt": "What will you not do to make a test pass?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Silence the checker with Any"
+          },
+          {
+            "id": "b",
+            "text": "Annotate the return value"
+          },
+          {
+            "id": "c",
+            "text": "Narrow a value with a check"
+          },
+          {
+            "id": "d",
+            "text": "Use int | None for a missing score"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Read the error. Do not hide it."
+      },
+      {
+        "id": "typing-practice-9",
+        "type": "short_answer",
+        "prompt": "What do you annotate on a function another module calls?",
+        "rubric": "The arguments and the return value.",
+        "sampleAnswer": "Annotate the arguments and the return value. Leave a tiny local name alone when the assignment is already clear.",
+        "keywords": [
+          "arguments",
+          "return"
+        ],
+        "explanation": "The boundary is the claim the checker can test."
+      },
+      {
+        "id": "typing-practice-10",
+        "type": "short_answer",
+        "prompt": "What do you use instead of Any for scores that might be missing?",
+        "rubric": "A list of int, and int or None for one missing score.",
+        "sampleAnswer": "Use list[int] for the scores and int | None for a missing score, and do not silence the checker with Any.",
+        "keywords": [
+          "none",
+          "list"
+        ],
+        "explanation": "Missing is optional. The list is still a list of integers."
+      }
+    ]
+  }
+}

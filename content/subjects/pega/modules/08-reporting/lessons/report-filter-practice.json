@@ -1,0 +1,248 @@
+{
+  "id": "report-filter-practice",
+  "title": "Report filter practice",
+  "summary": "Filter a report on the class and the status the life cycle writes.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Use the class and status the case actually writes",
+    "Run the report as the worker, not only as an unrestricted operator"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "pega-reporting"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, write the choice, the reason, and what you will not do.",
+    "client": "For your team, a reviewer who missed the meeting should still be able to check the answer.",
+    "student": "In an interview, give the definition first, then one small example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "report-filter-practice-1",
+        "type": "multiple_choice",
+        "prompt": "What does a report filter use?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A filter that exists only in the insight"
+          },
+          {
+            "id": "b",
+            "text": "An unrestricted operator's vision"
+          },
+          {
+            "id": "c",
+            "text": "A guessed status"
+          },
+          {
+            "id": "d",
+            "text": "The class and the status the life cycle writes"
+          }
+        ],
+        "correctChoiceId": "d",
+        "explanation": "If the life cycle never sets the status, the report cannot filter on it."
+      },
+      {
+        "id": "report-filter-practice-2",
+        "type": "multiple_choice",
+        "prompt": "What do you write first?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The portal color"
+          },
+          {
+            "id": "b",
+            "text": "A password"
+          },
+          {
+            "id": "c",
+            "text": "The question the business already asks"
+          },
+          {
+            "id": "d",
+            "text": "Every column on the case"
+          }
+        ],
+        "correctChoiceId": "c",
+        "explanation": "The question decides the filter."
+      },
+      {
+        "id": "report-filter-practice-3",
+        "type": "multiple_choice",
+        "prompt": "Why not test only as an unrestricted operator?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Insights require it"
+          },
+          {
+            "id": "b",
+            "text": "That operator can see rows the worker must not see"
+          },
+          {
+            "id": "c",
+            "text": "That operator cannot run reports"
+          },
+          {
+            "id": "d",
+            "text": "The class changes"
+          }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "Run the report as the worker."
+      },
+      {
+        "id": "report-filter-practice-4",
+        "type": "multiple_choice",
+        "prompt": "What is an empty report?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A finding that the status or class is wrong"
+          },
+          {
+            "id": "b",
+            "text": "Proof the filter is correct"
+          },
+          {
+            "id": "c",
+            "text": "A reason to delete the case"
+          },
+          {
+            "id": "d",
+            "text": "A successful timeout"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Empty means the rows were not where you looked."
+      },
+      {
+        "id": "report-filter-practice-5",
+        "type": "multiple_choice",
+        "prompt": "What should a column be called?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Only a property path"
+          },
+          {
+            "id": "b",
+            "text": "A secret"
+          },
+          {
+            "id": "c",
+            "text": "A font name"
+          },
+          {
+            "id": "d",
+            "text": "A word a reviewer can read"
+          }
+        ],
+        "correctChoiceId": "d",
+        "explanation": "The business has to check the column without a developer."
+      },
+      {
+        "id": "report-filter-practice-6",
+        "type": "multiple_choice",
+        "prompt": "What will you not do when the report is empty?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Run it as the worker"
+          },
+          {
+            "id": "b",
+            "text": "Name the class"
+          },
+          {
+            "id": "c",
+            "text": "Widen the filter until every row appears"
+          },
+          {
+            "id": "d",
+            "text": "Check the status the life cycle writes"
+          }
+        ],
+        "correctChoiceId": "c",
+        "explanation": "Do not hide a wrong class by removing the filter."
+      },
+      {
+        "id": "report-filter-practice-7",
+        "type": "multiple_choice",
+        "prompt": "Who do you compare the count as?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The database vendor"
+          },
+          {
+            "id": "b",
+            "text": "The worker who will open the report"
+          },
+          {
+            "id": "c",
+            "text": "Only an administrator"
+          },
+          {
+            "id": "d",
+            "text": "A screenshot"
+          }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "The worker's access rules are part of the result."
+      },
+      {
+        "id": "report-filter-practice-8",
+        "type": "multiple_choice",
+        "prompt": "Where does the status come from?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The life cycle"
+          },
+          {
+            "id": "b",
+            "text": "A second filter in the insight"
+          },
+          {
+            "id": "c",
+            "text": "The operator password"
+          },
+          {
+            "id": "d",
+            "text": "The portal"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The report reads a status the case writes."
+      },
+      {
+        "id": "report-filter-practice-9",
+        "type": "short_answer",
+        "prompt": "What class and status does the report use?",
+        "rubric": "The case class and a status the life cycle writes.",
+        "sampleAnswer": "Use the case class and a status the life cycle writes, then run the report as the worker.",
+        "keywords": [
+          "class",
+          "status"
+        ],
+        "explanation": "The life cycle has to write the status the filter names."
+      },
+      {
+        "id": "report-filter-practice-10",
+        "type": "short_answer",
+        "prompt": "Who must not see rows the worker cannot see?",
+        "rubric": "The report still hides them when an unrestricted operator is not the tester.",
+        "sampleAnswer": "Run the report as the worker so rows that worker must not see stay hidden.",
+        "keywords": [
+          "worker",
+          "rows"
+        ],
+        "explanation": "An unrestricted session hides the access bug."
+      }
+    ]
+  }
+}
