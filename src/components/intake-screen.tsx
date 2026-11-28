@@ -56,7 +56,13 @@ export function IntakeScreen({
             setInferences(next);
             window.localStorage.setItem(
               INTAKE_KEY,
-              JSON.stringify({ roleId, text, inferences: next, savedAt: new Date().toISOString() }),
+              JSON.stringify({
+                roleId,
+                roleTitle: role?.title ?? roleId,
+                text,
+                inferences: next,
+                savedAt: new Date().toISOString(),
+              }),
             );
           }}
         >

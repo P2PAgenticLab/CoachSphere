@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { PublicCatalog, TrackId } from "@/lib/content/types";
+import { planLevelsFromInferences, startFromIntake } from "@/lib/plan/from-intake";
 import {
   answerInterview,
   buildPersonalPlan,
@@ -17,11 +18,28 @@ import {
 } from "@/lib/plan/personal";
 
 const STORAGE_KEY = "coachsphere.personal-plan.v1";
+const INTAKE_KEY = "coachsphere.intake.v1";
+
+function readIntake(): { text: string; roleTitle: string; inferences: { skillId: string; level: string }[] } | null {
+  const raw = window.localStorage.getItem(INTAKE_KEY);
+  if (!raw) return null;
+  try {
+    const data = JSON.parse(raw) as {
+      text?: string;
+      roleTitle?: string;
+      inferences?: { skillId: string; level: string }[];
+    };
+    if (!data || !Array.isArray(data.inferences)) return null;
+    return { text: data.text ?? "", roleTitle: data.roleTitle ?? "", inferences: data.inferences };
+  } catch {
+    return null;
+  }
+}
 
 export function PersonalPlanStudio({ catalog, trackId }: { catalog: PublicCatalog; trackId: TrackId }) {
-  const [profileText, setProfileText] = useState("");
+  const [profileText, setProfileText] = useState(() => (typeof window === "undefined" ? "" : (readIntake()?.text ?? "")));
   const [currentTitle, setCurrentTitle] = useState("");
-  const [targetJob, setTargetJob] = useState("");
+  const [targetJob, setTargetJob] = useState(() => (typeof window === "undefined" ? "" : (readIntake()?.roleTitle ?? "")));
   const [interview, setInterview] = useState<Interview | null>(null);
   const [prompt, setPrompt] = useState("");
   const [draft, setDraft] = useState("");
@@ -31,6 +49,7 @@ export function PersonalPlanStudio({ catalog, trackId }: { catalog: PublicCatalo
   const [reviewNote, setReviewNote] = useState("");
   const [coachReply, setCoachReply] = useState("");
   const [markdown, setMarkdown] = useState("");
+  const [skippedKnown, setSkippedKnown] = useState(false);
 
   const stage = plan ? "plan" : interview ? "interview" : "intake";
   const progressLabel = useMemo(() => {
@@ -53,9 +72,22 @@ export function PersonalPlanStudio({ catalog, trackId }: { catalog: PublicCatalo
           className="mt-6 space-y-4 rounded-2xl border border-line bg-card p-5"
           onSubmit={(event) => {
             event.preventDefault();
-            const started = startInterview({ profileText, currentTitle, targetJob });
-            setInterview(started.interview);
-            setPrompt(started.prompt);
+            const saved = readIntake();
+            if (saved && saved.inferences.length > 0 && (saved.roleTitle || targetJob)) {
+              const started = startFromIntake({
+                profileText: profileText || saved.text,
+                currentTitle,
+                targetRole: targetJob || saved.roleTitle,
+                knownLevels: planLevelsFromInferences(saved.inferences),
+              });
+              setInterview(started.interview);
+              setPrompt(started.prompt);
+              setSkippedKnown(true);
+            } else {
+              const started = startInterview({ profileText, currentTitle, targetJob });
+              setInterview(started.interview);
+              setPrompt(started.prompt);
+            }
             setDraft("");
           }}
         >
@@ -134,6 +166,11 @@ export function PersonalPlanStudio({ catalog, trackId }: { catalog: PublicCatalo
             }
           }}
         >
+          {skippedKnown ? (
+            <p className="text-sm text-muted">
+              Your intake already named the target role and the skills in the paste, so those questions are skipped.
+            </p>
+          ) : null}
           <p className="font-semibold">{prompt}</p>
           <label className="block text-sm" htmlFor="interview-answer">
             Your answer
