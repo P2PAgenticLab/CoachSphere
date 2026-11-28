@@ -59,3 +59,4 @@
 - A Cloud and DevOps starter publishes Docker, CI/CD, and Cloud Run lessons, each with a 10-question bank, mapped to the Cloud and DevOps Engineer role.
 - The dbt and Snowflake track uses 10-question banks, skill ids, and a published analytics module for layers, incremental models, snapshots, cost, and a project review.
 - An organization can have a seat limit. An admin can see how many seats are used. Invites and signups stop when the limit is full. There is no billing integration.
+- A resume PDF or pasted job description yields skill gaps against a target role. The check is a heuristic without a key and can use a model when one is configured. The result feeds the plan builder.

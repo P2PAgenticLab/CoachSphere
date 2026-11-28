@@ -17,6 +17,7 @@ from app.logging_config import RequestIdMiddleware, configure_logging
 from app.models import User
 from app.security import current_admin
 from app.routers.accounts import router as accounts_router
+from app.routers.gaps import router as gaps_router
 from app.routers.content_admin import router as content_admin_router
 from app.routers.interview import router as interview_router
 from app.routers.orgs import router as orgs_router
@@ -63,6 +64,7 @@ app.add_middleware(
 )
 app.add_middleware(RequestIdMiddleware)
 app.include_router(accounts_router)
+app.include_router(gaps_router)
 app.include_router(content_admin_router)
 app.include_router(interview_router)
 app.include_router(orgs_router)
