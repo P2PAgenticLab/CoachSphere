@@ -130,6 +130,21 @@ export function DashboardScreen() {
             "Not issued. A final score of at least 80% issues one."
           )}
         </p>
+        <button
+          type="button"
+          className="mt-3 rounded-full border border-line px-4 py-2 text-sm font-semibold"
+          onClick={async () => {
+            const response = await apiFetch("/v1/me/certificates", { method: "POST" });
+            const body = (await response.json()) as { id?: string; detail?: string };
+            if (!response.ok || !body.id) {
+              setError(typeof body.detail === "string" ? body.detail : "A certificate needs a final score of at least 80%.");
+              return;
+            }
+            router.push(`/verify/${body.id}`);
+          }}
+        >
+          Issue certificate
+        </button>
         <Link href="/plan" className="mt-3 inline-block font-semibold text-copper-deep">
           Open the plan builder
         </Link>
