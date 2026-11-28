@@ -81,6 +81,93 @@
           "none"
         ],
         "explanation": "The assertion names an input and a count. Printing is not the test."
+      },
+      {
+        "id": "checkpoint-intermediate-4",
+        "type": "multiple_choice",
+        "prompt": "Where does the shared passing-score function belong?",
+        "choices": [
+          { "id": "a", "text": "In a package module" },
+          { "id": "b", "text": "Only in the test file" },
+          { "id": "c", "text": "In a web framework route" },
+          { "id": "d", "text": "In a print statement" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Put the function in a package module so another person can import it."
+      },
+      {
+        "id": "checkpoint-intermediate-5",
+        "type": "multiple_choice",
+        "prompt": "How does pytest discover the test?",
+        "choices": [
+          { "id": "a", "text": "A function named test_ in a test file" },
+          { "id": "b", "text": "A file you run with PYTHONPATH set by hand" },
+          { "id": "c", "text": "A print of the count" },
+          { "id": "d", "text": "A web framework import" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "pytest finds functions named test_. Put the test in a file it will discover."
+      },
+      {
+        "id": "checkpoint-intermediate-6",
+        "type": "multiple_choice",
+        "prompt": "Which file declares the project so another person can install it?",
+        "choices": [
+          { "id": "a", "text": "pyproject.toml" },
+          { "id": "b", "text": "A README only" },
+          { "id": "c", "text": "The test file" },
+          { "id": "d", "text": "PYTHONPATH" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "pyproject.toml names the project, the Python version, and the dependencies."
+      },
+      {
+        "id": "checkpoint-intermediate-7",
+        "type": "multiple_choice",
+        "prompt": "What will you not add in this checkpoint?",
+        "choices": [
+          { "id": "a", "text": "A web framework" },
+          { "id": "b", "text": "A test assertion" },
+          { "id": "c", "text": "A package module" },
+          { "id": "d", "text": "A pyproject.toml" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Name the module, the test file, and the project file. Do not add a web framework."
+      },
+      {
+        "id": "checkpoint-intermediate-8",
+        "type": "multiple_choice",
+        "prompt": "What does the test assert?",
+        "choices": [
+          { "id": "a", "text": "An input list and an expected count, with None skipped" },
+          { "id": "b", "text": "That the function printed something" },
+          { "id": "c", "text": "That no file exists" },
+          { "id": "d", "text": "The lesson title" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The assertion names an input and a count. Printing is not the test."
+      },
+      {
+        "id": "checkpoint-intermediate-9",
+        "type": "multiple_choice",
+        "prompt": "How should another person import the function?",
+        "choices": [
+          { "id": "a", "text": "After an editable install, by the package name" },
+          { "id": "b", "text": "Only after cd and a special PYTHONPATH" },
+          { "id": "c", "text": "By copying the function into the test" },
+          { "id": "d", "text": "Through a web route" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "An editable install uses the real package name. PYTHONPATH hides a layout that will break for the next person."
+      },
+      {
+        "id": "checkpoint-intermediate-10",
+        "type": "short_answer",
+        "prompt": "Name the module, the test file, and the project file for the shared function.",
+        "rubric": "Names a package module, a test_ file, and pyproject.toml.",
+        "sampleAnswer": "Put count_passing in a package module, the test in test_scores.py, and the project in pyproject.toml.",
+        "keywords": ["pyproject.toml", "test"],
+        "explanation": "Those three paths are the checkpoint: module, test, and project file."
       }
     ]
   }
