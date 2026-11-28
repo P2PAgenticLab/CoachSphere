@@ -32,6 +32,20 @@ export type MultipleChoiceQuestion = {
   explanation: string;
 };
 
+export type ScenarioQuestion = MultipleChoiceQuestion & {
+  type: "scenario";
+  scenario: string;
+};
+
+export type MultiSelectQuestion = {
+  id: string;
+  type: "multi_select";
+  prompt: string;
+  choices: Choice[];
+  correctChoiceIds: string[];
+  explanation: string;
+};
+
 export type ShortAnswerQuestion = {
   id: string;
   type: "short_answer";
@@ -42,7 +56,7 @@ export type ShortAnswerQuestion = {
   explanation: string;
 };
 
-export type QuizQuestion = MultipleChoiceQuestion | ShortAnswerQuestion;
+export type QuizQuestion = MultipleChoiceQuestion | ScenarioQuestion | MultiSelectQuestion | ShortAnswerQuestion;
 
 export type Quiz = {
   questions: QuizQuestion[];
@@ -108,6 +122,19 @@ export type PublicQuestion =
   | {
       id: string;
       type: "multiple_choice";
+      prompt: string;
+      choices: Choice[];
+    }
+  | {
+      id: string;
+      type: "scenario";
+      prompt: string;
+      scenario: string;
+      choices: Choice[];
+    }
+  | {
+      id: string;
+      type: "multi_select";
       prompt: string;
       choices: Choice[];
     }

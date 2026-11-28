@@ -1,5 +1,6 @@
 import type { PublicQuestion } from "../content/types";
 import { coursesForRole, type AcademyCourse } from "./academy";
+import { questionsForDay } from "../grading/variety";
 import { DAILY_PASS_RATIO, adaptSchedule, type DailyGrade, type StudyDay } from "./daily";
 import type { PersonalPlan } from "./personal";
 
@@ -33,6 +34,7 @@ export function buildSprintDays(
 ): SprintDay[] {
   const matches = coursesForRole(courses, roleIdFromTitle(plan.targetRole));
   const days: SprintDay[] = [];
+  const seen: string[] = [];
   for (const sprint of plan.sprints) {
     for (const task of sprint.tasks) {
       if (task.kind !== "lesson" || !task.subjectId || !task.lessonId) continue;
@@ -48,8 +50,9 @@ export function buildSprintDays(
         subjectId: task.subjectId,
         lessonId: task.lessonId,
         course,
-        questions: (quizzes[key] ?? []).slice(0, 10),
+        questions: questionsForDay(quizzes[key] ?? [], `${plan.createdAt}:${days.length}`, seen, 10),
       });
+      for (const question of days[days.length - 1]?.questions ?? []) seen.push(question.id);
     }
   }
   return days;

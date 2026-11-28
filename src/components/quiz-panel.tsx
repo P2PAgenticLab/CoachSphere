@@ -73,7 +73,8 @@ export function QuizPanel({
             <legend className="px-1 text-base font-semibold">
               {index + 1}. {question.prompt}
             </legend>
-            {question.type === "multiple_choice" ? (
+            {question.type === "scenario" ? <p className="mt-3 text-sm leading-6 text-muted">{question.scenario}</p> : null}
+            {question.type === "multiple_choice" || question.type === "scenario" ? (
               <div className="mt-3 space-y-2">
                 {question.choices.map((choice) => (
                   <label key={choice.id} className="flex gap-3 rounded-xl px-2 py-2 hover:bg-paper">
@@ -88,7 +89,31 @@ export function QuizPanel({
                   </label>
                 ))}
               </div>
-            ) : (
+            ) : null}
+            {question.type === "multi_select" ? (
+              <div className="mt-3 space-y-2">
+                {question.choices.map((choice) => {
+                  const selected = new Set((answers[question.id] ?? "").split(",").filter(Boolean));
+                  return (
+                    <label key={choice.id} className="flex gap-3 rounded-xl px-2 py-2 hover:bg-paper">
+                      <input
+                        type="checkbox"
+                        value={choice.id}
+                        checked={selected.has(choice.id)}
+                        onChange={() => {
+                          if (selected.has(choice.id)) selected.delete(choice.id);
+                          else selected.add(choice.id);
+                          const next = [...selected].sort().join(",");
+                          setAnswers((current) => ({ ...current, [question.id]: next }));
+                        }}
+                      />
+                      <span>{choice.text}</span>
+                    </label>
+                  );
+                })}
+              </div>
+            ) : null}
+            {question.type === "short_answer" ? (
               <textarea
                 value={answers[question.id] ?? ""}
                 onChange={(event) =>
@@ -98,7 +123,7 @@ export function QuizPanel({
                 className="mt-3 w-full rounded-xl border border-line bg-paper px-3 py-2 font-mono text-sm"
                 aria-label={question.prompt}
               />
-            )}
+            ) : null}
             {graded ? (
               <div className={`mt-3 rounded-xl px-3 py-3 text-sm leading-6 ${graded.correct ? "bg-mist" : "bg-paper-deep"}`}>
                 <p className={graded.correct ? "font-semibold text-good" : "font-semibold text-bad"}>
