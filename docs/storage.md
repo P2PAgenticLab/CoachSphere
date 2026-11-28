@@ -12,7 +12,14 @@ Alembic owns the schema. From `backend/`:
 python -m alembic upgrade head
 ```
 
-Switching to Postgres is a `DATABASE_URL` change, for example Cloud SQL or Neon:
+SQLite remains the default when you run the API without setting `DATABASE_URL`. For a local Postgres, start Compose and point the API at it:
+
+```bash
+docker compose up -d postgres
+DATABASE_URL=postgresql+asyncpg://coach:coach@localhost:5432/coachsphere python -m alembic upgrade head
+```
+
+`docker compose up` also builds the API against that database. CI runs the same pytest suite against Postgres 16. Switching to Cloud SQL or Neon is the same `DATABASE_URL` change:
 
 ```text
 DATABASE_URL=postgresql+asyncpg://USER:PASSWORD@HOST:5432/coachsphere
