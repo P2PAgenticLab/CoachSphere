@@ -263,18 +263,36 @@ async def save_study(body: StudyIn, user: User = Depends(current_user), db: Asyn
     return {"id": session.id}
 
 
+CERTIFICATE_TRACKS = {
+    "python": "P2P Agentic AI — Python Certificate",
+    "pega-bsa": "P2P Agentic AI — Pega BSA Certificate",
+    "pega-csa": "P2P Agentic AI — Pega CSA Certificate",
+    "agentic-ai": "P2P Agentic AI — Agentic AI Certificate",
+}
+
+
 @router.post("/me/certificates", status_code=201)
-async def issue_certificate(user: User = Depends(current_user), db: AsyncSession = Depends(get_db)) -> dict:
+async def issue_certificate(request: Request, user: User = Depends(current_user), db: AsyncSession = Depends(get_db)) -> dict:
     quizzes = list(await db.scalars(select(QuizResult).where(QuizResult.user_id == user.id)))
     if not quizzes:
         raise HTTPException(status_code=422, detail="Pass the final assessment before a certificate is issued")
     final = max(quizzes, key=lambda item: item.created_at or datetime.min.replace(tzinfo=timezone.utc))
     if final.score < 0.8:
         raise HTTPException(status_code=422, detail="A certificate needs a final score of at least 80%")
-    plan = await db.scalar(
-        select(LearningPlan).where(LearningPlan.user_id == user.id, LearningPlan.active.is_(True))
-    )
-    title = f"P2P Agentic AI — {plan.title if plan else 'Learning'} Certificate"
+    track = None
+    if request.headers.get("content-type", "").startswith("application/json"):
+        payload = await request.json()
+        if isinstance(payload, dict):
+            track = payload.get("track")
+    if track:
+        title = CERTIFICATE_TRACKS.get(str(track))
+        if title is None:
+            raise HTTPException(status_code=422, detail="Choose a Python, Pega BSA, Pega CSA, or Agentic AI certificate")
+    else:
+        plan = await db.scalar(
+            select(LearningPlan).where(LearningPlan.user_id == user.id, LearningPlan.active.is_(True))
+        )
+        title = f"P2P Agentic AI — {plan.title if plan else 'Learning'} Certificate"
     certificate = Certificate(user_id=user.id, title=title, score=final.score, issued_on=date.today())
     db.add(certificate)
     await db.commit()

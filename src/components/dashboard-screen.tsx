@@ -25,6 +25,7 @@ export function DashboardScreen() {
   const router = useRouter();
   const [board, setBoard] = useState<Dashboard | null>(null);
   const [error, setError] = useState("");
+  const [track, setTrack] = useState("pega-bsa");
 
   useEffect(() => {
     apiFetch("/v1/me/dashboard")
@@ -130,11 +131,29 @@ export function DashboardScreen() {
             "Not issued. A final score of at least 80% issues one."
           )}
         </p>
+        <label className="mt-3 block text-sm font-semibold" htmlFor="certificate-track">
+          Certificate track
+          <select
+            id="certificate-track"
+            aria-label="Certificate track"
+            value={track}
+            onChange={(event) => setTrack(event.target.value)}
+            className="mt-1 block rounded-xl border border-line bg-paper px-3 py-2"
+          >
+            <option value="python">Python</option>
+            <option value="pega-bsa">Pega BSA</option>
+            <option value="pega-csa">Pega CSA</option>
+            <option value="agentic-ai">Agentic AI</option>
+          </select>
+        </label>
         <button
           type="button"
           className="mt-3 rounded-full border border-line px-4 py-2 text-sm font-semibold"
           onClick={async () => {
-            const response = await apiFetch("/v1/me/certificates", { method: "POST" });
+            const response = await apiFetch("/v1/me/certificates", {
+              method: "POST",
+              body: JSON.stringify({ track }),
+            });
             const body = (await response.json()) as { id?: string; detail?: string };
             if (!response.ok || !body.id) {
               setError(typeof body.detail === "string" ? body.detail : "A certificate needs a final score of at least 80%.");

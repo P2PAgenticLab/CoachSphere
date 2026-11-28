@@ -61,9 +61,11 @@ test("sign up, intake, plan, quiz, dashboard, and certificate", async ({ page, r
   await page.goto("/dashboard");
   await expect(page.getByRole("heading", { name: "Koteswar" })).toBeVisible();
   await expect(page.getByText("4-week Pega BSA")).toBeVisible();
+  await page.getByLabel("Certificate track").selectOption("pega-bsa");
   await page.getByRole("button", { name: "Issue certificate" }).click();
   await expect(page).toHaveURL(/\/verify\//);
   await expect(page.getByRole("heading", { name: "Certificate check" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Pega BSA/ })).toBeVisible();
   await expect(page.getByText("Issued by P2P Softtek LLC")).toBeVisible();
   await expect(page.getByText(/80 percent/)).toBeVisible();
 });
