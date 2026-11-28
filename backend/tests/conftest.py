@@ -11,10 +11,14 @@ DB_FILE = BACKEND / "data" / "pytest.sqlite"
 
 
 def _prepare_database() -> None:
-    if DB_FILE.exists():
-        DB_FILE.unlink()
-    DB_FILE.parent.mkdir(parents=True, exist_ok=True)
-    os.environ["DATABASE_URL"] = f"sqlite+aiosqlite:///{DB_FILE}"
+    configured = os.environ.get("DATABASE_URL", "")
+    if configured.startswith("postgresql"):
+        os.environ["DATABASE_URL"] = configured
+    else:
+        if DB_FILE.exists():
+            DB_FILE.unlink()
+        DB_FILE.parent.mkdir(parents=True, exist_ok=True)
+        os.environ["DATABASE_URL"] = f"sqlite+aiosqlite:///{DB_FILE}"
     os.environ["JWT_SECRET"] = "test-secret"
     os.environ["ADMIN_EMAILS"] = "admin@p2psofttek.com"
     subprocess.run(
