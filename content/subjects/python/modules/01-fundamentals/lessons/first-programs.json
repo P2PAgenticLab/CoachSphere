@@ -80,6 +80,93 @@
           "no value"
         ],
         "explanation": "Using None as a stand-in for zero breaks every check that asks whether the value was provided."
+      },
+      {
+        "id": "first-programs-4",
+        "type": "multiple_choice",
+        "prompt": "When does adding a string to a number fail?",
+        "choices": [
+          { "id": "a", "text": "At runtime, when the interpreter runs that line" },
+          { "id": "b", "text": "When you save the file" },
+          { "id": "c", "text": "Only if you declare types at the top" },
+          { "id": "d", "text": "Never, Python converts them" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Python does not declare the type up front. Adding a string to a number fails when that line runs."
+      },
+      {
+        "id": "first-programs-5",
+        "type": "multiple_choice",
+        "prompt": "Which structure keeps order and allows duplicates?",
+        "choices": [
+          { "id": "a", "text": "A list" },
+          { "id": "b", "text": "A set" },
+          { "id": "c", "text": "None" },
+          { "id": "d", "text": "A boolean" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Lists keep order and allow duplicates. Sets hold unique items. Dicts map a key to a value."
+      },
+      {
+        "id": "first-programs-6",
+        "type": "multiple_choice",
+        "prompt": "When is a set the honest structure?",
+        "choices": [
+          { "id": "a", "text": "When you are checking membership of a large collection of ids" },
+          { "id": "b", "text": "When you need the first item, the last item, and arrival order" },
+          { "id": "c", "text": "When the value was not found" },
+          { "id": "d", "text": "When you want to print instead of return" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A set answers membership. A list is the honest structure when you need order."
+      },
+      {
+        "id": "first-programs-7",
+        "type": "multiple_choice",
+        "prompt": "Which loop is the one that becomes infinite when you forget to change the condition?",
+        "choices": [
+          { "id": "a", "text": "while" },
+          { "id": "b", "text": "for over a list" },
+          { "id": "c", "text": "range" },
+          { "id": "d", "text": "dict lookup" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A for loop walks an iterable and stops. A while loop runs until its condition fails."
+      },
+      {
+        "id": "first-programs-8",
+        "type": "multiple_choice",
+        "prompt": "Why is a function that only prints hard to test?",
+        "choices": [
+          { "id": "a", "text": "The caller cannot use the result without capturing stdout" },
+          { "id": "b", "text": "Print declares the return type" },
+          { "id": "c", "text": "Print is the same as return" },
+          { "id": "d", "text": "The standard library forbids print" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Print is not a return. If the caller needs the result, return it."
+      },
+      {
+        "id": "first-programs-9",
+        "type": "multiple_choice",
+        "prompt": "What does a bare except that passes do?",
+        "choices": [
+          { "id": "a", "text": "Hides the bug" },
+          { "id": "b", "text": "Declares the variable type" },
+          { "id": "c", "text": "Returns None on purpose" },
+          { "id": "d", "text": "Stops only the error you expected" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Catch the error you expect, or let it crash so you can see it. A bare except that passes hides the bug."
+      },
+      {
+        "id": "first-programs-10",
+        "type": "short_answer",
+        "prompt": "Why should a function return a value instead of only printing it?",
+        "rubric": "Says the caller needs the result and cannot test a print without capturing stdout.",
+        "sampleAnswer": "Return the value so the caller can use it. A function that only prints cannot be tested without capturing stdout.",
+        "keywords": ["return", "print"],
+        "explanation": "Print is a side effect. Return is the result the caller and the tests can use."
       }
     ]
   }

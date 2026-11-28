@@ -80,6 +80,93 @@
           "none"
         ],
         "explanation": "The def line names the contract. The skip rule keeps zero as a real score."
+      },
+      {
+        "id": "checkpoint-fundamentals-4",
+        "type": "multiple_choice",
+        "prompt": "A score of zero in the list means what?",
+        "choices": [
+          { "id": "a", "text": "A real failing score" },
+          { "id": "b", "text": "The score is missing" },
+          { "id": "c", "text": "Skip it like None" },
+          { "id": "d", "text": "The function should print zero and return None" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Zero is a real, failing score. Missing is None, not zero."
+      },
+      {
+        "id": "checkpoint-fundamentals-5",
+        "type": "multiple_choice",
+        "prompt": "Which collection holds the quiz scores?",
+        "choices": [
+          { "id": "a", "text": "A list" },
+          { "id": "b", "text": "A set of file paths" },
+          { "id": "c", "text": "A locked ruleset" },
+          { "id": "d", "text": "stdout" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The scores live in a list. You need order and you allow whatever integers were recorded."
+      },
+      {
+        "id": "checkpoint-fundamentals-6",
+        "type": "multiple_choice",
+        "prompt": "What does this checkpoint tell you not to do?",
+        "choices": [
+          { "id": "a", "text": "Import a library or read a file" },
+          { "id": "b", "text": "Return the count" },
+          { "id": "c", "text": "Skip None" },
+          { "id": "d", "text": "Count scores that are at least 70" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Do not import a library and do not read a file. This checkpoint stops at the function shape."
+      },
+      {
+        "id": "checkpoint-fundamentals-7",
+        "type": "multiple_choice",
+        "prompt": "Who prints the count?",
+        "choices": [
+          { "id": "a", "text": "The caller" },
+          { "id": "b", "text": "The function, instead of returning" },
+          { "id": "c", "text": "pathlib" },
+          { "id": "d", "text": "A bare except" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The caller prints. The function returns the count."
+      },
+      {
+        "id": "checkpoint-fundamentals-8",
+        "type": "multiple_choice",
+        "prompt": "Which scores count as passing?",
+        "choices": [
+          { "id": "a", "text": "Integers that are at least 70" },
+          { "id": "b", "text": "Only scores that are None" },
+          { "id": "c", "text": "Only zero" },
+          { "id": "d", "text": "Every item, including missing scores" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Count scores that are at least 70. Ignore a score that is missing."
+      },
+      {
+        "id": "checkpoint-fundamentals-9",
+        "type": "multiple_choice",
+        "prompt": "What is a reviewer supposed to be able to check without opening the product?",
+        "choices": [
+          { "id": "a", "text": "The choice, the reason, and what you will not do" },
+          { "id": "b", "text": "A pasted lesson title" },
+          { "id": "c", "text": "A file read from disk" },
+          { "id": "d", "text": "An imported third-party library" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Write the choice, the reason, and what you will not do. Repeating the lesson title is not an answer."
+      },
+      {
+        "id": "checkpoint-fundamentals-10",
+        "type": "short_answer",
+        "prompt": "What do you skip, what do you count, and what does the function return?",
+        "rubric": "Skips None, counts scores of 70 or more, and returns that count.",
+        "sampleAnswer": "Skip None, count scores that are 70 or more, and return that count.",
+        "keywords": ["none", "70"],
+        "explanation": "Missing is None. Passing is 70 or more. The function returns the count and the caller prints it."
       }
     ]
   }
