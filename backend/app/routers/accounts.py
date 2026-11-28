@@ -5,6 +5,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.certificate_pdf import render_certificate_pdf
 from app.config import get_settings
 from app.dashboard import build_dashboard
 from app.db import get_db
@@ -192,6 +193,44 @@ async def issue_certificate(user: User = Depends(current_user), db: AsyncSession
     db.add(certificate)
     await db.commit()
     return {"id": certificate.id, "title": certificate.title, "score": certificate.score}
+
+
+@router.get("/certificates/{certificate_id}")
+async def verify_certificate(certificate_id: str, db: AsyncSession = Depends(get_db)) -> dict:
+    found = await _certificate_view(certificate_id, db)
+    if found is None:
+        raise HTTPException(status_code=404, detail="Certificate not found")
+    return found
+
+
+@router.get("/certificates/{certificate_id}/pdf")
+async def download_certificate(certificate_id: str, db: AsyncSession = Depends(get_db)) -> Response:
+    found = await _certificate_view(certificate_id, db)
+    if found is None:
+        raise HTTPException(status_code=404, detail="Certificate not found")
+    pdf = render_certificate_pdf(
+        learner=found["learner"],
+        title=found["title"],
+        score=found["score"],
+        issued_on=found["issuedOn"],
+        certificate_id=found["id"],
+    )
+    return Response(content=pdf, media_type="application/pdf")
+
+
+async def _certificate_view(certificate_id: str, db: AsyncSession) -> dict | None:
+    certificate = await db.get(Certificate, certificate_id)
+    if certificate is None:
+        return None
+    learner = await db.get(User, certificate.user_id)
+    return {
+        "id": certificate.id,
+        "title": certificate.title,
+        "learner": learner.display_name if learner else "Learner",
+        "score": certificate.score,
+        "issuedOn": certificate.issued_on.isoformat(),
+        "issuer": "P2P Softtek LLC",
+    }
 
 
 @router.get("/me/dashboard")

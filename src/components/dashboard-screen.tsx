@@ -121,7 +121,10 @@ export function DashboardScreen() {
           Certificate:{" "}
           {board.certificate ? (
             <>
-              {board.certificate.title} · {Math.round(board.certificate.score * 100)}% · {board.certificate.issuedOn}
+              {board.certificate.title} · {Math.round(board.certificate.score * 100)}% · {board.certificate.issuedOn}{" "}
+              <Link href={`/verify/${board.certificate.id}`} className="font-semibold text-copper-deep">
+                Verify
+              </Link>
             </>
           ) : (
             "Not issued. A final score of at least 80% issues one."
