@@ -1,0 +1,93 @@
+from fastapi import APIRouter, Depends, HTTPException
+from pydantic import BaseModel, Field
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.content_import import parse_import, preview_of
+from app.db import get_db
+from app.models import OrgLesson, User
+from app.security import current_admin
+
+router = APIRouter(prefix="/v1")
+
+
+class ImportIn(BaseModel):
+    format: str = Field(pattern="^(yaml|csv)$")
+    document: str = Field(min_length=1)
+    lesson_id: str | None = None
+    title: str | None = None
+    summary: str | None = None
+    body: str | None = None
+
+
+def _require_org(admin: User) -> str:
+    if not admin.org_id:
+        raise HTTPException(status_code=422, detail="An admin needs an organization before importing lessons")
+    return admin.org_id
+
+
+@router.post("/admin/content/preview")
+async def preview_content(body: ImportIn, admin: User = Depends(current_admin)) -> dict:
+    _require_org(admin)
+    lesson, errors = parse_import(
+        body.format,
+        body.document,
+        lesson_id=body.lesson_id,
+        title=body.title,
+        summary=body.summary,
+        body=body.body,
+    )
+    return {"ok": not errors, "errors": errors, "preview": None if lesson is None else preview_of(lesson)}
+
+
+@router.post("/admin/content/import", status_code=201)
+async def import_content(
+    body: ImportIn,
+    admin: User = Depends(current_admin),
+    db: AsyncSession = Depends(get_db),
+) -> dict:
+    org_id = _require_org(admin)
+    lesson, errors = parse_import(
+        body.format,
+        body.document,
+        lesson_id=body.lesson_id,
+        title=body.title,
+        summary=body.summary,
+        body=body.body,
+    )
+    if errors or lesson is None:
+        raise HTTPException(status_code=422, detail=errors or ["The lesson is not valid"])
+    existing = await db.scalar(
+        select(OrgLesson).where(OrgLesson.org_id == org_id, OrgLesson.lesson_id == lesson["id"])
+    )
+    if existing is not None:
+        raise HTTPException(status_code=409, detail="This organization already has that lesson id")
+    record = OrgLesson(
+        org_id=org_id,
+        lesson_id=lesson["id"],
+        title=lesson["title"],
+        summary=lesson["summary"],
+        body=lesson["body"],
+        quiz=lesson["quiz"],
+    )
+    db.add(record)
+    await db.commit()
+    return {"id": record.id, "lessonId": record.lesson_id, "title": record.title}
+
+
+@router.get("/admin/content")
+async def list_content(admin: User = Depends(current_admin), db: AsyncSession = Depends(get_db)) -> dict:
+    org_id = _require_org(admin)
+    rows = list(await db.scalars(select(OrgLesson).where(OrgLesson.org_id == org_id).order_by(OrgLesson.lesson_id)))
+    return {
+        "lessons": [
+            {
+                "id": row.id,
+                "lessonId": row.lesson_id,
+                "title": row.title,
+                "summary": row.summary,
+                "questionCount": len((row.quiz or {}).get("questions") or []),
+            }
+            for row in rows
+        ]
+    }
