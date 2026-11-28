@@ -30,6 +30,7 @@ describe("skills taxonomy", () => {
       "ai-research-engineer",
       "data-engineer",
       "agentic-ai-engineer",
+      "ai-engineer",
       "cloud-devops-engineer",
       "job-seeker",
     ];

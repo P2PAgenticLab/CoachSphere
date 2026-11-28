@@ -565,7 +565,16 @@
       "claude",
       "language model"
     ],
-    "recommendedLessons": [],
+    "recommendedLessons": [
+      {
+        "subjectId": "agentic-ai",
+        "lessonId": "llm-basics"
+      },
+      {
+        "subjectId": "agentic-ai",
+        "lessonId": "rag"
+      }
+    ],
     "resources": [
       "Provider docs on structured output",
       "A notebook where you save the prompt with the answer"
@@ -602,7 +611,16 @@
       "tool calling",
       "multi-agent"
     ],
-    "recommendedLessons": [],
+    "recommendedLessons": [
+      {
+        "subjectId": "agentic-ai",
+        "lessonId": "tool-use"
+      },
+      {
+        "subjectId": "agentic-ai",
+        "lessonId": "agents"
+      }
+    ],
     "resources": [
       "A tool schema with one side effect and a test",
       "Notes on when the loop should stop"
@@ -639,7 +657,12 @@
       "guardrail",
       "red team"
     ],
-    "recommendedLessons": [],
+    "recommendedLessons": [
+      {
+        "subjectId": "agentic-ai",
+        "lessonId": "evaluation"
+      }
+    ],
     "resources": [
       "A small fixture set checked in with the prompt",
       "A refusal case next to a happy path"

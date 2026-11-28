@@ -1,0 +1,248 @@
+{
+  "id": "agents",
+  "title": "Agents",
+  "summary": "An agent is a model plus tools, a stop, and a log. It is not a person.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Describe an agent as a loop you can stop",
+    "Give each role one job"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "agentic-systems"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name the choice, the reason, and what the model must not do.",
+    "client": "For your team, a reviewer should be able to check the answer without running the model.",
+    "student": "In an interview, give the definition first, then one small example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "agents-1",
+        "type": "multiple_choice",
+        "prompt": "What is an agent?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A colleague"
+          },
+          {
+            "id": "b",
+            "text": "A prompt with no stop"
+          },
+          {
+            "id": "c",
+            "text": "A secret store"
+          },
+          {
+            "id": "d",
+            "text": "A model that may call tools inside a loop you can stop"
+          }
+        ],
+        "correctChoiceId": "d",
+        "explanation": "The loop, the tools, and the stop are the agent."
+      },
+      {
+        "id": "agents-2",
+        "type": "multiple_choice",
+        "prompt": "What does the loop need?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A person to blame"
+          },
+          {
+            "id": "b",
+            "text": "A hidden write"
+          },
+          {
+            "id": "c",
+            "text": "A stop"
+          },
+          {
+            "id": "d",
+            "text": "An unlimited number of calls"
+          }
+        ],
+        "correctChoiceId": "c",
+        "explanation": "Without a stop, the loop is a bill."
+      },
+      {
+        "id": "agents-3",
+        "type": "multiple_choice",
+        "prompt": "Why split roles?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "To store a key"
+          },
+          {
+            "id": "b",
+            "text": "So one prompt is not planning, grading, and sending"
+          },
+          {
+            "id": "c",
+            "text": "To make the prompt longer"
+          },
+          {
+            "id": "d",
+            "text": "To avoid a log"
+          }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "One prompt, one job."
+      },
+      {
+        "id": "agents-4",
+        "type": "multiple_choice",
+        "prompt": "What is not the test?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Only the happy path"
+          },
+          {
+            "id": "b",
+            "text": "A forced tool failure"
+          },
+          {
+            "id": "c",
+            "text": "A stop you can point at"
+          },
+          {
+            "id": "d",
+            "text": "A log of each call"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Force the failure before you trust the loop."
+      },
+      {
+        "id": "agents-5",
+        "type": "multiple_choice",
+        "prompt": "Who owns the work?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The model"
+          },
+          {
+            "id": "b",
+            "text": "The log"
+          },
+          {
+            "id": "c",
+            "text": "The temperature"
+          },
+          {
+            "id": "d",
+            "text": "You, not the agent"
+          }
+        ],
+        "correctChoiceId": "d",
+        "explanation": "The agent does not own the outcome."
+      },
+      {
+        "id": "agents-6",
+        "type": "multiple_choice",
+        "prompt": "What do you refuse as a result?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A log of the failed call"
+          },
+          {
+            "id": "b",
+            "text": "A retry you marked as safe"
+          },
+          {
+            "id": "c",
+            "text": "An empty success after a failed tool"
+          },
+          {
+            "id": "d",
+            "text": "A stopped loop with a visible status"
+          }
+        ],
+        "correctChoiceId": "c",
+        "explanation": "Unchecked work should not look done."
+      },
+      {
+        "id": "agents-7",
+        "type": "multiple_choice",
+        "prompt": "What does the log explain?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Nothing"
+          },
+          {
+            "id": "b",
+            "text": "Each call, to someone who was not there"
+          },
+          {
+            "id": "c",
+            "text": "The secret"
+          },
+          {
+            "id": "d",
+            "text": "The person's motives"
+          }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "The log is the explanation."
+      },
+      {
+        "id": "agents-8",
+        "type": "multiple_choice",
+        "prompt": "What will the grader not receive?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The tool that writes"
+          },
+          {
+            "id": "b",
+            "text": "The answer to score"
+          },
+          {
+            "id": "c",
+            "text": "The rubric"
+          },
+          {
+            "id": "d",
+            "text": "The stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The grader does not get the side effect."
+      },
+      {
+        "id": "agents-9",
+        "type": "short_answer",
+        "prompt": "What makes the loop an agent rather than a single call?",
+        "rubric": "Tools, a stop, and a log.",
+        "sampleAnswer": "An agent is a model that may call tools, with a stop and a log of each call.",
+        "keywords": [
+          "stop",
+          "tool"
+        ],
+        "explanation": "A single answer with no loop is not an agent."
+      },
+      {
+        "id": "agents-10",
+        "type": "short_answer",
+        "prompt": "What do you force before you trust the loop?",
+        "rubric": "A tool failure.",
+        "sampleAnswer": "Force a tool failure and confirm the agent stops instead of returning an empty success.",
+        "keywords": [
+          "failure",
+          "stop"
+        ],
+        "explanation": "The happy path is not the test."
+      }
+    ]
+  }
+}

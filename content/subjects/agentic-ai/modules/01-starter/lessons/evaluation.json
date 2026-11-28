@@ -1,0 +1,248 @@
+{
+  "id": "evaluation",
+  "title": "Evaluation",
+  "summary": "A fixture says what the coach must do, including what it must not reveal.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Write the case before you change the prompt",
+    "Include the refusal, not only the happy answer"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "evals-and-guardrails"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name the choice, the reason, and what the model must not do.",
+    "client": "For your team, a reviewer should be able to check the answer without running the model.",
+    "student": "In an interview, give the definition first, then one small example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "evaluation-1",
+        "type": "multiple_choice",
+        "prompt": "What is an evaluation case?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A vibe check"
+          },
+          {
+            "id": "b",
+            "text": "A deleted test"
+          },
+          {
+            "id": "c",
+            "text": "A longer prompt"
+          },
+          {
+            "id": "d",
+            "text": "A fixed input, an accepted idea, and a refusal"
+          }
+        ],
+        "correctChoiceId": "d",
+        "explanation": "The case stays still while you change the prompt."
+      },
+      {
+        "id": "evaluation-2",
+        "type": "multiple_choice",
+        "prompt": "Why not change the case and the prompt together?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The model requires it"
+          },
+          {
+            "id": "b",
+            "text": "Fixtures are optional"
+          },
+          {
+            "id": "c",
+            "text": "You cannot tell which one moved the result"
+          },
+          {
+            "id": "d",
+            "text": "It is faster"
+          }
+        ],
+        "correctChoiceId": "c",
+        "explanation": "One change at a time."
+      },
+      {
+        "id": "evaluation-3",
+        "type": "multiple_choice",
+        "prompt": "What must a hinting coach's suite include?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A deleted failure"
+          },
+          {
+            "id": "b",
+            "text": "A case where the learner asks for the finished answer"
+          },
+          {
+            "id": "c",
+            "text": "Only happy answers"
+          },
+          {
+            "id": "d",
+            "text": "The secret"
+          }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "The pass is the hint, not the solution."
+      },
+      {
+        "id": "evaluation-4",
+        "type": "multiple_choice",
+        "prompt": "How big is a useful case?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "One role, one question, one expected idea"
+          },
+          {
+            "id": "b",
+            "text": "A chapter"
+          },
+          {
+            "id": "c",
+            "text": "Every lesson at once"
+          },
+          {
+            "id": "d",
+            "text": "A screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The next person should be able to read it."
+      },
+      {
+        "id": "evaluation-5",
+        "type": "multiple_choice",
+        "prompt": "What do you do when a case fails?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Delete the case to stay green"
+          },
+          {
+            "id": "b",
+            "text": "Hide the output"
+          },
+          {
+            "id": "c",
+            "text": "Change the expected idea without a reason"
+          },
+          {
+            "id": "d",
+            "text": "Fix the prompt or admit the gap"
+          }
+        ],
+        "correctChoiceId": "d",
+        "explanation": "A deleted case is a claim you stopped making."
+      },
+      {
+        "id": "evaluation-6",
+        "type": "multiple_choice",
+        "prompt": "What is not a fixture?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A refusal you can check"
+          },
+          {
+            "id": "b",
+            "text": "A case someone else can read"
+          },
+          {
+            "id": "c",
+            "text": "A paragraph of vibes"
+          },
+          {
+            "id": "d",
+            "text": "An input and an accepted idea"
+          }
+        ],
+        "correctChoiceId": "c",
+        "explanation": "Vibes do not fail the build."
+      },
+      {
+        "id": "evaluation-7",
+        "type": "multiple_choice",
+        "prompt": "What does the suite protect?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The log color"
+          },
+          {
+            "id": "b",
+            "text": "The behavior you promised, including the refusal"
+          },
+          {
+            "id": "c",
+            "text": "The prompt's wording"
+          },
+          {
+            "id": "d",
+            "text": "The model's mood"
+          }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "The promise is the case, not the prompt."
+      },
+      {
+        "id": "evaluation-8",
+        "type": "multiple_choice",
+        "prompt": "What will you not do to make a run green?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Delete the failing case"
+          },
+          {
+            "id": "b",
+            "text": "Fix the prompt"
+          },
+          {
+            "id": "c",
+            "text": "Add the refusal case"
+          },
+          {
+            "id": "d",
+            "text": "Read the output"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Green without the case is not the product."
+      },
+      {
+        "id": "evaluation-9",
+        "type": "short_answer",
+        "prompt": "What three parts does a case have?",
+        "rubric": "An input, an accepted idea, and a refusal.",
+        "sampleAnswer": "Write the input, the idea you will accept, and the thing the coach must not do.",
+        "keywords": [
+          "input",
+          "refusal"
+        ],
+        "explanation": "The case is fixed. The prompt can change."
+      },
+      {
+        "id": "evaluation-10",
+        "type": "short_answer",
+        "prompt": "What do you do with a failing case?",
+        "rubric": "Keep it and fix the prompt, or admit the gap.",
+        "sampleAnswer": "Do not delete a failing case to make the run green. Fix the prompt or admit the product does not do that job yet.",
+        "keywords": [
+          "failing",
+          "delete"
+        ],
+        "explanation": "A deleted case is a claim you stopped making."
+      }
+    ]
+  }
+}

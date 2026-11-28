@@ -1,0 +1,248 @@
+{
+  "id": "llm-basics",
+  "title": "LLM basics",
+  "summary": "A model call returns text. It does not know your tables, and it can invent a fact.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Say what a model call does and does not guarantee",
+    "Ask for a shape you can check"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "llm-foundations"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name the choice, the reason, and what the model must not do.",
+    "client": "For your team, a reviewer should be able to check the answer without running the model.",
+    "student": "In an interview, give the definition first, then one small example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "llm-basics-1",
+        "type": "multiple_choice",
+        "prompt": "What does a model call return?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A lookup of your tables"
+          },
+          {
+            "id": "b",
+            "text": "A guarantee the fact is true"
+          },
+          {
+            "id": "c",
+            "text": "A stored password"
+          },
+          {
+            "id": "d",
+            "text": "Text that fits the prompt"
+          }
+        ],
+        "correctChoiceId": "d",
+        "explanation": "The call returns text. It does not know your data unless you send it."
+      },
+      {
+        "id": "llm-basics-2",
+        "type": "multiple_choice",
+        "prompt": "When is an answer ready to use?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When it is long"
+          },
+          {
+            "id": "b",
+            "text": "When it names a product"
+          },
+          {
+            "id": "c",
+            "text": "When the shape you asked for checks out"
+          },
+          {
+            "id": "d",
+            "text": "When it sounds finished"
+          }
+        ],
+        "correctChoiceId": "c",
+        "explanation": "Check the shape. Tone is not evidence."
+      },
+      {
+        "id": "llm-basics-3",
+        "type": "multiple_choice",
+        "prompt": "What do you do when the shape is wrong?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Hide it in the screen"
+          },
+          {
+            "id": "b",
+            "text": "Retry or refuse"
+          },
+          {
+            "id": "c",
+            "text": "Pass it to the next step"
+          },
+          {
+            "id": "d",
+            "text": "Fill the missing field with a guess"
+          }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "A broken object should not continue."
+      },
+      {
+        "id": "llm-basics-4",
+        "type": "multiple_choice",
+        "prompt": "What does a higher temperature not do?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Add a fact the prompt did not contain"
+          },
+          {
+            "id": "b",
+            "text": "Change how varied the wording is"
+          },
+          {
+            "id": "c",
+            "text": "Stay inside the prompt"
+          },
+          {
+            "id": "d",
+            "text": "Still need a check"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Variety is not knowledge."
+      },
+      {
+        "id": "llm-basics-5",
+        "type": "multiple_choice",
+        "prompt": "What stays out of the prompt?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The question you want answered"
+          },
+          {
+            "id": "b",
+            "text": "The shape you will check"
+          },
+          {
+            "id": "c",
+            "text": "A public lesson title"
+          },
+          {
+            "id": "d",
+            "text": "A key or a password"
+          }
+        ],
+        "correctChoiceId": "d",
+        "explanation": "The model is not a safe store for secrets."
+      },
+      {
+        "id": "llm-basics-6",
+        "type": "multiple_choice",
+        "prompt": "What should the log keep?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The API key"
+          },
+          {
+            "id": "b",
+            "text": "Nothing, ever"
+          },
+          {
+            "id": "c",
+            "text": "The failure you can explain, not the secret"
+          },
+          {
+            "id": "d",
+            "text": "The customer's password"
+          }
+        ],
+        "correctChoiceId": "c",
+        "explanation": "The next person should see why you rejected the answer, not a secret."
+      },
+      {
+        "id": "llm-basics-7",
+        "type": "multiple_choice",
+        "prompt": "What is a missing column?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Proof the row is complete"
+          },
+          {
+            "id": "b",
+            "text": "A gap, not a value you invent"
+          },
+          {
+            "id": "c",
+            "text": "Zero"
+          },
+          {
+            "id": "d",
+            "text": "The model's best guess treated as fact"
+          }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "Do not fill a hole and call it data."
+      },
+      {
+        "id": "llm-basics-8",
+        "type": "multiple_choice",
+        "prompt": "What can the model know about your case?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Only what you put in the prompt"
+          },
+          {
+            "id": "b",
+            "text": "Every case in the system"
+          },
+          {
+            "id": "c",
+            "text": "Yesterday's decision automatically"
+          },
+          {
+            "id": "d",
+            "text": "The operator password"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "If you did not send it, the model does not have it."
+      },
+      {
+        "id": "llm-basics-9",
+        "type": "short_answer",
+        "prompt": "What must you check before you trust a model answer?",
+        "rubric": "The shape you asked for.",
+        "sampleAnswer": "Check the shape you asked for before you trust the text. A finished tone is not evidence.",
+        "keywords": [
+          "shape",
+          "check"
+        ],
+        "explanation": "Validate the structure. Do not trust the tone."
+      },
+      {
+        "id": "llm-basics-10",
+        "type": "short_answer",
+        "prompt": "What will you not put in the prompt?",
+        "rubric": "A secret.",
+        "sampleAnswer": "Do not put a key, a password, or a private customer note in the prompt.",
+        "keywords": [
+          "secret",
+          "password"
+        ],
+        "explanation": "The prompt and the log are not a safe store."
+      }
+    ]
+  }
+}

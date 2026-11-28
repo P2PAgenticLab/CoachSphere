@@ -1,0 +1,13 @@
+{
+  "id": "starter",
+  "title": "Agentic AI starter",
+  "summary": "What a model call is, how retrieval and tools change it, and how you evaluate the loop.",
+  "status": "published",
+  "lessons": [
+    "llm-basics",
+    "rag",
+    "tool-use",
+    "agents",
+    "evaluation"
+  ]
+}
