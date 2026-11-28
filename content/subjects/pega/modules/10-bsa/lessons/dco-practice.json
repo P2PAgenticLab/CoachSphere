@@ -1,0 +1,249 @@
+{
+  "id": "dco-practice",
+  "title": "DCO practice",
+  "summary": "Directly capture the case with the people who do the work, then play it back.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Capture the life cycle with the people who do the work",
+    "Play the case back before you add detail"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "pega-dco",
+    "pega-case-design"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, write the choice, the reason, and what you will not do.",
+    "client": "For your team, a reviewer who missed the meeting should still be able to check the answer.",
+    "student": "In an interview, give the definition first, then one small example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "dco-practice-1",
+        "type": "multiple_choice",
+        "prompt": "Who supplies the words on a stage?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Only the person who configured it"
+          },
+          {
+            "id": "b",
+            "text": "The database vendor"
+          },
+          {
+            "id": "c",
+            "text": "A question bank"
+          },
+          {
+            "id": "d",
+            "text": "The person who does the work"
+          }
+        ],
+        "correctChoiceId": "d",
+        "explanation": "If only the builder can explain the stage, the capture missed."
+      },
+      {
+        "id": "dco-practice-2",
+        "type": "multiple_choice",
+        "prompt": "What is the first playback?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The integration"
+          },
+          {
+            "id": "b",
+            "text": "The report"
+          },
+          {
+            "id": "c",
+            "text": "The happy path"
+          },
+          {
+            "id": "d",
+            "text": "Every edge case"
+          }
+        ],
+        "correctChoiceId": "c",
+        "explanation": "Who starts the case, what they see, and when it is done."
+      },
+      {
+        "id": "dco-practice-3",
+        "type": "multiple_choice",
+        "prompt": "When do you change a stage?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When a report is empty"
+          },
+          {
+            "id": "b",
+            "text": "When they correct it, before the meeting ends"
+          },
+          {
+            "id": "c",
+            "text": "Next week, from memory"
+          },
+          {
+            "id": "d",
+            "text": "After the exam"
+          }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "Change it while they are still in the room."
+      },
+      {
+        "id": "dco-practice-4",
+        "type": "multiple_choice",
+        "prompt": "What will you not capture in this session?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Integrations and the edge cases"
+          },
+          {
+            "id": "b",
+            "text": "The stage names"
+          },
+          {
+            "id": "c",
+            "text": "Who starts the case"
+          },
+          {
+            "id": "d",
+            "text": "When the work is done"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Those have a later session."
+      },
+      {
+        "id": "dco-practice-5",
+        "type": "multiple_choice",
+        "prompt": "What does the session end with?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A property list"
+          },
+          {
+            "id": "b",
+            "text": "A locked ruleset"
+          },
+          {
+            "id": "c",
+            "text": "A password"
+          },
+          {
+            "id": "d",
+            "text": "The worker clicking the happy path and agreeing"
+          }
+        ],
+        "correctChoiceId": "d",
+        "explanation": "The click is the check."
+      },
+      {
+        "id": "dco-practice-6",
+        "type": "multiple_choice",
+        "prompt": "What is the BSA doing?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Choosing the database"
+          },
+          {
+            "id": "b",
+            "text": "Skipping the playback"
+          },
+          {
+            "id": "c",
+            "text": "Facilitating the capture"
+          },
+          {
+            "id": "d",
+            "text": "Typing every field"
+          }
+        ],
+        "correctChoiceId": "c",
+        "explanation": "The worker speaks. The BSA keeps the shape visible."
+      },
+      {
+        "id": "dco-practice-7",
+        "type": "multiple_choice",
+        "prompt": "Why not write the case up afterward from memory?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Playback is optional"
+          },
+          {
+            "id": "b",
+            "text": "The correction happens too late"
+          },
+          {
+            "id": "c",
+            "text": "Memory is faster"
+          },
+          {
+            "id": "d",
+            "text": "The platform requires it"
+          }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "Direct capture is the point."
+      },
+      {
+        "id": "dco-practice-8",
+        "type": "multiple_choice",
+        "prompt": "What is a missing document in the first playback?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A later step, not a reason to stop"
+          },
+          {
+            "id": "b",
+            "text": "The whole case"
+          },
+          {
+            "id": "c",
+            "text": "A secret"
+          },
+          {
+            "id": "d",
+            "text": "The only stage"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Finish the happy path first."
+      },
+      {
+        "id": "dco-practice-9",
+        "type": "short_answer",
+        "prompt": "Who must be able to explain the stage?",
+        "rubric": "The person who does the work.",
+        "sampleAnswer": "The worker explains the stage. If only the person who configured it can explain it, the capture missed.",
+        "keywords": [
+          "worker",
+          "explain"
+        ],
+        "explanation": "The words come from the work, not from the builder."
+      },
+      {
+        "id": "dco-practice-10",
+        "type": "short_answer",
+        "prompt": "What do you play back before you add detail?",
+        "rubric": "The happy path.",
+        "sampleAnswer": "Play back the happy path: who starts the case, what they must see, and when it is done.",
+        "keywords": [
+          "happy path",
+          "playback"
+        ],
+        "explanation": "Detail waits until the happy path matches the work."
+      }
+    ]
+  }
+}

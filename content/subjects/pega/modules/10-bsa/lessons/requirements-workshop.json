@@ -1,0 +1,249 @@
+{
+  "id": "requirements-workshop",
+  "title": "Requirements workshop",
+  "summary": "Turn a workshop into outcomes, stages, and a story the sponsor can check.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Leave the workshop with outcomes, not a feature list",
+    "Write a user story the sponsor can reject"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "pega-requirements",
+    "pega-user-stories"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, write the choice, the reason, and what you will not do.",
+    "client": "For your team, a reviewer who missed the meeting should still be able to check the answer.",
+    "student": "In an interview, give the definition first, then one small example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "requirements-workshop-1",
+        "type": "multiple_choice",
+        "prompt": "What does a finished workshop produce?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A list of screens"
+          },
+          {
+            "id": "b",
+            "text": "A rule form"
+          },
+          {
+            "id": "c",
+            "text": "A password"
+          },
+          {
+            "id": "d",
+            "text": "An outcome, the stages, and a story the sponsor can check"
+          }
+        ],
+        "correctChoiceId": "d",
+        "explanation": "The sponsor has to be able to correct the shape."
+      },
+      {
+        "id": "requirements-workshop-2",
+        "type": "multiple_choice",
+        "prompt": "How do you name a stage?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "After a property"
+          },
+          {
+            "id": "b",
+            "text": "After a font"
+          },
+          {
+            "id": "c",
+            "text": "In words a person can say"
+          },
+          {
+            "id": "d",
+            "text": "After the system that stores it"
+          }
+        ],
+        "correctChoiceId": "c",
+        "explanation": "Collect, Review, Resolve, and Close are stage names."
+      },
+      {
+        "id": "requirements-workshop-3",
+        "type": "multiple_choice",
+        "prompt": "What is enough for the first pass under a stage?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A screenshot of a portal"
+          },
+          {
+            "id": "b",
+            "text": "One user story"
+          },
+          {
+            "id": "c",
+            "text": "Every column from the old system"
+          },
+          {
+            "id": "d",
+            "text": "The activity that will hold the policy"
+          }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "One story the sponsor can reject is enough."
+      },
+      {
+        "id": "requirements-workshop-4",
+        "type": "multiple_choice",
+        "prompt": "What stays out of the workshop?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Which activity holds a changeable policy"
+          },
+          {
+            "id": "b",
+            "text": "The outcome"
+          },
+          {
+            "id": "c",
+            "text": "The stage names"
+          },
+          {
+            "id": "d",
+            "text": "The person who feels the outcome"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A changeable policy is a later design choice."
+      },
+      {
+        "id": "requirements-workshop-5",
+        "type": "multiple_choice",
+        "prompt": "When are the notes yours instead of theirs?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When you sent them the same day"
+          },
+          {
+            "id": "b",
+            "text": "When a story names the clerk"
+          },
+          {
+            "id": "c",
+            "text": "When the outcome is one sentence"
+          },
+          {
+            "id": "d",
+            "text": "When the sponsor cannot correct a stage"
+          }
+        ],
+        "correctChoiceId": "d",
+        "explanation": "Read the notes back before you leave."
+      },
+      {
+        "id": "requirements-workshop-6",
+        "type": "multiple_choice",
+        "prompt": "What do you send the same day?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The operator password"
+          },
+          {
+            "id": "b",
+            "text": "A question number"
+          },
+          {
+            "id": "c",
+            "text": "The one-page life cycle"
+          },
+          {
+            "id": "d",
+            "text": "The property list"
+          }
+        ],
+        "correctChoiceId": "c",
+        "explanation": "The life cycle is the artifact."
+      },
+      {
+        "id": "requirements-workshop-7",
+        "type": "multiple_choice",
+        "prompt": "Who is the story for?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A locked platform ruleset"
+          },
+          {
+            "id": "b",
+            "text": "The person who does the work"
+          },
+          {
+            "id": "c",
+            "text": "The database vendor"
+          },
+          {
+            "id": "d",
+            "text": "The portal color"
+          }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "As the clerk, I need to see the missing document."
+      },
+      {
+        "id": "requirements-workshop-8",
+        "type": "multiple_choice",
+        "prompt": "What will you not collect as the result?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A feature list with no outcome"
+          },
+          {
+            "id": "b",
+            "text": "Three stage names"
+          },
+          {
+            "id": "c",
+            "text": "One story"
+          },
+          {
+            "id": "d",
+            "text": "The person who feels the finish"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Screens are not an outcome."
+      },
+      {
+        "id": "requirements-workshop-9",
+        "type": "short_answer",
+        "prompt": "What do you leave the room with?",
+        "rubric": "An outcome, stages, and one story.",
+        "sampleAnswer": "Leave with the outcome, the stage names, and one user story the sponsor can check.",
+        "keywords": [
+          "outcome",
+          "story"
+        ],
+        "explanation": "The sponsor has to be able to correct it."
+      },
+      {
+        "id": "requirements-workshop-10",
+        "type": "short_answer",
+        "prompt": "Which design question waits until after the workshop?",
+        "rubric": "Where a changeable policy lives.",
+        "sampleAnswer": "Do not decide in the room which activity holds a changeable policy. That answer is a decision or a when rule later.",
+        "keywords": [
+          "policy",
+          "later"
+        ],
+        "explanation": "The workshop keeps the case shape. The rule form comes after."
+      }
+    ]
+  }
+}
