@@ -81,6 +81,168 @@
           "stop"
         ],
         "explanation": "The stop is what keeps a missing key from turning into a retry storm."
+      },
+      {
+        "id": "checkpoint-applied-4",
+        "type": "multiple_choice",
+        "prompt": "What does the tiny coaching endpoint accept?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A learner name and a lesson id"
+          },
+          {
+            "id": "b",
+            "text": "A model key"
+          },
+          {
+            "id": "c",
+            "text": "An unbounded tool loop"
+          },
+          {
+            "id": "d",
+            "text": "A CSV of every learner in the company"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "It accepts a learner name and a lesson id and returns a hint. There is no model key in this environment."
+      },
+      {
+        "id": "checkpoint-applied-5",
+        "type": "multiple_choice",
+        "prompt": "Where does the hint text come from while no API key is set?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A dict you wrote, which is the demo model"
+          },
+          {
+            "id": "b",
+            "text": "A live model call"
+          },
+          {
+            "id": "c",
+            "text": "The key you paste in the answer"
+          },
+          {
+            "id": "d",
+            "text": "A pandas mean with no grain"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The hint can come from a dict you wrote. That is the demo model."
+      },
+      {
+        "id": "checkpoint-applied-6",
+        "type": "multiple_choice",
+        "prompt": "When is a pandas frame of past hints useful?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Only if you can say what a row is"
+          },
+          {
+            "id": "b",
+            "text": "Always, even with no grain"
+          },
+          {
+            "id": "c",
+            "text": "When it stores the API key"
+          },
+          {
+            "id": "d",
+            "text": "When the loop should run forever"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The frame is optional and only useful if you can say what a row is."
+      },
+      {
+        "id": "checkpoint-applied-7",
+        "type": "multiple_choice",
+        "prompt": "Where does the loop stop in this checkpoint?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "After one tool call that looks up the hint"
+          },
+          {
+            "id": "b",
+            "text": "Never"
+          },
+          {
+            "id": "c",
+            "text": "After a real model responds"
+          },
+          {
+            "id": "d",
+            "text": "When a key is found in the environment"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The demo tool just looks up the hint, so the loop stops after one tool call."
+      },
+      {
+        "id": "checkpoint-applied-8",
+        "type": "multiple_choice",
+        "prompt": "What will you not do?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Call a real model or put a key in the answer"
+          },
+          {
+            "id": "b",
+            "text": "Name the method and the path"
+          },
+          {
+            "id": "c",
+            "text": "Name the success status"
+          },
+          {
+            "id": "d",
+            "text": "Say where the hint text comes from"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Do not call a real model. Do not put a key in the answer."
+      },
+      {
+        "id": "checkpoint-applied-9",
+        "type": "multiple_choice",
+        "prompt": "Which success status fits a read of a hint?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "200"
+          },
+          {
+            "id": "b",
+            "text": "201"
+          },
+          {
+            "id": "c",
+            "text": "404 for a valid lesson"
+          },
+          {
+            "id": "d",
+            "text": "422 for a found hint"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Returning a hint is a read. 200 is the success status for a read."
+      },
+      {
+        "id": "checkpoint-applied-10",
+        "type": "short_answer",
+        "prompt": "Name the success status and where the hint comes from with no key set.",
+        "rubric": "200, and the hint comes from a local dict rather than a live model.",
+        "sampleAnswer": "Return 200. The hint text comes from a local dict while no key is set.",
+        "keywords": [
+          "200",
+          "dict"
+        ],
+        "explanation": "The route can be real. The model can be a dict until a key exists."
       }
     ]
   }

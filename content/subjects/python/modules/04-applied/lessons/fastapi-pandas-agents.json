@@ -82,6 +82,168 @@
           "step"
         ],
         "explanation": "A loop without a stop is not a design. The stop is the part you can test without a model key."
+      },
+      {
+        "id": "fastapi-pandas-agents-4",
+        "type": "multiple_choice",
+        "prompt": "Which status code fits a create?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "201"
+          },
+          {
+            "id": "b",
+            "text": "200 for every write"
+          },
+          {
+            "id": "c",
+            "text": "404 when the body is the wrong shape"
+          },
+          {
+            "id": "d",
+            "text": "422 when the row is absent"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "200 is a read, 201 is a create, 404 is an absent row, and 422 is the wrong body shape."
+      },
+      {
+        "id": "fastapi-pandas-agents-5",
+        "type": "multiple_choice",
+        "prompt": "What is a FastAPI dependency for?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Sharing a database session or an auth check without copying it into every route"
+          },
+          {
+            "id": "b",
+            "text": "Replacing the status code"
+          },
+          {
+            "id": "c",
+            "text": "Grouping a frame without a grain"
+          },
+          {
+            "id": "d",
+            "text": "Calling a model with no stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A dependency shares a session or an auth check. You test the route with a client."
+      },
+      {
+        "id": "fastapi-pandas-agents-6",
+        "type": "multiple_choice",
+        "prompt": "What must you say before groupby?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "What a row is"
+          },
+          {
+            "id": "b",
+            "text": "The model key"
+          },
+          {
+            "id": "c",
+            "text": "The portal name"
+          },
+          {
+            "id": "d",
+            "text": "That ids should become integers"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The grain still matters. groupby without a grain is how a mean of means lies."
+      },
+      {
+        "id": "fastapi-pandas-agents-7",
+        "type": "multiple_choice",
+        "prompt": "Why give a CSV id column an explicit dtype?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "So a membership number does not become an integer and lose a leading zero"
+          },
+          {
+            "id": "b",
+            "text": "So groupby can ignore the grain"
+          },
+          {
+            "id": "c",
+            "text": "So the notebook becomes the production path"
+          },
+          {
+            "id": "d",
+            "text": "So the agent loop never stops"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Read a CSV with an explicit dtype for ids. A notebook is for exploring. The transformation you keep belongs in a tested function."
+      },
+      {
+        "id": "fastapi-pandas-agents-8",
+        "type": "multiple_choice",
+        "prompt": "What makes a model call an agent rather than a demo print?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Tools plus a stop, and the prompt stored with the answer"
+          },
+          {
+            "id": "b",
+            "text": "Printing the text once"
+          },
+          {
+            "id": "c",
+            "text": "A loop with no maximum"
+          },
+          {
+            "id": "d",
+            "text": "A key checked into the answer"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A tool has a name, a schema, and a side effect you can explain. The loop needs a stop. A forever loop is not a design."
+      },
+      {
+        "id": "fastapi-pandas-agents-9",
+        "type": "multiple_choice",
+        "prompt": "How do you study this without an API key?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A fixed score, three typed rows, and a canned model sentence"
+          },
+          {
+            "id": "b",
+            "text": "A live model on every request"
+          },
+          {
+            "id": "c",
+            "text": "A key in the lesson"
+          },
+          {
+            "id": "d",
+            "text": "Skipping the stop and the log"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Demo mode is the fake. The shape of the code stays when a key arrives."
+      },
+      {
+        "id": "fastapi-pandas-agents-10",
+        "type": "short_answer",
+        "prompt": "What is the applied bar for the route, the frame, and the model call?",
+        "rubric": "One route with a status code, one frame with a stated grain, and one model call with a stop and a log.",
+        "sampleAnswer": "Ship one route that names its status code, one frame whose row you can point at, and one model call that stops and logs.",
+        "keywords": [
+          "status",
+          "stop"
+        ],
+        "explanation": "Those three are the applied bar. A key is not required to study the shape."
       }
     ]
   }
