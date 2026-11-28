@@ -1,0 +1,248 @@
+{
+  "id": "connector-failure-practice",
+  "title": "Connector failure practice",
+  "summary": "Call the connector from a data page, and stop the case when the call times out.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Put the connector on a data page",
+    "Stop in a visible status when the call times out"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "pega-integrations"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, write the choice, the reason, and what you will not do.",
+    "client": "For your team, a reviewer who missed the meeting should still be able to check the answer.",
+    "student": "In an interview, give the definition first, then one small example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "connector-failure-practice-1",
+        "type": "multiple_choice",
+        "prompt": "Where does the connector read live?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Only inside the approval step"
+          },
+          {
+            "id": "b",
+            "text": "In the section"
+          },
+          {
+            "id": "c",
+            "text": "In the operator record"
+          },
+          {
+            "id": "d",
+            "text": "On a data page, with the secret in an authentication profile"
+          }
+        ],
+        "correctChoiceId": "d",
+        "explanation": "One read, one profile."
+      },
+      {
+        "id": "connector-failure-practice-2",
+        "type": "multiple_choice",
+        "prompt": "What is a timeout?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A reason to delete the case"
+          },
+          {
+            "id": "b",
+            "text": "A password rotation"
+          },
+          {
+            "id": "c",
+            "text": "A reason to wait or stop in a visible status"
+          },
+          {
+            "id": "d",
+            "text": "An empty success"
+          }
+        ],
+        "correctChoiceId": "c",
+        "explanation": "Unchecked work should not look approved."
+      },
+      {
+        "id": "connector-failure-practice-3",
+        "type": "multiple_choice",
+        "prompt": "Which call should you not retry?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A page that only reads"
+          },
+          {
+            "id": "b",
+            "text": "A payment"
+          },
+          {
+            "id": "c",
+            "text": "A safe read that you marked as repeatable"
+          },
+          {
+            "id": "d",
+            "text": "A lookup you wrote down as safe"
+          }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "Retry only the calls you have marked safe."
+      },
+      {
+        "id": "connector-failure-practice-4",
+        "type": "multiple_choice",
+        "prompt": "What should the worker see?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "What failed and what to do next"
+          },
+          {
+            "id": "b",
+            "text": "The raw stack from the other system"
+          },
+          {
+            "id": "c",
+            "text": "The secret"
+          },
+          {
+            "id": "d",
+            "text": "A blank screen"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The message is for the person, not the stack trace."
+      },
+      {
+        "id": "connector-failure-practice-5",
+        "type": "multiple_choice",
+        "prompt": "How do you prove the failure path?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Run only the happy path"
+          },
+          {
+            "id": "b",
+            "text": "Skip the status"
+          },
+          {
+            "id": "c",
+            "text": "Hide the error"
+          },
+          {
+            "id": "d",
+            "text": "Force the timeout and confirm the case did not advance"
+          }
+        ],
+        "correctChoiceId": "d",
+        "explanation": "A green happy path does not test the failure."
+      },
+      {
+        "id": "connector-failure-practice-6",
+        "type": "multiple_choice",
+        "prompt": "What does the step consult?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A screenshot"
+          },
+          {
+            "id": "b",
+            "text": "The portal color"
+          },
+          {
+            "id": "c",
+            "text": "The data page"
+          },
+          {
+            "id": "d",
+            "text": "A pasted password"
+          }
+        ],
+        "correctChoiceId": "c",
+        "explanation": "The step does not own the URL."
+      },
+      {
+        "id": "connector-failure-practice-7",
+        "type": "multiple_choice",
+        "prompt": "Where does the secret live?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "In the worker's message"
+          },
+          {
+            "id": "b",
+            "text": "In an authentication profile"
+          },
+          {
+            "id": "c",
+            "text": "In the activity"
+          },
+          {
+            "id": "d",
+            "text": "In the section"
+          }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "The profile holds the secret. The message does not."
+      },
+      {
+        "id": "connector-failure-practice-8",
+        "type": "multiple_choice",
+        "prompt": "What will you not do with an empty payload?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Continue the happy path"
+          },
+          {
+            "id": "b",
+            "text": "Stop in a status a person can find"
+          },
+          {
+            "id": "c",
+            "text": "Name the status first"
+          },
+          {
+            "id": "d",
+            "text": "Trace the failure"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Empty is not approved."
+      },
+      {
+        "id": "connector-failure-practice-9",
+        "type": "short_answer",
+        "prompt": "Where do the read and the secret belong?",
+        "rubric": "A data page and an authentication profile.",
+        "sampleAnswer": "Put the read on a data page and put the secret in an authentication profile.",
+        "keywords": [
+          "data page",
+          "profile"
+        ],
+        "explanation": "The page is the read. The profile is the secret."
+      },
+      {
+        "id": "connector-failure-practice-10",
+        "type": "short_answer",
+        "prompt": "What do you refuse to do on a timeout?",
+        "rubric": "Continue with an empty payload.",
+        "sampleAnswer": "Refuse to continue the happy path. Wait or stop in a status a person can find.",
+        "keywords": [
+          "timeout",
+          "status"
+        ],
+        "explanation": "Unchecked work should not look approved."
+      }
+    ]
+  }
+}
