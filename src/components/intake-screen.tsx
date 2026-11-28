@@ -46,7 +46,11 @@ export function IntakeScreen({
         <p className="text-xs uppercase tracking-[0.16em] text-muted">LinkedIn intake</p>
         <h1 className="mt-2 font-serif text-4xl tracking-tight">Paste the profile. We will not call LinkedIn.</h1>
         <p className="mt-3 max-w-2xl text-muted">
-          Copy the About, experience, and skills sections. CoachSphere matches that text to the skills taxonomy and compares it with a target role. Nothing is sent to LinkedIn.
+          Copy the About, experience, and skills sections. CoachSphere matches that text to the skills taxonomy and compares it with a target role. Nothing is sent to LinkedIn. Or{" "}
+          <Link href="/intake/conversation" className="font-semibold text-copper-deep">
+            answer one question at a time
+          </Link>{" "}
+          and let the coach write the plan.
         </p>
         <form
           className="mt-8 space-y-4 rounded-2xl border border-line bg-card p-5"

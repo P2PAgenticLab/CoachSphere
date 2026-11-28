@@ -6,7 +6,7 @@ import type { PublicCatalog, PublicLesson } from "@/lib/content/types";
 import { MarkdownBody } from "./markdown-body";
 import { QuizPanel } from "./quiz-panel";
 import { TopBar } from "./top-bar";
-import { TutorPanel } from "./tutor-panel";
+import { LessonChat } from "./lesson-chat";
 import { useLearner } from "./use-learner";
 
 export function LessonStudio({
@@ -129,11 +129,11 @@ export function LessonStudio({
           )}
         </main>
 
-        <TutorPanel
+        <LessonChat
           key={`${lesson.id}-${profile.trackId}`}
-          profile={profile}
-          track={track}
           lesson={lesson}
+          trackId={profile.trackId}
+          displayName={profile.displayName}
         />
       </div>
     </>
