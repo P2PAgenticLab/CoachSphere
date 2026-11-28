@@ -26,10 +26,22 @@
         "type": "multiple_choice",
         "prompt": "What is the default materialization when a model sets none?",
         "choices": [
-          { "id": "a", "text": "table" },
-          { "id": "b", "text": "incremental" },
-          { "id": "c", "text": "view" },
-          { "id": "d", "text": "ephemeral" }
+          {
+            "id": "a",
+            "text": "table"
+          },
+          {
+            "id": "b",
+            "text": "incremental"
+          },
+          {
+            "id": "c",
+            "text": "view"
+          },
+          {
+            "id": "d",
+            "text": "ephemeral"
+          }
         ],
         "correctChoiceId": "c",
         "explanation": "dbt's default materialization is a view. Table, incremental, and ephemeral are explicit choices."
@@ -39,10 +51,22 @@
         "type": "multiple_choice",
         "prompt": "Why does the merge incremental strategy need a unique key?",
         "choices": [
-          { "id": "a", "text": "The warehouse uses it to match an incoming row to the stored row it should update" },
-          { "id": "b", "text": "It tells dbt which folder the model lives in" },
-          { "id": "c", "text": "It grants ownership of the table to SYSADMIN" },
-          { "id": "d", "text": "It disables the view that incremental models always create first" }
+          {
+            "id": "a",
+            "text": "The warehouse uses it to match an incoming row to the stored row it should update"
+          },
+          {
+            "id": "b",
+            "text": "It tells dbt which folder the model lives in"
+          },
+          {
+            "id": "c",
+            "text": "It grants ownership of the table to SYSADMIN"
+          },
+          {
+            "id": "d",
+            "text": "It disables the view that incremental models always create first"
+          }
         ],
         "correctChoiceId": "a",
         "explanation": "Merge matches on the unique key. Without it, dbt cannot tell an update from a new row, and you either fail the run or insert duplicates depending on the adapter and version."
@@ -53,9 +77,178 @@
         "prompt": "For fct_payments, name the materialization, the unique key, and the column that marks a new or changed row.",
         "rubric": "The answer chooses incremental, uses payment_id as the unique key, and names updated_at (or an equivalent change timestamp) as the filter column.",
         "sampleAnswer": "Use materialized incremental, unique_key payment_id, and filter on updated_at so a changed payment merges instead of duplicating.",
-        "keywords": ["incremental", "payment_id", "updated_at"],
+        "keywords": [
+          "incremental",
+          "payment_id",
+          "updated_at"
+        ],
         "explanation": "A full table rebuild is the wrong cost for a large fact that only changes at the edge. Merge needs the business key, and the filter needs a column that moves when a row changes, which the id does not."
+      },
+      {
+        "id": "materializations-4",
+        "type": "multiple_choice",
+        "prompt": "What does a view materialization store?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The select, executed when someone queries it"
+          },
+          {
+            "id": "b",
+            "text": "A copy of every historical row forever"
+          },
+          {
+            "id": "c",
+            "text": "The warehouse password"
+          },
+          {
+            "id": "d",
+            "text": "A CSV on the laptop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A view does not store the result as a table."
+      },
+      {
+        "id": "materializations-5",
+        "type": "multiple_choice",
+        "prompt": "When is a table the better materialization?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When the select is expensive and many people query it"
+          },
+          {
+            "id": "b",
+            "text": "When you want the query to rerun on every select and cost that each time"
+          },
+          {
+            "id": "c",
+            "text": "When the model is a one-line rename"
+          },
+          {
+            "id": "d",
+            "text": "When you need to avoid storage entirely"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A table pays the cost at build time."
+      },
+      {
+        "id": "materializations-6",
+        "type": "multiple_choice",
+        "prompt": "Where does the materialization belong?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "In config, not as create table inside the select"
+          },
+          {
+            "id": "b",
+            "text": "As the first line of SQL"
+          },
+          {
+            "id": "c",
+            "text": "In the dashboard"
+          },
+          {
+            "id": "d",
+            "text": "In the role name"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The select stays the definition. Config chooses how it is built."
+      },
+      {
+        "id": "materializations-7",
+        "type": "multiple_choice",
+        "prompt": "What does an incremental model try to avoid?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Rebuilding every historical row on each run"
+          },
+          {
+            "id": "b",
+            "text": "Running tests"
+          },
+          {
+            "id": "c",
+            "text": "Declaring sources"
+          },
+          {
+            "id": "d",
+            "text": "Using ref"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Incremental work processes new or changed rows."
+      },
+      {
+        "id": "materializations-8",
+        "type": "multiple_choice",
+        "prompt": "A full refresh of an incremental model does what?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Rebuilds the whole relation from the select"
+          },
+          {
+            "id": "b",
+            "text": "Deletes the project"
+          },
+          {
+            "id": "c",
+            "text": "Grants public access"
+          },
+          {
+            "id": "d",
+            "text": "Skips the DAG"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Full refresh is the expensive, deliberate rebuild."
+      },
+      {
+        "id": "materializations-9",
+        "type": "multiple_choice",
+        "prompt": "Why not materialize every staging model as a table by habit?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Cheap renames do not need a stored copy"
+          },
+          {
+            "id": "b",
+            "text": "Tables cannot be queried"
+          },
+          {
+            "id": "c",
+            "text": "Views cannot be tested"
+          },
+          {
+            "id": "d",
+            "text": "dbt refuses views"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Match the materialization to the cost and the consumers."
+      },
+      {
+        "id": "materializations-10",
+        "type": "short_answer",
+        "prompt": "When would you choose a table instead of a view?",
+        "rubric": "The answer says the select is expensive or queried often enough to store the result.",
+        "sampleAnswer": "Choose a table when the select is expensive and many queries would otherwise repeat it.",
+        "keywords": [
+          "table",
+          "expensive"
+        ],
+        "explanation": "The answer says the select is expensive or queried often enough to store the result."
       }
     ]
-  }
+  },
+  "skillIds": [
+    "dbt"
+  ]
 }

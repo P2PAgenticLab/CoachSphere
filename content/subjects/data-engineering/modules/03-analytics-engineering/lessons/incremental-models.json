@@ -1,0 +1,247 @@
+{
+  "id": "incremental-models",
+  "title": "Incremental models and late facts",
+  "summary": "Rebuild only the rows that changed, and decide what a late update does.",
+  "durationMinutes": 25,
+  "objectives": [
+    "Name the grain before writing the select",
+    "Point at the test that would fail a wrong row"
+  ],
+  "exercise": true,
+  "skillIds": [
+    "dbt"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P review, say the grain and which layer is allowed to rename a raw column.",
+    "client": "Your team should know which schema a dashboard may read, and which one it must not.",
+    "student": "Say the layer, the grain, and the failure you would test for."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "incremental-models-1",
+        "type": "multiple_choice",
+        "prompt": "What is an incremental model trying to avoid?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Rebuilding unchanged history on every run"
+          },
+          {
+            "id": "b",
+            "text": "Declaring a key"
+          },
+          {
+            "id": "c",
+            "text": "Running tests"
+          },
+          {
+            "id": "d",
+            "text": "Using a warehouse"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "You pay to process the rows that changed."
+      },
+      {
+        "id": "incremental-models-2",
+        "type": "multiple_choice",
+        "prompt": "What does insert-only drop?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A late update to a key you already stored"
+          },
+          {
+            "id": "b",
+            "text": "The first load"
+          },
+          {
+            "id": "c",
+            "text": "The unique test"
+          },
+          {
+            "id": "d",
+            "text": "The DAG"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A changed order will not replace the old row if you only insert new keys."
+      },
+      {
+        "id": "incremental-models-3",
+        "type": "multiple_choice",
+        "prompt": "What does a merge on the order id do with a late paid status?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Replaces the stored row"
+          },
+          {
+            "id": "b",
+            "text": "Keeps both and doubles revenue"
+          },
+          {
+            "id": "c",
+            "text": "Deletes the table"
+          },
+          {
+            "id": "d",
+            "text": "Ignores the source"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The key matches. The new values win."
+      },
+      {
+        "id": "incremental-models-4",
+        "type": "multiple_choice",
+        "prompt": "Why declare a unique key?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "So the merge knows which row to replace"
+          },
+          {
+            "id": "b",
+            "text": "So the warehouse stays on"
+          },
+          {
+            "id": "c",
+            "text": "So docs can skip the grain"
+          },
+          {
+            "id": "d",
+            "text": "So grants are public"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "No key, no reliable replace."
+      },
+      {
+        "id": "incremental-models-5",
+        "type": "multiple_choice",
+        "prompt": "When is a full refresh the right move?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When the logic changed and old rows were built the wrong way"
+          },
+          {
+            "id": "b",
+            "text": "Every hour, by habit"
+          },
+          {
+            "id": "c",
+            "text": "Never, even after a bad filter"
+          },
+          {
+            "id": "d",
+            "text": "When you want to skip tests"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Full refresh is deliberate, not the schedule."
+      },
+      {
+        "id": "incremental-models-6",
+        "type": "multiple_choice",
+        "prompt": "The second run costs as much as the first. What is wrong?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The filter is not limiting the rows"
+          },
+          {
+            "id": "b",
+            "text": "The unique test passed"
+          },
+          {
+            "id": "c",
+            "text": "The mart has a grain"
+          },
+          {
+            "id": "d",
+            "text": "The role is too small"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Incremental that rereads everything is a full refresh in disguise."
+      },
+      {
+        "id": "incremental-models-7",
+        "type": "multiple_choice",
+        "prompt": "Which events can be insert-only?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Events that never change once written"
+          },
+          {
+            "id": "b",
+            "text": "Orders whose status changes"
+          },
+          {
+            "id": "c",
+            "text": "Rows you will update tomorrow"
+          },
+          {
+            "id": "d",
+            "text": "Slowly changing addresses"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "If the row can change, you need a merge."
+      },
+      {
+        "id": "incremental-models-8",
+        "type": "multiple_choice",
+        "prompt": "What still has to pass after an incremental run?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The unique test on the grain"
+          },
+          {
+            "id": "b",
+            "text": "A public grant"
+          },
+          {
+            "id": "c",
+            "text": "A larger warehouse by default"
+          },
+          {
+            "id": "d",
+            "text": "A deleted source"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Incremental does not replace the test."
+      },
+      {
+        "id": "incremental-models-9",
+        "type": "short_answer",
+        "prompt": "What must a late status change do to the stored order?",
+        "rubric": "The answer uses the keywords and names the decision.",
+        "sampleAnswer": "A late status change must replace the stored row for that key, not insert a second one.",
+        "keywords": [
+          "replace",
+          "key"
+        ],
+        "explanation": "A late status change must replace the stored row for that key, not insert a second one."
+      },
+      {
+        "id": "incremental-models-10",
+        "type": "short_answer",
+        "prompt": "When do you full-refresh an incremental model?",
+        "rubric": "The answer uses the keywords and names the decision.",
+        "sampleAnswer": "Full-refresh when the logic changed and the rows already stored were built the wrong way.",
+        "keywords": [
+          "refresh",
+          "logic"
+        ],
+        "explanation": "Full-refresh when the logic changed and the rows already stored were built the wrong way."
+      }
+    ]
+  }
+}

@@ -26,10 +26,22 @@
         "type": "multiple_choice",
         "prompt": "What determines the name of the relation dbt creates from a model file?",
         "choices": [
-          { "id": "a", "text": "The name of the first column in the select" },
-          { "id": "b", "text": "The file name, without .sql" },
-          { "id": "c", "text": "The schema listed in profiles.yml only" },
-          { "id": "d", "text": "The alphabetical position of the file in models/" }
+          {
+            "id": "a",
+            "text": "The name of the first column in the select"
+          },
+          {
+            "id": "b",
+            "text": "The file name, without .sql"
+          },
+          {
+            "id": "c",
+            "text": "The schema listed in profiles.yml only"
+          },
+          {
+            "id": "d",
+            "text": "The alphabetical position of the file in models/"
+          }
         ],
         "correctChoiceId": "b",
         "explanation": "stg_orders.sql creates a relation named stg_orders. The schema comes from the target and any custom schema config. File order does not name the relation and does not order the DAG."
@@ -39,10 +51,22 @@
         "type": "multiple_choice",
         "prompt": "Why does dbt reject a cycle in the model graph?",
         "choices": [
-          { "id": "a", "text": "A cycle means two models must each be built before the other, so no run order exists" },
-          { "id": "b", "text": "A cycle means the warehouse has run out of storage" },
-          { "id": "c", "text": "A cycle is only a warning and dbt still runs the models alphabetically" },
-          { "id": "d", "text": "A cycle means profiles.yml points at the wrong role" }
+          {
+            "id": "a",
+            "text": "A cycle means two models must each be built before the other, so no run order exists"
+          },
+          {
+            "id": "b",
+            "text": "A cycle means the warehouse has run out of storage"
+          },
+          {
+            "id": "c",
+            "text": "A cycle is only a warning and dbt still runs the models alphabetically"
+          },
+          {
+            "id": "d",
+            "text": "A cycle means profiles.yml points at the wrong role"
+          }
         ],
         "correctChoiceId": "a",
         "explanation": "The DAG is an execution order. If A depends on B and B depends on A, dbt cannot choose a first model, so the project fails before SQL is executed."
@@ -53,9 +77,179 @@
         "prompt": "Write the select for stg_orders. Map id to order_id and user_id to customer_id. Keep order_date and status. Point the from clause at raw.jaffle_shop.orders. Do not write a create statement.",
         "rubric": "A single select renames id to order_id and user_id to customer_id, keeps order_date and status, and reads raw.jaffle_shop.orders. No create statement.",
         "sampleAnswer": "select id as order_id, user_id as customer_id, order_date, status from raw.jaffle_shop.orders",
-        "keywords": ["order_id", "user_id", "customer_id", "raw.jaffle_shop.orders"],
+        "keywords": [
+          "order_id",
+          "user_id",
+          "customer_id",
+          "raw.jaffle_shop.orders"
+        ],
         "explanation": "The model is only the select. Renames happen in the select list. The relation name comes from the file, which is why the create wrapper stays out."
+      },
+      {
+        "id": "models-4",
+        "type": "multiple_choice",
+        "prompt": "What should a model file contain?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A select"
+          },
+          {
+            "id": "b",
+            "text": "A create table statement"
+          },
+          {
+            "id": "c",
+            "text": "The warehouse password"
+          },
+          {
+            "id": "d",
+            "text": "A dashboard"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The select is the model. The materialization is config."
+      },
+      {
+        "id": "models-5",
+        "type": "multiple_choice",
+        "prompt": "What does the DAG decide?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The order models run, from parents to children"
+          },
+          {
+            "id": "b",
+            "text": "The color of the docs site"
+          },
+          {
+            "id": "c",
+            "text": "Which warehouse password to use"
+          },
+          {
+            "id": "d",
+            "text": "The name of the git branch"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "ref edges are the graph. dbt runs parents first."
+      },
+      {
+        "id": "models-6",
+        "type": "multiple_choice",
+        "prompt": "A model file is stg_orders.sql. What relation name should you expect?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "stg_orders"
+          },
+          {
+            "id": "b",
+            "text": "the first column"
+          },
+          {
+            "id": "c",
+            "text": "public"
+          },
+          {
+            "id": "d",
+            "text": "profiles"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The file name, without .sql, is the relation name unless config overrides it."
+      },
+      {
+        "id": "models-7",
+        "type": "multiple_choice",
+        "prompt": "Why keep create table out of the model?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "So the materialization can change without rewriting the select"
+          },
+          {
+            "id": "b",
+            "text": "So the DAG disappears"
+          },
+          {
+            "id": "c",
+            "text": "So the warehouse skips the SQL"
+          },
+          {
+            "id": "d",
+            "text": "So tests cannot see the columns"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Config chooses view or table. The select stays the definition."
+      },
+      {
+        "id": "models-8",
+        "type": "multiple_choice",
+        "prompt": "What does ref('stg_orders') give the model?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A dependency and the right relation name"
+          },
+          {
+            "id": "b",
+            "text": "A copy of the CSV"
+          },
+          {
+            "id": "c",
+            "text": "A role grant"
+          },
+          {
+            "id": "d",
+            "text": "A warehouse size"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "ref both names the parent and builds the edge."
+      },
+      {
+        "id": "models-9",
+        "type": "multiple_choice",
+        "prompt": "Two models select from the same parent. What is true?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "They are siblings in the graph, and the parent runs first"
+          },
+          {
+            "id": "b",
+            "text": "They must be one file"
+          },
+          {
+            "id": "c",
+            "text": "The parent runs last"
+          },
+          {
+            "id": "d",
+            "text": "dbt refuses the project"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The parent is upstream of both."
+      },
+      {
+        "id": "models-10",
+        "type": "short_answer",
+        "prompt": "Why is the file name part of the contract?",
+        "rubric": "The answer says the file name becomes the relation name.",
+        "sampleAnswer": "The file name, without the sql suffix, is the relation other models ref.",
+        "keywords": [
+          "file",
+          "relation"
+        ],
+        "explanation": "The answer says the file name becomes the relation name."
       }
     ]
-  }
+  },
+  "skillIds": [
+    "dbt"
+  ]
 }

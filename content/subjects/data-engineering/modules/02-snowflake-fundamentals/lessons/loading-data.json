@@ -26,10 +26,22 @@
         "type": "multiple_choice",
         "prompt": "What does a file format describe?",
         "choices": [
-          { "id": "a", "text": "How to parse files in a stage, such as CSV options" },
-          { "id": "b", "text": "Which role owns ACCOUNTADMIN" },
-          { "id": "c", "text": "The warehouse size used for the load" },
-          { "id": "d", "text": "The dbt model that will later read the table" }
+          {
+            "id": "a",
+            "text": "How to parse files in a stage, such as CSV options"
+          },
+          {
+            "id": "b",
+            "text": "Which role owns ACCOUNTADMIN"
+          },
+          {
+            "id": "c",
+            "text": "The warehouse size used for the load"
+          },
+          {
+            "id": "d",
+            "text": "The dbt model that will later read the table"
+          }
         ],
         "correctChoiceId": "a",
         "explanation": "A file format is parsing rules. The warehouse is compute, the role is access, and the dbt model is a later transform. None of those belong in the file format."
@@ -39,10 +51,22 @@
         "type": "multiple_choice",
         "prompt": "Why is on_error = continue risky as a default?",
         "choices": [
-          { "id": "a", "text": "It can skip bad rows and still report a finished load" },
-          { "id": "b", "text": "It refuses to load CSV files" },
-          { "id": "c", "text": "It grants the stage to PUBLIC" },
-          { "id": "d", "text": "It forces a full dbt rebuild" }
+          {
+            "id": "a",
+            "text": "It can skip bad rows and still report a finished load"
+          },
+          {
+            "id": "b",
+            "text": "It refuses to load CSV files"
+          },
+          {
+            "id": "c",
+            "text": "It grants the stage to PUBLIC"
+          },
+          {
+            "id": "d",
+            "text": "It forces a full dbt rebuild"
+          }
         ],
         "correctChoiceId": "a",
         "explanation": "continue drops rows that fail to parse. Unless you are reading the reject output, the table is simply missing data. abort_statement makes the failure obvious."
@@ -53,9 +77,179 @@
         "prompt": "In order, what do you create or run to load a CSV from a bucket into raw.landing.payments, and which schema do you avoid?",
         "rubric": "The answer mentions a file format, a stage aimed at the bucket, COPY INTO the raw landing table, and refuses a mart schema.",
         "sampleAnswer": "Create a CSV file format, create an external stage on the bucket, COPY INTO raw.landing.payments, and do not load into a mart schema.",
-        "keywords": ["file format", "stage", "copy into", "mart"],
+        "keywords": [
+          "file format",
+          "stage",
+          "copy into",
+          "mart"
+        ],
         "explanation": "Format, then stage, then COPY into raw. The mart is rebuilt by dbt from that raw table, so the file is not loaded there."
+      },
+      {
+        "id": "loading-data-4",
+        "type": "multiple_choice",
+        "prompt": "What does a COPY into a raw table do?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Loads files into a table the transforms then read"
+          },
+          {
+            "id": "b",
+            "text": "Builds a dbt model"
+          },
+          {
+            "id": "c",
+            "text": "Grants a role"
+          },
+          {
+            "id": "d",
+            "text": "Suspends a warehouse"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Load is how rows arrive. dbt is what happens after."
+      },
+      {
+        "id": "loading-data-5",
+        "type": "multiple_choice",
+        "prompt": "Why land files in a stage before COPY?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "So the load has a named place and can be repeated"
+          },
+          {
+            "id": "b",
+            "text": "So the password can live in the file"
+          },
+          {
+            "id": "c",
+            "text": "So dbt can skip tests"
+          },
+          {
+            "id": "d",
+            "text": "So the mart is edited by hand"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A stage is the landing zone."
+      },
+      {
+        "id": "loading-data-6",
+        "type": "multiple_choice",
+        "prompt": "A load that appends without a key risks what?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Duplicate rows the tests should catch"
+          },
+          {
+            "id": "b",
+            "text": "A smaller warehouse"
+          },
+          {
+            "id": "c",
+            "text": "A lost DAG"
+          },
+          {
+            "id": "d",
+            "text": "A revoked public role"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Append without a merge key duplicates."
+      },
+      {
+        "id": "loading-data-7",
+        "type": "multiple_choice",
+        "prompt": "Who should be allowed to COPY into raw?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The load role, not every analyst"
+          },
+          {
+            "id": "b",
+            "text": "Public"
+          },
+          {
+            "id": "c",
+            "text": "The docs site"
+          },
+          {
+            "id": "d",
+            "text": "The personal user of the intern only, with no replacement"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Loading is a privileged write."
+      },
+      {
+        "id": "loading-data-8",
+        "type": "multiple_choice",
+        "prompt": "What should happen before a transform reads a new load?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The load finishes, and freshness or a test can see it"
+          },
+          {
+            "id": "b",
+            "text": "The mart is edited in a worksheet"
+          },
+          {
+            "id": "c",
+            "text": "The warehouse is dropped"
+          },
+          {
+            "id": "d",
+            "text": "The git history is rewritten"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Transforms read a load that has arrived."
+      },
+      {
+        "id": "loading-data-9",
+        "type": "multiple_choice",
+        "prompt": "Why keep the load tool and dbt as separate steps?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "One brings rows in. The other versions the select that shapes them."
+          },
+          {
+            "id": "b",
+            "text": "They are the same command"
+          },
+          {
+            "id": "c",
+            "text": "dbt refuses to read loaded tables"
+          },
+          {
+            "id": "d",
+            "text": "COPY compiles Jinja"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Ingestion and transformation are different jobs."
+      },
+      {
+        "id": "loading-data-10",
+        "type": "short_answer",
+        "prompt": "What problem does a load without a key create?",
+        "rubric": "The answer says duplicate rows.",
+        "sampleAnswer": "A load without a key appends duplicate rows the next model will trust unless a test stops it.",
+        "keywords": [
+          "duplicate",
+          "key"
+        ],
+        "explanation": "The answer says duplicate rows."
       }
     ]
-  }
+  },
+  "skillIds": [
+    "snowflake"
+  ]
 }

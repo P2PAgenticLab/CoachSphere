@@ -26,10 +26,22 @@
         "type": "multiple_choice",
         "prompt": "Who can read data that is in fail-safe?",
         "choices": [
-          { "id": "a", "text": "Any role with SELECT, using AT" },
-          { "id": "b", "text": "Only Snowflake support, and only for permanent tables after Time Travel has ended" },
-          { "id": "c", "text": "The dbt service role, using UNDROP" },
-          { "id": "d", "text": "PUBLIC, for seven days" }
+          {
+            "id": "a",
+            "text": "Any role with SELECT, using AT"
+          },
+          {
+            "id": "b",
+            "text": "Only Snowflake support, and only for permanent tables after Time Travel has ended"
+          },
+          {
+            "id": "c",
+            "text": "The dbt service role, using UNDROP"
+          },
+          {
+            "id": "d",
+            "text": "PUBLIC, for seven days"
+          }
         ],
         "correctChoiceId": "b",
         "explanation": "Fail-safe is not queryable and is not available through UNDROP. It starts after Time Travel retention ends, lasts seven days, and applies to permanent tables. Snowflake support handles restores from it."
@@ -39,10 +51,22 @@
         "type": "multiple_choice",
         "prompt": "What does AT (OFFSET => -3600) mean?",
         "choices": [
-          { "id": "a", "text": "Read the table as it was 3600 seconds ago" },
-          { "id": "b", "text": "Keep the table for 3600 days" },
-          { "id": "c", "text": "Skip 3600 rows" },
-          { "id": "d", "text": "Suspend the warehouse after 3600 seconds" }
+          {
+            "id": "a",
+            "text": "Read the table as it was 3600 seconds ago"
+          },
+          {
+            "id": "b",
+            "text": "Keep the table for 3600 days"
+          },
+          {
+            "id": "c",
+            "text": "Skip 3600 rows"
+          },
+          {
+            "id": "d",
+            "text": "Suspend the warehouse after 3600 seconds"
+          }
         ],
         "correctChoiceId": "a",
         "explanation": "OFFSET is a negative number of seconds from now. -3600 is one hour ago. Retention days are a different setting, DATA_RETENTION_TIME_IN_DAYS."
@@ -53,9 +77,178 @@
         "prompt": "Write a query that selects every column from analytics.marts.customers as of three hours ago using AT OFFSET.",
         "rubric": "The query selects from analytics.marts.customers and uses AT (OFFSET => -10800).",
         "sampleAnswer": "select * from analytics.marts.customers at (offset => -10800)",
-        "keywords": ["analytics.marts.customers", "offset", "-10800"],
+        "keywords": [
+          "analytics.marts.customers",
+          "offset",
+          "-10800"
+        ],
         "explanation": "Three hours is 10800 seconds, and the offset is negative. The Time Travel clause is what reads history. A WHERE on a timestamp column is a different question."
+      },
+      {
+        "id": "time-travel-4",
+        "type": "multiple_choice",
+        "prompt": "What does time travel let you query?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A table as it was at a point in the retention window"
+          },
+          {
+            "id": "b",
+            "text": "A table from before the account existed"
+          },
+          {
+            "id": "c",
+            "text": "The dbt manifest from git only"
+          },
+          {
+            "id": "d",
+            "text": "A role's password"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Time travel is retention, not infinite history."
+      },
+      {
+        "id": "time-travel-5",
+        "type": "multiple_choice",
+        "prompt": "What is a common use of time travel?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Undo a bad load or compare yesterday's rows"
+          },
+          {
+            "id": "b",
+            "text": "Replace RBAC"
+          },
+          {
+            "id": "c",
+            "text": "Suspend a warehouse"
+          },
+          {
+            "id": "d",
+            "text": "Compile Jinja"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "You can read or restore the prior version inside the window."
+      },
+      {
+        "id": "time-travel-6",
+        "type": "multiple_choice",
+        "prompt": "What happens when the retention window ends?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "That older version is gone"
+          },
+          {
+            "id": "b",
+            "text": "The table is dropped"
+          },
+          {
+            "id": "c",
+            "text": "dbt refuses to run"
+          },
+          {
+            "id": "d",
+            "text": "The role is revoked"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Retention is finite. Do not treat it as a backup forever."
+      },
+      {
+        "id": "time-travel-7",
+        "type": "multiple_choice",
+        "prompt": "Fail-safe is what relative to time travel?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A further Snowflake-operated window, not your query tool"
+          },
+          {
+            "id": "b",
+            "text": "A dbt test"
+          },
+          {
+            "id": "c",
+            "text": "A git branch"
+          },
+          {
+            "id": "d",
+            "text": "A warehouse size"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Fail-safe is not the same as selecting at a timestamp yourself."
+      },
+      {
+        "id": "time-travel-8",
+        "type": "multiple_choice",
+        "prompt": "A bad merge landed an hour ago. What can you do inside the window?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Query or restore the earlier version"
+          },
+          {
+            "id": "b",
+            "text": "Nothing, Snowflake deletes the last hour immediately"
+          },
+          {
+            "id": "c",
+            "text": "Edit the rows in git"
+          },
+          {
+            "id": "d",
+            "text": "Grant ACCOUNTADMIN to public"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The earlier version is still readable inside retention."
+      },
+      {
+        "id": "time-travel-9",
+        "type": "multiple_choice",
+        "prompt": "Why is time travel not a substitute for a test?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A test stops the bad rows before consumers see them. Time travel is how you look back."
+          },
+          {
+            "id": "b",
+            "text": "Time travel runs the DAG"
+          },
+          {
+            "id": "c",
+            "text": "Tests delete retention"
+          },
+          {
+            "id": "d",
+            "text": "They are the same feature"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Prevention and recovery are different."
+      },
+      {
+        "id": "time-travel-10",
+        "type": "short_answer",
+        "prompt": "What limit does time travel have?",
+        "rubric": "The answer says the retention window, or that older data is not kept forever.",
+        "sampleAnswer": "Time travel only reaches rows still inside the retention window.",
+        "keywords": [
+          "retention",
+          "window"
+        ],
+        "explanation": "The answer says the retention window, or that older data is not kept forever."
       }
     ]
-  }
+  },
+  "skillIds": [
+    "snowflake"
+  ]
 }

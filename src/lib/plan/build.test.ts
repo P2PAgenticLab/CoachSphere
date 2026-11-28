@@ -23,14 +23,14 @@ describe("skill plan builder", () => {
       createdAt: "2026-11-28T00:00:00.000Z",
     });
     const published = plan.steps.filter((step) => step.lessonStatus === "published");
-    assert.equal(published.length, 11);
+    assert.equal(published.length, 16);
     assert.deepEqual(
       published.slice(0, 3).map((step) => step.lessonId),
       ["what-is-dbt", "models", "ref-and-source"],
     );
     assert.equal(published[0].state, "done");
     assert.equal(currentStep(plan)?.lessonId, "models");
-    assert.ok(plan.steps.some((step) => step.state === "outlined"));
+    assert.equal(plan.steps.some((step) => step.state === "outlined"), false);
     assert.equal(plan.steps.filter((step) => step.state === "current").length, 1);
   });
 
