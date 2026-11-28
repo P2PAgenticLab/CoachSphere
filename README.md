@@ -64,6 +64,8 @@ Copy `.env.example` to `.env.local`.
 | `AI_GATEWAY_API_KEY` | Vercel AI Gateway key. On Vercel, `VERCEL_OIDC_TOKEN` is enough and this can stay empty. |
 | `OPENAI_API_KEY` | Bring-your-own OpenAI key. Used when `LLM_PROVIDER=openai`, or when no gateway credential is set. |
 | `ANTHROPIC_API_KEY` | Bring-your-own Anthropic key. Same rule as OpenAI. |
+| `GEMINI_API_KEY` | Bring-your-own Gemini key. The API coach uses it when `LLM_PROVIDER=gemini`. |
+| `TOKEN_LIMIT_PER_DAY` | Per-learner cap on live coach tokens. Default 40000. Demo mode does not spend it. |
 
 Demo mode is the path with no secrets. Do not commit `.env.local`.
 
