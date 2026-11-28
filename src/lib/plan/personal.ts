@@ -202,6 +202,7 @@ export function buildPersonalPlan(input: {
   for (let week = 1; week <= weeks; week += 1) {
     const slice = lessons.slice((week - 1) * perSprint, week * perSprint);
     const chosen = slice.length ? slice : lessons.slice(0, perSprint);
+    const focus = chosen[0]?.title ?? gaps[0]?.skill ?? "the core skill";
     const tasks: SprintTask[] = [];
     for (const lesson of chosen) {
       tasks.push({
@@ -226,7 +227,7 @@ export function buildPersonalPlan(input: {
     tasks.push({
       id: `w${week}-practice`,
       title: "Outside practice",
-      detail: practiceLine(style, gaps[week - 1] ?? gaps[0]),
+      detail: practiceLine(style, focus),
       kind: "practice",
       done: false,
     });
@@ -245,7 +246,6 @@ export function buildPersonalPlan(input: {
       kind: "checkpoint",
       done: false,
     });
-    const focus = chosen[0]?.title ?? gaps[0]?.skill ?? "the core skill";
     sprints.push({
       week,
       goal: `Be able to explain and practice ${focus}.`,
@@ -381,8 +381,7 @@ function lessonsForGaps(catalog: PublicCatalog, gaps: SkillGap[]) {
   return lessons;
 }
 
-function practiceLine(style: string, gap: SkillGap | undefined): string {
-  const skill = gap?.skill ?? "the topic";
+function practiceLine(style: string, skill: string): string {
   if (style.includes("reading")) return `Read one page of docs on ${skill} and write three sentences in your own words.`;
   if (style.includes("example")) return `Copy one small example about ${skill}, then change a name and explain what broke.`;
   return `Do one untimed exercise on ${skill} away from the lesson page, then note what you had to look up.`;
