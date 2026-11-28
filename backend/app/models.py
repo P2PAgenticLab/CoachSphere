@@ -28,6 +28,7 @@ class Organization(Base):
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
     slug: Mapped[str] = mapped_column(String(80), unique=True)
     name: Mapped[str] = mapped_column(String(120))
+    seat_limit: Mapped[int | None] = mapped_column(Integer, nullable=True)
 
 
 class Cohort(Base):

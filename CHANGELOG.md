@@ -58,3 +58,4 @@
 - A learner can export their data and delete the account. The export leaves out the password hash, and deletion removes the learner's rows.
 - A Cloud and DevOps starter publishes Docker, CI/CD, and Cloud Run lessons, each with a 10-question bank, mapped to the Cloud and DevOps Engineer role.
 - The dbt and Snowflake track uses 10-question banks, skill ids, and a published analytics module for layers, incremental models, snapshots, cost, and a project review.
+- An organization can have a seat limit. An admin can see how many seats are used. Invites and signups stop when the limit is full. There is no billing integration.
