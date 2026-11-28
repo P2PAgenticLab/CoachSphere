@@ -10,7 +10,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "tsx --test src/lib/content/*.test.ts src/lib/grading/*.test.ts src/lib/tutor/*.test.ts"
+    "test": "tsx --test src/lib/content/*.test.ts src/lib/grading/*.test.ts src/lib/tutor/*.test.ts src/lib/plan/*.test.ts"
   },
   "dependencies": {
     "@ai-sdk/anthropic": "^4.0.111",

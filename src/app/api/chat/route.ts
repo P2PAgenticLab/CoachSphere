@@ -21,6 +21,13 @@ const contextSchema = z.object({
   subjectId: z.string().optional(),
   lessonId: z.string().optional(),
   completedLessonIds: z.array(z.string()).max(500).optional(),
+  plan: z
+    .object({
+      goalTitle: z.string().max(160),
+      currentTitle: z.string().max(160).optional(),
+      remainingPublished: z.number().int().nonnegative(),
+    })
+    .optional(),
 });
 
 export async function POST(request: Request) {
@@ -56,6 +63,7 @@ export async function POST(request: Request) {
     lesson,
     completedLessonIds: parsedContext.data.completedLessonIds ?? [],
     publishedCount: published.length,
+    plan: parsedContext.data.plan,
   };
 
   const config = resolveAiConfig();
@@ -68,6 +76,7 @@ export async function POST(request: Request) {
         completedCount: tutorContext.completedLessonIds.length,
         publishedCount: published.length,
         history: messages.flatMap(toMockTurn),
+        plan: tutorContext.plan,
       }),
     );
   }

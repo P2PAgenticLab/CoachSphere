@@ -1,11 +1,18 @@
 import type { PublishedLesson, Track } from "../content/types";
 
+export type TutorPlanContext = {
+  goalTitle: string;
+  currentTitle?: string;
+  remainingPublished: number;
+};
+
 export type TutorContext = {
   displayName: string;
   track: Track;
   lesson: PublishedLesson | null;
   completedLessonIds: string[];
   publishedCount: number;
+  plan?: TutorPlanContext;
 };
 
 export function buildTutorInstructions(context: TutorContext): string {
@@ -37,6 +44,9 @@ export function buildTutorInstructions(context: TutorContext): string {
     `Examples: ${context.track.exampleStyle}`,
     `Scenario to use when an example helps: ${context.track.scenario}`,
     `Progress: ${completed} of ${context.publishedCount} published lessons are marked complete.`,
+    context.plan
+      ? `Active skill plan: ${context.plan.goalTitle}. Current step: ${context.plan.currentTitle ?? "none"}. Published lessons still ahead: ${context.plan.remainingPublished}. Keep the learner on the current step unless they ask to change the plan.`
+      : "The learner has no skill plan yet. If they ask what to study, suggest they build one from the Plan page.",
     lessonBlock,
     "Use the tools to read the curriculum, the current lesson, and quiz prompts. Do not invent lesson titles or claim a lesson exists when a tool says it does not.",
     "Quiz prompts from the tool omit the answer key. Ask one question, wait for the learner, then say whether the reply holds and why.",

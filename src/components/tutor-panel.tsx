@@ -4,6 +4,8 @@ import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport, type UIMessage } from "ai";
 import { useEffect, useState } from "react";
 import type { PublicLesson, Track } from "@/lib/content/types";
+import { PLAN_STORAGE_KEY, currentStep, planStats, withProgress, type SkillPlan } from "@/lib/plan/build";
+import { parsePlan } from "@/lib/plan/storage";
 import type { LearnerProfile } from "@/lib/progress/profile";
 
 export function TutorPanel({
@@ -19,15 +21,16 @@ export function TutorPanel({
 }) {
   const transport = new DefaultChatTransport({
     api: "/api/chat",
-    body: {
+    body: () => ({
       context: {
         trackId: profile.trackId,
         displayName: profile.displayName,
         subjectId: lesson?.subjectId,
         lessonId: lesson?.id,
         completedLessonIds: profile.completedLessonIds,
+        plan: readPlanContext(profile.completedLessonIds),
       },
-    },
+    }),
   });
 
   const welcome = welcomeText(profile.displayName, track, lesson);
@@ -166,6 +169,20 @@ function CoachText({ text, light }: { text: string; light: boolean }) {
       })}
     </>
   );
+}
+
+function readPlanContext(completedLessonIds: string[]) {
+  if (typeof window === "undefined") return undefined;
+  const stored = parsePlan(window.localStorage.getItem(PLAN_STORAGE_KEY));
+  if (!stored) return undefined;
+  const plan: SkillPlan = withProgress(stored, completedLessonIds);
+  const focus = currentStep(plan);
+  const stats = planStats(plan);
+  return {
+    goalTitle: plan.goalTitle,
+    currentTitle: focus?.title,
+    remainingPublished: stats.published - stats.done,
+  };
 }
 
 function welcomeText(name: string, track: Track, lesson: PublicLesson | null): string {

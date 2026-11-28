@@ -56,8 +56,8 @@ export function HomeScreen({ catalog }: { catalog: PublicCatalog }) {
               <Link href={continueHref} className="rounded-full bg-copper px-5 py-2.5 font-semibold text-paper">
                 Continue learning
               </Link>
-              <Link href="/coach" className="rounded-full border border-paper/30 px-5 py-2.5 font-semibold">
-                Ask the coach
+              <Link href="/plan" className="rounded-full border border-paper/30 px-5 py-2.5 font-semibold">
+                Build a skill plan
               </Link>
             </div>
           </div>
