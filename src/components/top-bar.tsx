@@ -19,6 +19,9 @@ export function TopBar({
 
   return (
     <header className="sticky top-0 z-20 border-b border-line/80 bg-paper/90 backdrop-blur">
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-30 focus:rounded-full focus:bg-spruce focus:px-3 focus:py-2 focus:text-paper">
+        Skip to content
+      </a>
       <div className="mx-auto flex max-w-[90rem] flex-wrap items-center gap-x-5 gap-y-3 px-4 py-3 lg:px-6">
         <Link href="/" className="group flex items-center gap-3">
           <Mark />
@@ -54,6 +57,7 @@ export function TopBar({
           <label className="flex items-center gap-2 text-sm">
             <span className="text-muted">Track</span>
             <select
+              aria-label="Learner track"
               value={profile.trackId}
               onChange={(event) => onTrackChange(event.target.value as LearnerProfile["trackId"])}
               className="rounded-full border border-line bg-card px-3 py-1.5"

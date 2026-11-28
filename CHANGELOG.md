@@ -43,3 +43,4 @@
 - Each request gets a JSON log line with a request id. Admins can read tokens and cost per learner per day from `/v1/admin/usage` and `/metrics`.
 - Pega reporting and security each add a practice lesson, and Python adds OOP and typing practice, each with a 10-question bank.
 - The lesson page chat panel consumes that stream and shows citations. Conversational intake asks for the target role, technologies and years, then a level per technology, and calls the coach for a plan.
+- Text on copper meets WCAG AA contrast. The track control is labeled, a skip link targets the lesson, and the lesson tabs move with the arrow keys.
