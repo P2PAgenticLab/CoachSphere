@@ -61,3 +61,4 @@
 - An organization can have a seat limit. An admin can see how many seats are used. Invites and signups stop when the limit is full. There is no billing integration.
 - A resume PDF or pasted job description yields skill gaps against a target role. The check is a heuristic without a key and can use a model when one is configured. The result feeds the plan builder.
 - Pega LSA adds lessons on reuse, enterprise reporting, and guardrails, each with a 10-question bank. A behavioral interview has its own 10-question rubric and stays in demo mode.
+- Intake, the lesson, the quiz, and the dashboard wrap on a phone-width screen. A Playwright check uses a mobile viewport.

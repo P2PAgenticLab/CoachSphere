@@ -74,7 +74,7 @@ export function ConversationIntake({ catalog }: { catalog: PublicCatalog }) {
       <TopBar catalog={catalog} profile={learner.profile} onTrackChange={learner.setTrack} />
       <main id="main" className="mx-auto max-w-3xl px-4 py-8">
         <p className="text-xs uppercase tracking-[0.16em] text-muted">Conversational intake</p>
-        <h1 className="mt-2 font-serif text-4xl tracking-tight">Tell the coach the role, then the technologies.</h1>
+        <h1 className="mt-2 font-serif text-3xl tracking-tight sm:text-4xl">Tell the coach the role, then the technologies.</h1>
         <p className="mt-3 text-muted">
           One question at a time: the target role, the technologies and years, then a level for each technology. The last answer calls the coach for a four-week plan.
         </p>
@@ -88,7 +88,7 @@ export function ConversationIntake({ catalog }: { catalog: PublicCatalog }) {
         </ol>
         {conversation.phase !== "done" ? (
           <form
-            className="mt-6 rounded-2xl border border-line bg-card p-5"
+            className="mt-6 rounded-2xl border border-line bg-card p-4 sm:p-5"
             onSubmit={(event) => {
               event.preventDefault();
               const answer = draft.trim();

@@ -30,7 +30,7 @@ export function TopBar({
             <span className="text-xs uppercase tracking-[0.16em] text-muted">P2P Softtek</span>
           </span>
         </Link>
-        <nav aria-label="Primary" className="flex items-center gap-4 text-sm font-semibold">
+        <nav aria-label="Primary" className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2 text-sm font-semibold">
           <Link href={continueHref} className="hover:text-copper-deep">
             Lessons
           </Link>
@@ -53,7 +53,7 @@ export function TopBar({
             Progress
           </Link>
         </nav>
-        <div className="ml-auto flex flex-wrap items-center gap-3">
+        <div className="flex w-full flex-wrap items-center gap-3 sm:ml-auto sm:w-auto">
           <label className="flex items-center gap-2 text-sm">
             <span className="text-muted">Track</span>
             <select

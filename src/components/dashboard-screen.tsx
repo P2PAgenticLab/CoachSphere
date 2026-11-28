@@ -79,10 +79,10 @@ export function DashboardScreen() {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="text-xs uppercase tracking-[0.16em] text-muted">Daily progress</p>
-          <h1 className="mt-2 font-serif text-4xl tracking-tight">{board.learner}</h1>
+          <h1 className="mt-2 font-serif text-3xl tracking-tight sm:text-4xl">{board.learner}</h1>
           <p className="mt-2 text-muted">{board.planTitle ?? "No active plan yet. Build one from Plan."}</p>
         </div>
-        <div className="flex gap-4">
+        <div className="flex flex-wrap gap-x-4 gap-y-2">
           <button
             type="button"
             className="text-sm font-semibold text-copper-deep"

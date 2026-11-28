@@ -77,7 +77,7 @@ export function LessonStudio({
           ))}
         </nav>
 
-        <main id="main" className="min-w-0 rounded-[1.4rem] border border-line bg-card px-5 py-6 sm:px-8">
+        <main id="main" className="min-w-0 max-w-full rounded-[1.4rem] border border-line bg-card px-4 py-6 sm:px-8">
           <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted">
             <span>{lesson.durationMinutes} min</span>
             {lesson.exercise ? <span className="rounded-full bg-paper-deep px-2 py-0.5 text-copper-deep">Exercise</span> : null}
