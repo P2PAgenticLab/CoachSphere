@@ -55,3 +55,4 @@
 - Certificates can be issued for Python, Pega BSA, Pega CSA, or Agentic AI. A request without a track still uses the plan title.
 - Each Python lesson has browser coding labs. Hidden tests run in Pyodide, and the score is saved on the dashboard. The server does not execute the code.
 - An admin can preview and import a lesson with a 10-question bank from YAML or CSV. The lesson is saved only for that admin's organization.
+- A learner can export their data and delete the account. The export leaves out the password hash, and deletion removes the learner's rows.
