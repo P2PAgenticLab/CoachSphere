@@ -175,5 +175,21 @@ export const trackSchema = z.object({
 
 export const tracksFileSchema = z.array(trackSchema).length(3);
 
+export const codingTestSchema = z.object({
+  id: z.string().min(1),
+  name: z.string().min(1),
+  code: z.string().min(1),
+});
+
+export const codingLabSchema = z.object({
+  id: z.string().min(1),
+  title: z.string().min(1),
+  prompt: z.string().min(1),
+  starter: z.string().min(1),
+  tests: z.array(codingTestSchema).min(2),
+});
+
+export const codingLabsFileSchema = z.record(z.string(), z.array(codingLabSchema).min(2));
+
 export type LessonFile = z.infer<typeof lessonFileSchema>;
 export type ModuleFile = z.infer<typeof moduleFileSchema>;

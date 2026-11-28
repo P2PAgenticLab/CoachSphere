@@ -1,0 +1,673 @@
+{
+  "first-programs": [
+    {
+      "id": "count-words",
+      "title": "Count words",
+      "prompt": "Write count_words(text) so it returns how many words are separated by spaces. An empty string returns 0.",
+      "starter": "def count_words(text):\n    return 0\n",
+      "tests": [
+        {
+          "id": "empty",
+          "name": "Empty text is zero",
+          "code": "assert count_words('') == 0"
+        },
+        {
+          "id": "three",
+          "name": "Three words",
+          "code": "assert count_words('one two three') == 3"
+        },
+        {
+          "id": "pads",
+          "name": "Extra spaces do not add words",
+          "code": "assert count_words('  hi  there  ') == 2"
+        }
+      ]
+    },
+    {
+      "id": "clamp",
+      "title": "Clamp a number",
+      "prompt": "Write clamp(value, low, high) so the result stays inside the inclusive range.",
+      "starter": "def clamp(value, low, high):\n    return value\n",
+      "tests": [
+        {
+          "id": "inside",
+          "name": "Inside the range stays put",
+          "code": "assert clamp(5, 0, 10) == 5"
+        },
+        {
+          "id": "low",
+          "name": "Below the range becomes low",
+          "code": "assert clamp(-2, 0, 10) == 0"
+        },
+        {
+          "id": "high",
+          "name": "Above the range becomes high",
+          "code": "assert clamp(12, 0, 10) == 10"
+        }
+      ]
+    }
+  ],
+  "lists-dicts-sets": [
+    {
+      "id": "unique-sorted",
+      "title": "Unique sorted values",
+      "prompt": "Write unique_sorted(values) so it returns the distinct items in sorted order.",
+      "starter": "def unique_sorted(values):\n    return list(values)\n",
+      "tests": [
+        {
+          "id": "dups",
+          "name": "Duplicates collapse",
+          "code": "assert unique_sorted([3, 1, 3, 2]) == [1, 2, 3]"
+        },
+        {
+          "id": "empty",
+          "name": "Empty input stays empty",
+          "code": "assert unique_sorted([]) == []"
+        }
+      ]
+    },
+    {
+      "id": "lookup",
+      "title": "Safe lookup",
+      "prompt": "Write lookup(row, key, fallback) so a missing key returns fallback instead of raising.",
+      "starter": "def lookup(row, key, fallback):\n    return row[key]\n",
+      "tests": [
+        {
+          "id": "hit",
+          "name": "Present key returns the value",
+          "code": "assert lookup({'id': 7}, 'id', 0) == 7"
+        },
+        {
+          "id": "miss",
+          "name": "Missing key returns the fallback",
+          "code": "assert lookup({}, 'id', 0) == 0"
+        }
+      ]
+    }
+  ],
+  "checkpoint-fundamentals": [
+    {
+      "id": "total-prices",
+      "title": "Total prices",
+      "prompt": "Write total_prices(prices) so it returns the sum. An empty list returns 0.",
+      "starter": "def total_prices(prices):\n    return 0\n",
+      "tests": [
+        {
+          "id": "sum",
+          "name": "Adds every price",
+          "code": "assert total_prices([2, 3, 5]) == 10"
+        },
+        {
+          "id": "empty",
+          "name": "Empty list is zero",
+          "code": "assert total_prices([]) == 0"
+        }
+      ]
+    },
+    {
+      "id": "label",
+      "title": "Label a score",
+      "prompt": "Write label(score) so 80 and above is 'pass' and anything lower is 'retry'.",
+      "starter": "def label(score):\n    return 'retry'\n",
+      "tests": [
+        {
+          "id": "pass",
+          "name": "Eighty passes",
+          "code": "assert label(80) == 'pass'"
+        },
+        {
+          "id": "retry",
+          "name": "Seventy-nine retries",
+          "code": "assert label(79) == 'retry'"
+        }
+      ]
+    }
+  ],
+  "objects-files-tests": [
+    {
+      "id": "parse-line",
+      "title": "Parse a line",
+      "prompt": "Write parse_line(line) so 'name,3' becomes {'name': 'name', 'count': 3}. Strip spaces around the fields.",
+      "starter": "def parse_line(line):\n    return {}\n",
+      "tests": [
+        {
+          "id": "basic",
+          "name": "Splits name and count",
+          "code": "assert parse_line('Ada,3') == {'name': 'Ada', 'count': 3}"
+        },
+        {
+          "id": "spaces",
+          "name": "Strips spaces",
+          "code": "assert parse_line(' Ada , 4 ') == {'name': 'Ada', 'count': 4}"
+        }
+      ]
+    },
+    {
+      "id": "note",
+      "title": "A small note object",
+      "prompt": "Write a Note class with title and body. render() returns 'title: body'.",
+      "starter": "class Note:\n    def __init__(self, title, body):\n        self.title = title\n        self.body = body\n    def render(self):\n        return ''\n",
+      "tests": [
+        {
+          "id": "render",
+          "name": "Renders title and body",
+          "code": "assert Note('Plan', 'Write it down').render() == 'Plan: Write it down'"
+        },
+        {
+          "id": "empty-body",
+          "name": "Empty body still renders",
+          "code": "assert Note('Title', '').render() == 'Title: '"
+        }
+      ]
+    }
+  ],
+  "packaging-and-tests": [
+    {
+      "id": "version-ok",
+      "title": "Version check",
+      "prompt": "Write version_ok(version) so it is true only when version has three numeric parts, like '1.4.2'.",
+      "starter": "def version_ok(version):\n    return False\n",
+      "tests": [
+        {
+          "id": "good",
+          "name": "Three numeric parts pass",
+          "code": "assert version_ok('1.4.2') is True"
+        },
+        {
+          "id": "short",
+          "name": "Two parts fail",
+          "code": "assert version_ok('1.4') is False"
+        },
+        {
+          "id": "word",
+          "name": "A word fails",
+          "code": "assert version_ok('one.two.three') is False"
+        }
+      ]
+    },
+    {
+      "id": "public-names",
+      "title": "Public names",
+      "prompt": "Write public_names(names) so it drops names that start with an underscore, keeping the order.",
+      "starter": "def public_names(names):\n    return list(names)\n",
+      "tests": [
+        {
+          "id": "drop",
+          "name": "Private names drop",
+          "code": "assert public_names(['ok', '_secret', 'also']) == ['ok', 'also']"
+        },
+        {
+          "id": "none",
+          "name": "All public names stay",
+          "code": "assert public_names(['a', 'b']) == ['a', 'b']"
+        }
+      ]
+    }
+  ],
+  "pytest-deep-dive": [
+    {
+      "id": "assert-close",
+      "title": "Almost equal",
+      "prompt": "Write almost_equal(left, right, places=2) so it is true when the values match after rounding.",
+      "starter": "def almost_equal(left, right, places=2):\n    return left == right\n",
+      "tests": [
+        {
+          "id": "close",
+          "name": "Rounds to the same hundredth",
+          "code": "assert almost_equal(1.004, 1.001) is True"
+        },
+        {
+          "id": "far",
+          "name": "Different tenths fail",
+          "code": "assert almost_equal(1.0, 1.2) is False"
+        }
+      ]
+    },
+    {
+      "id": "first-failure",
+      "title": "First failing name",
+      "prompt": "Write first_failure(results) where results are (name, ok) pairs. Return the first name that is not ok, or None.",
+      "starter": "def first_failure(results):\n    return None\n",
+      "tests": [
+        {
+          "id": "none",
+          "name": "All passing returns None",
+          "code": "assert first_failure([('a', True)]) is None"
+        },
+        {
+          "id": "second",
+          "name": "Skips a pass",
+          "code": "assert first_failure([('a', True), ('b', False)]) == 'b'"
+        }
+      ]
+    }
+  ],
+  "oop-and-classes": [
+    {
+      "id": "counter",
+      "title": "A counter",
+      "prompt": "Write a Counter class. start at 0. add(n) increases the value. read() returns it.",
+      "starter": "class Counter:\n    def __init__(self):\n        self.value = 0\n    def add(self, n):\n        pass\n    def read(self):\n        return self.value\n",
+      "tests": [
+        {
+          "id": "add",
+          "name": "Adds onto the start",
+          "code": "c = Counter(); c.add(2); c.add(3); assert c.read() == 5"
+        },
+        {
+          "id": "zero",
+          "name": "Starts at zero",
+          "code": "assert Counter().read() == 0"
+        }
+      ]
+    },
+    {
+      "id": "greet",
+      "title": "Greet with a title",
+      "prompt": "Write a Person class. greet() returns 'Hello, title name'.",
+      "starter": "class Person:\n    def __init__(self, title, name):\n        self.title = title\n        self.name = name\n    def greet(self):\n        return ''\n",
+      "tests": [
+        {
+          "id": "hello",
+          "name": "Uses title and name",
+          "code": "assert Person('Dr', 'Ada').greet() == 'Hello, Dr Ada'"
+        },
+        {
+          "id": "space",
+          "name": "Keeps a single space",
+          "code": "assert Person('Ms', 'Jo').greet() == 'Hello, Ms Jo'"
+        }
+      ]
+    }
+  ],
+  "checkpoint-intermediate": [
+    {
+      "id": "word-count-map",
+      "title": "Word counts",
+      "prompt": "Write word_counts(text) so it returns a dict of word to count, split on spaces.",
+      "starter": "def word_counts(text):\n    return {}\n",
+      "tests": [
+        {
+          "id": "two",
+          "name": "Counts repeats",
+          "code": "assert word_counts('a b a') == {'a': 2, 'b': 1}"
+        },
+        {
+          "id": "empty",
+          "name": "Empty text is an empty dict",
+          "code": "assert word_counts('') == {}"
+        }
+      ]
+    },
+    {
+      "id": "top",
+      "title": "Highest score",
+      "prompt": "Write top_name(rows) where each row is {'name', 'score'}. Return the name with the highest score.",
+      "starter": "def top_name(rows):\n    return rows[0]['name']\n",
+      "tests": [
+        {
+          "id": "max",
+          "name": "Picks the higher score",
+          "code": "assert top_name([{'name': 'A', 'score': 1}, {'name': 'B', 'score': 4}]) == 'B'"
+        },
+        {
+          "id": "tie",
+          "name": "First of a tie stays if it is higher later",
+          "code": "assert top_name([{'name': 'A', 'score': 3}, {'name': 'B', 'score': 3}]) == 'A'"
+        }
+      ]
+    }
+  ],
+  "async-typing-performance": [
+    {
+      "id": "typed-pair",
+      "title": "A typed pair",
+      "prompt": "Write pair(left, right) so it returns a tuple of the two values in order.",
+      "starter": "def pair(left, right):\n    return (right, left)\n",
+      "tests": [
+        {
+          "id": "order",
+          "name": "Keeps the order",
+          "code": "assert pair('a', 1) == ('a', 1)"
+        },
+        {
+          "id": "nums",
+          "name": "Two numbers stay in order",
+          "code": "assert pair(2, 3) == (2, 3)"
+        }
+      ]
+    },
+    {
+      "id": "bounded",
+      "title": "Bound a list",
+      "prompt": "Write first_n(values, n) so it returns at most n items from the start. n of 0 returns an empty list.",
+      "starter": "def first_n(values, n):\n    return list(values)\n",
+      "tests": [
+        {
+          "id": "two",
+          "name": "Keeps the first two",
+          "code": "assert first_n([1, 2, 3], 2) == [1, 2]"
+        },
+        {
+          "id": "zero",
+          "name": "Zero keeps nothing",
+          "code": "assert first_n([1], 0) == []"
+        }
+      ]
+    }
+  ],
+  "async-deep-dive": [
+    {
+      "id": "gather-sum",
+      "title": "Sum the results",
+      "prompt": "Write sum_results(values) so it adds every number. This stays synchronous so the browser lab can grade it. An empty list returns 0.",
+      "starter": "def sum_results(values):\n    return 0\n",
+      "tests": [
+        {
+          "id": "sum",
+          "name": "Adds every result",
+          "code": "assert sum_results([1, 2, 3]) == 6"
+        },
+        {
+          "id": "empty",
+          "name": "Empty is zero",
+          "code": "assert sum_results([]) == 0"
+        }
+      ]
+    },
+    {
+      "id": "retry-count",
+      "title": "Retries left",
+      "prompt": "Write retries_left(attempts, limit) so it returns how many tries remain, never below 0.",
+      "starter": "def retries_left(attempts, limit):\n    return limit - attempts\n",
+      "tests": [
+        {
+          "id": "some",
+          "name": "Subtracts attempts",
+          "code": "assert retries_left(1, 3) == 2"
+        },
+        {
+          "id": "none",
+          "name": "Does not go below zero",
+          "code": "assert retries_left(5, 3) == 0"
+        }
+      ]
+    }
+  ],
+  "typing-practice": [
+    {
+      "id": "is-str-list",
+      "title": "A list of strings",
+      "prompt": "Write strings_only(values) so it returns only the items that are strings, in the same order.",
+      "starter": "def strings_only(values):\n    return list(values)\n",
+      "tests": [
+        {
+          "id": "mix",
+          "name": "Drops numbers",
+          "code": "assert strings_only(['a', 1, 'b']) == ['a', 'b']"
+        },
+        {
+          "id": "none",
+          "name": "No strings returns empty",
+          "code": "assert strings_only([1, 2]) == []"
+        }
+      ]
+    },
+    {
+      "id": "optional",
+      "title": "Default when missing",
+      "prompt": "Write or_default(value, default) so None returns default and any other value returns itself.",
+      "starter": "def or_default(value, default):\n    return default\n",
+      "tests": [
+        {
+          "id": "none",
+          "name": "None uses the default",
+          "code": "assert or_default(None, 'guest') == 'guest'"
+        },
+        {
+          "id": "kept",
+          "name": "A real value stays",
+          "code": "assert or_default('', 'guest') == ''"
+        }
+      ]
+    }
+  ],
+  "checkpoint-advanced": [
+    {
+      "id": "chunk",
+      "title": "Chunk a list",
+      "prompt": "Write chunks(values, size) so it splits the list into pieces of that size. The last piece may be shorter.",
+      "starter": "def chunks(values, size):\n    return [list(values)]\n",
+      "tests": [
+        {
+          "id": "even",
+          "name": "Even split",
+          "code": "assert chunks([1, 2, 3, 4], 2) == [[1, 2], [3, 4]]"
+        },
+        {
+          "id": "tail",
+          "name": "A short tail remains",
+          "code": "assert chunks([1, 2, 3], 2) == [[1, 2], [3]]"
+        }
+      ]
+    },
+    {
+      "id": "index-map",
+      "title": "Index by id",
+      "prompt": "Write index_by(rows, key) so it returns a dict from that field to the row.",
+      "starter": "def index_by(rows, key):\n    return {}\n",
+      "tests": [
+        {
+          "id": "ids",
+          "name": "Keys by id",
+          "code": "assert index_by([{'id': 'a', 'n': 1}], 'id') == {'a': {'id': 'a', 'n': 1}}"
+        },
+        {
+          "id": "two",
+          "name": "Two rows stay distinct",
+          "code": "assert set(index_by([{'id': 'a'}, {'id': 'b'}], 'id')) == {'a', 'b'}"
+        }
+      ]
+    }
+  ],
+  "fastapi-pandas-agents": [
+    {
+      "id": "status-body",
+      "title": "A status body",
+      "prompt": "Write status_body(ok) so True returns {'status': 'ok'} and False returns {'status': 'error'}.",
+      "starter": "def status_body(ok):\n    return {}\n",
+      "tests": [
+        {
+          "id": "ok",
+          "name": "True is ok",
+          "code": "assert status_body(True) == {'status': 'ok'}"
+        },
+        {
+          "id": "err",
+          "name": "False is error",
+          "code": "assert status_body(False) == {'status': 'error'}"
+        }
+      ]
+    },
+    {
+      "id": "row-sum",
+      "title": "Sum a column",
+      "prompt": "Write column_sum(rows, key) so it adds that numeric field. Do this with plain Python, not pandas.",
+      "starter": "def column_sum(rows, key):\n    return 0\n",
+      "tests": [
+        {
+          "id": "sum",
+          "name": "Adds the field",
+          "code": "assert column_sum([{'n': 2}, {'n': 5}], 'n') == 7"
+        },
+        {
+          "id": "empty",
+          "name": "Empty rows are zero",
+          "code": "assert column_sum([], 'n') == 0"
+        }
+      ]
+    }
+  ],
+  "data-with-pandas": [
+    {
+      "id": "mean-score",
+      "title": "Mean score",
+      "prompt": "Write mean_score(scores) so it returns the average as a float. An empty list returns 0.0.",
+      "starter": "def mean_score(scores):\n    return 0.0\n",
+      "tests": [
+        {
+          "id": "avg",
+          "name": "Averages three scores",
+          "code": "assert mean_score([1, 2, 3]) == 2.0"
+        },
+        {
+          "id": "empty",
+          "name": "Empty is zero",
+          "code": "assert mean_score([]) == 0.0"
+        }
+      ]
+    },
+    {
+      "id": "select-rows",
+      "title": "Select rows",
+      "prompt": "Write select_rows(rows, key, value) so it keeps dicts whose field equals value.",
+      "starter": "def select_rows(rows, key, value):\n    return list(rows)\n",
+      "tests": [
+        {
+          "id": "keep",
+          "name": "Keeps the match",
+          "code": "assert select_rows([{'t': 'a'}, {'t': 'b'}], 't', 'a') == [{'t': 'a'}]"
+        },
+        {
+          "id": "none",
+          "name": "No match returns empty",
+          "code": "assert select_rows([{'t': 'a'}], 't', 'c') == []"
+        }
+      ]
+    }
+  ],
+  "checkpoint-applied": [
+    {
+      "id": "path-ok",
+      "title": "A safe path",
+      "prompt": "Write safe_name(name) so it is true only when the name has letters, digits, or dashes, and does not contain a slash.",
+      "starter": "def safe_name(name):\n    return '/' not in name\n",
+      "tests": [
+        {
+          "id": "ok",
+          "name": "A simple name passes",
+          "code": "assert safe_name('lab-1') is True"
+        },
+        {
+          "id": "slash",
+          "name": "A slash fails",
+          "code": "assert safe_name('a/b') is False"
+        },
+        {
+          "id": "space",
+          "name": "A space fails",
+          "code": "assert safe_name('a b') is False"
+        }
+      ]
+    },
+    {
+      "id": "merge-rows",
+      "title": "Merge totals",
+      "prompt": "Write merge_totals(left, right) so it adds counts by key. Missing keys stay as they are.",
+      "starter": "def merge_totals(left, right):\n    return dict(left)\n",
+      "tests": [
+        {
+          "id": "add",
+          "name": "Adds a shared key",
+          "code": "assert merge_totals({'a': 1}, {'a': 2, 'b': 1}) == {'a': 3, 'b': 1}"
+        },
+        {
+          "id": "only-right",
+          "name": "A new key is copied",
+          "code": "assert merge_totals({}, {'b': 2}) == {'b': 2}"
+        }
+      ]
+    }
+  ],
+  "fastapi-service": [
+    {
+      "id": "route-key",
+      "title": "A route key",
+      "prompt": "Write route_key(method, path) so it returns 'GET /health' when method is 'get' and path is '/health'. Uppercase the method.",
+      "starter": "def route_key(method, path):\n    return method + ' ' + path\n",
+      "tests": [
+        {
+          "id": "up",
+          "name": "Uppercases the method",
+          "code": "assert route_key('get', '/health') == 'GET /health'"
+        },
+        {
+          "id": "post",
+          "name": "A post path",
+          "code": "assert route_key('post', '/plans') == 'POST /plans'"
+        }
+      ]
+    },
+    {
+      "id": "error-detail",
+      "title": "An error detail",
+      "prompt": "Write error_detail(status, message) so it returns {'status': status, 'detail': message}.",
+      "starter": "def error_detail(status, message):\n    return {}\n",
+      "tests": [
+        {
+          "id": "shape",
+          "name": "Keeps status and detail",
+          "code": "assert error_detail(422, 'missing') == {'status': 422, 'detail': 'missing'}"
+        },
+        {
+          "id": "zero",
+          "name": "Zero status is kept",
+          "code": "assert error_detail(0, 'x') == {'status': 0, 'detail': 'x'}"
+        }
+      ]
+    }
+  ],
+  "sql-from-python": [
+    {
+      "id": "placeholders",
+      "title": "Placeholders",
+      "prompt": "Write placeholders(count) so 3 returns '?, ?, ?'. Zero returns an empty string.",
+      "starter": "def placeholders(count):\n    return ''\n",
+      "tests": [
+        {
+          "id": "three",
+          "name": "Three marks",
+          "code": "assert placeholders(3) == '?, ?, ?'"
+        },
+        {
+          "id": "zero",
+          "name": "Zero is empty",
+          "code": "assert placeholders(0) == ''"
+        }
+      ]
+    },
+    {
+      "id": "quote-ident",
+      "title": "Refuse a bad identifier",
+      "prompt": "Write is_ident(name) so it is true only for letters, digits, and underscores, and it must start with a letter.",
+      "starter": "def is_ident(name):\n    return True\n",
+      "tests": [
+        {
+          "id": "ok",
+          "name": "A plain name passes",
+          "code": "assert is_ident('user_id') is True"
+        },
+        {
+          "id": "digit",
+          "name": "A leading digit fails",
+          "code": "assert is_ident('1id') is False"
+        },
+        {
+          "id": "semi",
+          "name": "A semicolon fails",
+          "code": "assert is_ident('id;drop') is False"
+        }
+      ]
+    }
+  ]
+}

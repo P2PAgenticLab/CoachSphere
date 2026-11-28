@@ -39,6 +39,7 @@ export function toPublicLesson(lesson: PublishedLesson): PublicLesson {
     trackNotes: lesson.trackNotes,
     body: lesson.body,
     lab: lesson.lab,
+    codingLabs: lesson.codingLabs,
     quiz: lesson.quiz.questions.map(toPublicQuestion),
   };
 }
