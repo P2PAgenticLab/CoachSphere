@@ -5,6 +5,9 @@ from pathlib import Path
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from starlette.middleware.base import BaseHTTPMiddleware
+from starlette.requests import Request
+from starlette.responses import Response
 
 from app.config import get_settings
 from app.db import init_db
@@ -21,15 +24,27 @@ init_db()
 async def _lifespan(_app: FastAPI) -> AsyncIterator[None]:
     if os.environ.get("SEED_DEMO") == "1":
         from app.db import _sessionmaker
-        from app.seed import seed_demo
+        from app.seed import demo_seed_allowed, seed_demo
 
+        if not demo_seed_allowed():
+            raise RuntimeError("SEED_DEMO is refused when ENV=production")
         assert _sessionmaker is not None
         async with _sessionmaker() as session:
             await seed_demo(session)
     yield
 
 
+class SecurityHeadersMiddleware(BaseHTTPMiddleware):
+    async def dispatch(self, request: Request, call_next) -> Response:
+        response = await call_next(request)
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["X-Frame-Options"] = "DENY"
+        response.headers["Referrer-Policy"] = "no-referrer"
+        return response
+
+
 app = FastAPI(title="CoachSphere API", version="0.1.0", lifespan=_lifespan)
+app.add_middleware(SecurityHeadersMiddleware)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origin_list,

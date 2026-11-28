@@ -7,7 +7,9 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
+    env: str = "development"
     port: int = 8080
+    login_rate_limit: int = 20
     database_url: str = "sqlite+aiosqlite:///./data/coachsphere.sqlite"
     jwt_secret: str = "dev-only-change-me"
     admin_emails: str = ""

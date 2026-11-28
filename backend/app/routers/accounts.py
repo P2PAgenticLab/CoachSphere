@@ -3,7 +3,7 @@ from datetime import date, datetime, timezone
 
 import httpx
 import jwt
-from fastapi import APIRouter, Depends, HTTPException, Response
+from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -14,6 +14,8 @@ from app.dashboard import build_dashboard
 from app.db import get_db
 from app.linkedin import authorize_url, build_state, fetch_basic_profile, linkedin_configured, read_state
 from app.models import Certificate, Intake, LearningPlan, QuizResult, StudySession, User
+from app.rate_limit import allow
+from app.seed import DEMO_PASSWORD
 from app.security import create_token, current_admin, current_user, hash_password, verify_password
 
 router = APIRouter(prefix="/v1")
@@ -100,7 +102,13 @@ async def signup(body: SignupIn, response: Response, db: AsyncSession = Depends(
 
 
 @router.post("/auth/login")
-async def login(body: LoginIn, response: Response, db: AsyncSession = Depends(get_db)) -> dict:
+async def login(body: LoginIn, request: Request, response: Response, db: AsyncSession = Depends(get_db)) -> dict:
+    settings = get_settings()
+    client_host = request.client.host if request.client else "unknown"
+    if not allow(f"login:{client_host}", settings.login_rate_limit):
+        raise HTTPException(status_code=429, detail="Too many login attempts. Wait a minute and try again.")
+    if settings.env.lower() == "production" and body.password == DEMO_PASSWORD:
+        raise HTTPException(status_code=401, detail="Email or password is wrong")
     email = _normalize_email(body.email)
     user = await db.scalar(select(User).where(User.email == email))
     if user is None or not verify_password(user.password_hash, body.password):
