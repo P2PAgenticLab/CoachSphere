@@ -16,3 +16,4 @@
 - The two Pega decisioning lessons now have 10-question quiz banks.
 - The two Pega integration lessons now have 10-question quiz banks.
 - The two Pega reporting lessons now have 10-question quiz banks.
+- The two Pega security lessons now have 10-question quiz banks.

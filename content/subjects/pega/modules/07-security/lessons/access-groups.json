@@ -81,6 +81,168 @@
           "privilege"
         ],
         "explanation": "Roles are the bundle. Privileges are the fine switches inside the work the role allows."
+      },
+      {
+        "id": "access-groups-4",
+        "type": "multiple_choice",
+        "prompt": "What does an operator point at that decides the application, portal, and roles?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "An access group"
+          },
+          {
+            "id": "b",
+            "text": "A work queue alone"
+          },
+          {
+            "id": "c",
+            "text": "A report filter"
+          },
+          {
+            "id": "d",
+            "text": "The production ruleset lock"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The operator points at an access group. That bundle names the application version, the portal, and the access roles."
+      },
+      {
+        "id": "access-groups-5",
+        "type": "multiple_choice",
+        "prompt": "What is an access role?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A list of permissions on classes, such as open, modify, delete, and run reports"
+          },
+          {
+            "id": "b",
+            "text": "The portal header"
+          },
+          {
+            "id": "c",
+            "text": "A work queue"
+          },
+          {
+            "id": "d",
+            "text": "A pasted password"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "An access role lists permissions on classes. A privilege is a finer switch a rule can require."
+      },
+      {
+        "id": "access-groups-6",
+        "type": "multiple_choice",
+        "prompt": "Where should a privilege not be sprinkled as a shortcut?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "On the operator record"
+          },
+          {
+            "id": "b",
+            "text": "On the role the job uses"
+          },
+          {
+            "id": "c",
+            "text": "Beside an Access When rule"
+          },
+          {
+            "id": "d",
+            "text": "On the access group the worker will have"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Roles grant privileges. The next person with that job will not have privileges that were stuck on one operator."
+      },
+      {
+        "id": "access-groups-7",
+        "type": "multiple_choice",
+        "prompt": "Who should use the Administrator access group?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A break-glass operator, not the team that works cases every day"
+          },
+          {
+            "id": "b",
+            "text": "Every case worker"
+          },
+          {
+            "id": "c",
+            "text": "The only account you test with"
+          },
+          {
+            "id": "d",
+            "text": "Anyone on a work queue"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Administrator can see and change almost everything. Testing only as Administrator ships a case worker who cannot open their assignment."
+      },
+      {
+        "id": "access-groups-8",
+        "type": "multiple_choice",
+        "prompt": "Does being on a work queue let you delete a case?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "No. The role does"
+          },
+          {
+            "id": "b",
+            "text": "Yes. The queue replaces the role"
+          },
+          {
+            "id": "c",
+            "text": "Yes, if the portal is a manager portal"
+          },
+          {
+            "id": "d",
+            "text": "Only on Monday"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Work queues and work groups decide routing. They are not a substitute for roles."
+      },
+      {
+        "id": "access-groups-9",
+        "type": "multiple_choice",
+        "prompt": "Which access group should point at the locked production version?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The access group case workers use"
+          },
+          {
+            "id": "b",
+            "text": "The access group developers use"
+          },
+          {
+            "id": "c",
+            "text": "Both, so testers can edit production"
+          },
+          {
+            "id": "d",
+            "text": "Neither. Locking is optional"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Developers point at an unlocked version. Case workers point at the locked production version."
+      },
+      {
+        "id": "access-groups-10",
+        "type": "short_answer",
+        "prompt": "Why test with the case worker access group instead of Administrator?",
+        "rubric": "Administrator can do almost everything, so it hides a worker who cannot open their own assignment.",
+        "sampleAnswer": "Administrator can open anything. The worker access group is the one that shows whether they can open their own assignment.",
+        "keywords": [
+          "administrator",
+          "access group"
+        ],
+        "explanation": "A delivery that tests only as Administrator will ship a case worker who cannot do the job."
       }
     ]
   }

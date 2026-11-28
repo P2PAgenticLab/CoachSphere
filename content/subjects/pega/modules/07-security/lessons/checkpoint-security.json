@@ -80,6 +80,168 @@
           "access"
         ],
         "explanation": "Administrator is break-glass. Daily work uses a role that can process cases and cannot edit rules."
+      },
+      {
+        "id": "checkpoint-security-4",
+        "type": "multiple_choice",
+        "prompt": "Where should the new hardware-request worker land?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The case worker portal, on the production application version"
+          },
+          {
+            "id": "b",
+            "text": "Dev Studio as Administrator"
+          },
+          {
+            "id": "c",
+            "text": "An unlocked ruleset"
+          },
+          {
+            "id": "d",
+            "text": "A work queue with no role"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "They work hardware requests. They land in the case worker portal on the production application version, and they should not edit rules."
+      },
+      {
+        "id": "checkpoint-security-5",
+        "type": "multiple_choice",
+        "prompt": "What must the access group name?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The application version, the portal, and a role that can open and process the cases"
+          },
+          {
+            "id": "b",
+            "text": "Every privilege in the product"
+          },
+          {
+            "id": "c",
+            "text": "Rule checkout"
+          },
+          {
+            "id": "d",
+            "text": "Administrator"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The operator needs an access group that names the application version, the portal, and a role for those cases."
+      },
+      {
+        "id": "checkpoint-security-6",
+        "type": "multiple_choice",
+        "prompt": "What does the role not include?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Rule checkout"
+          },
+          {
+            "id": "b",
+            "text": "Opening the cases"
+          },
+          {
+            "id": "c",
+            "text": "Processing the cases"
+          },
+          {
+            "id": "d",
+            "text": "The case worker portal"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The role can open and process the cases. It does not include rule checkout."
+      },
+      {
+        "id": "checkpoint-security-7",
+        "type": "multiple_choice",
+        "prompt": "Which access group will you not give them?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Administrator"
+          },
+          {
+            "id": "b",
+            "text": "The case worker access group"
+          },
+          {
+            "id": "c",
+            "text": "The group that names the production version"
+          },
+          {
+            "id": "d",
+            "text": "The group that names the case worker portal"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The access group is not Administrator. Administrator is for break-glass, not for Monday's case worker."
+      },
+      {
+        "id": "checkpoint-security-8",
+        "type": "multiple_choice",
+        "prompt": "Why not list every privilege in the answer?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The checkpoint asks for the application version, portal, and role, not every switch"
+          },
+          {
+            "id": "b",
+            "text": "Privileges do not exist"
+          },
+          {
+            "id": "c",
+            "text": "The operator record should hold them instead"
+          },
+          {
+            "id": "d",
+            "text": "A work queue grants them automatically"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "List what the access group must point at. Do not list every privilege."
+      },
+      {
+        "id": "checkpoint-security-9",
+        "type": "multiple_choice",
+        "prompt": "Why is Administrator the wrong test for this worker?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "It can edit rules and open anything, so it hides a worker who cannot"
+          },
+          {
+            "id": "b",
+            "text": "It cannot open a portal"
+          },
+          {
+            "id": "c",
+            "text": "It locks the production ruleset"
+          },
+          {
+            "id": "d",
+            "text": "It is the same as a work queue"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "They should not edit rules. Administrator would hide that limit."
+      },
+      {
+        "id": "checkpoint-security-10",
+        "type": "short_answer",
+        "prompt": "What must the case worker access group point at, and which access group will you not use?",
+        "rubric": "Application version, portal, and a processing role. Not Administrator.",
+        "sampleAnswer": "Point it at the production application version, the case worker portal, and a role that can process the cases. Do not use Administrator.",
+        "keywords": [
+          "portal",
+          "administrator"
+        ],
+        "explanation": "The access group is the bundle. Administrator is the one you will not give them."
       }
     ]
   }
