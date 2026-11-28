@@ -1,0 +1,10 @@
+{
+  "id": "bsa",
+  "title": "Pega business architect",
+  "summary": "DCO, case design, App Studio, and the CPBA path for a BSA coming from another CRM.",
+  "status": "published",
+  "lessons": [
+    "bsa-case-and-dco",
+    "checkpoint-bsa"
+  ]
+}

@@ -20,3 +20,4 @@
 - The two Pega certification lessons now have 10-question quiz banks.
 - The two advanced Python lessons now have 10-question quiz banks.
 - The two applied Python lessons now have 10-question quiz banks.
+- A Pega BSA module teaches case design and DCO, with 10-question banks and a Salesforce BSA gap test.

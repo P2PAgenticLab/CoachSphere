@@ -1,0 +1,251 @@
+{
+  "id": "checkpoint-bsa",
+  "title": "Checkpoint: Salesforce BSA to Pega BSA",
+  "summary": "Place a three-year Salesforce BSA onto App Studio, a case life cycle, and a fair CPBA attempt.",
+  "durationMinutes": 30,
+  "objectives": [
+    "Choose App Studio and a case life cycle before stories",
+    "Say when CPBA is a fair exam"
+  ],
+  "exercise": true,
+  "checkpoint": true,
+  "skillIds": [
+    "pega-constellation",
+    "pega-cpba",
+    "pega-app-studio",
+    "pega-case-design"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, a BSA is expected to show the case life cycle before a sprint demo.",
+    "client": "For your team, the life cycle is the picture sponsors can correct before build starts.",
+    "student": "In an interview, name the studio first, then one case stage, then the story a team could finish."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "checkpoint-bsa-1",
+        "type": "multiple_choice",
+        "prompt": "Which studio do you open first?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "App Studio"
+          },
+          {
+            "id": "b",
+            "text": "Dev Studio"
+          },
+          {
+            "id": "c",
+            "text": "A Salesforce layout editor"
+          },
+          {
+            "id": "d",
+            "text": "The exam driver"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The first studio is App Studio so the case stays visible."
+      },
+      {
+        "id": "checkpoint-bsa-2",
+        "type": "multiple_choice",
+        "prompt": "What picture do you draw before stories?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A page layout"
+          },
+          {
+            "id": "b",
+            "text": "An activity"
+          },
+          {
+            "id": "c",
+            "text": "A case life cycle with stages a sponsor can name"
+          },
+          {
+            "id": "d",
+            "text": "The CPBA score report"
+          }
+        ],
+        "correctChoiceId": "c",
+        "explanation": "The first picture is a case life cycle. Stories come after the stages exist."
+      },
+      {
+        "id": "checkpoint-bsa-3",
+        "type": "multiple_choice",
+        "prompt": "What will you not drop into a new Constellation case?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A view"
+          },
+          {
+            "id": "b",
+            "text": "A traditional section, to make the screen look familiar"
+          },
+          {
+            "id": "c",
+            "text": "A stage name"
+          },
+          {
+            "id": "d",
+            "text": "A user story"
+          }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "You do not embed a traditional section into a new Constellation case."
+      },
+      {
+        "id": "checkpoint-bsa-4",
+        "type": "multiple_choice",
+        "prompt": "When is CPBA a fair exam to attempt?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The first afternoon"
+          },
+          {
+            "id": "b",
+            "text": "Before any DCO session"
+          },
+          {
+            "id": "c",
+            "text": "As soon as a Salesforce story is written"
+          },
+          {
+            "id": "d",
+            "text": "After you can run a DCO and defend a life cycle"
+          }
+        ],
+        "correctChoiceId": "d",
+        "explanation": "CPBA comes after you can run a DCO and defend a life cycle."
+      },
+      {
+        "id": "checkpoint-bsa-5",
+        "type": "multiple_choice",
+        "prompt": "Three years as a Salesforce BSA replaces which Pega step?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "None. You still run DCO and draw the life cycle"
+          },
+          {
+            "id": "b",
+            "text": "The case life cycle"
+          },
+          {
+            "id": "c",
+            "text": "App Studio"
+          },
+          {
+            "id": "d",
+            "text": "CPBA"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Salesforce stories do not replace DCO or the life cycle."
+      },
+      {
+        "id": "checkpoint-bsa-6",
+        "type": "multiple_choice",
+        "prompt": "What should the sponsor be able to name?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The rule form in Dev Studio"
+          },
+          {
+            "id": "b",
+            "text": "The stages"
+          },
+          {
+            "id": "c",
+            "text": "The authentication profile"
+          },
+          {
+            "id": "d",
+            "text": "The report join"
+          }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "Stages are the picture a sponsor can correct before build."
+      },
+      {
+        "id": "checkpoint-bsa-7",
+        "type": "multiple_choice",
+        "prompt": "What will you not copy from Salesforce?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The habit of a small story"
+          },
+          {
+            "id": "b",
+            "text": "A requirement that names an outcome"
+          },
+          {
+            "id": "c",
+            "text": "A page layout, as if it were the case"
+          },
+          {
+            "id": "d",
+            "text": "A written scope note"
+          }
+        ],
+        "correctChoiceId": "c",
+        "explanation": "Do not copy a Salesforce page layout and call it the case."
+      },
+      {
+        "id": "checkpoint-bsa-8",
+        "type": "multiple_choice",
+        "prompt": "Constellation views belong when?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "After the case shape exists"
+          },
+          {
+            "id": "b",
+            "text": "Before anyone can name a stage"
+          },
+          {
+            "id": "c",
+            "text": "Instead of a life cycle"
+          },
+          {
+            "id": "d",
+            "text": "Only inside a pasted section"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Views come after the case shape exists."
+      },
+      {
+        "id": "checkpoint-bsa-9",
+        "type": "short_answer",
+        "prompt": "Name the studio you open first and the picture you draw before stories.",
+        "rubric": "App Studio, and a case life cycle.",
+        "sampleAnswer": "Open App Studio first and draw a case life cycle before writing stories.",
+        "keywords": [
+          "app studio",
+          "life cycle"
+        ],
+        "explanation": "Studio first, then the life cycle, then stories."
+      },
+      {
+        "id": "checkpoint-bsa-10",
+        "type": "short_answer",
+        "prompt": "When is a CPBA attempt fair?",
+        "rubric": "After a DCO session and a life cycle you can defend.",
+        "sampleAnswer": "A CPBA attempt is fair after you can run DCO and defend the life cycle.",
+        "keywords": [
+          "dco",
+          "life cycle"
+        ],
+        "explanation": "The exam follows the work. It is not the first afternoon."
+      }
+    ]
+  }
+}
