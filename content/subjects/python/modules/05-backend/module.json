@@ -1,0 +1,10 @@
+{
+  "id": "backend",
+  "title": "Python for a backend",
+  "summary": "Call SQL you already know from Python, then put it behind a FastAPI route.",
+  "status": "published",
+  "lessons": [
+    "sql-from-python",
+    "fastapi-service"
+  ]
+}

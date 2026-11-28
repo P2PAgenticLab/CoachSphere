@@ -1,0 +1,251 @@
+{
+  "id": "fastapi-service",
+  "title": "A small FastAPI service",
+  "summary": "Put a query behind a route with status codes, a shared auth check, and tests.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Choose 200, 404, and 422 on purpose",
+    "Keep the SQL function separate from the route"
+  ],
+  "exercise": true,
+  "checkpoint": true,
+  "skillIds": [
+    "apis-fastapi",
+    "python",
+    "testing"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P service, say which query the route runs and which status it returns.",
+    "client": "For your team, the route is the contract and the query is the grain you already know from SQL.",
+    "student": "In an interview, start from the SQL you know, then show the Python function that runs it."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "fastapi-service-1",
+        "type": "multiple_choice",
+        "prompt": "Which status fits a missing row?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "200"
+          },
+          {
+            "id": "b",
+            "text": "201"
+          },
+          {
+            "id": "c",
+            "text": "404"
+          },
+          {
+            "id": "d",
+            "text": "422"
+          }
+        ],
+        "correctChoiceId": "c",
+        "explanation": "404 means the row is absent. 422 means the body is the wrong shape."
+      },
+      {
+        "id": "fastapi-service-2",
+        "type": "multiple_choice",
+        "prompt": "Which status fits a body of the wrong shape?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "200"
+          },
+          {
+            "id": "b",
+            "text": "201"
+          },
+          {
+            "id": "c",
+            "text": "404"
+          },
+          {
+            "id": "d",
+            "text": "422"
+          }
+        ],
+        "correctChoiceId": "d",
+        "explanation": "422 is the wrong shape. 404 is a missing row."
+      },
+      {
+        "id": "fastapi-service-3",
+        "type": "multiple_choice",
+        "prompt": "Where does the SQL function live relative to the route?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Separate, so tests can call it without HTTP"
+          },
+          {
+            "id": "b",
+            "text": "Inside the route and also inside itself"
+          },
+          {
+            "id": "c",
+            "text": "Only in a print"
+          },
+          {
+            "id": "d",
+            "text": "In the password field"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The route calls the function and chooses the status."
+      },
+      {
+        "id": "fastapi-service-4",
+        "type": "multiple_choice",
+        "prompt": "A missing token is which status?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "200"
+          },
+          {
+            "id": "b",
+            "text": "401"
+          },
+          {
+            "id": "c",
+            "text": "403"
+          },
+          {
+            "id": "d",
+            "text": "201"
+          }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "401 is missing credentials. 403 is a token for the wrong person."
+      },
+      {
+        "id": "fastapi-service-5",
+        "type": "multiple_choice",
+        "prompt": "A token for the wrong person is which status?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "401"
+          },
+          {
+            "id": "b",
+            "text": "200"
+          },
+          {
+            "id": "c",
+            "text": "403"
+          },
+          {
+            "id": "d",
+            "text": "422"
+          }
+        ],
+        "correctChoiceId": "c",
+        "explanation": "403 means the caller is known and not allowed."
+      },
+      {
+        "id": "fastapi-service-6",
+        "type": "multiple_choice",
+        "prompt": "What should a log line include?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The path and the status"
+          },
+          {
+            "id": "b",
+            "text": "The password"
+          },
+          {
+            "id": "c",
+            "text": "A secret from the row"
+          },
+          {
+            "id": "d",
+            "text": "The database URL with its password"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Log the path and the status. Leave secrets out."
+      },
+      {
+        "id": "fastapi-service-7",
+        "type": "multiple_choice",
+        "prompt": "What is an auth dependency for?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Copying the header check into every function"
+          },
+          {
+            "id": "b",
+            "text": "Replacing the status code"
+          },
+          {
+            "id": "c",
+            "text": "Printing the row"
+          },
+          {
+            "id": "d",
+            "text": "Sharing one check across routes"
+          }
+        ],
+        "correctChoiceId": "d",
+        "explanation": "One dependency, not a copy of the same check in every function."
+      },
+      {
+        "id": "fastapi-service-8",
+        "type": "multiple_choice",
+        "prompt": "What will you not paste in the checkpoint answer?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The status for a found row"
+          },
+          {
+            "id": "b",
+            "text": "A secret"
+          },
+          {
+            "id": "c",
+            "text": "Why the SQL function is not the route"
+          },
+          {
+            "id": "d",
+            "text": "The status for a bad body"
+          }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "Do not paste a secret."
+      },
+      {
+        "id": "fastapi-service-9",
+        "type": "short_answer",
+        "prompt": "Which statuses mean found, missing, and a bad body?",
+        "rubric": "200, 404, and 422.",
+        "sampleAnswer": "200 for a found row, 404 for a missing row, and 422 for a bad body.",
+        "keywords": [
+          "200",
+          "404",
+          "422"
+        ],
+        "explanation": "Those three statuses are the contract."
+      },
+      {
+        "id": "fastapi-service-10",
+        "type": "short_answer",
+        "prompt": "Why is the SQL function not the route?",
+        "rubric": "The route chooses the HTTP status. The function returns rows.",
+        "sampleAnswer": "The SQL function returns rows. The route decides the HTTP status the caller sees.",
+        "keywords": [
+          "route",
+          "status"
+        ],
+        "explanation": "Split them so each test has one job."
+      }
+    ]
+  }
+}

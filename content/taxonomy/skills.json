@@ -12,7 +12,12 @@
       "join",
       "window function"
     ],
-    "recommendedLessons": [],
+    "recommendedLessons": [
+      {
+        "subjectId": "python",
+        "lessonId": "sql-from-python"
+      }
+    ],
     "resources": [
       "PostgreSQL SELECT documentation",
       "A warehouse worksheet where you state the grain before the query"
@@ -294,7 +299,12 @@
       "pytest",
       "fastapi"
     ],
-    "recommendedLessons": [],
+    "recommendedLessons": [
+      {
+        "subjectId": "python",
+        "lessonId": "sql-from-python"
+      }
+    ],
     "resources": [
       "Python tutorial on functions, modules, and exceptions",
       "pytest documentation"
@@ -332,7 +342,12 @@
       "openapi",
       "oauth"
     ],
-    "recommendedLessons": [],
+    "recommendedLessons": [
+      {
+        "subjectId": "python",
+        "lessonId": "fastapi-service"
+      }
+    ],
     "resources": [
       "FastAPI docs on path operations, dependencies, and security",
       "HTTP status code definitions"
@@ -405,7 +420,12 @@
       "vitest",
       "jest"
     ],
-    "recommendedLessons": [],
+    "recommendedLessons": [
+      {
+        "subjectId": "python",
+        "lessonId": "fastapi-service"
+      }
+    ],
     "resources": [
       "pytest docs",
       "A rule of one assertion about behavior, not about private steps"
