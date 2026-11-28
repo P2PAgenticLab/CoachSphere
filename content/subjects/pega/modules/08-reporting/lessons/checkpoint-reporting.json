@@ -80,6 +80,168 @@
           "access"
         ],
         "explanation": "Administrator skips the security the manager will hit."
+      },
+      {
+        "id": "checkpoint-reporting-4",
+        "type": "multiple_choice",
+        "prompt": "What is the manager counting?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Hardware request cases waiting on approval"
+          },
+          {
+            "id": "b",
+            "text": "Assignments and operators added together"
+          },
+          {
+            "id": "c",
+            "text": "Every work object in the system"
+          },
+          {
+            "id": "d",
+            "text": "Rule checkouts"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The count is cases, not assignments and not operators."
+      },
+      {
+        "id": "checkpoint-reporting-5",
+        "type": "multiple_choice",
+        "prompt": "Which class does the report use?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The hardware request work class"
+          },
+          {
+            "id": "b",
+            "text": "The operator class"
+          },
+          {
+            "id": "c",
+            "text": "The assignment class"
+          },
+          {
+            "id": "d",
+            "text": "The ruleset class"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The class is the hardware request work class. A report on the wrong class is the wrong grain."
+      },
+      {
+        "id": "checkpoint-reporting-6",
+        "type": "multiple_choice",
+        "prompt": "What is the filter?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The status set when the manager assignment opens"
+          },
+          {
+            "id": "b",
+            "text": "A second filter that lives only in the insight"
+          },
+          {
+            "id": "c",
+            "text": "No filter, so the portal stays fast"
+          },
+          {
+            "id": "d",
+            "text": "Administrator only"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The filter is the status you set when the manager assignment opens."
+      },
+      {
+        "id": "checkpoint-reporting-7",
+        "type": "multiple_choice",
+        "prompt": "What does the portal insight point at?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "That report, without a second slightly different filter"
+          },
+          {
+            "id": "b",
+            "text": "A new query written inside the insight"
+          },
+          {
+            "id": "c",
+            "text": "The Administrator access group"
+          },
+          {
+            "id": "d",
+            "text": "Every assignment in the system"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The insight points at that report. It does not embed a second, slightly different filter."
+      },
+      {
+        "id": "checkpoint-reporting-8",
+        "type": "multiple_choice",
+        "prompt": "Why not test the report only as Administrator?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Administrator can see rows the manager's Access When rule would hide"
+          },
+          {
+            "id": "b",
+            "text": "Administrator cannot run reports"
+          },
+          {
+            "id": "c",
+            "text": "The class changes when you are Administrator"
+          },
+          {
+            "id": "d",
+            "text": "Insights only render for Administrator"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The report runs as the worker. Testing only as Administrator hides the rows that worker should not see."
+      },
+      {
+        "id": "checkpoint-reporting-9",
+        "type": "multiple_choice",
+        "prompt": "How often does the manager want the count?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Every hour, in their portal"
+          },
+          {
+            "id": "b",
+            "text": "Once, in a spreadsheet with no class"
+          },
+          {
+            "id": "c",
+            "text": "Only during rule checkout"
+          },
+          {
+            "id": "d",
+            "text": "Never. The insight computes a different filter"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The count is updated every hour in their portal, from the report you defined."
+      },
+      {
+        "id": "checkpoint-reporting-10",
+        "type": "short_answer",
+        "prompt": "Name the class and the filter for the hourly approval count.",
+        "rubric": "Hardware request work class, filtered on the status set when the manager assignment opens.",
+        "sampleAnswer": "Use the hardware request work class and filter on the status set when the manager assignment opens.",
+        "keywords": [
+          "work class",
+          "status"
+        ],
+        "explanation": "Class is the grain. The status is the filter the life cycle already writes."
       }
     ]
   }

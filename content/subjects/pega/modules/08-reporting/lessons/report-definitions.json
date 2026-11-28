@@ -81,6 +81,168 @@
           "status"
         ],
         "explanation": "Frequent reports need a selective filter. Status and date are the usual ones because the life cycle sets them."
+      },
+      {
+        "id": "report-definitions-4",
+        "type": "multiple_choice",
+        "prompt": "What is the design decision on a report definition?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The class it applies to"
+          },
+          {
+            "id": "b",
+            "text": "The portal color"
+          },
+          {
+            "id": "c",
+            "text": "The operator password"
+          },
+          {
+            "id": "d",
+            "text": "Whether the insight uses a second query language"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A report on work items runs on the work class. A report on the wrong class is empty or mixes two grains. It is not a filter problem."
+      },
+      {
+        "id": "report-definitions-5",
+        "type": "multiple_choice",
+        "prompt": "Why can a report not filter on Pending-Approval if the life cycle never sets it?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Filters use the status the life cycle writes on purpose"
+          },
+          {
+            "id": "b",
+            "text": "Insights invent statuses"
+          },
+          {
+            "id": "c",
+            "text": "Administrator ignores status"
+          },
+          {
+            "id": "d",
+            "text": "Summaries create the status"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "If you never set Pending-Approval, you cannot report on it. Status is a label the life cycle writes."
+      },
+      {
+        "id": "report-definitions-6",
+        "type": "multiple_choice",
+        "prompt": "A count of cases is not a count of what?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Assignments"
+          },
+          {
+            "id": "b",
+            "text": "Work items on the work class"
+          },
+          {
+            "id": "c",
+            "text": "Rows of that same class"
+          },
+          {
+            "id": "d",
+            "text": "The filter you already set"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Summaries still have a grain. A count of cases is not a count of assignments. Those are different classes."
+      },
+      {
+        "id": "report-definitions-7",
+        "type": "multiple_choice",
+        "prompt": "The insight in the portal is wrong. What do you fix?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The report definition"
+          },
+          {
+            "id": "b",
+            "text": "A second query language inside the insight"
+          },
+          {
+            "id": "c",
+            "text": "The skin"
+          },
+          {
+            "id": "d",
+            "text": "The access group name only"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "An insight presents report results. If the report definition is wrong, the insight is wrong."
+      },
+      {
+        "id": "report-definitions-8",
+        "type": "multiple_choice",
+        "prompt": "The count jumped after a join. Where do you look first?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The join, because it can duplicate rows"
+          },
+          {
+            "id": "b",
+            "text": "The business policy in an activity"
+          },
+          {
+            "id": "c",
+            "text": "The portal theme"
+          },
+          {
+            "id": "d",
+            "text": "A new child case"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Every join is a chance to duplicate rows. If the count jumped, look at the join before you look at the business."
+      },
+      {
+        "id": "report-definitions-9",
+        "type": "multiple_choice",
+        "prompt": "Why is an unfiltered report on all work a problem on portal home?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "It can slow the node on a large work table"
+          },
+          {
+            "id": "b",
+            "text": "It ignores the class"
+          },
+          {
+            "id": "c",
+            "text": "It cannot use a status filter"
+          },
+          {
+            "id": "d",
+            "text": "Insights cannot show counts"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Large work tables need filters that can use indexes: a date range, a status, an owner. An unfiltered report opened every hour slows the node."
+      },
+      {
+        "id": "report-definitions-10",
+        "type": "short_answer",
+        "prompt": "Why must a report still honor Access When rules?",
+        "rubric": "The report runs as the worker, so a region limit still filters the rows. Testing as Administrator hides that.",
+        "sampleAnswer": "The report runs as that worker, so the Access When rule still filters the rows. Testing only as Administrator hides the limit.",
+        "keywords": [
+          "access when",
+          "administrator"
+        ],
+        "explanation": "A report does not get to ignore access when rules. Shipping a report you only tested as Administrator is the same mistake as testing the case that way."
       }
     ]
   }
