@@ -697,7 +697,16 @@
       "azure",
       "cloud"
     ],
-    "recommendedLessons": [],
+    "recommendedLessons": [
+      {
+        "subjectId": "cloud-devops",
+        "lessonId": "docker"
+      },
+      {
+        "subjectId": "cloud-devops",
+        "lessonId": "cloud-run"
+      }
+    ],
     "resources": [
       "Your cloud's identity and networking overview",
       "A diagram of one environment, not twelve services"
@@ -734,7 +743,12 @@
       "github actions",
       "pipeline"
     ],
-    "recommendedLessons": [],
+    "recommendedLessons": [
+      {
+        "subjectId": "cloud-devops",
+        "lessonId": "ci-cd"
+      }
+    ],
     "resources": [
       "GitHub Actions docs",
       "A pipeline that fails the job when tests fail"
@@ -771,7 +785,12 @@
       "environment variable",
       "vault"
     ],
-    "recommendedLessons": [],
+    "recommendedLessons": [
+      {
+        "subjectId": "cloud-devops",
+        "lessonId": "cloud-run"
+      }
+    ],
     "resources": [
       "Twelve-factor config notes",
       "Your cloud's secret manager quickstart"

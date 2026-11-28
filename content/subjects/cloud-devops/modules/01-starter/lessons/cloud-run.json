@@ -1,0 +1,248 @@
+{
+  "id": "cloud-run",
+  "title": "Cloud Run basics",
+  "summary": "Run a stateless container, move traffic between revisions, and keep secrets in configuration.",
+  "durationMinutes": 30,
+  "objectives": [
+    "Keep durable state off the instance disk",
+    "Change environment without baking a secret into the image"
+  ],
+  "exercise": true,
+  "skillIds": [
+    "cloud-foundations",
+    "environments-and-secrets"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, say where the secret lives and which check blocks a bad image.",
+    "client": "Your team should be able to point at the pipeline that built this and the place the secret is not.",
+    "student": "An interview answer names the artifact, the check, and what you refuse to put in git."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "cloud-run-1",
+        "type": "multiple_choice",
+        "prompt": "What is a Cloud Run revision?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "One deployed image plus its environment and limits."
+          },
+          {
+            "id": "b",
+            "text": "The laptop that built the container."
+          },
+          {
+            "id": "c",
+            "text": "A file on the instance disk."
+          },
+          {
+            "id": "d",
+            "text": "A secret baked into the image."
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A revision is the configuration you can shift traffic to or away from."
+      },
+      {
+        "id": "cloud-run-2",
+        "type": "multiple_choice",
+        "prompt": "Where should orders or sessions live?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "In a database or object store, not on the instance disk."
+          },
+          {
+            "id": "b",
+            "text": "On the container's local disk."
+          },
+          {
+            "id": "c",
+            "text": "In the image layer."
+          },
+          {
+            "id": "d",
+            "text": "In the revision name."
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The disk is temporary. Another instance cannot see it."
+      },
+      {
+        "id": "cloud-run-3",
+        "type": "multiple_choice",
+        "prompt": "How should dev and prod differ?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "By configuration and secrets, not by a different image."
+          },
+          {
+            "id": "b",
+            "text": "By editing the running container."
+          },
+          {
+            "id": "c",
+            "text": "By committing a different password in git."
+          },
+          {
+            "id": "d",
+            "text": "By using latest in one and a tag in the other with the same secret inside."
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Same artifact, different environment."
+      },
+      {
+        "id": "cloud-run-4",
+        "type": "multiple_choice",
+        "prompt": "What does a minimum instance count buy you?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A warm process, and a bill even when nobody calls."
+          },
+          {
+            "id": "b",
+            "text": "Unlimited scale with no cost."
+          },
+          {
+            "id": "c",
+            "text": "A durable disk."
+          },
+          {
+            "id": "d",
+            "text": "A secret in the image."
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Warmth costs money. Set it on purpose."
+      },
+      {
+        "id": "cloud-run-5",
+        "type": "multiple_choice",
+        "prompt": "When would you set concurrency to one?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When the process is CPU-heavy or not safe to share."
+          },
+          {
+            "id": "b",
+            "text": "When you want every request on one global disk."
+          },
+          {
+            "id": "c",
+            "text": "When the secret should be printed."
+          },
+          {
+            "id": "d",
+            "text": "When the image tag is latest."
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Concurrency is a property of the process, not a default you ignore."
+      },
+      {
+        "id": "cloud-run-6",
+        "type": "multiple_choice",
+        "prompt": "What should ingress be for a service only another internal service may call?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Not the public internet."
+          },
+          {
+            "id": "b",
+            "text": "Public, with the password in the image."
+          },
+          {
+            "id": "c",
+            "text": "Closed, with state on local disk."
+          },
+          {
+            "id": "d",
+            "text": "Whatever the laptop used."
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A public URL is a public service."
+      },
+      {
+        "id": "cloud-run-7",
+        "type": "multiple_choice",
+        "prompt": "When should a migration run relative to traffic?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Before traffic moves to the new revision."
+          },
+          {
+            "id": "b",
+            "text": "After users have already written to the new code."
+          },
+          {
+            "id": "c",
+            "text": "Only on the local disk of one instance."
+          },
+          {
+            "id": "d",
+            "text": "Inside the image build as a password."
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Migrate, then shift traffic."
+      },
+      {
+        "id": "cloud-run-8",
+        "type": "multiple_choice",
+        "prompt": "Which port does the process need to listen on?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The port Cloud Run provides."
+          },
+          {
+            "id": "b",
+            "text": "Port 80 only, ignoring the platform."
+          },
+          {
+            "id": "c",
+            "text": "A random port chosen at build time and baked in."
+          },
+          {
+            "id": "d",
+            "text": "No port. The disk serves the request."
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The platform routes to the port it tells the container."
+      },
+      {
+        "id": "cloud-run-9",
+        "type": "short_answer",
+        "prompt": "Why is the instance disk a bad place for an order?",
+        "rubric": "The answer says the disk is temporary or that another instance cannot see the file.",
+        "sampleAnswer": "The instance disk is temporary, and another instance will not see the file.",
+        "keywords": [
+          "disk",
+          "temporary"
+        ],
+        "explanation": "Durable state belongs in a database or object store."
+      },
+      {
+        "id": "cloud-run-10",
+        "type": "short_answer",
+        "prompt": "Where does a database password belong for Cloud Run?",
+        "rubric": "The answer says a secret manager or runtime configuration, not the image.",
+        "sampleAnswer": "The password belongs in a secret manager at runtime, not in the image.",
+        "keywords": [
+          "secret",
+          "image"
+        ],
+        "explanation": "The image stays free of the password. The service receives it when it runs."
+      }
+    ]
+  }
+}

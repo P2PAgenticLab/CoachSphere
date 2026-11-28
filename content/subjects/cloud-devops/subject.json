@@ -1,44 +1,12 @@
 {
   "id": "cloud-devops",
   "title": "Cloud and DevOps",
-  "summary": "Outlined subject. Environments, CI for a data project, and secrets. Not taught in Phase 1.",
-  "status": "outlined",
+  "summary": "Images, pipelines, and Cloud Run. A starter you can ship without putting a secret in git.",
+  "status": "published",
   "level": "Beginner to intermediate",
   "order": 41,
+  "featured": false,
   "modules": [
-    {
-      "id": "environments",
-      "title": "Environments",
-      "summary": "Dev, CI, and prod as different warehouses and databases, not different copies of the SQL.",
-      "lessons": [
-        {
-          "id": "targets",
-          "title": "Targets and profiles",
-          "summary": "Why profiles.yml stays off git and what a CI target changes."
-        },
-        {
-          "id": "promotion",
-          "title": "Promoting a model",
-          "summary": "What 'deploy' means when the artifact is a table in Snowflake."
-        }
-      ]
-    },
-    {
-      "id": "ci-for-data",
-      "title": "CI for data projects",
-      "summary": "Run the project on a pull request before it touches production schemas.",
-      "lessons": [
-        {
-          "id": "slim-ci",
-          "title": "Slim CI",
-          "summary": "Build the models a pull request changed, plus the tests that guard them."
-        },
-        {
-          "id": "secrets",
-          "title": "Secrets",
-          "summary": "Where a warehouse password lives, and where it must not."
-        }
-      ]
-    }
+    "01-starter"
   ]
 }

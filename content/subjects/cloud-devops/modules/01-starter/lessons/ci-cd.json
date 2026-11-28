@@ -1,0 +1,247 @@
+{
+  "id": "ci-cd",
+  "title": "CI and a deliberate deploy",
+  "summary": "Test the pull request, then promote the artifact that passed.",
+  "durationMinutes": 25,
+  "objectives": [
+    "Block a merge on a red check",
+    "Deploy the artifact CI tested"
+  ],
+  "exercise": true,
+  "skillIds": [
+    "cicd"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, say where the secret lives and which check blocks a bad image.",
+    "client": "Your team should be able to point at the pipeline that built this and the place the secret is not.",
+    "student": "An interview answer names the artifact, the check, and what you refuse to put in git."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "ci-cd-1",
+        "type": "multiple_choice",
+        "prompt": "What should a pull request check do?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Run the tests and block the merge when they fail."
+          },
+          {
+            "id": "b",
+            "text": "Deploy to production on every push."
+          },
+          {
+            "id": "c",
+            "text": "Print the cloud token so the author can debug."
+          },
+          {
+            "id": "d",
+            "text": "Rebuild a different commit than the one it tested."
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "CI is the gate. A red test does not merge."
+      },
+      {
+        "id": "ci-cd-2",
+        "type": "multiple_choice",
+        "prompt": "Where does a pipeline secret belong?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "In the runner's secret store, masked, not in the log."
+          },
+          {
+            "id": "b",
+            "text": "In the workflow file."
+          },
+          {
+            "id": "c",
+            "text": "In the dependency cache."
+          },
+          {
+            "id": "d",
+            "text": "In the pull request description."
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Logs are copied. A printed token is a leaked token."
+      },
+      {
+        "id": "ci-cd-3",
+        "type": "multiple_choice",
+        "prompt": "What is a dependency cache for?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Speed. It is not a secret store and not a lockfile."
+          },
+          {
+            "id": "b",
+            "text": "Holding the production password."
+          },
+          {
+            "id": "c",
+            "text": "Replacing the test run."
+          },
+          {
+            "id": "d",
+            "text": "Deploying to production."
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Cache the downloads. Still lock the versions and still run the tests."
+      },
+      {
+        "id": "ci-cd-4",
+        "type": "multiple_choice",
+        "prompt": "How should production get the bits CI tested?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Deploy the tagged artifact CI built."
+          },
+          {
+            "id": "b",
+            "text": "Rebuild from a moving branch at deploy time."
+          },
+          {
+            "id": "c",
+            "text": "Copy a developer's local folder."
+          },
+          {
+            "id": "d",
+            "text": "Run latest from a laptop."
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The thing you tested and the thing you deploy should be the same artifact."
+      },
+      {
+        "id": "ci-cd-5",
+        "type": "multiple_choice",
+        "prompt": "What is the difference between CI and CD here?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "CI checks the change. CD promotes a build that already passed."
+          },
+          {
+            "id": "b",
+            "text": "They are the same job and both edit production."
+          },
+          {
+            "id": "c",
+            "text": "CD runs only on a laptop."
+          },
+          {
+            "id": "d",
+            "text": "CI is where secrets are printed."
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Checking and promoting are different steps."
+      },
+      {
+        "id": "ci-cd-6",
+        "type": "multiple_choice",
+        "prompt": "What is wrong with skipping a required check?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A broken change can reach the branch people deploy."
+          },
+          {
+            "id": "b",
+            "text": "The cache gets smaller."
+          },
+          {
+            "id": "c",
+            "text": "The image tag becomes immutable."
+          },
+          {
+            "id": "d",
+            "text": "The log stops recording."
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Required checks are the contract. Skipping them is how accidents ship."
+      },
+      {
+        "id": "ci-cd-7",
+        "type": "multiple_choice",
+        "prompt": "What should a finished deploy be able to do?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Roll back to the previous artifact."
+          },
+          {
+            "id": "b",
+            "text": "Only move forward."
+          },
+          {
+            "id": "c",
+            "text": "Rebuild from an untested branch."
+          },
+          {
+            "id": "d",
+            "text": "Store the database password in the workflow."
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A promotion you cannot undo is not finished."
+      },
+      {
+        "id": "ci-cd-8",
+        "type": "multiple_choice",
+        "prompt": "Who should be able to repair a red workflow?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A named owner, not a ritual people click through."
+          },
+          {
+            "id": "b",
+            "text": "Nobody. A red check should be ignored."
+          },
+          {
+            "id": "c",
+            "text": "Only the cloud vendor."
+          },
+          {
+            "id": "d",
+            "text": "The cache."
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A pipeline without an owner becomes noise."
+      },
+      {
+        "id": "ci-cd-9",
+        "type": "short_answer",
+        "prompt": "Why must the deploy use the artifact CI tested?",
+        "rubric": "The answer says a later rebuild can be different bits than the green check.",
+        "sampleAnswer": "A later rebuild from a moving branch can ship bits the green check never saw.",
+        "keywords": [
+          "artifact",
+          "tested"
+        ],
+        "explanation": "Promote the build you tested."
+      },
+      {
+        "id": "ci-cd-10",
+        "type": "short_answer",
+        "prompt": "Name one thing that must not show up in a job log.",
+        "rubric": "The answer names a token, a password, or a secret.",
+        "sampleAnswer": "A token or a password must not be printed in the job log.",
+        "keywords": [
+          "token",
+          "password"
+        ],
+        "explanation": "Logs are shared history. Secrets do not belong there."
+      }
+    ]
+  }
+}
