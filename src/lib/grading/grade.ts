@@ -40,7 +40,7 @@ export function keywordHits(answer: string, keywords: string[]): string[] {
 }
 
 export function gradeMultipleChoice(
-  question: Extract<QuizQuestion, { type: "multiple_choice" }>,
+  question: { id: string; choices: { id: string; text: string }[]; correctChoiceId: string; explanation: string },
   choiceId: string,
 ): GradeResult {
   const choice = question.choices.find((item) => item.id === choiceId);
@@ -106,9 +106,33 @@ export function gradeShortAnswerHeuristic(
   };
 }
 
+export function gradeMultiSelect(
+  question: Extract<QuizQuestion, { type: "multi_select" }>,
+  answer: string,
+): GradeResult {
+  const selected = new Set(
+    answer
+      .split(",")
+      .map((item) => item.trim())
+      .filter(Boolean),
+  );
+  const expected = new Set(question.correctChoiceIds);
+  const correct = selected.size === expected.size && [...selected].every((id) => expected.has(id));
+  return {
+    questionId: question.id,
+    correct,
+    score: correct ? 1 : 0,
+    feedback: correct ? "Those choices match." : "The selected set does not match.",
+    explanation: question.explanation,
+  };
+}
+
 export function gradeQuestion(question: QuizQuestion, answer: string): GradeResult {
-  if (question.type === "multiple_choice") {
+  if (question.type === "multiple_choice" || question.type === "scenario") {
     return gradeMultipleChoice(question, answer);
+  }
+  if (question.type === "multi_select") {
+    return gradeMultiSelect(question, answer);
   }
   return gradeShortAnswerHeuristic(question, answer);
 }

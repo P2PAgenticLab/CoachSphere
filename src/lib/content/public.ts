@@ -8,13 +8,15 @@ import type {
 } from "./types";
 
 export function toPublicQuestion(question: PublishedLesson["quiz"]["questions"][number]): PublicQuestion {
-  if (question.type === "multiple_choice") {
-    return {
-      id: question.id,
-      type: "multiple_choice",
-      prompt: question.prompt,
-      choices: question.choices.map((choice) => ({ id: choice.id, text: choice.text })),
-    };
+  if (question.type === "multiple_choice" || question.type === "scenario" || question.type === "multi_select") {
+    const choices = question.choices.map((choice) => ({ id: choice.id, text: choice.text }));
+    if (question.type === "scenario") {
+      return { id: question.id, type: "scenario", prompt: question.prompt, scenario: question.scenario, choices };
+    }
+    if (question.type === "multi_select") {
+      return { id: question.id, type: "multi_select", prompt: question.prompt, choices };
+    }
+    return { id: question.id, type: "multiple_choice", prompt: question.prompt, choices };
   }
 
   return {

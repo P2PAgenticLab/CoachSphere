@@ -19,6 +19,7 @@ class Question:
     prompt: str
     choices: list[Choice] = field(default_factory=list)
     correct_choice_id: str = ""
+    scenario: str = ""
     explanation: str = ""
     rubric: str = ""
     sample_answer: str = ""
@@ -217,6 +218,7 @@ def _published_lesson(subject_id: str, module_id: str, meta: dict, body: str) ->
                 prompt=question["prompt"],
                 choices=[Choice(id=choice["id"], text=choice["text"]) for choice in question.get("choices", [])],
                 correct_choice_id=question.get("correctChoiceId", ""),
+                scenario=question.get("scenario", ""),
                 explanation=question.get("explanation", ""),
                 rubric=question.get("rubric", ""),
                 sample_answer=question.get("sampleAnswer", ""),
@@ -247,15 +249,16 @@ def get_catalog() -> Catalog:
 def public_lesson(lesson: Lesson) -> dict:
     questions = []
     for question in lesson.questions:
-        if question.type == "multiple_choice":
-            questions.append(
-                {
-                    "id": question.id,
-                    "type": question.type,
-                    "prompt": question.prompt,
-                    "choices": [{"id": choice.id, "text": choice.text} for choice in question.choices],
-                }
-            )
+        if question.type in {"multiple_choice", "scenario", "multi_select"}:
+            payload = {
+                "id": question.id,
+                "type": question.type,
+                "prompt": question.prompt,
+                "choices": [{"id": choice.id, "text": choice.text} for choice in question.choices],
+            }
+            if question.scenario:
+                payload["scenario"] = question.scenario
+            questions.append(payload)
         else:
             questions.append({"id": question.id, "type": question.type, "prompt": question.prompt})
     return {

@@ -20,6 +20,20 @@ const multipleChoiceSchema = z.object({
   explanation: z.string().min(1),
 });
 
+const scenarioSchema = multipleChoiceSchema.extend({
+  type: z.literal("scenario"),
+  scenario: z.string().min(1),
+});
+
+const multiSelectSchema = z.object({
+  id: z.string().min(1),
+  type: z.literal("multi_select"),
+  prompt: z.string().min(1),
+  choices: z.array(choiceSchema).min(2),
+  correctChoiceIds: z.array(z.string().min(1)).min(2),
+  explanation: z.string().min(1),
+});
+
 const shortAnswerSchema = z.object({
   id: z.string().min(1),
   type: z.literal("short_answer"),
@@ -32,6 +46,8 @@ const shortAnswerSchema = z.object({
 
 const questionSchema = z.discriminatedUnion("type", [
   multipleChoiceSchema,
+  scenarioSchema,
+  multiSelectSchema,
   shortAnswerSchema,
 ]);
 
@@ -76,7 +92,7 @@ export const lessonFileSchema = z
 
     for (const question of lesson.quiz.questions) {
       if (
-        question.type === "multiple_choice" &&
+        (question.type === "multiple_choice" || question.type === "scenario") &&
         !question.choices.some((choice) => choice.id === question.correctChoiceId)
       ) {
         context.addIssue({
@@ -84,6 +100,18 @@ export const lessonFileSchema = z
           message: `correctChoiceId "${question.correctChoiceId}" is not one of the choices`,
           path: ["quiz", question.id],
         });
+      }
+      if (question.type === "multi_select") {
+        const choiceIds = new Set(question.choices.map((choice) => choice.id));
+        for (const choiceId of question.correctChoiceIds) {
+          if (!choiceIds.has(choiceId)) {
+            context.addIssue({
+              code: "custom",
+              message: `correctChoiceIds includes "${choiceId}" which is not a choice`,
+              path: ["quiz", question.id],
+            });
+          }
+        }
       }
     }
   });
