@@ -1,0 +1,11 @@
+{
+  "id": "starter",
+  "title": "Cloud and DevOps starter",
+  "summary": "Docker, a pipeline that blocks a bad merge, and Cloud Run without local disk as a database.",
+  "status": "published",
+  "lessons": [
+    "docker",
+    "ci-cd",
+    "cloud-run"
+  ]
+}

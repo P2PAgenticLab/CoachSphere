@@ -1,0 +1,247 @@
+{
+  "id": "docker",
+  "title": "Docker for a service",
+  "summary": "Build an image you can name, run it as a user, and keep secrets out of the layers.",
+  "durationMinutes": 25,
+  "objectives": [
+    "Separate an image from a container",
+    "Keep a secret out of a layer"
+  ],
+  "exercise": true,
+  "skillIds": [
+    "cloud-foundations"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, say where the secret lives and which check blocks a bad image.",
+    "client": "Your team should be able to point at the pipeline that built this and the place the secret is not.",
+    "student": "An interview answer names the artifact, the check, and what you refuse to put in git."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "docker-1",
+        "type": "multiple_choice",
+        "prompt": "What is the difference between an image and a container?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "An image is the built artifact. A container is a running copy."
+          },
+          {
+            "id": "b",
+            "text": "They are two names for the same running process."
+          },
+          {
+            "id": "c",
+            "text": "A container is the Dockerfile. An image is the host."
+          },
+          {
+            "id": "d",
+            "text": "An image is rebuilt every time the container restarts."
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The image is what you build and tag. The container is one running instance of it."
+      },
+      {
+        "id": "docker-2",
+        "type": "multiple_choice",
+        "prompt": "Why copy the dependency file before the rest of the source?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "So a source-only change can reuse the install layer."
+          },
+          {
+            "id": "b",
+            "text": "So the container runs as root."
+          },
+          {
+            "id": "c",
+            "text": "So latest always points at today's build."
+          },
+          {
+            "id": "d",
+            "text": "So EXPOSE opens the port."
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Layer order is a cache. Dependencies change less often than source."
+      },
+      {
+        "id": "docker-3",
+        "type": "multiple_choice",
+        "prompt": "What does EXPOSE do by itself?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "It documents a port. It does not publish it."
+          },
+          {
+            "id": "b",
+            "text": "It opens the port on the host."
+          },
+          {
+            "id": "c",
+            "text": "It stores the secret in the layer."
+          },
+          {
+            "id": "d",
+            "text": "It switches the process to a non-root user."
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Publishing a port is a run or compose decision. EXPOSE is metadata."
+      },
+      {
+        "id": "docker-4",
+        "type": "multiple_choice",
+        "prompt": "Where should a database password live?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "In a secret passed in at run time, not in an image layer."
+          },
+          {
+            "id": "b",
+            "text": "In ENV inside the Dockerfile."
+          },
+          {
+            "id": "c",
+            "text": "In a file copied next to the source."
+          },
+          {
+            "id": "d",
+            "text": "In the image tag."
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A layer can be inspected. A runtime secret is not baked into the image."
+      },
+      {
+        "id": "docker-5",
+        "type": "multiple_choice",
+        "prompt": "Why is a latest tag a weak deploy target?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "latest moves, so you cannot name the build that is running."
+          },
+          {
+            "id": "b",
+            "text": "latest refuses to start as root."
+          },
+          {
+            "id": "c",
+            "text": "latest disables the layer cache."
+          },
+          {
+            "id": "d",
+            "text": "latest publishes every port."
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A deploy should name an immutable tag or digest."
+      },
+      {
+        "id": "docker-6",
+        "type": "multiple_choice",
+        "prompt": "What belongs in the runtime stage of a multi-stage build?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The program you run, not the compiler."
+          },
+          {
+            "id": "b",
+            "text": "The test suite and the compiler."
+          },
+          {
+            "id": "c",
+            "text": "The .env file."
+          },
+          {
+            "id": "d",
+            "text": "The git history."
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The runtime image should be the smallest thing that can serve."
+      },
+      {
+        "id": "docker-7",
+        "type": "multiple_choice",
+        "prompt": "What should .dockerignore keep out of the build context?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Keys, .git, and local data."
+          },
+          {
+            "id": "b",
+            "text": "The Dockerfile."
+          },
+          {
+            "id": "c",
+            "text": "The dependency manifest."
+          },
+          {
+            "id": "d",
+            "text": "The application entrypoint."
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The context is what the daemon receives. Secrets in that folder can land in a layer."
+      },
+      {
+        "id": "docker-8",
+        "type": "multiple_choice",
+        "prompt": "When is an image ready to ship?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When the tests passed and the process can answer its health check."
+          },
+          {
+            "id": "b",
+            "text": "When docker build exits zero."
+          },
+          {
+            "id": "c",
+            "text": "When the container was edited by hand."
+          },
+          {
+            "id": "d",
+            "text": "When the tag is latest."
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A green build of a broken test suite is still a broken image."
+      },
+      {
+        "id": "docker-9",
+        "type": "short_answer",
+        "prompt": "In one or two sentences, say what you refuse to put in an image and why.",
+        "rubric": "The answer names a secret or a local key and says a layer can be read later.",
+        "sampleAnswer": "A password does not belong in the image because anyone who pulls the image can read the layer.",
+        "keywords": [
+          "password",
+          "layer"
+        ],
+        "explanation": "Secrets belong at run time. Layers stick around."
+      },
+      {
+        "id": "docker-10",
+        "type": "short_answer",
+        "prompt": "Why run the process as a user other than root?",
+        "rubric": "The answer says a compromised root process has more room to change the system.",
+        "sampleAnswer": "A non-root user limits how far a compromised process can change the host.",
+        "keywords": [
+          "root",
+          "user"
+        ],
+        "explanation": "Least privilege still applies inside the container."
+      }
+    ]
+  }
+}
