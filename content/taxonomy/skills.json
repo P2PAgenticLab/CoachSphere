@@ -2208,6 +2208,10 @@
       {
         "subjectId": "pega",
         "lessonId": "bsa-case-and-dco"
+      },
+      {
+        "subjectId": "pega",
+        "lessonId": "user-stories-for-bsa"
       }
     ],
     "resources": [
@@ -2249,6 +2253,10 @@
       {
         "subjectId": "pega",
         "lessonId": "checkpoint-bsa"
+      },
+      {
+        "subjectId": "pega",
+        "lessonId": "app-studio-for-bsa"
       }
     ],
     "resources": [
@@ -2286,6 +2294,10 @@
       {
         "subjectId": "pega",
         "lessonId": "bsa-case-and-dco"
+      },
+      {
+        "subjectId": "pega",
+        "lessonId": "cpba-prep"
       }
     ],
     "resources": [
@@ -2326,6 +2338,10 @@
       {
         "subjectId": "pega",
         "lessonId": "checkpoint-bsa"
+      },
+      {
+        "subjectId": "pega",
+        "lessonId": "app-studio-for-bsa"
       }
     ],
     "resources": [
@@ -2363,6 +2379,10 @@
       {
         "subjectId": "pega",
         "lessonId": "bsa-case-and-dco"
+      },
+      {
+        "subjectId": "pega",
+        "lessonId": "user-stories-for-bsa"
       }
     ],
     "resources": [
@@ -2400,6 +2420,10 @@
       {
         "subjectId": "pega",
         "lessonId": "checkpoint-bsa"
+      },
+      {
+        "subjectId": "pega",
+        "lessonId": "constellation-for-bsa"
       }
     ],
     "resources": [
@@ -2438,6 +2462,10 @@
       {
         "subjectId": "pega",
         "lessonId": "checkpoint-bsa"
+      },
+      {
+        "subjectId": "pega",
+        "lessonId": "cpba-prep"
       }
     ],
     "resources": [

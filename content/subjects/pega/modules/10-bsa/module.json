@@ -5,6 +5,10 @@
   "status": "published",
   "lessons": [
     "bsa-case-and-dco",
-    "checkpoint-bsa"
+    "checkpoint-bsa",
+    "app-studio-for-bsa",
+    "user-stories-for-bsa",
+    "constellation-for-bsa",
+    "cpba-prep"
   ]
 }

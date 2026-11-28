@@ -1,0 +1,249 @@
+{
+  "id": "user-stories-for-bsa",
+  "title": "User stories a Pega team can demo",
+  "summary": "Write one outcome per story, tied to a stage, small enough to demo.",
+  "durationMinutes": 30,
+  "objectives": [
+    "Tie a story to a stage",
+    "Reject a story that is the whole application"
+  ],
+  "exercise": false,
+  "checkpoint": false,
+  "skillIds": [
+    "pega-user-stories",
+    "pega-requirements"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, say which studio, which story, and which view before the sprint demo.",
+    "client": "For your team, the picture stays in App Studio so a sponsor can correct it.",
+    "student": "In an interview, give the definition first, then one case example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "user-stories-for-bsa-1",
+        "type": "multiple_choice",
+        "prompt": "What is a user story on this course?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "One outcome a team can build and show"
+          },
+          {
+            "id": "b",
+            "text": "The whole application"
+          },
+          {
+            "id": "c",
+            "text": "A ruleset version"
+          },
+          {
+            "id": "d",
+            "text": "A database index"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A story is one outcome you can demo."
+      },
+      {
+        "id": "user-stories-for-bsa-2",
+        "type": "multiple_choice",
+        "prompt": "What must a story name besides the person and the result?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The database vendor"
+          },
+          {
+            "id": "b",
+            "text": "The exam id"
+          },
+          {
+            "id": "c",
+            "text": "The stage"
+          },
+          {
+            "id": "d",
+            "text": "The operator password"
+          }
+        ],
+        "correctChoiceId": "c",
+        "explanation": "A story with no stage floats. Tie it to a stage you already drew."
+      },
+      {
+        "id": "user-stories-for-bsa-3",
+        "type": "multiple_choice",
+        "prompt": "Which sentence is a story?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Build the claims application"
+          },
+          {
+            "id": "b",
+            "text": "As a case worker, on the review stage, I can send the request back with a reason"
+          },
+          {
+            "id": "c",
+            "text": "Make it enterprise-ready"
+          },
+          {
+            "id": "d",
+            "text": "Copy the CRM"
+          }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "The review-stage sentence is one outcome. The others are programs or wishes."
+      },
+      {
+        "id": "user-stories-for-bsa-4",
+        "type": "multiple_choice",
+        "prompt": "What is a weak acceptance check?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The status the case should show"
+          },
+          {
+            "id": "b",
+            "text": "The field the worker fills"
+          },
+          {
+            "id": "c",
+            "text": "The decision result"
+          },
+          {
+            "id": "d",
+            "text": "The screen looks nice, and nothing else"
+          }
+        ],
+        "correctChoiceId": "d",
+        "explanation": "Name a status, a field, or a decision result. Looks nice is not enough."
+      },
+      {
+        "id": "user-stories-for-bsa-5",
+        "type": "multiple_choice",
+        "prompt": "What does Salesforce story practice transfer?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The sentence shape, not the Pega stage"
+          },
+          {
+            "id": "b",
+            "text": "The Pega stage names"
+          },
+          {
+            "id": "c",
+            "text": "App Studio data pages"
+          },
+          {
+            "id": "d",
+            "text": "CPBA credit"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Rewrite the story against the life cycle even when the CRM wording feels familiar."
+      },
+      {
+        "id": "user-stories-for-bsa-6",
+        "type": "multiple_choice",
+        "prompt": "A stage with twenty stories usually means what?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The team is ready to demo all twenty"
+          },
+          {
+            "id": "b",
+            "text": "The life cycle is finished"
+          },
+          {
+            "id": "c",
+            "text": "Three stories and a pile of notes"
+          },
+          {
+            "id": "d",
+            "text": "You should skip the stage"
+          }
+        ],
+        "correctChoiceId": "c",
+        "explanation": "Split notes out. Demo the few stories that are actually outcomes."
+      },
+      {
+        "id": "user-stories-for-bsa-7",
+        "type": "multiple_choice",
+        "prompt": "What is the requirement behind the story?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The sprint name"
+          },
+          {
+            "id": "b",
+            "text": "The outcome"
+          },
+          {
+            "id": "c",
+            "text": "The skin"
+          },
+          {
+            "id": "d",
+            "text": "The portal header"
+          }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "The requirement is the outcome. The story is the slice you will demo."
+      },
+      {
+        "id": "user-stories-for-bsa-8",
+        "type": "multiple_choice",
+        "prompt": "Who should be able to tell the story passed?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A reviewer who was not in the room"
+          },
+          {
+            "id": "b",
+            "text": "Only the person who wrote it"
+          },
+          {
+            "id": "c",
+            "text": "Only Administrator"
+          },
+          {
+            "id": "d",
+            "text": "Nobody until the exam"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Acceptance should be readable without the original meeting."
+      },
+      {
+        "id": "user-stories-for-bsa-9",
+        "type": "short_answer",
+        "prompt": "What three things does a demo-sized story name?",
+        "rubric": "The person, the stage, and the result.",
+        "sampleAnswer": "A demo-sized story names the person, the stage, and the result they can see.",
+        "keywords": [
+          "stage",
+          "result"
+        ],
+        "explanation": "Person, stage, and result. Not the whole application."
+      },
+      {
+        "id": "user-stories-for-bsa-10",
+        "type": "short_answer",
+        "prompt": "Why rewrite a Salesforce story against the Pega life cycle?",
+        "rubric": "The CRM sentence does not choose the Pega stage.",
+        "sampleAnswer": "Rewrite it because a Salesforce story does not choose the Pega stage for you.",
+        "keywords": [
+          "stage",
+          "salesforce"
+        ],
+        "explanation": "The habit transfers. The stage does not."
+      }
+    ]
+  }
+}
