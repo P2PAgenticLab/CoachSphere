@@ -48,3 +48,4 @@
 - A plan can be shared with a LinkedIn compose URL that carries the summary, and downloaded as a PDF. Neither path posts to the LinkedIn API.
 - Playwright walks sign-up, conversational intake, a lesson quiz, the dashboard, and a certificate. The dashboard can issue the certificate after an 80 percent final.
 - Quizzes can include a scenario and a multi-select question. Daily sets are ordered from a seed and avoid repeating the previous day's questions when the bank allows it.
+- Pega BSA adds a requirements workshop and a DCO practice, and Python adds a pandas lesson. Each has a 10-question bank.

@@ -10,7 +10,7 @@ describe("Python applied quiz bank", () => {
     assert.ok(course);
     assert.deepEqual(
       course.lessons.map((lesson) => lesson.id),
-      ["fastapi-pandas-agents", "checkpoint-applied"],
+      ["fastapi-pandas-agents", "checkpoint-applied", "data-with-pandas"],
     );
     for (const lesson of course.lessons) {
       assert.equal(lesson.status, "published");

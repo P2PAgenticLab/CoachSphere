@@ -5,6 +5,7 @@
   "status": "published",
   "lessons": [
     "fastapi-pandas-agents",
-    "checkpoint-applied"
+    "checkpoint-applied",
+    "data-with-pandas"
   ]
 }

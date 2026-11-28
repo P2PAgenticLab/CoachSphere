@@ -12,6 +12,8 @@ def test_bsa_module_has_ten_question_banks():
         "user-stories-for-bsa",
         "constellation-for-bsa",
         "cpba-prep",
+        "requirements-workshop",
+        "dco-practice",
     ]
     for lesson in module.lessons:
         assert lesson.status == "published"

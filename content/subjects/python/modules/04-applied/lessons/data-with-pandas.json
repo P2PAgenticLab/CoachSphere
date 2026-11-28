@@ -1,0 +1,248 @@
+{
+  "id": "data-with-pandas",
+  "title": "Data with pandas",
+  "summary": "Load a table, name the grain, and do not treat a missing value as zero.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Name the grain of the table before you aggregate",
+    "Keep missing values missing"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "python"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, write the choice, the reason, and what you will not do.",
+    "client": "For your team, a reviewer who missed the meeting should still be able to check the answer.",
+    "student": "In an interview, give the definition first, then one small example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "data-with-pandas-1",
+        "type": "multiple_choice",
+        "prompt": "What do you say before you group?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The color of the chart"
+          },
+          {
+            "id": "b",
+            "text": "The machine name"
+          },
+          {
+            "id": "c",
+            "text": "A secret"
+          },
+          {
+            "id": "d",
+            "text": "What one row means"
+          }
+        ],
+        "correctChoiceId": "d",
+        "explanation": "The grain decides whether the total is honest."
+      },
+      {
+        "id": "data-with-pandas-2",
+        "type": "multiple_choice",
+        "prompt": "What is a missing amount?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A reason to drop the column"
+          },
+          {
+            "id": "b",
+            "text": "A password"
+          },
+          {
+            "id": "c",
+            "text": "A row you have not explained"
+          },
+          {
+            "id": "d",
+            "text": "The same as zero"
+          }
+        ],
+        "correctChoiceId": "c",
+        "explanation": "Zero is a real amount. Missing is not."
+      },
+      {
+        "id": "data-with-pandas-3",
+        "type": "multiple_choice",
+        "prompt": "What do you pass to the reader?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A print"
+          },
+          {
+            "id": "b",
+            "text": "The columns you mean to keep"
+          },
+          {
+            "id": "c",
+            "text": "Every column, including a password"
+          },
+          {
+            "id": "d",
+            "text": "Only the file name"
+          }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "Leave the secret column out."
+      },
+      {
+        "id": "data-with-pandas-4",
+        "type": "multiple_choice",
+        "prompt": "What checks the total?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "An assert on three rows you can say out loud"
+          },
+          {
+            "id": "b",
+            "text": "A print"
+          },
+          {
+            "id": "c",
+            "text": "The notebook running by hand"
+          },
+          {
+            "id": "d",
+            "text": "A screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The test calls the function."
+      },
+      {
+        "id": "data-with-pandas-5",
+        "type": "multiple_choice",
+        "prompt": "What does the function take and return?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A password in, a print out"
+          },
+          {
+            "id": "b",
+            "text": "Nothing"
+          },
+          {
+            "id": "c",
+            "text": "The whole database"
+          },
+          {
+            "id": "d",
+            "text": "A frame in, a frame out"
+          }
+        ],
+        "correctChoiceId": "d",
+        "explanation": "The notebook and the test can both call it."
+      },
+      {
+        "id": "data-with-pandas-6",
+        "type": "multiple_choice",
+        "prompt": "When is the total too large?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When you asserted three rows"
+          },
+          {
+            "id": "b",
+            "text": "When you dropped a secret column"
+          },
+          {
+            "id": "c",
+            "text": "When you summed on the wrong grain"
+          },
+          {
+            "id": "d",
+            "text": "When a row is missing"
+          }
+        ],
+        "correctChoiceId": "c",
+        "explanation": "One row per order is not one row per customer."
+      },
+      {
+        "id": "data-with-pandas-7",
+        "type": "multiple_choice",
+        "prompt": "What is not ready for someone else?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "An explicit column list"
+          },
+          {
+            "id": "b",
+            "text": "A transformation that only runs if you execute the notebook by hand"
+          },
+          {
+            "id": "c",
+            "text": "A function with an assert"
+          },
+          {
+            "id": "d",
+            "text": "Three example rows"
+          }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "Hand-running is not a handoff."
+      },
+      {
+        "id": "data-with-pandas-8",
+        "type": "multiple_choice",
+        "prompt": "What will you not fill a missing amount with?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Zero"
+          },
+          {
+            "id": "b",
+            "text": "An explanation"
+          },
+          {
+            "id": "c",
+            "text": "A drop of that row you document"
+          },
+          {
+            "id": "d",
+            "text": "A test"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Filling with zero pretends the row was complete."
+      },
+      {
+        "id": "data-with-pandas-9",
+        "type": "short_answer",
+        "prompt": "What is the grain, and what do you assert?",
+        "rubric": "What one row means, and the total of three rows.",
+        "sampleAnswer": "Say what one row means, then assert the total of three rows you can say out loud.",
+        "keywords": [
+          "row",
+          "assert"
+        ],
+        "explanation": "The grain comes first. The assert is the check."
+      },
+      {
+        "id": "data-with-pandas-10",
+        "type": "short_answer",
+        "prompt": "What will you not do with a missing amount?",
+        "rubric": "Treat it as zero.",
+        "sampleAnswer": "Do not fill a missing amount with zero and then call the total complete.",
+        "keywords": [
+          "missing",
+          "zero"
+        ],
+        "explanation": "Missing stays missing until you can explain the row."
+      }
+    ]
+  }
+}
