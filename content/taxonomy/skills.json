@@ -1979,7 +1979,12 @@
       "app studio",
       "dev studio"
     ],
-    "recommendedLessons": [],
+    "recommendedLessons": [
+      {
+        "subjectId": "pega",
+        "lessonId": "reuse-and-specialization"
+      }
+    ],
     "resources": [
       "https://academy.pega.com/"
     ],
@@ -2173,7 +2178,12 @@
       "access group",
       "privilege"
     ],
-    "recommendedLessons": [],
+    "recommendedLessons": [
+      {
+        "subjectId": "pega",
+        "lessonId": "guardrails-and-security"
+      }
+    ],
     "resources": [
       "https://academy.pega.com/"
     ],
@@ -2205,7 +2215,12 @@
       "report definition",
       "insight"
     ],
-    "recommendedLessons": [],
+    "recommendedLessons": [
+      {
+        "subjectId": "pega",
+        "lessonId": "enterprise-reporting"
+      }
+    ],
     "resources": [
       "https://academy.pega.com/"
     ],
@@ -2238,7 +2253,12 @@
       "cssa",
       "lsa"
     ],
-    "recommendedLessons": [],
+    "recommendedLessons": [
+      {
+        "subjectId": "pega",
+        "lessonId": "reuse-and-specialization"
+      }
+    ],
     "resources": [
       "https://academy.pega.com/"
     ],

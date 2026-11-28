@@ -1,0 +1,248 @@
+{
+  "id": "reuse-and-specialization",
+  "title": "Reuse and specialization",
+  "summary": "Put a shared rule where other applications can see it, and specialize only the case that differs.",
+  "durationMinutes": 30,
+  "objectives": [
+    "Name the design choice an LSA review would ask for",
+    "Point at the check that would catch a wrong reuse or grant"
+  ],
+  "exercise": true,
+  "skillIds": [
+    "pega-platform",
+    "pega-certification"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P design review, name the layer that owns the rule and the guardrail a warning is pointing at.",
+    "client": "Your lead should be able to say which ruleset a shared rule lives in and who may call it.",
+    "student": "An LSA answer names reuse, the report grain, or the access group, not a screen name alone."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "reuse-and-specialization-1",
+        "type": "multiple_choice",
+        "prompt": "Where does a rule used by more than one application belong?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "In the enterprise layer"
+          },
+          {
+            "id": "b",
+            "text": "Copied into each implementation"
+          },
+          {
+            "id": "c",
+            "text": "Only in a branch ruleset"
+          },
+          {
+            "id": "d",
+            "text": "On the operator record"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Shared policy lives where every application can inherit it."
+      },
+      {
+        "id": "reuse-and-specialization-2",
+        "type": "multiple_choice",
+        "prompt": "What is pattern inheritance for?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A class that is a kind of its parent"
+          },
+          {
+            "id": "b",
+            "text": "A helper the class is not a kind of"
+          },
+          {
+            "id": "c",
+            "text": "A circumstanced country only"
+          },
+          {
+            "id": "d",
+            "text": "A report column"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Pattern inheritance is the is-a relationship."
+      },
+      {
+        "id": "reuse-and-specialization-3",
+        "type": "multiple_choice",
+        "prompt": "What is directed inheritance for?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A utility the class uses but is not a kind of"
+          },
+          {
+            "id": "b",
+            "text": "The case pattern itself"
+          },
+          {
+            "id": "c",
+            "text": "The access group"
+          },
+          {
+            "id": "d",
+            "text": "The ruleset password"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Directed inheritance reaches a helper without claiming the child is that helper."
+      },
+      {
+        "id": "reuse-and-specialization-4",
+        "type": "multiple_choice",
+        "prompt": "When is a circumstance the right tool?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "One property, such as country, needs a different version of a base rule"
+          },
+          {
+            "id": "b",
+            "text": "You do not want to name the rule"
+          },
+          {
+            "id": "c",
+            "text": "Every case needs a new stage"
+          },
+          {
+            "id": "d",
+            "text": "The rule should be hidden from the enterprise layer"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Circumstance a real difference. Do not use it to avoid a name."
+      },
+      {
+        "id": "reuse-and-specialization-5",
+        "type": "multiple_choice",
+        "prompt": "Why does ruleset order matter?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A local ruleset can override the enterprise rule on purpose"
+          },
+          {
+            "id": "b",
+            "text": "It sets the report timezone"
+          },
+          {
+            "id": "c",
+            "text": "It grants the access role"
+          },
+          {
+            "id": "d",
+            "text": "It chooses the database"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Order is how an override is deliberate."
+      },
+      {
+        "id": "reuse-and-specialization-6",
+        "type": "multiple_choice",
+        "prompt": "A rule created in the wrong ruleset is what?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A review finding, because the override may be accidental"
+          },
+          {
+            "id": "b",
+            "text": "The preferred specialization"
+          },
+          {
+            "id": "c",
+            "text": "Required for pattern inheritance"
+          },
+          {
+            "id": "d",
+            "text": "A guardrail that always passes"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The ruleset is part of the contract."
+      },
+      {
+        "id": "reuse-and-specialization-7",
+        "type": "multiple_choice",
+        "prompt": "Three case types need the same extra stage. What do you do?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Move the stage up to the pattern"
+          },
+          {
+            "id": "b",
+            "text": "Copy it into each case and leave it"
+          },
+          {
+            "id": "c",
+            "text": "Circumstance the operator"
+          },
+          {
+            "id": "d",
+            "text": "Hide it in a branch forever"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "If everyone needs it, it is not local."
+      },
+      {
+        "id": "reuse-and-specialization-8",
+        "type": "multiple_choice",
+        "prompt": "What question decides the layer?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Who else must follow this rule"
+          },
+          {
+            "id": "b",
+            "text": "Which screen is open"
+          },
+          {
+            "id": "c",
+            "text": "How long the build took"
+          },
+          {
+            "id": "d",
+            "text": "Which portal the worker likes"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The audience of the rule picks the layer."
+      },
+      {
+        "id": "reuse-and-specialization-9",
+        "type": "short_answer",
+        "prompt": "When do you use pattern inheritance?",
+        "rubric": "The answer names the decision and uses both keywords.",
+        "sampleAnswer": "Use pattern inheritance when the child case is a kind of the parent pattern.",
+        "keywords": [
+          "pattern",
+          "kind"
+        ],
+        "explanation": "Use pattern inheritance when the child case is a kind of the parent pattern."
+      },
+      {
+        "id": "reuse-and-specialization-10",
+        "type": "short_answer",
+        "prompt": "What belongs in the enterprise layer?",
+        "rubric": "The answer names the decision and uses both keywords.",
+        "sampleAnswer": "A rule other applications must share belongs in the enterprise layer, not copied into each implementation.",
+        "keywords": [
+          "enterprise",
+          "share"
+        ],
+        "explanation": "A rule other applications must share belongs in the enterprise layer, not copied into each implementation."
+      }
+    ]
+  }
+}

@@ -7,6 +7,7 @@ const ROLES = [
   { id: "pega-bsa", label: "Pega BSA" },
   { id: "pega-csa", label: "Pega CSA" },
   { id: "python-backend", label: "Python backend" },
+  { id: "behavioral", label: "Behavioral" },
 ];
 
 type Question = { id: string; prompt: string };

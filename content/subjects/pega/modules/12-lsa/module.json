@@ -1,0 +1,11 @@
+{
+  "id": "lsa",
+  "title": "Pega LSA",
+  "summary": "Reuse, enterprise reporting, and the security an LSA review expects.",
+  "status": "published",
+  "lessons": [
+    "reuse-and-specialization",
+    "enterprise-reporting",
+    "guardrails-and-security"
+  ]
+}

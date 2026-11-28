@@ -1,4 +1,4 @@
-ROLES = ("pega-bsa", "pega-csa", "python-backend")
+ROLES = ("pega-bsa", "pega-csa", "python-backend", "behavioral")
 
 _BANKS = {
     "pega-bsa": [
@@ -69,6 +69,18 @@ _BANKS = {
             "strong": "Give an input and assert the expected result.",
             "weak": "A test that only checks that nothing raised is weak.",
         },
+    ],
+    "behavioral": [
+        {"id": "stakeholder", "prompt": "Tell me about a disagreement with a stakeholder.", "keywords": ["stakeholder", "shared outcome"], "strong": "Name the stakeholder and the shared outcome you agreed.", "weak": "Name the stakeholder and the shared outcome, not only who won."},
+        {"id": "deadline", "prompt": "Tell me about a deadline you could not keep.", "keywords": ["missed deadline", "tradeoff"], "strong": "Say what missed the deadline and the tradeoff you offered.", "weak": "A missed deadline needs a tradeoff, not only an apology."},
+        {"id": "feedback", "prompt": "Tell me about feedback that changed your work.", "keywords": ["the feedback", "i changed"], "strong": "Quote the feedback and what you changed.", "weak": "Say the feedback and what you changed."},
+        {"id": "conflict", "prompt": "Tell me about a conflict on the team.", "keywords": ["the conflict", "i listened"], "strong": "Name the conflict and how you listened before you answered.", "weak": "Name the conflict and that you listened."},
+        {"id": "failure", "prompt": "Tell me about a time you failed.", "keywords": ["i failed", "i learned"], "strong": "Say what you failed at and what you learned.", "weak": "A failure answer includes what you learned."},
+        {"id": "priority", "prompt": "Tell me about competing priorities.", "keywords": ["the priority", "the impact"], "strong": "Say which priority you picked and the impact of waiting.", "weak": "Name the priority and the impact."},
+        {"id": "unclear", "prompt": "Tell me about an unclear requirement.", "keywords": ["i asked", "the assumption"], "strong": "Say what you asked and which assumption you checked.", "weak": "Say what you asked and the assumption you did not leave hidden."},
+        {"id": "teammate", "prompt": "Tell me about helping a teammate who was stuck.", "keywords": ["the teammate", "unblock"], "strong": "Name the teammate's blocker and how you helped them unblock.", "weak": "Name the teammate and how you helped them unblock."},
+        {"id": "scope", "prompt": "Tell me about work you declined.", "keywords": ["out of scope", "i declined"], "strong": "Say what was out of scope and that you declined it.", "weak": "Say it was out of scope and that you declined it."},
+        {"id": "domain", "prompt": "Tell me about learning a domain you did not know.", "keywords": ["i learned", "a concrete example"], "strong": "Say what you learned and give a concrete example.", "weak": "Say what you learned and give a concrete example, not a slogan."},
     ],
 }
 
