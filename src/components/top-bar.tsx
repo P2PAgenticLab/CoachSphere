@@ -37,6 +37,9 @@ export function TopBar({
           <Link href="/plan" className="hover:text-copper-deep">
             Plan
           </Link>
+          <Link href="/intake" className="hover:text-copper-deep">
+            Intake
+          </Link>
           <Link href="/progress" className="hover:text-copper-deep">
             Progress
           </Link>

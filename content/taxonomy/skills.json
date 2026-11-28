@@ -1,0 +1,1905 @@
+[
+  {
+    "id": "sql",
+    "area": "coding",
+    "title": "SQL",
+    "description": "Read and shape relational data with joins, aggregation, and a stated grain. Used by data engineering and by application backends.",
+    "prerequisites": [],
+    "aliases": [
+      "sql",
+      "postgres",
+      "select",
+      "join",
+      "window function"
+    ],
+    "recommendedLessons": [],
+    "resources": [
+      "PostgreSQL SELECT documentation",
+      "A warehouse worksheet where you state the grain before the query"
+    ],
+    "levels": {
+      "beginner": [
+        "Writes a filter, a join, and a group-by, and can say what one output row represents."
+      ],
+      "intermediate": [
+        "Uses window functions and CTEs, and can explain a wrong result as a grain or join problem."
+      ],
+      "senior": [
+        "Reviews SQL for scans, late-arriving keys, and tests that would catch a double count."
+      ],
+      "principal": [
+        "Sets SQL standards for a domain: naming, grains, and which logic belongs in the warehouse versus the app."
+      ],
+      "research": [
+        "Reproduces a published query result and states the assumption that would change the number."
+      ]
+    }
+  },
+  {
+    "id": "dbt",
+    "area": "data-engineering",
+    "title": "dbt",
+    "description": "Versioned SQL transformations in the warehouse: models, refs, tests, and docs. dbt does not ingest or store the rows.",
+    "prerequisites": [
+      "sql"
+    ],
+    "aliases": [
+      "dbt",
+      "data build tool",
+      "analytics engineer"
+    ],
+    "recommendedLessons": [
+      {
+        "subjectId": "data-engineering",
+        "lessonId": "what-is-dbt"
+      },
+      {
+        "subjectId": "data-engineering",
+        "lessonId": "models"
+      },
+      {
+        "subjectId": "data-engineering",
+        "lessonId": "ref-and-source"
+      },
+      {
+        "subjectId": "data-engineering",
+        "lessonId": "materializations"
+      },
+      {
+        "subjectId": "data-engineering",
+        "lessonId": "tests"
+      },
+      {
+        "subjectId": "data-engineering",
+        "lessonId": "docs"
+      }
+    ],
+    "resources": [
+      "dbt documentation on models, sources, and tests",
+      "CoachSphere dbt fundamentals lessons"
+    ],
+    "levels": {
+      "beginner": [
+        "Explains that a model is a select, and runs a model without writing CREATE TABLE in the file."
+      ],
+      "intermediate": [
+        "Uses ref and source, chooses a materialization, and adds a not-null or unique test."
+      ],
+      "senior": [
+        "Reviews a pull request for DAG edges, incremental keys, and tests that match the grain."
+      ],
+      "principal": [
+        "Sets project standards: layers, CI, and which team owns a mart."
+      ],
+      "research": [
+        "Compares a dbt pattern to a paper or a postmortem and says what evidence is missing."
+      ]
+    }
+  },
+  {
+    "id": "snowflake",
+    "area": "data-engineering",
+    "title": "Snowflake",
+    "description": "Warehouses as compute, databases and schemas as storage layout, roles, loading, and time travel.",
+    "prerequisites": [
+      "sql"
+    ],
+    "aliases": [
+      "snowflake",
+      "warehouse",
+      "time travel",
+      "snowpipe"
+    ],
+    "recommendedLessons": [
+      {
+        "subjectId": "data-engineering",
+        "lessonId": "warehouses"
+      },
+      {
+        "subjectId": "data-engineering",
+        "lessonId": "databases-and-schemas"
+      },
+      {
+        "subjectId": "data-engineering",
+        "lessonId": "roles-and-rbac"
+      },
+      {
+        "subjectId": "data-engineering",
+        "lessonId": "loading-data"
+      },
+      {
+        "subjectId": "data-engineering",
+        "lessonId": "time-travel"
+      }
+    ],
+    "resources": [
+      "Snowflake docs on virtual warehouses, RBAC, COPY INTO, and Time Travel",
+      "CoachSphere Snowflake lessons"
+    ],
+    "levels": {
+      "beginner": [
+        "Names a three-part table and says a warehouse is compute, not a database."
+      ],
+      "intermediate": [
+        "Loads into a raw table with a stage and file format, and grants a role without using ACCOUNTADMIN."
+      ],
+      "senior": [
+        "Separates transform and BI warehouses, and uses Time Travel to read a table as of a known offset."
+      ],
+      "principal": [
+        "Sets account standards for retention, roles, and which workloads share a warehouse."
+      ],
+      "research": [
+        "States the cost or recovery assumption a design relies on, and what measurement would falsify it."
+      ]
+    }
+  },
+  {
+    "id": "orchestration",
+    "area": "data-engineering",
+    "title": "Orchestration",
+    "description": "Run transforms in order, on a schedule, with a visible failure. The orchestrator is not the transformation logic.",
+    "prerequisites": [
+      "sql",
+      "python"
+    ],
+    "aliases": [
+      "airflow",
+      "dagster",
+      "prefect",
+      "orchestration",
+      "scheduler"
+    ],
+    "recommendedLessons": [],
+    "resources": [
+      "A scheduler's docs for retries and dependencies",
+      "dbt build as the command an orchestrator should call"
+    ],
+    "levels": {
+      "beginner": [
+        "Points a schedule at one successful command and can find the log when it fails."
+      ],
+      "intermediate": [
+        "Orders tasks so a model runs after its load, and retries a failed task without rerunning the world."
+      ],
+      "senior": [
+        "Separates backfills from the daily run, and alerts on freshness rather than on every warning."
+      ],
+      "principal": [
+        "Chooses one orchestrator for a domain and says what must not be scheduled twice."
+      ],
+      "research": [
+        "Evaluates a paper or incident about pipeline freshness and names the metric they actually measured."
+      ]
+    }
+  },
+  {
+    "id": "data-modeling",
+    "area": "data-engineering",
+    "title": "Data modeling",
+    "description": "Decide the grain, the keys, and the layers between raw tables and a mart someone will trust.",
+    "prerequisites": [
+      "sql"
+    ],
+    "aliases": [
+      "data modeling",
+      "dimensional model",
+      "star schema",
+      "grain"
+    ],
+    "recommendedLessons": [
+      {
+        "subjectId": "data-engineering",
+        "lessonId": "models"
+      },
+      {
+        "subjectId": "data-engineering",
+        "lessonId": "ref-and-source"
+      }
+    ],
+    "resources": [
+      "Kimball grain and fact/dimension definitions",
+      "CoachSphere lessons on models and ref"
+    ],
+    "levels": {
+      "beginner": [
+        "States the grain of a table in one sentence before writing the select."
+      ],
+      "intermediate": [
+        "Splits staging renames from a mart, and picks a business key that survives a reload."
+      ],
+      "senior": [
+        "Reviews a model for fanout, slowly changing attributes, and facts that mix grains."
+      ],
+      "principal": [
+        "Sets modeling rules for a domain: which grains exist, and who may add a new mart."
+      ],
+      "research": [
+        "Contrasts two published modeling choices and says which decision the data can actually support."
+      ]
+    }
+  },
+  {
+    "id": "data-quality",
+    "area": "data-engineering",
+    "title": "Data quality",
+    "description": "Define wrong rows, fail the run when they appear, and say who acts on the failure.",
+    "prerequisites": [
+      "sql",
+      "dbt"
+    ],
+    "aliases": [
+      "data quality",
+      "great expectations",
+      "dbt test",
+      "freshness"
+    ],
+    "recommendedLessons": [
+      {
+        "subjectId": "data-engineering",
+        "lessonId": "tests"
+      }
+    ],
+    "resources": [
+      "dbt tests documentation",
+      "CoachSphere tests lesson"
+    ],
+    "levels": {
+      "beginner": [
+        "Names a null or duplicate that would make a number untrustworthy."
+      ],
+      "intermediate": [
+        "Adds a generic or singular test that returns the failing rows, not a vague status."
+      ],
+      "senior": [
+        "Ties a test to an owner and a severity, and distinguishes a warn from a blocking error."
+      ],
+      "principal": [
+        "Sets the quality bar for a domain: which tests block deploy, and which are only signals."
+      ],
+      "research": [
+        "Designs a check whose failure would change a published conclusion, and says so before running it."
+      ]
+    }
+  },
+  {
+    "id": "python",
+    "area": "coding",
+    "title": "Python",
+    "description": "From scripts to typed services: functions, modules, errors, tests, and packaging.",
+    "prerequisites": [],
+    "aliases": [
+      "python",
+      "pandas",
+      "pytest",
+      "fastapi"
+    ],
+    "recommendedLessons": [],
+    "resources": [
+      "Python tutorial on functions, modules, and exceptions",
+      "pytest documentation"
+    ],
+    "levels": {
+      "beginner": [
+        "Writes a script that reads input, branches, loops, and raises or catches an exception on purpose."
+      ],
+      "intermediate": [
+        "Splits code into modules with typed function boundaries and covers the main path with pytest."
+      ],
+      "senior": [
+        "Reviews a service for error handling, dependency direction, and a measured hotspot."
+      ],
+      "principal": [
+        "Sets Python standards for a group of teams: packaging, typing, and which libraries are allowed."
+      ],
+      "research": [
+        "Reproduces a paper's Python experiment far enough to say what the code does not prove."
+      ]
+    }
+  },
+  {
+    "id": "apis-fastapi",
+    "area": "coding",
+    "title": "APIs and FastAPI",
+    "description": "HTTP APIs: resources, status codes, auth, validation, and async request handling.",
+    "prerequisites": [
+      "python"
+    ],
+    "aliases": [
+      "fastapi",
+      "rest",
+      "api",
+      "openapi",
+      "oauth"
+    ],
+    "recommendedLessons": [],
+    "resources": [
+      "FastAPI docs on path operations, dependencies, and security",
+      "HTTP status code definitions"
+    ],
+    "levels": {
+      "beginner": [
+        "Reads a route and says which method, path, and status code it uses."
+      ],
+      "intermediate": [
+        "Builds a FastAPI route with a request model, a dependency, and a test that hits the endpoint."
+      ],
+      "senior": [
+        "Designs auth and error shapes so clients can retry safely, and keeps handlers free of hidden waits."
+      ],
+      "principal": [
+        "Sets API standards: versioning, idempotency, and which team owns a contract."
+      ],
+      "research": [
+        "Compares an API design to published guidance and names the claim that lacks evidence."
+      ]
+    }
+  },
+  {
+    "id": "typescript",
+    "area": "coding",
+    "title": "TypeScript and JavaScript",
+    "description": "Types that match the runtime, modules, and async UI or service code without fighting the compiler.",
+    "prerequisites": [],
+    "aliases": [
+      "typescript",
+      "javascript",
+      "react",
+      "node"
+    ],
+    "recommendedLessons": [],
+    "resources": [
+      "TypeScript handbook on narrowing and modules",
+      "MDN pages for the language feature you are using"
+    ],
+    "levels": {
+      "beginner": [
+        "Writes a typed function and explains a compiler error instead of silencing it."
+      ],
+      "intermediate": [
+        "Models a union the way the data actually arrives, and tests the branch that fails."
+      ],
+      "senior": [
+        "Reviews a frontend or service change for boundary types, async races, and unnecessary any."
+      ],
+      "principal": [
+        "Sets type and module standards across apps so a shared contract has one definition."
+      ],
+      "research": [
+        "Uses types to state a research claim about a program, and shows a case the types do not cover."
+      ]
+    }
+  },
+  {
+    "id": "testing",
+    "area": "coding",
+    "title": "Testing",
+    "description": "Tests that fail for a real defect: unit tests around logic, and a few tests at the boundary.",
+    "prerequisites": [
+      "python"
+    ],
+    "aliases": [
+      "pytest",
+      "unit test",
+      "testing",
+      "vitest",
+      "jest"
+    ],
+    "recommendedLessons": [],
+    "resources": [
+      "pytest docs",
+      "A rule of one assertion about behavior, not about private steps"
+    ],
+    "levels": {
+      "beginner": [
+        "Adds a test that fails before the fix and passes after it."
+      ],
+      "intermediate": [
+        "Covers a boundary and an error path, and keeps fixtures smaller than the code."
+      ],
+      "senior": [
+        "Chooses unit versus integration tests, and rejects a suite that only mirrors the implementation."
+      ],
+      "principal": [
+        "Sets the test bar for a team: what must pass before merge, and what is a smoke check."
+      ],
+      "research": [
+        "Designs a test that could falsify a published result, and records the outcome either way."
+      ]
+    }
+  },
+  {
+    "id": "git",
+    "area": "coding",
+    "title": "Git",
+    "description": "History you can review: small commits, branches, and pull requests that say what changed.",
+    "prerequisites": [],
+    "aliases": [
+      "git",
+      "github",
+      "pull request",
+      "commit"
+    ],
+    "recommendedLessons": [],
+    "resources": [
+      "Pro Git chapters on branching and rewriting history with care",
+      "GitHub pull request docs"
+    ],
+    "levels": {
+      "beginner": [
+        "Commits on a branch, pushes, and opens a pull request that another person can read."
+      ],
+      "intermediate": [
+        "Splits unrelated changes, and uses diff and log to explain a regression."
+      ],
+      "senior": [
+        "Rebases or merges with intent, and reviews history for secrets and giant commits."
+      ],
+      "principal": [
+        "Sets branching and review rules for several teams without making small fixes expensive."
+      ],
+      "research": [
+        "Uses repository history as evidence in a study of how a system actually changed."
+      ]
+    }
+  },
+  {
+    "id": "clean-code",
+    "area": "coding",
+    "title": "Clean code",
+    "description": "Names, small functions, and modules whose dependencies point one way. Clarity over cleverness.",
+    "prerequisites": [],
+    "aliases": [
+      "clean code",
+      "refactor",
+      "naming"
+    ],
+    "recommendedLessons": [],
+    "resources": [
+      "A short refactor that removes a duplicated branch",
+      "Code review notes that name the reader, not the author's taste"
+    ],
+    "levels": {
+      "beginner": [
+        "Renames a confusing variable and deletes a dead branch."
+      ],
+      "intermediate": [
+        "Extracts a function when a block has its own reason to change, and keeps the call site honest."
+      ],
+      "senior": [
+        "Reshapes a module so a new feature does not require editing five unrelated files."
+      ],
+      "principal": [
+        "Sets review standards that reward clear boundaries over style-only nits."
+      ],
+      "research": [
+        "Studies a codebase change and states whether the structure helped or hid a defect."
+      ]
+    }
+  },
+  {
+    "id": "data-structures-algorithms",
+    "area": "coding",
+    "title": "Data structures and algorithms",
+    "description": "Pick a structure for the access pattern, and say the cost before you optimize.",
+    "prerequisites": [],
+    "aliases": [
+      "algorithms",
+      "data structures",
+      "leetcode",
+      "big o"
+    ],
+    "recommendedLessons": [],
+    "resources": [
+      "A textbook chapter on hash maps, trees, and graphs",
+      "One timed exercise where you state complexity first"
+    ],
+    "levels": {
+      "beginner": [
+        "Uses a list, a map, and a set, and says which lookups are cheap."
+      ],
+      "intermediate": [
+        "Solves a graph or window problem and explains the invariant the loop keeps."
+      ],
+      "senior": [
+        "Chooses an algorithm from a measurement, not from a remembered puzzle."
+      ],
+      "principal": [
+        "Decides which algorithmic work belongs in interviews versus in production reviews."
+      ],
+      "research": [
+        "Reads an algorithms paper far enough to restate the bound and the assumption under it."
+      ]
+    }
+  },
+  {
+    "id": "llm-foundations",
+    "area": "ai",
+    "title": "LLM foundations",
+    "description": "What a model call returns, what it does not know, and how to ask for a shape you can check.",
+    "prerequisites": [],
+    "aliases": [
+      "llm",
+      "prompt",
+      "openai",
+      "claude",
+      "language model"
+    ],
+    "recommendedLessons": [],
+    "resources": [
+      "Provider docs on structured output",
+      "A notebook where you save the prompt with the answer"
+    ],
+    "levels": {
+      "beginner": [
+        "Calls a model with a clear question and notices when the answer invents a fact."
+      ],
+      "intermediate": [
+        "Asks for a schema, checks it, and retries or refuses when the shape is wrong."
+      ],
+      "senior": [
+        "Sets temperature, tools, and context limits for a product path, and logs failures."
+      ],
+      "principal": [
+        "Chooses where a model is allowed in a system, and where a rule must stay deterministic."
+      ],
+      "research": [
+        "Reads a model paper and states the evaluation the product claim does not match."
+      ]
+    }
+  },
+  {
+    "id": "agentic-systems",
+    "area": "ai",
+    "title": "Agentic systems",
+    "description": "Tools, loops, and stops. An agent is a model plus actions you can audit.",
+    "prerequisites": [
+      "llm-foundations"
+    ],
+    "aliases": [
+      "agent",
+      "agentic",
+      "tool calling",
+      "multi-agent"
+    ],
+    "recommendedLessons": [],
+    "resources": [
+      "A tool schema with one side effect and a test",
+      "Notes on when the loop should stop"
+    ],
+    "levels": {
+      "beginner": [
+        "Describes an agent as a model that may call a named tool, not as a person."
+      ],
+      "intermediate": [
+        "Builds a loop with one tool, a stop, and a log of each call."
+      ],
+      "senior": [
+        "Splits roles (coach, grader, planner) so one prompt is not doing every job."
+      ],
+      "principal": [
+        "Sets which tools may change data, and who approves a new tool."
+      ],
+      "research": [
+        "Evaluates an agent paper on task success and on the failure the metric hides."
+      ]
+    }
+  },
+  {
+    "id": "evals-and-guardrails",
+    "area": "ai",
+    "title": "Evals and guardrails",
+    "description": "Fixtures that say what a good tutor or agent must do, including what it must not reveal.",
+    "prerequisites": [
+      "llm-foundations"
+    ],
+    "aliases": [
+      "eval",
+      "evals",
+      "guardrail",
+      "red team"
+    ],
+    "recommendedLessons": [],
+    "resources": [
+      "A small fixture set checked in with the prompt",
+      "A refusal case next to a happy path"
+    ],
+    "levels": {
+      "beginner": [
+        "Writes one example of a good answer and one example of a bad answer."
+      ],
+      "intermediate": [
+        "Runs a fixture set before changing a prompt, and keeps the cases that failed."
+      ],
+      "senior": [
+        "Adds guardrails for secrets, exercise answers, and tool misuse, and measures them."
+      ],
+      "principal": [
+        "Requires an eval for any agent that ships, with an owner for the fixtures."
+      ],
+      "research": [
+        "Publishes or critiques an eval so another person could rerun it."
+      ]
+    }
+  },
+  {
+    "id": "cloud-foundations",
+    "area": "cloud-devops",
+    "title": "Cloud foundations",
+    "description": "Accounts, networks, compute, and storage as separate decisions. Identity before convenience.",
+    "prerequisites": [],
+    "aliases": [
+      "aws",
+      "gcp",
+      "azure",
+      "cloud"
+    ],
+    "recommendedLessons": [],
+    "resources": [
+      "Your cloud's identity and networking overview",
+      "A diagram of one environment, not twelve services"
+    ],
+    "levels": {
+      "beginner": [
+        "Names the account, the network boundary, and the place a secret must not live."
+      ],
+      "intermediate": [
+        "Deploys one service with least privilege and a log you can read."
+      ],
+      "senior": [
+        "Separates dev and prod, and reviews a change for public exposure."
+      ],
+      "principal": [
+        "Sets the cloud landing rules a product team is allowed to extend."
+      ],
+      "research": [
+        "Compares a cloud design to a published outage and says which control was missing."
+      ]
+    }
+  },
+  {
+    "id": "cicd",
+    "area": "cloud-devops",
+    "title": "CI and CD",
+    "description": "A pull request runs the checks that matter, and a deploy is a deliberate promotion.",
+    "prerequisites": [
+      "git"
+    ],
+    "aliases": [
+      "ci",
+      "cd",
+      "github actions",
+      "pipeline"
+    ],
+    "recommendedLessons": [],
+    "resources": [
+      "GitHub Actions docs",
+      "A pipeline that fails the job when tests fail"
+    ],
+    "levels": {
+      "beginner": [
+        "Points CI at the test command and can see a red check on a pull request."
+      ],
+      "intermediate": [
+        "Caches dependencies on purpose, and keeps secrets out of the workflow log."
+      ],
+      "senior": [
+        "Splits CI from production deploy, and can roll a bad release back."
+      ],
+      "principal": [
+        "Sets the pipeline standard: required checks, owners, and what may skip the queue."
+      ],
+      "research": [
+        "Uses pipeline history as evidence of how a change actually reached production."
+      ]
+    }
+  },
+  {
+    "id": "environments-and-secrets",
+    "area": "cloud-devops",
+    "title": "Environments and secrets",
+    "description": "Dev, CI, and prod differ by configuration. Secrets are injected, never committed.",
+    "prerequisites": [
+      "cloud-foundations"
+    ],
+    "aliases": [
+      "secrets",
+      "env",
+      "environment variable",
+      "vault"
+    ],
+    "recommendedLessons": [],
+    "resources": [
+      "Twelve-factor config notes",
+      "Your cloud's secret manager quickstart"
+    ],
+    "levels": {
+      "beginner": [
+        "Finds a config value in the environment instead of in the source file."
+      ],
+      "intermediate": [
+        "Uses different credentials for dev and prod, and rotates one without a code change."
+      ],
+      "senior": [
+        "Reviews a repo for leaked keys and for a CI job that prints secrets."
+      ],
+      "principal": [
+        "Sets secret ownership: who can read prod, and how a leak is revoked."
+      ],
+      "research": [
+        "Studies a disclosure and states the control that would have made it visible sooner."
+      ]
+    }
+  },
+  {
+    "id": "sql-interviews",
+    "area": "interview",
+    "title": "SQL interviews",
+    "description": "Interview SQL is still about grain, joins, and windows. Say the grain before the query.",
+    "prerequisites": [
+      "sql"
+    ],
+    "aliases": [
+      "sql interview",
+      "take-home",
+      "coding interview sql"
+    ],
+    "recommendedLessons": [],
+    "resources": [
+      "A timed set of join and window questions",
+      "CoachSphere SQL skill criteria"
+    ],
+    "levels": {
+      "beginner": [
+        "Solves a filter and a join out loud, and restates the grain."
+      ],
+      "intermediate": [
+        "Writes a window or a gap query and checks the result on a tiny sample."
+      ],
+      "senior": [
+        "Explains a tradeoff in an interview answer without reciting a template."
+      ],
+      "principal": [
+        "Designs a SQL loop for a hiring panel and says what it does not measure."
+      ],
+      "research": [
+        "Reviews a public interview study and states the bias in the question set."
+      ]
+    }
+  },
+  {
+    "id": "project-story",
+    "area": "interview",
+    "title": "Project stories",
+    "description": "Tell one project so a hiring manager hears the problem, your decision, and the result.",
+    "prerequisites": [],
+    "aliases": [
+      "behavioral",
+      "star",
+      "portfolio",
+      "project story"
+    ],
+    "recommendedLessons": [],
+    "resources": [
+      "One README that states the problem, the decision, and how to run it"
+    ],
+    "levels": {
+      "beginner": [
+        "States the problem and your part in under two minutes."
+      ],
+      "intermediate": [
+        "Names a tradeoff you made and what you would measure next time."
+      ],
+      "senior": [
+        "Answers a follow-up about failure without changing the story."
+      ],
+      "principal": [
+        "Coaches someone else to cut a story that hides the decision."
+      ],
+      "research": [
+        "Treats a case study as evidence, and marks the claims you cannot check."
+      ]
+    }
+  },
+  {
+    "id": "job-search",
+    "area": "interview",
+    "title": "Job search",
+    "description": "A search is a pipeline: roles, proof of skill, and a follow-up. It is not a pile of applications.",
+    "prerequisites": [],
+    "aliases": [
+      "job search",
+      "resume",
+      "linkedin",
+      "hiring"
+    ],
+    "recommendedLessons": [],
+    "resources": [
+      "A role list with the skill gap written next to each one",
+      "Your own resume next to a target role"
+    ],
+    "levels": {
+      "beginner": [
+        "Names a target role and one proof you can show for it."
+      ],
+      "intermediate": [
+        "Tracks applications and follow-ups, and edits the resume to the role's skills."
+      ],
+      "senior": [
+        "Asks for feedback after a loop and changes one artifact because of it."
+      ],
+      "principal": [
+        "Helps a group run a fair loop: rubric, questions, and who decides."
+      ],
+      "research": [
+        "Reads a labor or hiring study and says what it does not imply for one candidate."
+      ]
+    }
+  },
+  {
+    "id": "design-patterns",
+    "area": "senior-engineer",
+    "title": "Design patterns",
+    "description": "Named shapes for code, used when the problem matches, not as decoration.",
+    "prerequisites": [
+      "clean-code"
+    ],
+    "aliases": [
+      "design pattern",
+      "factory",
+      "adapter",
+      "strategy"
+    ],
+    "recommendedLessons": [],
+    "resources": [
+      "A patterns reference you can cite in a review",
+      "One refactor that removes a pattern you did not need"
+    ],
+    "levels": {
+      "beginner": [
+        "Names a pattern only after describing the problem it solves."
+      ],
+      "intermediate": [
+        "Applies a strategy or adapter and can delete it if the variation disappears."
+      ],
+      "senior": [
+        "Reviews a design for accidental patterns and for a missing boundary."
+      ],
+      "principal": [
+        "Decides which patterns a codebase may use, and which are banned as noise."
+      ],
+      "research": [
+        "Traces a pattern to the paper or book and says what the original context assumed."
+      ]
+    }
+  },
+  {
+    "id": "code-review",
+    "area": "senior-engineer",
+    "title": "Code review",
+    "description": "Review for behavior, risk, and tests. Leave the author able to act on the comment.",
+    "prerequisites": [
+      "git"
+    ],
+    "aliases": [
+      "code review",
+      "pull request review",
+      "cr"
+    ],
+    "recommendedLessons": [],
+    "resources": [
+      "A review checklist of correctness, tests, and security",
+      "Google's eng-practices review guide"
+    ],
+    "levels": {
+      "beginner": [
+        "Leaves a comment that points at a line and says what is wrong."
+      ],
+      "intermediate": [
+        "Separates blocking issues from nits, and checks that a test covers the bug."
+      ],
+      "senior": [
+        "Reviews design and rollout risk, and unblocks a small safe change quickly."
+      ],
+      "principal": [
+        "Sets review load and standards so senior time goes to risk, not to style."
+      ],
+      "research": [
+        "Studies review outcomes and states whether the comments predicted incidents."
+      ]
+    }
+  },
+  {
+    "id": "performance",
+    "area": "senior-engineer",
+    "title": "Performance",
+    "description": "Measure, then change the hot path. A faster guess is not a result.",
+    "prerequisites": [],
+    "aliases": [
+      "performance",
+      "latency",
+      "profiling",
+      "query plan"
+    ],
+    "recommendedLessons": [],
+    "resources": [
+      "A profiler or EXPLAIN you can paste into the review",
+      "A before-and-after number on one endpoint or query"
+    ],
+    "levels": {
+      "beginner": [
+        "Says which operation you think is slow, and how you would time it."
+      ],
+      "intermediate": [
+        "Profiles one path and changes the thing the profile named."
+      ],
+      "senior": [
+        "Sets a budget for a query or endpoint and rejects a change that blows it without a reason."
+      ],
+      "principal": [
+        "Chooses the performance bar for a product and who owns the budget."
+      ],
+      "research": [
+        "Reports a performance result with the workload, the metric, and the caveat."
+      ]
+    }
+  },
+  {
+    "id": "concurrency",
+    "area": "senior-engineer",
+    "title": "Concurrency",
+    "description": "Shared state, races, and async work. Name what is shared before you add a lock or a task.",
+    "prerequisites": [
+      "python"
+    ],
+    "aliases": [
+      "concurrency",
+      "async",
+      "thread",
+      "race"
+    ],
+    "recommendedLessons": [],
+    "resources": [
+      "Python asyncio docs",
+      "A note on which data a request may share"
+    ],
+    "levels": {
+      "beginner": [
+        "Points at shared data and says what two callers could do at once."
+      ],
+      "intermediate": [
+        "Uses async or a worker for I/O, and tests a race you can force."
+      ],
+      "senior": [
+        "Reviews locks, queues, and cancellation so a failure does not wedge the process."
+      ],
+      "principal": [
+        "Sets the concurrency model for a service and the bugs that model forbids."
+      ],
+      "research": [
+        "Reads a concurrency paper and restates the progress or safety property it claims."
+      ]
+    }
+  },
+  {
+    "id": "observability",
+    "area": "senior-engineer",
+    "title": "Observability",
+    "description": "Logs, metrics, and traces that answer what broke, for whom, and since when.",
+    "prerequisites": [],
+    "aliases": [
+      "observability",
+      "metrics",
+      "logging",
+      "tracing",
+      "sre"
+    ],
+    "recommendedLessons": [],
+    "resources": [
+      "OpenTelemetry overview",
+      "One dashboard tied to a user-facing symptom"
+    ],
+    "levels": {
+      "beginner": [
+        "Reads a log line and finds the request it belongs to."
+      ],
+      "intermediate": [
+        "Adds a metric for a failure you care about, with a label that is not a user id."
+      ],
+      "senior": [
+        "Uses a trace or a metric to decide the next code change, not a hunch."
+      ],
+      "principal": [
+        "Sets the signals a service must emit before it is allowed in production."
+      ],
+      "research": [
+        "Evaluates an observability write-up and says which question the graphs cannot answer."
+      ]
+    }
+  },
+  {
+    "id": "security",
+    "area": "senior-engineer",
+    "title": "Security",
+    "description": "Authn, authz, input checks, and secrets. Assume input and tokens are hostile.",
+    "prerequisites": [],
+    "aliases": [
+      "security",
+      "auth",
+      "owasp",
+      "oauth",
+      "rbac"
+    ],
+    "recommendedLessons": [
+      {
+        "subjectId": "data-engineering",
+        "lessonId": "roles-and-rbac"
+      }
+    ],
+    "resources": [
+      "OWASP ASVS or the API security top 10",
+      "CoachSphere roles lesson for warehouse access"
+    ],
+    "levels": {
+      "beginner": [
+        "Points at a secret in code or a check that trusts the client."
+      ],
+      "intermediate": [
+        "Adds an auth check and a test that an anonymous caller is rejected."
+      ],
+      "senior": [
+        "Reviews a change for injection, over-broad roles, and data leaving the boundary."
+      ],
+      "principal": [
+        "Sets the threat bar and the review required for auth and data access changes."
+      ],
+      "research": [
+        "Reads a security paper or advisory and states the assumption that does not hold here."
+      ]
+    }
+  },
+  {
+    "id": "mentoring",
+    "area": "senior-engineer",
+    "title": "Mentoring",
+    "description": "Help someone else ship. Feedback is specific, and the work stays theirs.",
+    "prerequisites": [],
+    "aliases": [
+      "mentor",
+      "mentoring",
+      "coaching"
+    ],
+    "recommendedLessons": [],
+    "resources": [
+      "A written note of one skill, one exercise, and one review date"
+    ],
+    "levels": {
+      "beginner": [
+        "Pairs on a task and lets the other person type the change."
+      ],
+      "intermediate": [
+        "Gives feedback tied to a skill, with an example and a next attempt."
+      ],
+      "senior": [
+        "Unblocks a teammate without taking the design away from them."
+      ],
+      "principal": [
+        "Builds a mentoring loop for a team: skills, reviewers, and time."
+      ],
+      "research": [
+        "Studies whether a mentoring practice changed the work, and says what you did not measure."
+      ]
+    }
+  },
+  {
+    "id": "system-design",
+    "area": "application-architecture",
+    "title": "System design",
+    "description": "Boundaries, data flow, and failure. A diagram that names owners and the hard tradeoff.",
+    "prerequisites": [],
+    "aliases": [
+      "system design",
+      "architecture",
+      "distributed systems"
+    ],
+    "recommendedLessons": [],
+    "resources": [
+      "A one-page design: users, data, failure, and the tradeoff you refuse"
+    ],
+    "levels": {
+      "beginner": [
+        "Draws the request path and the datastore for one feature."
+      ],
+      "intermediate": [
+        "Names the bottleneck and the failure a user would see."
+      ],
+      "senior": [
+        "Compares two designs on consistency, cost, and operability."
+      ],
+      "principal": [
+        "Picks a design for several teams and writes the decision down."
+      ],
+      "research": [
+        "Relates a design to published systems work and marks what you did not verify."
+      ]
+    }
+  },
+  {
+    "id": "microservices-vs-monolith",
+    "area": "application-architecture",
+    "title": "Microservices and monoliths",
+    "description": "Split a system when the team and the failure domain require it, not because a diagram looks modern.",
+    "prerequisites": [
+      "system-design"
+    ],
+    "aliases": [
+      "microservice",
+      "monolith",
+      "modular monolith"
+    ],
+    "recommendedLessons": [],
+    "resources": [
+      "A note on team boundaries versus network boundaries"
+    ],
+    "levels": {
+      "beginner": [
+        "Says what a service boundary would separate, in one sentence."
+      ],
+      "intermediate": [
+        "Lists the operational cost of a split: deploy, data, and on-call."
+      ],
+      "senior": [
+        "Chooses a modular monolith or a split with a written reason."
+      ],
+      "principal": [
+        "Stops a split that copies a database and a team into two deploys."
+      ],
+      "research": [
+        "Reads a decomposition study and states the outcome it did not measure."
+      ]
+    }
+  },
+  {
+    "id": "event-driven",
+    "area": "application-architecture",
+    "title": "Event-driven design",
+    "description": "Facts on a log, consumers that can retry, and a clear owner of the event schema.",
+    "prerequisites": [
+      "system-design"
+    ],
+    "aliases": [
+      "event driven",
+      "kafka",
+      "queue",
+      "pubsub"
+    ],
+    "recommendedLessons": [],
+    "resources": [
+      "Docs for at-least-once delivery and idempotent consumers"
+    ],
+    "levels": {
+      "beginner": [
+        "Describes an event as a fact that already happened, not a command hidden in a topic."
+      ],
+      "intermediate": [
+        "Builds a consumer that can retry without double-applying a side effect."
+      ],
+      "senior": [
+        "Versions an event and plans for a consumer that is behind."
+      ],
+      "principal": [
+        "Decides which facts are events and which teams may publish them."
+      ],
+      "research": [
+        "Reviews an event-systems paper for the delivery guarantee it actually proves."
+      ]
+    }
+  },
+  {
+    "id": "api-design",
+    "area": "application-architecture",
+    "title": "API design",
+    "description": "Contracts: resources, errors, compatibility, and who is allowed to break a client.",
+    "prerequisites": [
+      "apis-fastapi"
+    ],
+    "aliases": [
+      "api design",
+      "contract",
+      "versioning"
+    ],
+    "recommendedLessons": [],
+    "resources": [
+      "An OpenAPI document reviewed like code",
+      "A compatibility note for one field change"
+    ],
+    "levels": {
+      "beginner": [
+        "Names the resource and the error a client must handle."
+      ],
+      "intermediate": [
+        "Writes an OpenAPI change and a test that the example still parses."
+      ],
+      "senior": [
+        "Versions or extends a field without breaking a caller you still support."
+      ],
+      "principal": [
+        "Sets the deprecation rule and the owners of public contracts."
+      ],
+      "research": [
+        "Critiques a published API guideline against one real breakage."
+      ]
+    }
+  },
+  {
+    "id": "data-architecture",
+    "area": "application-architecture",
+    "title": "Data architecture",
+    "description": "Where data lives, who masters it, and how it moves. Not a pile of pipelines.",
+    "prerequisites": [
+      "data-modeling"
+    ],
+    "aliases": [
+      "data architecture",
+      "source of truth",
+      "data platform"
+    ],
+    "recommendedLessons": [
+      {
+        "subjectId": "data-engineering",
+        "lessonId": "databases-and-schemas"
+      }
+    ],
+    "resources": [
+      "A source-of-truth note for one entity",
+      "CoachSphere schema lesson"
+    ],
+    "levels": {
+      "beginner": [
+        "Names the system that masters one entity, and the copy that must not be edited."
+      ],
+      "intermediate": [
+        "Draws raw, modeled, and serving layers and who may write each."
+      ],
+      "senior": [
+        "Reviews a new pipeline for duplicated truth and for a missing owner."
+      ],
+      "principal": [
+        "Sets domain ownership of data products and the contract to change one."
+      ],
+      "research": [
+        "Compares a data-architecture claim to the lineage you can actually show."
+      ]
+    }
+  },
+  {
+    "id": "scalability",
+    "area": "application-architecture",
+    "title": "Scalability",
+    "description": "Grow the bottleneck you measured: data, compute, or coordination. Not every service needs to scale out.",
+    "prerequisites": [
+      "system-design"
+    ],
+    "aliases": [
+      "scalability",
+      "scale",
+      "sharding"
+    ],
+    "recommendedLessons": [
+      {
+        "subjectId": "data-engineering",
+        "lessonId": "warehouses"
+      }
+    ],
+    "resources": [
+      "A capacity note: current load, limit, and the next bottleneck"
+    ],
+    "levels": {
+      "beginner": [
+        "Says what would get slow first if traffic doubled."
+      ],
+      "intermediate": [
+        "Separates read load from write load and names a cache or a warehouse size change."
+      ],
+      "senior": [
+        "Plans a scale step with a number, a rollback, and the metric that says it worked."
+      ],
+      "principal": [
+        "Sets scale targets per product and refuses work that does not move them."
+      ],
+      "research": [
+        "Reads a scaling paper and restates the workload it assumed."
+      ]
+    }
+  },
+  {
+    "id": "reliability",
+    "area": "application-architecture",
+    "title": "Reliability",
+    "description": "Failure, retries, and the user-visible promise. A retry without idempotency is a second incident.",
+    "prerequisites": [
+      "system-design"
+    ],
+    "aliases": [
+      "reliability",
+      "slo",
+      "incident",
+      "retry"
+    ],
+    "recommendedLessons": [],
+    "resources": [
+      "An error budget or SLO written in user language",
+      "A postmortem template with a timeline"
+    ],
+    "levels": {
+      "beginner": [
+        "Names what the user sees when a dependency is down."
+      ],
+      "intermediate": [
+        "Adds a timeout and a retry policy that cannot duplicate a charge or a row."
+      ],
+      "senior": [
+        "Writes an SLO and a rollback for one change."
+      ],
+      "principal": [
+        "Sets reliability targets and the incidents that page a human."
+      ],
+      "research": [
+        "Analyzes an incident report for the cause the timeline does not support."
+      ]
+    }
+  },
+  {
+    "id": "cloud-architecture",
+    "area": "solution-architecture",
+    "title": "Cloud architecture",
+    "description": "A solution on a cloud: identity, network, data, and the managed services you are willing to own.",
+    "prerequisites": [
+      "cloud-foundations"
+    ],
+    "aliases": [
+      "cloud architecture",
+      "landing zone",
+      "well architected"
+    ],
+    "recommendedLessons": [],
+    "resources": [
+      "Your cloud's well-architected pillar pages",
+      "One diagram with identity called out"
+    ],
+    "levels": {
+      "beginner": [
+        "Places an app, a database, and a secret store on a diagram."
+      ],
+      "intermediate": [
+        "Chooses managed services and says what you still operate."
+      ],
+      "senior": [
+        "Reviews a design for blast radius, backups, and identity."
+      ],
+      "principal": [
+        "Sets the reference architecture a solution must follow or explicitly leave."
+      ],
+      "research": [
+        "Compares a reference architecture to a published failure mode."
+      ]
+    }
+  },
+  {
+    "id": "cost",
+    "area": "solution-architecture",
+    "title": "Cost",
+    "description": "Cost is a design input. Name the unit you pay for, and the knob that changes it.",
+    "prerequisites": [
+      "cloud-architecture"
+    ],
+    "aliases": [
+      "cost",
+      "finops",
+      "credits",
+      "spend"
+    ],
+    "recommendedLessons": [
+      {
+        "subjectId": "data-engineering",
+        "lessonId": "warehouses"
+      }
+    ],
+    "resources": [
+      "A bill sliced by workload",
+      "CoachSphere warehouse lesson on credits"
+    ],
+    "levels": {
+      "beginner": [
+        "Says which resource on the diagram sends a bill."
+      ],
+      "intermediate": [
+        "Estimates a change in warehouse size, retention, or traffic in the unit the vendor bills."
+      ],
+      "senior": [
+        "Cuts or caps a cost with a measurement, not a guess, and records the user impact."
+      ],
+      "principal": [
+        "Sets budgets and the approval required to exceed them."
+      ],
+      "research": [
+        "Audits a cost claim against the invoice and the workload definition."
+      ]
+    }
+  },
+  {
+    "id": "solution-shaping",
+    "area": "solution-architecture",
+    "title": "Solution shaping",
+    "description": "Turn a stakeholder problem into a bounded solution: options, risks, and what you will not build.",
+    "prerequisites": [
+      "system-design"
+    ],
+    "aliases": [
+      "solution architect",
+      "stakeholder",
+      "rfp",
+      "proposal"
+    ],
+    "recommendedLessons": [],
+    "resources": [
+      "A one-page options note: two choices, one recommendation, the risk"
+    ],
+    "levels": {
+      "beginner": [
+        "Restates the stakeholder problem without jumping to a product name."
+      ],
+      "intermediate": [
+        "Offers two options with cost, risk, and a recommendation."
+      ],
+      "senior": [
+        "Holds the scope when a new request appears, and writes the trade."
+      ],
+      "principal": [
+        "Sets how solutions are approved across accounts or business units."
+      ],
+      "research": [
+        "Reviews a past proposal against what shipped and what the outcome was."
+      ]
+    }
+  },
+  {
+    "id": "technical-strategy",
+    "area": "principal",
+    "title": "Technical strategy",
+    "description": "A few bets, the reason, and what you will stop. Strategy is not a list of every project.",
+    "prerequisites": [
+      "system-design"
+    ],
+    "aliases": [
+      "technical strategy",
+      "strategy",
+      "staff engineer"
+    ],
+    "recommendedLessons": [],
+    "resources": [
+      "A one-page strategy: bets, non-goals, and a review date"
+    ],
+    "levels": {
+      "beginner": [
+        "Names one technical bet and one thing the team will not do this quarter."
+      ],
+      "intermediate": [
+        "Connects the bet to a user or business outcome you can check."
+      ],
+      "senior": [
+        "Defends a strategy with evidence and changes it when the evidence moves."
+      ],
+      "principal": [
+        "Aligns several teams on the bets and the non-goals."
+      ],
+      "research": [
+        "Writes the strategy so a later reader can see what was assumed and what happened."
+      ]
+    }
+  },
+  {
+    "id": "architecture-governance",
+    "area": "principal",
+    "title": "Architecture governance",
+    "description": "Decisions that outlive a meeting: records, exceptions, and who can waive a rule.",
+    "prerequisites": [
+      "system-design"
+    ],
+    "aliases": [
+      "governance",
+      "adr",
+      "architecture review"
+    ],
+    "recommendedLessons": [],
+    "resources": [
+      "Architecture decision records",
+      "A waiver process with an expiry"
+    ],
+    "levels": {
+      "beginner": [
+        "Writes down a decision, the options, and the reason."
+      ],
+      "intermediate": [
+        "Finds the decision that a new change contradicts."
+      ],
+      "senior": [
+        "Runs a review that records exceptions instead of silent drift."
+      ],
+      "principal": [
+        "Owns the governance forum: cadence, scope, and the appeals path."
+      ],
+      "research": [
+        "Studies whether the records predicted the incidents or the rework."
+      ]
+    }
+  },
+  {
+    "id": "influence",
+    "area": "principal",
+    "title": "Influence",
+    "description": "Change a decision you do not own. Write, listen, and leave a path the other team can accept.",
+    "prerequisites": [
+      "mentoring"
+    ],
+    "aliases": [
+      "influence",
+      "stakeholder management",
+      "staff plus"
+    ],
+    "recommendedLessons": [],
+    "resources": [
+      "A short written proposal sent before the meeting"
+    ],
+    "levels": {
+      "beginner": [
+        "Asks what the other team is optimizing for before proposing a change."
+      ],
+      "intermediate": [
+        "Writes a proposal the other owner can edit."
+      ],
+      "senior": [
+        "Gets a decision changed without owning the team, and credits the people who did the work."
+      ],
+      "principal": [
+        "Builds a habit of written decisions across groups."
+      ],
+      "research": [
+        "Reflects on an influence attempt with the outcome, not the intention."
+      ]
+    }
+  },
+  {
+    "id": "build-vs-buy",
+    "area": "principal",
+    "title": "Build versus buy",
+    "description": "Buy when the problem is common and the exit is real. Build when the difference is the product.",
+    "prerequisites": [
+      "cost"
+    ],
+    "aliases": [
+      "build vs buy",
+      "build versus buy",
+      "vendor"
+    ],
+    "recommendedLessons": [],
+    "resources": [
+      "A comparison with exit cost, not only license price"
+    ],
+    "levels": {
+      "beginner": [
+        "Lists what you would be maintaining if you built it."
+      ],
+      "intermediate": [
+        "Compares license, integration, and exit cost for one tool."
+      ],
+      "senior": [
+        "Recommends buy or build with the risk that would reverse the call."
+      ],
+      "principal": [
+        "Sets the questions every buy decision must answer."
+      ],
+      "research": [
+        "Reviews a past buy against the exit cost you actually paid."
+      ]
+    }
+  },
+  {
+    "id": "roadmaps",
+    "area": "principal",
+    "title": "Roadmaps",
+    "description": "Sequence work. A roadmap is a set of bets in order, with room to learn.",
+    "prerequisites": [
+      "technical-strategy"
+    ],
+    "aliases": [
+      "roadmap",
+      "planning"
+    ],
+    "recommendedLessons": [],
+    "resources": [
+      "A roadmap with now, next, and later, and a note on what would reorder it"
+    ],
+    "levels": {
+      "beginner": [
+        "Orders three pieces of work and says why the first one is first."
+      ],
+      "intermediate": [
+        "Marks dependencies and a check that could reorder the list."
+      ],
+      "senior": [
+        "Publishes a roadmap a team can staff, with explicit cuts."
+      ],
+      "principal": [
+        "Keeps several roadmaps from promising the same people twice."
+      ],
+      "research": [
+        "Compares a roadmap to what shipped and names the bet that was wrong."
+      ]
+    }
+  },
+  {
+    "id": "risk",
+    "area": "principal",
+    "title": "Technical risk",
+    "description": "Name the risk, the blast radius, and the trigger that makes you act. A risk register no one reads is not management.",
+    "prerequisites": [
+      "reliability"
+    ],
+    "aliases": [
+      "risk",
+      "technical risk",
+      "risk register"
+    ],
+    "recommendedLessons": [],
+    "resources": [
+      "A register with owner, trigger, and mitigation"
+    ],
+    "levels": {
+      "beginner": [
+        "Names one way the current plan fails and who would notice."
+      ],
+      "intermediate": [
+        "Writes a trigger and a mitigation that is a task, not a hope."
+      ],
+      "senior": [
+        "Ranks risks and spends time on the ones with real blast radius."
+      ],
+      "principal": [
+        "Makes risk review part of the decision forum, with owners."
+      ],
+      "research": [
+        "Audits an old register against the incidents that actually happened."
+      ]
+    }
+  },
+  {
+    "id": "research-methods",
+    "area": "research",
+    "title": "Research methods",
+    "description": "A question, a method, and a result that could have gone the other way.",
+    "prerequisites": [],
+    "aliases": [
+      "research methods",
+      "hypothesis",
+      "methodology"
+    ],
+    "recommendedLessons": [],
+    "resources": [
+      "A methods chapter on threats to validity"
+    ],
+    "levels": {
+      "beginner": [
+        "Writes a question that a measurement could answer no to."
+      ],
+      "intermediate": [
+        "Picks a method and names one threat to the result."
+      ],
+      "senior": [
+        "Runs a small study with a pre-stated comparison."
+      ],
+      "principal": [
+        "Reviews other people's methods and blocks a claim the design cannot carry."
+      ],
+      "research": [
+        "Defends a method choice in writing a reviewer could attack."
+      ]
+    }
+  },
+  {
+    "id": "reading-papers",
+    "area": "research",
+    "title": "Reading papers",
+    "description": "Read for the claim, the method, and the limit. A summary that skips the limit is a pitch.",
+    "prerequisites": [],
+    "aliases": [
+      "paper",
+      "arxiv",
+      "literature"
+    ],
+    "recommendedLessons": [],
+    "resources": [
+      "One paper note: claim, setup, result, limit"
+    ],
+    "levels": {
+      "beginner": [
+        "Restates the abstract claim in your own words."
+      ],
+      "intermediate": [
+        "Finds the dataset, the baseline, and one limitation the authors admit."
+      ],
+      "senior": [
+        "Compares two papers on the same question and says where they disagree."
+      ],
+      "principal": [
+        "Builds a reading list for a team and drops papers that do not change a decision."
+      ],
+      "research": [
+        "Writes a related-work section that a specialist would recognize as fair."
+      ]
+    }
+  },
+  {
+    "id": "ml-theory",
+    "area": "research",
+    "title": "ML theory",
+    "description": "Generalization, loss, and capacity in words you can connect to an experiment.",
+    "prerequisites": [
+      "data-structures-algorithms"
+    ],
+    "aliases": [
+      "machine learning",
+      "ml theory",
+      "generalization"
+    ],
+    "recommendedLessons": [],
+    "resources": [
+      "A learning-theory or ML textbook chapter you can restate without the slides"
+    ],
+    "levels": {
+      "beginner": [
+        "Explains train versus test error and why a perfect train score can be useless."
+      ],
+      "intermediate": [
+        "Connects a regularizer or a capacity choice to the error you expect."
+      ],
+      "senior": [
+        "Uses a theoretical idea to change an experiment, and records the result."
+      ],
+      "principal": [
+        "Stops a team from citing a bound that does not apply to their data."
+      ],
+      "research": [
+        "Reads a theory paper and restates the assumption in the theorem."
+      ]
+    }
+  },
+  {
+    "id": "experiment-design",
+    "area": "research",
+    "title": "Experiment design",
+    "description": "Comparisons, controls, and a size big enough to change your mind.",
+    "prerequisites": [
+      "research-methods"
+    ],
+    "aliases": [
+      "experiment",
+      "ablation",
+      "a/b test"
+    ],
+    "recommendedLessons": [],
+    "resources": [
+      "A pre-registered comparison: metric, control, and stop rule"
+    ],
+    "levels": {
+      "beginner": [
+        "Names the control and the metric before running anything."
+      ],
+      "intermediate": [
+        "Runs an ablation or an A/B test and reports the uncertainty."
+      ],
+      "senior": [
+        "Catches a leaked feature or a metric that moved for the wrong reason."
+      ],
+      "principal": [
+        "Requires a written design before a costly experiment starts."
+      ],
+      "research": [
+        "Defends an experimental design against a reviewer who wants a different metric."
+      ]
+    }
+  },
+  {
+    "id": "llm-agent-research",
+    "area": "research",
+    "title": "LLM and agent research",
+    "description": "Claims about models and agents need tasks, baselines, and failure cases. A demo is not a result.",
+    "prerequisites": [
+      "llm-foundations",
+      "reading-papers"
+    ],
+    "aliases": [
+      "agent research",
+      "llm research",
+      "benchmark"
+    ],
+    "recommendedLessons": [],
+    "resources": [
+      "A benchmark paper's evaluation section",
+      "A failure case saved next to the success"
+    ],
+    "levels": {
+      "beginner": [
+        "Separates a demo from a measured comparison."
+      ],
+      "intermediate": [
+        "Runs a small benchmark with a baseline and a saved prompt."
+      ],
+      "senior": [
+        "Finds a shortcut a benchmark rewards that the product should not."
+      ],
+      "principal": [
+        "Chooses which research results a product team may rely on."
+      ],
+      "research": [
+        "Writes or reviews an agent evaluation so someone else can rerun the comparison."
+      ]
+    }
+  },
+  {
+    "id": "publishing",
+    "area": "research",
+    "title": "Publishing",
+    "description": "A paper or a technical report another person can check: claim, method, limit, and the artifact.",
+    "prerequisites": [
+      "reading-papers"
+    ],
+    "aliases": [
+      "publishing",
+      "peer review",
+      "technical report"
+    ],
+    "recommendedLessons": [],
+    "resources": [
+      "A venue's author instructions",
+      "A checklist: claim, method, limit, artifact"
+    ],
+    "levels": {
+      "beginner": [
+        "Writes a short report with a claim and a limit."
+      ],
+      "intermediate": [
+        "Shares the artifact or the steps so a teammate can rerun the result."
+      ],
+      "senior": [
+        "Answers a review comment by changing the text or the experiment, not by arguing past it."
+      ],
+      "principal": [
+        "Sets a bar for external writes: what must be true before the company name is on it."
+      ],
+      "research": [
+        "Submits or shepherds a paper through review and records the decision."
+      ]
+    }
+  }
+]

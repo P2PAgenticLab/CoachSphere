@@ -1,0 +1,363 @@
+[
+  {
+    "id": "python-developer",
+    "title": "Python Developer",
+    "summary": "Builds Python services and scripts with tests, SQL where the data lives, and a readable git history.",
+    "skills": [
+      {
+        "id": "python",
+        "targetLevel": "intermediate"
+      },
+      {
+        "id": "apis-fastapi",
+        "targetLevel": "beginner"
+      },
+      {
+        "id": "sql",
+        "targetLevel": "intermediate"
+      },
+      {
+        "id": "testing",
+        "targetLevel": "intermediate"
+      },
+      {
+        "id": "git",
+        "targetLevel": "intermediate"
+      },
+      {
+        "id": "clean-code",
+        "targetLevel": "intermediate"
+      }
+    ]
+  },
+  {
+    "id": "backend-api-engineer",
+    "title": "Backend / API Engineer",
+    "summary": "Owns HTTP APIs: contracts, auth, data access, and the signals that say the API is failing.",
+    "skills": [
+      {
+        "id": "python",
+        "targetLevel": "intermediate"
+      },
+      {
+        "id": "apis-fastapi",
+        "targetLevel": "senior"
+      },
+      {
+        "id": "api-design",
+        "targetLevel": "intermediate"
+      },
+      {
+        "id": "sql",
+        "targetLevel": "intermediate"
+      },
+      {
+        "id": "testing",
+        "targetLevel": "intermediate"
+      },
+      {
+        "id": "security",
+        "targetLevel": "intermediate"
+      },
+      {
+        "id": "observability",
+        "targetLevel": "intermediate"
+      }
+    ]
+  },
+  {
+    "id": "senior-software-engineer",
+    "title": "Senior Software Engineer",
+    "summary": "Ships and reviews production code, including design, performance, and the tests that guard a change.",
+    "skills": [
+      {
+        "id": "python",
+        "targetLevel": "senior"
+      },
+      {
+        "id": "typescript",
+        "targetLevel": "intermediate"
+      },
+      {
+        "id": "testing",
+        "targetLevel": "senior"
+      },
+      {
+        "id": "git",
+        "targetLevel": "senior"
+      },
+      {
+        "id": "clean-code",
+        "targetLevel": "senior"
+      },
+      {
+        "id": "design-patterns",
+        "targetLevel": "senior"
+      },
+      {
+        "id": "code-review",
+        "targetLevel": "senior"
+      },
+      {
+        "id": "performance",
+        "targetLevel": "senior"
+      },
+      {
+        "id": "data-structures-algorithms",
+        "targetLevel": "intermediate"
+      }
+    ]
+  },
+  {
+    "id": "application-architect",
+    "title": "Application Architect",
+    "summary": "Sets boundaries inside a product: services, events, APIs, data, scale, and reliability.",
+    "skills": [
+      {
+        "id": "system-design",
+        "targetLevel": "principal"
+      },
+      {
+        "id": "microservices-vs-monolith",
+        "targetLevel": "principal"
+      },
+      {
+        "id": "event-driven",
+        "targetLevel": "principal"
+      },
+      {
+        "id": "api-design",
+        "targetLevel": "principal"
+      },
+      {
+        "id": "data-architecture",
+        "targetLevel": "principal"
+      },
+      {
+        "id": "scalability",
+        "targetLevel": "principal"
+      },
+      {
+        "id": "reliability",
+        "targetLevel": "principal"
+      }
+    ]
+  },
+  {
+    "id": "solution-architect",
+    "title": "Solution Architect",
+    "summary": "Shapes a solution with stakeholders: cloud shape, cost, options, and the risks of a buy or a build.",
+    "skills": [
+      {
+        "id": "solution-shaping",
+        "targetLevel": "principal"
+      },
+      {
+        "id": "cloud-architecture",
+        "targetLevel": "principal"
+      },
+      {
+        "id": "cost",
+        "targetLevel": "principal"
+      },
+      {
+        "id": "system-design",
+        "targetLevel": "senior"
+      },
+      {
+        "id": "build-vs-buy",
+        "targetLevel": "intermediate"
+      },
+      {
+        "id": "security",
+        "targetLevel": "senior"
+      }
+    ]
+  },
+  {
+    "id": "principal-engineer",
+    "title": "Principal Engineer",
+    "summary": "Holds strategy, governance, and risk across teams, and influences decisions they do not personally ship.",
+    "skills": [
+      {
+        "id": "technical-strategy",
+        "targetLevel": "principal"
+      },
+      {
+        "id": "architecture-governance",
+        "targetLevel": "principal"
+      },
+      {
+        "id": "influence",
+        "targetLevel": "principal"
+      },
+      {
+        "id": "build-vs-buy",
+        "targetLevel": "principal"
+      },
+      {
+        "id": "roadmaps",
+        "targetLevel": "principal"
+      },
+      {
+        "id": "risk",
+        "targetLevel": "principal"
+      },
+      {
+        "id": "system-design",
+        "targetLevel": "principal"
+      }
+    ]
+  },
+  {
+    "id": "ai-research-engineer",
+    "title": "AI Research Engineer",
+    "summary": "Reads, designs, and checks LLM and agent results, and can reproduce the part that matters.",
+    "skills": [
+      {
+        "id": "python",
+        "targetLevel": "senior"
+      },
+      {
+        "id": "ml-theory",
+        "targetLevel": "research"
+      },
+      {
+        "id": "experiment-design",
+        "targetLevel": "research"
+      },
+      {
+        "id": "reading-papers",
+        "targetLevel": "research"
+      },
+      {
+        "id": "llm-agent-research",
+        "targetLevel": "research"
+      },
+      {
+        "id": "publishing",
+        "targetLevel": "intermediate"
+      },
+      {
+        "id": "llm-foundations",
+        "targetLevel": "senior"
+      }
+    ]
+  },
+  {
+    "id": "data-engineer",
+    "title": "Data Engineer",
+    "summary": "Models and tests data in the warehouse, with SQL, dbt, Snowflake, and a schedule that fails visibly.",
+    "skills": [
+      {
+        "id": "sql",
+        "targetLevel": "senior"
+      },
+      {
+        "id": "dbt",
+        "targetLevel": "intermediate"
+      },
+      {
+        "id": "snowflake",
+        "targetLevel": "intermediate"
+      },
+      {
+        "id": "python",
+        "targetLevel": "intermediate"
+      },
+      {
+        "id": "orchestration",
+        "targetLevel": "intermediate"
+      },
+      {
+        "id": "data-modeling",
+        "targetLevel": "intermediate"
+      },
+      {
+        "id": "data-quality",
+        "targetLevel": "intermediate"
+      }
+    ]
+  },
+  {
+    "id": "agentic-ai-engineer",
+    "title": "Agentic AI Engineer",
+    "summary": "Builds agents with tools, stops, and evals, on top of ordinary API and Python skills.",
+    "skills": [
+      {
+        "id": "llm-foundations",
+        "targetLevel": "intermediate"
+      },
+      {
+        "id": "agentic-systems",
+        "targetLevel": "intermediate"
+      },
+      {
+        "id": "evals-and-guardrails",
+        "targetLevel": "intermediate"
+      },
+      {
+        "id": "python",
+        "targetLevel": "intermediate"
+      },
+      {
+        "id": "apis-fastapi",
+        "targetLevel": "intermediate"
+      }
+    ]
+  },
+  {
+    "id": "cloud-devops-engineer",
+    "title": "Cloud and DevOps Engineer",
+    "summary": "Runs environments, pipelines, and secrets so a change can ship and a failure can be seen.",
+    "skills": [
+      {
+        "id": "cloud-foundations",
+        "targetLevel": "intermediate"
+      },
+      {
+        "id": "cicd",
+        "targetLevel": "intermediate"
+      },
+      {
+        "id": "environments-and-secrets",
+        "targetLevel": "intermediate"
+      },
+      {
+        "id": "observability",
+        "targetLevel": "intermediate"
+      },
+      {
+        "id": "git",
+        "targetLevel": "intermediate"
+      }
+    ]
+  },
+  {
+    "id": "job-seeker",
+    "title": "Job seeker",
+    "summary": "Prepares proof of skill for a first or next role: SQL, a project story, and a tracked search.",
+    "skills": [
+      {
+        "id": "sql",
+        "targetLevel": "intermediate"
+      },
+      {
+        "id": "sql-interviews",
+        "targetLevel": "intermediate"
+      },
+      {
+        "id": "project-story",
+        "targetLevel": "intermediate"
+      },
+      {
+        "id": "job-search",
+        "targetLevel": "beginner"
+      },
+      {
+        "id": "git",
+        "targetLevel": "intermediate"
+      }
+    ]
+  }
+]
