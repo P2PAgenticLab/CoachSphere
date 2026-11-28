@@ -1,0 +1,42 @@
+[
+  {
+    "id": "business-architect",
+    "name": "Business Architect",
+    "url": "https://academy.pega.com/mission/business-architect/v4",
+    "durationHours": 18,
+    "level": "intermediate",
+    "roles": ["pega-bsa"]
+  },
+  {
+    "id": "constellation-business-architect",
+    "name": "Constellation for Business Architects",
+    "url": "https://academy.pega.com/mission/constellation-for-business-architects/v1",
+    "durationHours": 6,
+    "level": "beginner",
+    "roles": ["pega-bsa"]
+  },
+  {
+    "id": "system-architect",
+    "name": "System Architect",
+    "url": "https://academy.pega.com/mission/system-architect/v5",
+    "durationHours": 30,
+    "level": "intermediate",
+    "roles": ["pega-csa", "pega-developer"]
+  },
+  {
+    "id": "senior-system-architect",
+    "name": "Senior System Architect",
+    "url": "https://academy.pega.com/mission/senior-system-architect/v4",
+    "durationHours": 24,
+    "level": "senior",
+    "roles": ["pega-cssa"]
+  },
+  {
+    "id": "lead-system-architect",
+    "name": "Lead System Architect",
+    "url": "https://academy.pega.com/mission/lead-system-architect/v2",
+    "durationHours": 16,
+    "level": "senior",
+    "roles": ["pega-lsa"]
+  }
+]
