@@ -1,5 +1,8 @@
+import secrets
 from datetime import date, datetime, timezone
 
+import httpx
+import jwt
 from fastapi import APIRouter, Depends, HTTPException, Response
 from pydantic import BaseModel, Field
 from sqlalchemy import select
@@ -9,6 +12,7 @@ from app.certificate_pdf import render_certificate_pdf
 from app.config import get_settings
 from app.dashboard import build_dashboard
 from app.db import get_db
+from app.linkedin import authorize_url, build_state, fetch_basic_profile, linkedin_configured, read_state
 from app.models import Certificate, Intake, LearningPlan, QuizResult, StudySession, User
 from app.security import create_token, current_admin, current_user, hash_password, verify_password
 
@@ -104,6 +108,61 @@ async def login(body: LoginIn, response: Response, db: AsyncSession = Depends(ge
     token = create_token(user)
     _set_cookie(response, token)
     return {"token": token, "user": _public_user(user)}
+
+
+@router.get("/auth/linkedin")
+async def linkedin_start() -> dict:
+    settings = get_settings()
+    if not linkedin_configured(settings):
+        return {
+            "configured": False,
+            "message": "LinkedIn sign-in is not configured. Paste your profile on the intake page.",
+        }
+    state = build_state(settings)
+    return {"configured": True, "authorizeUrl": authorize_url(settings, state)}
+
+
+class LinkedInCallbackIn(BaseModel):
+    code: str
+    state: str
+
+
+@router.post("/auth/linkedin/callback")
+async def linkedin_callback(
+    body: LinkedInCallbackIn,
+    response: Response,
+    db: AsyncSession = Depends(get_db),
+) -> dict:
+    settings = get_settings()
+    if not linkedin_configured(settings):
+        raise HTTPException(status_code=404, detail="LinkedIn sign-in is not configured")
+    try:
+        read_state(settings, body.state)
+    except jwt.PyJWTError as error:
+        raise HTTPException(status_code=400, detail="LinkedIn sign-in expired. Start again.") from error
+    async with httpx.AsyncClient(timeout=15) as client:
+        profile = await fetch_basic_profile(settings, body.code, client)
+    if not profile["email"]:
+        raise HTTPException(status_code=400, detail="LinkedIn did not return an email")
+    email = profile["email"].strip().lower()
+    user = await db.scalar(select(User).where(User.email == email))
+    if user is None:
+        user = User(
+            email=email,
+            password_hash=hash_password(secrets.token_urlsafe(24)),
+            display_name=profile["name"][:80],
+            is_admin=email in settings.admin_email_set,
+        )
+        db.add(user)
+        await db.commit()
+        await db.refresh(user)
+    token = create_token(user)
+    _set_cookie(response, token)
+    return {
+        "token": token,
+        "user": _public_user(user),
+        "picture": profile["picture"],
+    }
 
 
 @router.post("/auth/logout")

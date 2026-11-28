@@ -106,6 +106,8 @@ uvicorn app.main:app --port 8080
 
 Sign up at `/signup`. The dashboard is `/dashboard`. Admins are the emails in `ADMIN_EMAILS` and use `/admin`. Passwords are hashed with Argon2. The API returns a JWT and also sets an HttpOnly cookie.
 
+LinkedIn sign-in is optional. Set `LINKEDIN_CLIENT_ID`, `LINKEDIN_CLIENT_SECRET`, and `LINKEDIN_REDIRECT_URI` from a LinkedIn developer app that has Sign In with LinkedIn using OpenID Connect. The app requests only name, email, and photo. If those variables are empty, `/login` tells the learner to paste a profile on **Intake** and does not call LinkedIn.
+
 ```bash
 cd backend && python -m pytest
 ```

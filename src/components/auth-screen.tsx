@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { apiBase, saveToken } from "@/lib/auth/client";
 
 export function AuthScreen({ mode }: { mode: "signup" | "login" }) {
@@ -11,13 +11,30 @@ export function AuthScreen({ mode }: { mode: "signup" | "login" }) {
   const [password, setPassword] = useState("");
   const [displayName, setDisplayName] = useState("");
   const [error, setError] = useState("");
+  const [linkedin, setLinkedin] = useState<{ configured: boolean; authorizeUrl?: string; message?: string } | null>(null);
+
+  useEffect(() => {
+    if (mode !== "login") return;
+    let cancelled = false;
+    fetch(`${apiBase()}/v1/auth/linkedin`)
+      .then(async (response) => (response.ok ? response.json() : null))
+      .then((body) => {
+        if (!cancelled && body) setLinkedin(body);
+      })
+      .catch(() => {
+        if (!cancelled) setLinkedin({ configured: false, message: "Paste your profile on the intake page." });
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [mode]);
 
   return (
     <main className="mx-auto max-w-md px-6 py-16">
       <p className="text-xs uppercase tracking-[0.16em] text-muted">CoachSphere</p>
       <h1 className="mt-2 font-serif text-4xl tracking-tight">{mode === "signup" ? "Create your login" : "Sign in"}</h1>
       <p className="mt-3 text-sm text-muted">
-        Email and password. Google and LinkedIn sign-in can be added later. Your plan, quizzes, and certificates stay on this account.
+        Email and password. LinkedIn sign-in uses OpenID Connect when it is configured, and only asks for name, email, and photo. You can paste a profile instead.
       </p>
       <form
         className="mt-8 space-y-4"
@@ -79,6 +96,22 @@ export function AuthScreen({ mode }: { mode: "signup" | "login" }) {
           {mode === "signup" ? "Create account" : "Sign in"}
         </button>
       </form>
+      {mode === "login" ? (
+        <div className="mt-6 space-y-2 text-sm">
+          {linkedin?.configured && linkedin.authorizeUrl ? (
+            <a href={linkedin.authorizeUrl} className="inline-block rounded-full border border-line px-4 py-2 font-semibold">
+              Sign in with LinkedIn
+            </a>
+          ) : (
+            <p className="text-muted">{linkedin?.message ?? "Checking LinkedIn sign-in…"}</p>
+          )}
+          <p>
+            <Link href="/intake" className="font-semibold text-copper-deep">
+              Paste a profile instead
+            </Link>
+          </p>
+        </div>
+      ) : null}
       <p className="mt-6 text-sm">
         {mode === "signup" ? (
           <Link href="/login" className="font-semibold text-copper-deep">
