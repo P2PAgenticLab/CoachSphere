@@ -27,6 +27,7 @@ class SignupIn(BaseModel):
     email: str
     password: str = Field(min_length=8)
     display_name: str = Field(min_length=1, max_length=80)
+    invite: str | None = None
 
 
 class LoginIn(BaseModel):
@@ -89,11 +90,16 @@ async def signup(body: SignupIn, response: Response, db: AsyncSession = Depends(
     if existing is not None:
         raise HTTPException(status_code=409, detail="An account with that email already exists")
     settings = get_settings()
+    from app.routers.orgs import membership_for_signup
+
+    org_id, cohort_id, invite_admin = await membership_for_signup(db, body.invite)
     user = User(
         email=email,
         password_hash=hash_password(body.password),
         display_name=body.display_name.strip(),
-        is_admin=email in settings.admin_email_set,
+        is_admin=email in settings.admin_email_set or invite_admin,
+        org_id=org_id,
+        cohort_id=cohort_id,
     )
     db.add(user)
     await db.commit()
@@ -318,8 +324,11 @@ async def my_dashboard(user: User = Depends(current_user), db: AsyncSession = De
     return await _dashboard_for(user, db)
 
 
-async def _learner_rows(db: AsyncSession) -> list[dict]:
-    users = list(await db.scalars(select(User).order_by(User.email)))
+async def _learner_rows(db: AsyncSession, org_id: str | None = None) -> list[dict]:
+    query = select(User).order_by(User.email)
+    if org_id:
+        query = query.where(User.org_id == org_id)
+    users = list(await db.scalars(query))
     rows = []
     for user in users:
         dashboard = await _dashboard_for(user, db)
@@ -338,13 +347,13 @@ async def _learner_rows(db: AsyncSession) -> list[dict]:
 
 
 @router.get("/admin/learners")
-async def admin_learners(_: User = Depends(current_admin), db: AsyncSession = Depends(get_db)) -> dict:
-    return {"learners": await _learner_rows(db)}
+async def admin_learners(admin: User = Depends(current_admin), db: AsyncSession = Depends(get_db)) -> dict:
+    return {"learners": await _learner_rows(db, admin.org_id)}
 
 
 @router.get("/admin/learners.csv")
-async def admin_learners_csv(_: User = Depends(current_admin), db: AsyncSession = Depends(get_db)) -> Response:
-    body = learners_to_csv(await _learner_rows(db))
+async def admin_learners_csv(admin: User = Depends(current_admin), db: AsyncSession = Depends(get_db)) -> Response:
+    body = learners_to_csv(await _learner_rows(db, admin.org_id))
     return Response(
         content=body,
         media_type="text/csv",

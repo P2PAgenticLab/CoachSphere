@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { apiBase, saveToken } from "@/lib/auth/client";
 
-export function AuthScreen({ mode }: { mode: "signup" | "login" }) {
+export function AuthScreen({ mode, invite }: { mode: "signup" | "login"; invite?: string }) {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -48,6 +48,7 @@ export function AuthScreen({ mode }: { mode: "signup" | "login" }) {
               email,
               password,
               display_name: displayName || email.split("@")[0],
+              invite: invite || undefined,
             }),
           });
           const body = (await response.json()) as { token?: string; detail?: string };

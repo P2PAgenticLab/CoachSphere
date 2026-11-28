@@ -3,6 +3,11 @@ import { AuthScreen } from "@/components/auth-screen";
 
 export const metadata: Metadata = { title: "Sign up" };
 
-export default function SignupPage() {
-  return <AuthScreen mode="signup" />;
+export default async function SignupPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ invite?: string }>;
+}) {
+  const params = await searchParams;
+  return <AuthScreen mode="signup" invite={params.invite} />;
 }
