@@ -5,6 +5,7 @@ import { describe, it } from "node:test";
 
 const dockerfile = fs.readFileSync(path.join(process.cwd(), "Dockerfile"), "utf8");
 const workflow = fs.readFileSync(path.join(process.cwd(), ".github", "workflows", "deploy-cloud-run.yml"), "utf8");
+const deployDoc = fs.readFileSync(path.join(process.cwd(), "docs", "deploy-cloud-run.md"), "utf8");
 
 describe("Cloud Run packaging", () => {
   it("builds a non-root image and skips deploy until GCP variables exist", () => {
@@ -17,5 +18,9 @@ describe("Cloud Run packaging", () => {
     assert.match(workflow, /artifactregistry|docker\.pkg\.dev/);
     assert.match(workflow, /gcloud run deploy/);
     assert.match(workflow, /--min-instances 0/);
+    assert.match(deployDoc, /--add-cloudsql-instances/);
+    assert.match(deployDoc, /cloud-sql-python-connector/);
+    assert.match(deployDoc, /alembic upgrade head/);
+    assert.match(deployDoc, /\/cloudsql\/PROJECT:REGION:INSTANCE/);
   });
 });
