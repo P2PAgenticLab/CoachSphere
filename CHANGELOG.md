@@ -25,3 +25,4 @@
 - A passing final assessment issues a P2P Agentic AI certificate PDF and a public verify page.
 - LinkedIn sign-in uses OpenID Connect when configured, and stays off when the client id is unset.
 - Pega Academy courses are a curated catalog and are attached to plan days for the matching role.
+- Cloud Run deploy is a non-root image and the workflow stays skipped until the GCP repository variables are set.
