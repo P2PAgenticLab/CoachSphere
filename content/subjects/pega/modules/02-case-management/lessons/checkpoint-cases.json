@@ -80,6 +80,93 @@
           "not the same"
         ],
         "explanation": "Status is the label. The stage is the phase. Using one name for both is how reports lie."
+      },
+      {
+        "id": "checkpoint-cases-4",
+        "type": "multiple_choice",
+        "prompt": "For a hardware request, what is the primary path?",
+        "choices": [
+          { "id": "a", "text": "The worker submits and a manager approves" },
+          { "id": "b", "text": "Three separate case types for submit, approve, and order" },
+          { "id": "c", "text": "A note that says cancelled" },
+          { "id": "d", "text": "A screen name from the UI module" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Submit and approval are the primary path. They are not three case types."
+      },
+      {
+        "id": "checkpoint-cases-5",
+        "type": "multiple_choice",
+        "prompt": "When is procurement a child case?",
+        "choices": [
+          { "id": "a", "text": "When it has its own queue, its own SLA, and its own timeline" },
+          { "id": "b", "text": "When the same team clicks Order placed" },
+          { "id": "c", "text": "When you only need a status label" },
+          { "id": "d", "text": "When the order is already placed" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Own queue, own SLA, and its own resolution make procurement a child. The same team clicking Order placed is an assignment in Fulfill."
+      },
+      {
+        "id": "checkpoint-cases-6",
+        "type": "multiple_choice",
+        "prompt": "Where does cancellation belong on the hardware request?",
+        "choices": [
+          { "id": "a", "text": "An alternate stage, available until the order exists" },
+          { "id": "b", "text": "A status typed into a note" },
+          { "id": "c", "text": "A new case type created after the order is placed" },
+          { "id": "d", "text": "The manager's access group" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Cancellation is an alternate stage until the order is placed. It is not a status you hope people type into a note."
+      },
+      {
+        "id": "checkpoint-cases-7",
+        "type": "multiple_choice",
+        "prompt": "Why must the life cycle write the manager-wait status?",
+        "choices": [
+          { "id": "a", "text": "Reports can only filter on a status the life cycle actually sets" },
+          { "id": "b", "text": "Status replaces the stage name" },
+          { "id": "c", "text": "A later reporting module can invent any status" },
+          { "id": "d", "text": "The default status is always Pending-Approval" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Reports use the status you set when the manager assignment opens. A later module cannot invent a status the life cycle never writes."
+      },
+      {
+        "id": "checkpoint-cases-8",
+        "type": "multiple_choice",
+        "prompt": "If the same team clicks Order placed, what is procurement?",
+        "choices": [
+          { "id": "a", "text": "An assignment in the Fulfill stage" },
+          { "id": "b", "text": "A child case with its own SLA" },
+          { "id": "c", "text": "An alternate stage named Cancel" },
+          { "id": "d", "text": "A screen in the UI module" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Same team, one click: that is an assignment in Fulfill, not a child case."
+      },
+      {
+        "id": "checkpoint-cases-9",
+        "type": "multiple_choice",
+        "prompt": "What should this checkpoint not include?",
+        "choices": [
+          { "id": "a", "text": "Invented screen names" },
+          { "id": "b", "text": "Primary stages in order" },
+          { "id": "c", "text": "The status while the manager assignment is open" },
+          { "id": "d", "text": "Whether procurement is a step or a child" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Name the stages, the status, and the procurement choice. Do not invent screen names. The UI module is later."
+      },
+      {
+        "id": "checkpoint-cases-10",
+        "type": "short_answer",
+        "prompt": "Name the primary stages for the hardware request and say whether procurement is a step or a child if another team owns the queue.",
+        "rubric": "Names submit and approval as the primary path and says procurement is a child when another team owns the queue and SLA.",
+        "sampleAnswer": "The primary stages are submit and manager approval. Procurement is a child case when another team owns the queue and the SLA.",
+        "keywords": ["approval", "child"],
+        "explanation": "The primary path is submit and approval. A separate queue and SLA make procurement a child."
       }
     ]
   }

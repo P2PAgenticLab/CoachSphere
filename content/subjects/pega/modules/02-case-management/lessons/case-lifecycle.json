@@ -81,6 +81,93 @@
           "status"
         ],
         "explanation": "People mix these up because both describe where the work is. The stage is the design. The status is the label."
+      },
+      {
+        "id": "case-lifecycle-4",
+        "type": "multiple_choice",
+        "prompt": "What runs inside a stage?",
+        "choices": [
+          { "id": "a", "text": "A process, which is a flow of steps" },
+          { "id": "b", "text": "Only a database index" },
+          { "id": "c", "text": "The operator password policy" },
+          { "id": "d", "text": "A locked ruleset version" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A stage is a business phase. Inside it, a process is a flow of steps."
+      },
+      {
+        "id": "case-lifecycle-5",
+        "type": "multiple_choice",
+        "prompt": "What can a step be?",
+        "choices": [
+          { "id": "a", "text": "An assignment a person does, or an automation the platform runs" },
+          { "id": "b", "text": "Only a child case" },
+          { "id": "c", "text": "Only a report definition" },
+          { "id": "d", "text": "A ruleset stack" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A step is an assignment or an automation such as a decision, a data call, a notification, or a wait."
+      },
+      {
+        "id": "case-lifecycle-6",
+        "type": "multiple_choice",
+        "prompt": "Where should a cancellation live so the primary path stays readable?",
+        "choices": [
+          { "id": "a", "text": "In an alternate stage" },
+          { "id": "b", "text": "As a step in the middle of Fulfill" },
+          { "id": "c", "text": "As the only status value" },
+          { "id": "d", "text": "Inside the operator record" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Alternate stages cover cancellation, rework, and reject. Hiding cancellation in the middle of Fulfill makes the happy path hard to read."
+      },
+      {
+        "id": "case-lifecycle-7",
+        "type": "multiple_choice",
+        "prompt": "On a service level, what is the deadline?",
+        "choices": [
+          { "id": "a", "text": "The hard time, after which the escalation runs" },
+          { "id": "b", "text": "The soft goal, with no follow-up" },
+          { "id": "c", "text": "The case stage name" },
+          { "id": "d", "text": "The ruleset version number" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A goal is the soft time, a deadline is the hard time, and past deadline is the escalation."
+      },
+      {
+        "id": "case-lifecycle-8",
+        "type": "multiple_choice",
+        "prompt": "When is a fraud review a child case rather than a step?",
+        "choices": [
+          { "id": "a", "text": "When another team completes it, with its own assignments, SLA, and resolution" },
+          { "id": "b", "text": "When the same operator clicks one approval" },
+          { "id": "c", "text": "When you want a second status label only" },
+          { "id": "d", "text": "When the case should resolve before the review finishes" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A child case has its own life. A single approval by the same operator is a step. If the parent cannot finish until the child finishes, the parent waits."
+      },
+      {
+        "id": "case-lifecycle-9",
+        "type": "multiple_choice",
+        "prompt": "Why do you not turn case locking off on day one?",
+        "choices": [
+          { "id": "a", "text": "A second update would silently overwrite the first" },
+          { "id": "b", "text": "Locking chooses the browser theme" },
+          { "id": "c", "text": "Locking deletes alternate stages" },
+          { "id": "d", "text": "Two people should always edit one case together" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Pega locks the case so a second update does not overwrite the first. Needing two people in one case at once is a design problem, not a lock to disable."
+      },
+      {
+        "id": "case-lifecycle-10",
+        "type": "short_answer",
+        "prompt": "When would you make work a child case instead of a step?",
+        "rubric": "The answer says the work has its own life, assignments, and resolution, and the parent waits if it cannot finish first.",
+        "sampleAnswer": "Make it a child case when another team has its own assignments and resolution. The parent waits if it cannot finish until that child finishes.",
+        "keywords": ["child", "wait"],
+        "explanation": "A child case is a separate life cycle. Forgetting to wait lets the parent resolve while the real work is still open."
       }
     ]
   }
