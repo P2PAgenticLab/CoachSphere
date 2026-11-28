@@ -1,0 +1,247 @@
+{
+  "id": "project-walkthrough",
+  "title": "A project walkthrough",
+  "summary": "One repo from raw orders to a mart, reviewed like a pull request.",
+  "durationMinutes": 25,
+  "objectives": [
+    "Name the grain before writing the select",
+    "Point at the test that would fail a wrong row"
+  ],
+  "exercise": true,
+  "skillIds": [
+    "dbt"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P review, say the grain and which layer is allowed to rename a raw column.",
+    "client": "Your team should know which schema a dashboard may read, and which one it must not.",
+    "student": "Say the layer, the grain, and the failure you would test for."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "project-walkthrough-1",
+        "type": "multiple_choice",
+        "prompt": "What is the first declaration for a raw orders table?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A source, with the freshness you expect"
+          },
+          {
+            "id": "b",
+            "text": "A mart that selects with a hard-coded schema"
+          },
+          {
+            "id": "c",
+            "text": "A warehouse size"
+          },
+          {
+            "id": "d",
+            "text": "A personal schema"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The source is the contract for the load."
+      },
+      {
+        "id": "project-walkthrough-2",
+        "type": "multiple_choice",
+        "prompt": "Which file may know the load's column names?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The staging model"
+          },
+          {
+            "id": "b",
+            "text": "Every mart"
+          },
+          {
+            "id": "c",
+            "text": "The dashboard"
+          },
+          {
+            "id": "d",
+            "text": "The role name"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Renames happen once, in staging."
+      },
+      {
+        "id": "project-walkthrough-3",
+        "type": "multiple_choice",
+        "prompt": "What is the grain of the orders mart in this walkthrough?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "One row per order"
+          },
+          {
+            "id": "b",
+            "text": "One row per line item and per day and per region, mixed"
+          },
+          {
+            "id": "c",
+            "text": "One row per query"
+          },
+          {
+            "id": "d",
+            "text": "One row per role"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Say that grain in the description and test the key."
+      },
+      {
+        "id": "project-walkthrough-4",
+        "type": "multiple_choice",
+        "prompt": "Which test fails if a join doubles orders?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A unique test on the order id"
+          },
+          {
+            "id": "b",
+            "text": "A freshness test on a docs block"
+          },
+          {
+            "id": "c",
+            "text": "A warehouse suspend"
+          },
+          {
+            "id": "d",
+            "text": "A grant to public"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Duplicate keys are the fanout signal."
+      },
+      {
+        "id": "project-walkthrough-5",
+        "type": "multiple_choice",
+        "prompt": "What should CI use?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A dev schema and a dev warehouse, building the change and its tests"
+          },
+          {
+            "id": "b",
+            "text": "Production, refreshed from a laptop"
+          },
+          {
+            "id": "c",
+            "text": "ACCOUNTADMIN and the prod mart"
+          },
+          {
+            "id": "d",
+            "text": "No tests, only a compile"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "CI is not a prod refresh."
+      },
+      {
+        "id": "project-walkthrough-6",
+        "type": "multiple_choice",
+        "prompt": "When does production run?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "As a later, deliberate run of the same project"
+          },
+          {
+            "id": "b",
+            "text": "On every keystroke"
+          },
+          {
+            "id": "c",
+            "text": "From an untested branch"
+          },
+          {
+            "id": "d",
+            "text": "Only if CI was skipped"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Promote after the check, on purpose."
+      },
+      {
+        "id": "project-walkthrough-7",
+        "type": "multiple_choice",
+        "prompt": "A mart that selects from the raw database is what?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A request for changes"
+          },
+          {
+            "id": "b",
+            "text": "The preferred style"
+          },
+          {
+            "id": "c",
+            "text": "Required for freshness"
+          },
+          {
+            "id": "d",
+            "text": "How snapshots work"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Marts ref staging or intermediate models."
+      },
+      {
+        "id": "project-walkthrough-8",
+        "type": "multiple_choice",
+        "prompt": "Which four questions make a review possible?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Grain, what you refused to select, the fanout test, and where the secret is"
+          },
+          {
+            "id": "b",
+            "text": "Author, font, color, and timezone of the laptop"
+          },
+          {
+            "id": "c",
+            "text": "Warehouse logo and the docs theme"
+          },
+          {
+            "id": "d",
+            "text": "Role password and the personal schema"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Those four are the review."
+      },
+      {
+        "id": "project-walkthrough-9",
+        "type": "short_answer",
+        "prompt": "What schema may the orders mart select from?",
+        "rubric": "The answer uses the keywords and names the decision.",
+        "sampleAnswer": "The orders mart selects from staging or intermediate models, not from the raw load schema.",
+        "keywords": [
+          "staging",
+          "raw"
+        ],
+        "explanation": "The orders mart selects from staging or intermediate models, not from the raw load schema."
+      },
+      {
+        "id": "project-walkthrough-10",
+        "type": "short_answer",
+        "prompt": "What does CI build before a merge?",
+        "rubric": "The answer uses the keywords and names the decision.",
+        "sampleAnswer": "CI builds the changed models in a dev schema and runs their tests before a merge.",
+        "keywords": [
+          "dev",
+          "tests"
+        ],
+        "explanation": "CI builds the changed models in a dev schema and runs their tests before a merge."
+      }
+    ]
+  }
+}

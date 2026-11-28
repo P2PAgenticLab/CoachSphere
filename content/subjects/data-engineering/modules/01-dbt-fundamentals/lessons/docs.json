@@ -21,10 +21,22 @@
         "type": "multiple_choice",
         "prompt": "What does the manifest produced by dbt docs generate describe?",
         "choices": [
-          { "id": "a", "text": "The project: models, parents, tests, and descriptions" },
-          { "id": "b", "text": "Only the warehouse login stored in profiles.yml" },
-          { "id": "c", "text": "The credit consumption of each warehouse" },
-          { "id": "d", "text": "A backup of every row in the mart" }
+          {
+            "id": "a",
+            "text": "The project: models, parents, tests, and descriptions"
+          },
+          {
+            "id": "b",
+            "text": "Only the warehouse login stored in profiles.yml"
+          },
+          {
+            "id": "c",
+            "text": "The credit consumption of each warehouse"
+          },
+          {
+            "id": "d",
+            "text": "A backup of every row in the mart"
+          }
         ],
         "correctChoiceId": "a",
         "explanation": "The manifest is the project's structure and metadata. The catalog is what the warehouse reports about the built objects. Neither file is a backup of the rows, and profiles.yml is not copied into the docs."
@@ -34,10 +46,22 @@
         "type": "multiple_choice",
         "prompt": "What does persist_docs do?",
         "choices": [
-          { "id": "a", "text": "Copies descriptions onto Snowflake table and column comments" },
-          { "id": "b", "text": "Schedules the project every hour" },
-          { "id": "c", "text": "Replaces singular tests with YAML" },
-          { "id": "d", "text": "Stores profiles.yml inside the docs site" }
+          {
+            "id": "a",
+            "text": "Copies descriptions onto Snowflake table and column comments"
+          },
+          {
+            "id": "b",
+            "text": "Schedules the project every hour"
+          },
+          {
+            "id": "c",
+            "text": "Replaces singular tests with YAML"
+          },
+          {
+            "id": "d",
+            "text": "Stores profiles.yml inside the docs site"
+          }
         ],
         "correctChoiceId": "a",
         "explanation": "persist_docs pushes the descriptions you already wrote to the warehouse object comments. It does not schedule runs, rewrite tests, or publish credentials."
@@ -48,9 +72,177 @@
         "prompt": "Write a one-sentence model description for a customers mart that is one row per customer and excludes deleted accounts.",
         "rubric": "The sentence states the grain (one row per customer) and the deletion caveat.",
         "sampleAnswer": "One row per customer, excluding accounts deleted in the source application.",
-        "keywords": ["one row per customer", "delet"],
+        "keywords": [
+          "one row per customer",
+          "delet"
+        ],
         "explanation": "Grain plus the caveat is the description a downstream user needs. Naming the model 'customers' does not say whether deleted accounts are still in the table."
+      },
+      {
+        "id": "docs-4",
+        "type": "multiple_choice",
+        "prompt": "What is a dbt doc block for?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A description you can reuse on columns and models"
+          },
+          {
+            "id": "b",
+            "text": "A warehouse password"
+          },
+          {
+            "id": "c",
+            "text": "A role grant"
+          },
+          {
+            "id": "d",
+            "text": "A load command"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Docs travel with the project so the next reader is not guessing."
+      },
+      {
+        "id": "docs-5",
+        "type": "multiple_choice",
+        "prompt": "Where should a column description live?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "With the model, in the project"
+          },
+          {
+            "id": "b",
+            "text": "Only in a slide"
+          },
+          {
+            "id": "c",
+            "text": "In the raw file name"
+          },
+          {
+            "id": "d",
+            "text": "In profiles.yml"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The project is the place a new teammate looks."
+      },
+      {
+        "id": "docs-6",
+        "type": "multiple_choice",
+        "prompt": "What does dbt docs generate use?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The descriptions and the graph you already declared"
+          },
+          {
+            "id": "b",
+            "text": "A separate undocumented catalog"
+          },
+          {
+            "id": "c",
+            "text": "The production password"
+          },
+          {
+            "id": "d",
+            "text": "Only the failing tests"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The site is generated from the project."
+      },
+      {
+        "id": "docs-7",
+        "type": "multiple_choice",
+        "prompt": "A persisted docs description helps whom?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The next person who has to trust the column"
+          },
+          {
+            "id": "b",
+            "text": "Only the warehouse vendor"
+          },
+          {
+            "id": "c",
+            "text": "The git remote"
+          },
+          {
+            "id": "d",
+            "text": "The load tool"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A column without a description is a guess."
+      },
+      {
+        "id": "docs-8",
+        "type": "multiple_choice",
+        "prompt": "What should a model description say first?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The grain, in one sentence"
+          },
+          {
+            "id": "b",
+            "text": "The password"
+          },
+          {
+            "id": "c",
+            "text": "The warehouse size"
+          },
+          {
+            "id": "d",
+            "text": "The author's favorite color"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Grain first. Everything else hangs off it."
+      },
+      {
+        "id": "docs-9",
+        "type": "multiple_choice",
+        "prompt": "Why keep docs in git with the SQL?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "So a change to the column and the description review together"
+          },
+          {
+            "id": "b",
+            "text": "So the warehouse stores the prose"
+          },
+          {
+            "id": "c",
+            "text": "So tests can be skipped"
+          },
+          {
+            "id": "d",
+            "text": "So sources disappear"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The review sees both."
+      },
+      {
+        "id": "docs-10",
+        "type": "short_answer",
+        "prompt": "What belongs in the first sentence of a model description?",
+        "rubric": "The answer says the grain.",
+        "sampleAnswer": "The first sentence should state the grain of the model.",
+        "keywords": [
+          "grain",
+          "row"
+        ],
+        "explanation": "The answer says the grain."
       }
     ]
-  }
+  },
+  "skillIds": [
+    "dbt"
+  ]
 }

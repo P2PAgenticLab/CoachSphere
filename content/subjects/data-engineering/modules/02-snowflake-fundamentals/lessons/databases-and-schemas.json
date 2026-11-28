@@ -21,10 +21,22 @@
         "type": "multiple_choice",
         "prompt": "Which name is a fully qualified Snowflake table?",
         "choices": [
-          { "id": "a", "text": "transforming.analytics.marts.orders" },
-          { "id": "b", "text": "analytics.marts.orders" },
-          { "id": "c", "text": "marts.orders" },
-          { "id": "d", "text": "orders" }
+          {
+            "id": "a",
+            "text": "transforming.analytics.marts.orders"
+          },
+          {
+            "id": "b",
+            "text": "analytics.marts.orders"
+          },
+          {
+            "id": "c",
+            "text": "marts.orders"
+          },
+          {
+            "id": "d",
+            "text": "orders"
+          }
         ],
         "correctChoiceId": "b",
         "explanation": "The three parts are database, schema, and object. A warehouse name does not belong in the identifier. Two parts or one part depend on the session's current database and schema."
@@ -34,10 +46,22 @@
         "type": "multiple_choice",
         "prompt": "Where should the dev versus prod database name live?",
         "choices": [
-          { "id": "a", "text": "In the dbt profile target, not hardcoded in each model" },
-          { "id": "b", "text": "In every from clause, so reviewers can see the environment" },
-          { "id": "c", "text": "In the warehouse name only" },
-          { "id": "d", "text": "Inside a singular test and nowhere else" }
+          {
+            "id": "a",
+            "text": "In the dbt profile target, not hardcoded in each model"
+          },
+          {
+            "id": "b",
+            "text": "In every from clause, so reviewers can see the environment"
+          },
+          {
+            "id": "c",
+            "text": "In the warehouse name only"
+          },
+          {
+            "id": "d",
+            "text": "Inside a singular test and nowhere else"
+          }
         ],
         "correctChoiceId": "a",
         "explanation": "The target database and schema come from the profile, and ref resolves them. Hardcoding the environment in SQL is how dev runs accidentally write to prod, or fail because prod is not the current database."
@@ -48,9 +72,177 @@
         "prompt": "Write the three-part name of a table called customers in schema staging in database analytics_dev.",
         "rubric": "The answer is analytics_dev.staging.customers, in that order.",
         "sampleAnswer": "analytics_dev.staging.customers",
-        "keywords": ["analytics_dev", "staging.customers"],
+        "keywords": [
+          "analytics_dev",
+          "staging.customers"
+        ],
         "explanation": "Database, then schema, then object. Reversing schema and database is a different object, or an error."
+      },
+      {
+        "id": "databases-and-schemas-4",
+        "type": "multiple_choice",
+        "prompt": "What is a schema for in this track?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A namespace inside a database, such as raw or marts"
+          },
+          {
+            "id": "b",
+            "text": "A warehouse size"
+          },
+          {
+            "id": "c",
+            "text": "A git branch"
+          },
+          {
+            "id": "d",
+            "text": "A role password"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Database, then schema, then relation."
+      },
+      {
+        "id": "databases-and-schemas-5",
+        "type": "multiple_choice",
+        "prompt": "Why keep raw and marts in different schemas?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "So a consumer does not query a load table by accident"
+          },
+          {
+            "id": "b",
+            "text": "So dbt cannot see raw"
+          },
+          {
+            "id": "c",
+            "text": "So grants are impossible"
+          },
+          {
+            "id": "d",
+            "text": "So time travel is disabled"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The schema is part of the contract about who should read it."
+      },
+      {
+        "id": "databases-and-schemas-6",
+        "type": "multiple_choice",
+        "prompt": "A fully qualified name looks like what?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "database.schema.relation"
+          },
+          {
+            "id": "b",
+            "text": "relation only, with no database"
+          },
+          {
+            "id": "c",
+            "text": "a role name"
+          },
+          {
+            "id": "d",
+            "text": "a warehouse size"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Three parts name where the relation lives."
+      },
+      {
+        "id": "databases-and-schemas-7",
+        "type": "multiple_choice",
+        "prompt": "What happens if two environments share one schema?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A dev rebuild can overwrite a prod relation"
+          },
+          {
+            "id": "b",
+            "text": "The DAG gets faster"
+          },
+          {
+            "id": "c",
+            "text": "Grants disappear on purpose"
+          },
+          {
+            "id": "d",
+            "text": "dbt refuses sources"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Separate environments by database or schema, not by hope."
+      },
+      {
+        "id": "databases-and-schemas-8",
+        "type": "multiple_choice",
+        "prompt": "Who should own the production schema?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A role the loader or the project uses, not every human"
+          },
+          {
+            "id": "b",
+            "text": "Public"
+          },
+          {
+            "id": "c",
+            "text": "The personal user of whoever ran it last"
+          },
+          {
+            "id": "d",
+            "text": "The warehouse itself"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Ownership is a role, not a person who might leave."
+      },
+      {
+        "id": "databases-and-schemas-9",
+        "type": "multiple_choice",
+        "prompt": "Why is a personal schema a poor prod target?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "It disappears with the person, and other jobs cannot rely on it"
+          },
+          {
+            "id": "b",
+            "text": "It is faster than a shared schema"
+          },
+          {
+            "id": "c",
+            "text": "It cannot hold views"
+          },
+          {
+            "id": "d",
+            "text": "Snowflake forbids shared schemas"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Prod objects need a stable owner."
+      },
+      {
+        "id": "databases-and-schemas-10",
+        "type": "short_answer",
+        "prompt": "Why split raw and marts into different schemas?",
+        "rubric": "The answer says consumers should not read load tables, or that the namespaces mean different promises.",
+        "sampleAnswer": "Raw and marts are different promises. A separate schema keeps a consumer off the load table.",
+        "keywords": [
+          "schema",
+          "raw"
+        ],
+        "explanation": "The answer says consumers should not read load tables, or that the namespaces mean different promises."
       }
     ]
-  }
+  },
+  "skillIds": [
+    "snowflake"
+  ]
 }

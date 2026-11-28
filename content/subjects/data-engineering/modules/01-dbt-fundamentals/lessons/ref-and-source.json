@@ -26,10 +26,22 @@
         "type": "multiple_choice",
         "prompt": "What does ref('stg_orders') do besides return a relation name?",
         "choices": [
-          { "id": "a", "text": "It loads the raw file into Snowflake" },
-          { "id": "b", "text": "It declares that stg_orders is a parent and must be built first" },
-          { "id": "c", "text": "It turns the model into a Python function" },
-          { "id": "d", "text": "It grants SELECT on the table to PUBLIC" }
+          {
+            "id": "a",
+            "text": "It loads the raw file into Snowflake"
+          },
+          {
+            "id": "b",
+            "text": "It declares that stg_orders is a parent and must be built first"
+          },
+          {
+            "id": "c",
+            "text": "It turns the model into a Python function"
+          },
+          {
+            "id": "d",
+            "text": "It grants SELECT on the table to PUBLIC"
+          }
         ],
         "correctChoiceId": "b",
         "explanation": "ref resolves the database and schema for this target and adds an edge in the DAG. It does not load files and it does not grant privileges."
@@ -39,10 +51,22 @@
         "type": "multiple_choice",
         "prompt": "Which object should be declared as a source rather than selected with ref?",
         "choices": [
-          { "id": "a", "text": "A staging model in the same project" },
-          { "id": "b", "text": "A mart built by this project" },
-          { "id": "c", "text": "A raw table loaded by Snowpipe, which dbt does not create" },
-          { "id": "d", "text": "A macro in the macros folder" }
+          {
+            "id": "a",
+            "text": "A staging model in the same project"
+          },
+          {
+            "id": "b",
+            "text": "A mart built by this project"
+          },
+          {
+            "id": "c",
+            "text": "A raw table loaded by Snowpipe, which dbt does not create"
+          },
+          {
+            "id": "d",
+            "text": "A macro in the macros folder"
+          }
         ],
         "correctChoiceId": "c",
         "explanation": "Sources point at data dbt does not build. Models in the project, including staging and marts, are selected with ref. Macros are not relations."
@@ -53,9 +77,178 @@
         "prompt": "Write the from/join portion of int_orders so it reads stg_orders and stg_customers with ref and joins on customer_id. Aliases are fine.",
         "rubric": "Both parents are selected with ref, not a hardcoded database name, and the join predicate uses customer_id.",
         "sampleAnswer": "from {{ ref('stg_orders') }} as orders inner join {{ ref('stg_customers') }} as customers on orders.customer_id = customers.customer_id",
-        "keywords": ["ref('stg_orders')", "ref('stg_customers')", "customer_id"],
+        "keywords": [
+          "ref('stg_orders')",
+          "ref('stg_customers')",
+          "customer_id"
+        ],
         "explanation": "Each ref is both a table reference and a DAG edge. The join key has to be the renamed customer_id both staging models expose, not the raw user_id."
+      },
+      {
+        "id": "ref-and-source-4",
+        "type": "multiple_choice",
+        "prompt": "What is a source in dbt?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A table loaded by something else, declared so models can select from it"
+          },
+          {
+            "id": "b",
+            "text": "A model dbt creates"
+          },
+          {
+            "id": "c",
+            "text": "A dashboard"
+          },
+          {
+            "id": "d",
+            "text": "A warehouse size"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Sources are upstream tables dbt does not build."
+      },
+      {
+        "id": "ref-and-source-5",
+        "type": "multiple_choice",
+        "prompt": "Why declare a source instead of hard-coding the schema?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "So freshness and the relation name live in one place"
+          },
+          {
+            "id": "b",
+            "text": "So dbt ingests the rows"
+          },
+          {
+            "id": "c",
+            "text": "So the password can sit in the model"
+          },
+          {
+            "id": "d",
+            "text": "So tests are impossible"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A source declaration is the contract for raw tables."
+      },
+      {
+        "id": "ref-and-source-6",
+        "type": "multiple_choice",
+        "prompt": "What does source('raw', 'orders') create in the graph?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "An edge from the raw table to the model"
+          },
+          {
+            "id": "b",
+            "text": "A new warehouse"
+          },
+          {
+            "id": "c",
+            "text": "A git tag"
+          },
+          {
+            "id": "d",
+            "text": "A role"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The model depends on that source."
+      },
+      {
+        "id": "ref-and-source-7",
+        "type": "multiple_choice",
+        "prompt": "When should you use ref instead of source?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When the parent is another model in the project"
+          },
+          {
+            "id": "b",
+            "text": "When the parent is a raw table you do not build"
+          },
+          {
+            "id": "c",
+            "text": "When you need a password"
+          },
+          {
+            "id": "d",
+            "text": "When you want to skip tests"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "ref is for models. source is for tables loaded elsewhere."
+      },
+      {
+        "id": "ref-and-source-8",
+        "type": "multiple_choice",
+        "prompt": "A raw column is renamed in staging. Where should the raw name stop?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "In staging, so marts never see it"
+          },
+          {
+            "id": "b",
+            "text": "In every mart, repeated"
+          },
+          {
+            "id": "c",
+            "text": "In the dashboard only"
+          },
+          {
+            "id": "d",
+            "text": "In profiles.yml"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Staging is the rename boundary."
+      },
+      {
+        "id": "ref-and-source-9",
+        "type": "multiple_choice",
+        "prompt": "Freshness on a source tells you what?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Whether the load is late"
+          },
+          {
+            "id": "b",
+            "text": "Whether the select is pretty"
+          },
+          {
+            "id": "c",
+            "text": "The warehouse price"
+          },
+          {
+            "id": "d",
+            "text": "The git author"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Freshness is about arrival, not style."
+      },
+      {
+        "id": "ref-and-source-10",
+        "type": "short_answer",
+        "prompt": "When do you use source instead of ref?",
+        "rubric": "The answer says source is for a table dbt does not build.",
+        "sampleAnswer": "Use source for a raw table loaded outside dbt. Use ref for another model.",
+        "keywords": [
+          "source",
+          "raw"
+        ],
+        "explanation": "The answer says source is for a table dbt does not build."
       }
     ]
-  }
+  },
+  "skillIds": [
+    "dbt"
+  ]
 }

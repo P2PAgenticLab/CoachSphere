@@ -21,10 +21,22 @@
         "type": "multiple_choice",
         "prompt": "Where does a dbt model actually run?",
         "choices": [
-          { "id": "a", "text": "On the dbt server, which stores a copy of the warehouse" },
-          { "id": "b", "text": "Inside the warehouse, which executes the compiled SQL" },
-          { "id": "c", "text": "In the git repository, which evaluates the select at commit time" },
-          { "id": "d", "text": "In profiles.yml, next to the account name" }
+          {
+            "id": "a",
+            "text": "On the dbt server, which stores a copy of the warehouse"
+          },
+          {
+            "id": "b",
+            "text": "Inside the warehouse, which executes the compiled SQL"
+          },
+          {
+            "id": "c",
+            "text": "In the git repository, which evaluates the select at commit time"
+          },
+          {
+            "id": "d",
+            "text": "In profiles.yml, next to the account name"
+          }
         ],
         "correctChoiceId": "b",
         "explanation": "dbt compiles and orchestrates SQL. The warehouse executes it and stores the resulting view or table. profiles.yml only holds connection settings."
@@ -34,10 +46,22 @@
         "type": "multiple_choice",
         "prompt": "Which command builds models and runs their tests in dependency order?",
         "choices": [
-          { "id": "a", "text": "dbt debug" },
-          { "id": "b", "text": "dbt seed" },
-          { "id": "c", "text": "dbt build" },
-          { "id": "d", "text": "dbt deps" }
+          {
+            "id": "a",
+            "text": "dbt debug"
+          },
+          {
+            "id": "b",
+            "text": "dbt seed"
+          },
+          {
+            "id": "c",
+            "text": "dbt build"
+          },
+          {
+            "id": "d",
+            "text": "dbt deps"
+          }
         ],
         "correctChoiceId": "c",
         "explanation": "dbt build runs seeds, models, snapshots, and tests in DAG order. dbt deps installs packages. dbt debug checks the connection. dbt seed loads CSV seeds only."
@@ -48,9 +72,178 @@
         "prompt": "In one or two sentences, name what dbt does and one thing it does not do.",
         "rubric": "The answer says dbt transforms data by running SQL in the warehouse, and that it is not an ingestion tool or a place where the rows are stored.",
         "sampleAnswer": "dbt transforms data by compiling SQL and running it in the warehouse. It is not an ingestion tool, and it does not store the rows.",
-        "keywords": ["transform", "warehouse", "ingestion"],
+        "keywords": [
+          "transform",
+          "warehouse",
+          "ingestion"
+        ],
         "explanation": "A clean answer names the job (transform SQL in the warehouse) and a boundary (not ingestion, and not the system of storage)."
+      },
+      {
+        "id": "what-is-dbt-4",
+        "type": "multiple_choice",
+        "prompt": "What does dbt deps do?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Installs packages"
+          },
+          {
+            "id": "b",
+            "text": "Runs every test"
+          },
+          {
+            "id": "c",
+            "text": "Loads a CSV into a table"
+          },
+          {
+            "id": "d",
+            "text": "Opens a warehouse"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "dbt deps installs packages. It does not build models."
+      },
+      {
+        "id": "what-is-dbt-5",
+        "type": "multiple_choice",
+        "prompt": "Which command checks that the warehouse connection works?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "dbt debug"
+          },
+          {
+            "id": "b",
+            "text": "dbt build"
+          },
+          {
+            "id": "c",
+            "text": "dbt seed"
+          },
+          {
+            "id": "d",
+            "text": "dbt docs"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "dbt debug checks the connection named in the profile."
+      },
+      {
+        "id": "what-is-dbt-6",
+        "type": "multiple_choice",
+        "prompt": "Where does the select in a model actually execute?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "In the warehouse"
+          },
+          {
+            "id": "b",
+            "text": "Inside the git object"
+          },
+          {
+            "id": "c",
+            "text": "On the dbt Cloud laptop only"
+          },
+          {
+            "id": "d",
+            "text": "In profiles.yml"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "dbt compiles SQL. The warehouse runs it."
+      },
+      {
+        "id": "what-is-dbt-7",
+        "type": "multiple_choice",
+        "prompt": "What is a fair boundary for dbt?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "It transforms data that is already in the warehouse"
+          },
+          {
+            "id": "b",
+            "text": "It is the system that extracts from the source application"
+          },
+          {
+            "id": "c",
+            "text": "It stores the only copy of the rows"
+          },
+          {
+            "id": "d",
+            "text": "It replaces the warehouse"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Extraction is a different tool. dbt starts after the raw tables exist."
+      },
+      {
+        "id": "what-is-dbt-8",
+        "type": "multiple_choice",
+        "prompt": "What should you version?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The project SQL and tests"
+          },
+          {
+            "id": "b",
+            "text": "The warehouse password"
+          },
+          {
+            "id": "c",
+            "text": "The raw rows themselves"
+          },
+          {
+            "id": "d",
+            "text": "The query history of every analyst"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The project is code. The password and the rows are not the git repo."
+      },
+      {
+        "id": "what-is-dbt-9",
+        "type": "multiple_choice",
+        "prompt": "A teammate says dbt is the database. What do you correct?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "dbt compiles and orders SQL. The warehouse stores and runs it."
+          },
+          {
+            "id": "b",
+            "text": "dbt stores a private copy of every table."
+          },
+          {
+            "id": "c",
+            "text": "dbt is only a dashboard."
+          },
+          {
+            "id": "d",
+            "text": "dbt refuses to run SQL."
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Keep the orchestrator and the warehouse distinct."
+      },
+      {
+        "id": "what-is-dbt-10",
+        "type": "short_answer",
+        "prompt": "Name one command that builds and tests in graph order, and one thing dbt does not do.",
+        "rubric": "The answer names dbt build or the graph, and says dbt is not ingestion or storage.",
+        "sampleAnswer": "dbt build runs the project in graph order. dbt does not ingest the source system.",
+        "keywords": [
+          "build",
+          "ingest"
+        ],
+        "explanation": "The answer names dbt build or the graph, and says dbt is not ingestion or storage."
       }
     ]
-  }
+  },
+  "skillIds": [
+    "dbt"
+  ]
 }

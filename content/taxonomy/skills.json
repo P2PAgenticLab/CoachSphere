@@ -220,6 +220,10 @@
       {
         "subjectId": "data-engineering",
         "lessonId": "ref-and-source"
+      },
+      {
+        "subjectId": "data-engineering",
+        "lessonId": "staging-intermediate-marts"
       }
     ],
     "resources": [

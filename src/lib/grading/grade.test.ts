@@ -56,7 +56,7 @@ describe("quiz grading", () => {
         question.type === "multiple_choice" ? question.correctChoiceId : "the jobs would queue and cannot suspend separately";
     }
     const graded = gradeQuiz(lesson.quiz, answers);
-    assert.equal(graded.total, 3);
+    assert.equal(graded.total, 10);
     assert.equal(graded.correct >= 2, true);
     assert.equal(graded.passed, graded.correct / graded.total >= 2 / 3);
 

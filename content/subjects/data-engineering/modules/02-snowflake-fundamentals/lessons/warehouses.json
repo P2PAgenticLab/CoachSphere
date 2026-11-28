@@ -21,10 +21,22 @@
         "type": "multiple_choice",
         "prompt": "What does moving a warehouse from Small to Medium change?",
         "choices": [
-          { "id": "a", "text": "It doubles the compute for a query and the credits per hour" },
-          { "id": "b", "text": "It doubles the amount of data the account can store" },
-          { "id": "c", "text": "It creates a second copy of every table" },
-          { "id": "d", "text": "It grants ACCOUNTADMIN to the dbt user" }
+          {
+            "id": "a",
+            "text": "It doubles the compute for a query and the credits per hour"
+          },
+          {
+            "id": "b",
+            "text": "It doubles the amount of data the account can store"
+          },
+          {
+            "id": "c",
+            "text": "It creates a second copy of every table"
+          },
+          {
+            "id": "d",
+            "text": "It grants ACCOUNTADMIN to the dbt user"
+          }
         ],
         "correctChoiceId": "a",
         "explanation": "Each size step doubles compute and the credit rate. Storage is independent of warehouse size, and tables are not copied when you resize."
@@ -34,10 +46,22 @@
         "type": "multiple_choice",
         "prompt": "Why is the 60-second minimum relevant to auto-suspend?",
         "choices": [
-          { "id": "a", "text": "A warehouse that resumes very often pays the minimum again and again" },
-          { "id": "b", "text": "Auto-suspend deletes tables that have not been queried for 60 seconds" },
-          { "id": "c", "text": "Queries longer than 60 seconds are cancelled" },
-          { "id": "d", "text": "The minimum only applies to X-Small warehouses" }
+          {
+            "id": "a",
+            "text": "A warehouse that resumes very often pays the minimum again and again"
+          },
+          {
+            "id": "b",
+            "text": "Auto-suspend deletes tables that have not been queried for 60 seconds"
+          },
+          {
+            "id": "c",
+            "text": "Queries longer than 60 seconds are cancelled"
+          },
+          {
+            "id": "d",
+            "text": "The minimum only applies to X-Small warehouses"
+          }
         ],
         "correctChoiceId": "a",
         "explanation": "Billing is per second with a 60-second minimum on each resume. Suspending between every short query can cost more than staying resumed through the burst. It does not drop tables or cancel long queries."
@@ -48,9 +72,177 @@
         "prompt": "Why should dbt use a different warehouse from the BI tool?",
         "rubric": "The answer says the two workloads would otherwise queue on one cluster, and that they can suspend or be sized independently.",
         "sampleAnswer": "dbt and BI would queue on one cluster. Separate warehouses let transforms and dashboards run at different sizes and suspend on different schedules.",
-        "keywords": ["queue", "suspend"],
+        "keywords": [
+          "queue",
+          "suspend"
+        ],
         "explanation": "Shared compute means a merge and a dashboard wait on each other. Separate warehouses also let you suspend the transform cluster after the build without turning off BI."
+      },
+      {
+        "id": "warehouses-4",
+        "type": "multiple_choice",
+        "prompt": "What is a Snowflake warehouse?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Compute that runs queries, separate from storage"
+          },
+          {
+            "id": "b",
+            "text": "The database that stores the only copy of the rows"
+          },
+          {
+            "id": "c",
+            "text": "A dbt model"
+          },
+          {
+            "id": "d",
+            "text": "A git branch"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Storage and compute are separate. The warehouse is compute."
+      },
+      {
+        "id": "warehouses-5",
+        "type": "multiple_choice",
+        "prompt": "What should you do with a warehouse that is idle overnight?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Suspend it"
+          },
+          {
+            "id": "b",
+            "text": "Leave it running so the bill stays flat"
+          },
+          {
+            "id": "c",
+            "text": "Drop the database"
+          },
+          {
+            "id": "d",
+            "text": "Grant it to public"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "An idle warehouse that is not suspended still costs money if it is not auto-suspended."
+      },
+      {
+        "id": "warehouses-6",
+        "type": "multiple_choice",
+        "prompt": "What does a larger warehouse buy?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Faster compute, at a higher credit rate"
+          },
+          {
+            "id": "b",
+            "text": "More durable storage for free"
+          },
+          {
+            "id": "c",
+            "text": "A new role"
+          },
+          {
+            "id": "d",
+            "text": "A dbt package"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Size is speed and price, not a place to keep rows."
+      },
+      {
+        "id": "warehouses-7",
+        "type": "multiple_choice",
+        "prompt": "Two teams on one warehouse can do what to each other?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Compete for the same compute"
+          },
+          {
+            "id": "b",
+            "text": "Each get a private disk"
+          },
+          {
+            "id": "c",
+            "text": "Bypass grants"
+          },
+          {
+            "id": "d",
+            "text": "Skip the query history"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A shared warehouse is shared capacity."
+      },
+      {
+        "id": "warehouses-8",
+        "type": "multiple_choice",
+        "prompt": "Auto-suspend is for what?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Stopping credits when queries stop"
+          },
+          {
+            "id": "b",
+            "text": "Dropping tables"
+          },
+          {
+            "id": "c",
+            "text": "Revoking roles"
+          },
+          {
+            "id": "d",
+            "text": "Compiling dbt"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Suspend is about spend, not about deleting data."
+      },
+      {
+        "id": "warehouses-9",
+        "type": "multiple_choice",
+        "prompt": "Where do the tables live if you suspend the warehouse?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "In storage, still there"
+          },
+          {
+            "id": "b",
+            "text": "They are deleted"
+          },
+          {
+            "id": "c",
+            "text": "In the dbt target folder"
+          },
+          {
+            "id": "d",
+            "text": "In git"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Suspending compute does not drop storage."
+      },
+      {
+        "id": "warehouses-10",
+        "type": "short_answer",
+        "prompt": "Why suspend a warehouse you are not querying?",
+        "rubric": "The answer says credits or cost stop when compute stops, and the data remains.",
+        "sampleAnswer": "Suspend it so idle compute stops spending credits. The stored tables remain.",
+        "keywords": [
+          "suspend",
+          "credits"
+        ],
+        "explanation": "The answer says credits or cost stop when compute stops, and the data remains."
       }
     ]
-  }
+  },
+  "skillIds": [
+    "snowflake"
+  ]
 }

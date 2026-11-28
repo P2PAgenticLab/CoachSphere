@@ -1,0 +1,247 @@
+{
+  "id": "snapshots",
+  "title": "Snapshots and slowly changing dimensions",
+  "summary": "Keep history for an attribute that changes, and know when a snapshot is the wrong tool.",
+  "durationMinutes": 25,
+  "objectives": [
+    "Name the grain before writing the select",
+    "Point at the test that would fail a wrong row"
+  ],
+  "exercise": true,
+  "skillIds": [
+    "dbt"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P review, say the grain and which layer is allowed to rename a raw column.",
+    "client": "Your team should know which schema a dashboard may read, and which one it must not.",
+    "student": "Say the layer, the grain, and the failure you would test for."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "snapshots-1",
+        "type": "multiple_choice",
+        "prompt": "What question does a snapshot answer?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "What the attribute was at a past time"
+          },
+          {
+            "id": "b",
+            "text": "Only what it is right now"
+          },
+          {
+            "id": "c",
+            "text": "How large the warehouse is"
+          },
+          {
+            "id": "d",
+            "text": "Who ran ACCOUNTADMIN"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A snapshot keeps versions."
+      },
+      {
+        "id": "snapshots-2",
+        "type": "multiple_choice",
+        "prompt": "What is the unique key of a customer snapshot?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The customer id, not the version timestamp"
+          },
+          {
+            "id": "b",
+            "text": "The updated-at column"
+          },
+          {
+            "id": "c",
+            "text": "The warehouse"
+          },
+          {
+            "id": "d",
+            "text": "The valid-to of every row combined"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The entity is the key. Versions hang off it."
+      },
+      {
+        "id": "snapshots-3",
+        "type": "multiple_choice",
+        "prompt": "Why avoid checking a column that changes every load?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "You will open a new version even when the address did not change"
+          },
+          {
+            "id": "b",
+            "text": "The snapshot will refuse to run"
+          },
+          {
+            "id": "c",
+            "text": "dbt deletes the source"
+          },
+          {
+            "id": "d",
+            "text": "Grants are revoked"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Check the attributes that mean a real change."
+      },
+      {
+        "id": "snapshots-4",
+        "type": "multiple_choice",
+        "prompt": "When is a snapshot the wrong tool?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When you only need the latest row, or the source already emits history as events"
+          },
+          {
+            "id": "b",
+            "text": "When an attribute is overwritten and you need yesterday"
+          },
+          {
+            "id": "c",
+            "text": "When the mart must join to a past address"
+          },
+          {
+            "id": "d",
+            "text": "When the key is stable"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Do not snapshot a fact that is already an event stream."
+      },
+      {
+        "id": "snapshots-5",
+        "type": "multiple_choice",
+        "prompt": "How does a mart get the address on the order date?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Join the version whose window contains the order timestamp"
+          },
+          {
+            "id": "b",
+            "text": "Join only the current version"
+          },
+          {
+            "id": "c",
+            "text": "Copy the raw column into every fact"
+          },
+          {
+            "id": "d",
+            "text": "Use the warehouse size"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The window, not today's row, answers the historical question."
+      },
+      {
+        "id": "snapshots-6",
+        "type": "multiple_choice",
+        "prompt": "What does two open versions for one customer mean?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The snapshot logic is wrong and joins will double"
+          },
+          {
+            "id": "b",
+            "text": "The design is finished"
+          },
+          {
+            "id": "c",
+            "text": "Time travel expired"
+          },
+          {
+            "id": "d",
+            "text": "The role is correct"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "One open version per key."
+      },
+      {
+        "id": "snapshots-7",
+        "type": "multiple_choice",
+        "prompt": "A source that overwrites the customer row needs a snapshot when?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "You still need yesterday's attributes"
+          },
+          {
+            "id": "b",
+            "text": "You only need the latest name"
+          },
+          {
+            "id": "c",
+            "text": "The table is a fact of immutable events"
+          },
+          {
+            "id": "d",
+            "text": "You want to avoid storage"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Overwrite plus a need for history is the snapshot case."
+      },
+      {
+        "id": "snapshots-8",
+        "type": "multiple_choice",
+        "prompt": "What is the grain of a snapshot?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "One row per entity per version"
+          },
+          {
+            "id": "b",
+            "text": "One row per day for the whole company, with no key"
+          },
+          {
+            "id": "c",
+            "text": "One row per query"
+          },
+          {
+            "id": "d",
+            "text": "One row per role"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Say the grain that way in the description."
+      },
+      {
+        "id": "snapshots-9",
+        "type": "short_answer",
+        "prompt": "What should the snapshot key identify?",
+        "rubric": "The answer uses the keywords and names the decision.",
+        "sampleAnswer": "The snapshot key identifies the entity, such as the customer, not each version.",
+        "keywords": [
+          "entity",
+          "customer"
+        ],
+        "explanation": "The snapshot key identifies the entity, such as the customer, not each version."
+      },
+      {
+        "id": "snapshots-10",
+        "type": "short_answer",
+        "prompt": "When is a snapshot the wrong tool?",
+        "rubric": "The answer uses the keywords and names the decision.",
+        "sampleAnswer": "A snapshot is the wrong tool when you only need the latest row or the source already stores each change as an event.",
+        "keywords": [
+          "latest",
+          "event"
+        ],
+        "explanation": "A snapshot is the wrong tool when you only need the latest row or the source already stores each change as an event."
+      }
+    ]
+  }
+}

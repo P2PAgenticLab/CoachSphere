@@ -26,10 +26,22 @@
         "type": "multiple_choice",
         "prompt": "Why add a future-table grant after granting select on all current tables?",
         "choices": [
-          { "id": "a", "text": "All covers tables that exist now. Future covers tables created later." },
-          { "id": "b", "text": "Future grants delete the old tables" },
-          { "id": "c", "text": "Future grants replace the need for USAGE on the schema" },
-          { "id": "d", "text": "All tables already includes every table that will ever be created" }
+          {
+            "id": "a",
+            "text": "All covers tables that exist now. Future covers tables created later."
+          },
+          {
+            "id": "b",
+            "text": "Future grants delete the old tables"
+          },
+          {
+            "id": "c",
+            "text": "Future grants replace the need for USAGE on the schema"
+          },
+          {
+            "id": "d",
+            "text": "All tables already includes every table that will ever be created"
+          }
         ],
         "correctChoiceId": "a",
         "explanation": "SELECT ON ALL TABLES is a snapshot of existing tables. SELECT ON FUTURE TABLES covers objects created after the grant. USAGE on the database and schema is still required."
@@ -39,10 +51,22 @@
         "type": "multiple_choice",
         "prompt": "Which role should a scheduled dbt job use?",
         "choices": [
-          { "id": "a", "text": "ACCOUNTADMIN, so builds never fail on a missing grant" },
-          { "id": "b", "text": "PUBLIC, so every user can see the run" },
-          { "id": "c", "text": "A transformer role that can read raw and create objects in the target schemas" },
-          { "id": "d", "text": "SECURITYADMIN, because dbt manages grants" }
+          {
+            "id": "a",
+            "text": "ACCOUNTADMIN, so builds never fail on a missing grant"
+          },
+          {
+            "id": "b",
+            "text": "PUBLIC, so every user can see the run"
+          },
+          {
+            "id": "c",
+            "text": "A transformer role that can read raw and create objects in the target schemas"
+          },
+          {
+            "id": "d",
+            "text": "SECURITYADMIN, because dbt manages grants"
+          }
         ],
         "correctChoiceId": "c",
         "explanation": "The job needs the privileges the project uses, and no more. ACCOUNTADMIN hides missing grants until they bite someone else. PUBLIC is shared by every user. SECURITYADMIN is for managing grants, not for building marts."
@@ -53,9 +77,178 @@
         "prompt": "Name the privilege a dbt role needs in order to create marts, the privilege it needs on raw tables, and the account role it should not use.",
         "rubric": "The answer includes creating tables (or ownership/usage plus create) in the analytics schema, select on raw, and says not ACCOUNTADMIN.",
         "sampleAnswer": "The transformer role needs CREATE TABLE on the analytics schemas, SELECT on raw tables, and must not use ACCOUNTADMIN.",
-        "keywords": ["create table", "select", "accountadmin"],
+        "keywords": [
+          "create table",
+          "select",
+          "accountadmin"
+        ],
         "explanation": "dbt creates objects, so it needs more than SELECT on the target schema, and it only needs to read raw. ACCOUNTADMIN would hide privilege bugs and over-privilege the service user."
+      },
+      {
+        "id": "roles-and-rbac-4",
+        "type": "multiple_choice",
+        "prompt": "What should a human log in as?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A user, then use a role. Not ACCOUNTADMIN for daily work."
+          },
+          {
+            "id": "b",
+            "text": "ACCOUNTADMIN for every query"
+          },
+          {
+            "id": "c",
+            "text": "Public"
+          },
+          {
+            "id": "d",
+            "text": "The warehouse name"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Daily work uses a least-privilege role."
+      },
+      {
+        "id": "roles-and-rbac-5",
+        "type": "multiple_choice",
+        "prompt": "What is a role hierarchy for?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Granting a senior role the access of a junior role on purpose"
+          },
+          {
+            "id": "b",
+            "text": "Storing tables"
+          },
+          {
+            "id": "c",
+            "text": "Compiling dbt"
+          },
+          {
+            "id": "d",
+            "text": "Sizing compute"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Hierarchy is inherited access, designed, not accidental."
+      },
+      {
+        "id": "roles-and-rbac-6",
+        "type": "multiple_choice",
+        "prompt": "Why avoid granting privileges to a person by name?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The person leaves, and the job still needs the access"
+          },
+          {
+            "id": "b",
+            "text": "Snowflake requires it"
+          },
+          {
+            "id": "c",
+            "text": "Roles cannot own tables"
+          },
+          {
+            "id": "d",
+            "text": "Grants are slower"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Grant to a role. Put people in the role."
+      },
+      {
+        "id": "roles-and-rbac-7",
+        "type": "multiple_choice",
+        "prompt": "What should an analyst role be able to do in prod?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Read the marts, not drop raw"
+          },
+          {
+            "id": "b",
+            "text": "Drop every database"
+          },
+          {
+            "id": "c",
+            "text": "Create ACCOUNTADMIN"
+          },
+          {
+            "id": "d",
+            "text": "Edit the load stage files"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Read the contract you published. Do not give the keys to the load."
+      },
+      {
+        "id": "roles-and-rbac-8",
+        "type": "multiple_choice",
+        "prompt": "A service account for dbt should use what?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A role that can build the target schema and read sources"
+          },
+          {
+            "id": "b",
+            "text": "ACCOUNTADMIN"
+          },
+          {
+            "id": "c",
+            "text": "No role"
+          },
+          {
+            "id": "d",
+            "text": "Public"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The project role is scoped to the schemas it owns and reads."
+      },
+      {
+        "id": "roles-and-rbac-9",
+        "type": "multiple_choice",
+        "prompt": "What does future grants help with?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "New tables in a schema inherit the select you intended"
+          },
+          {
+            "id": "b",
+            "text": "Deleting history"
+          },
+          {
+            "id": "c",
+            "text": "Stopping credits"
+          },
+          {
+            "id": "d",
+            "text": "Naming models"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Without future grants, tomorrow's table is invisible to the reader role."
+      },
+      {
+        "id": "roles-and-rbac-10",
+        "type": "short_answer",
+        "prompt": "Why grant to a role instead of a person?",
+        "rubric": "The answer says the job outlives the person, or that access should be a role.",
+        "sampleAnswer": "Grant to a role so the access stays when a person leaves. People are members of the role.",
+        "keywords": [
+          "role",
+          "person"
+        ],
+        "explanation": "The answer says the job outlives the person, or that access should be a role."
       }
     ]
-  }
+  },
+  "skillIds": [
+    "snowflake"
+  ]
 }

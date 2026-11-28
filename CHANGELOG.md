@@ -57,3 +57,4 @@
 - An admin can preview and import a lesson with a 10-question bank from YAML or CSV. The lesson is saved only for that admin's organization.
 - A learner can export their data and delete the account. The export leaves out the password hash, and deletion removes the learner's rows.
 - A Cloud and DevOps starter publishes Docker, CI/CD, and Cloud Run lessons, each with a 10-question bank, mapped to the Cloud and DevOps Engineer role.
+- The dbt and Snowflake track uses 10-question banks, skill ids, and a published analytics module for layers, incremental models, snapshots, cost, and a project review.

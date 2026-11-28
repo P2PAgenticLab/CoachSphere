@@ -26,10 +26,22 @@
         "type": "multiple_choice",
         "prompt": "When does a singular test pass?",
         "choices": [
-          { "id": "a", "text": "When the query returns exactly one row" },
-          { "id": "b", "text": "When the query returns zero rows" },
-          { "id": "c", "text": "When the query raises a SQL exception" },
-          { "id": "d", "text": "When the file is named schema.yml" }
+          {
+            "id": "a",
+            "text": "When the query returns exactly one row"
+          },
+          {
+            "id": "b",
+            "text": "When the query returns zero rows"
+          },
+          {
+            "id": "c",
+            "text": "When the query raises a SQL exception"
+          },
+          {
+            "id": "d",
+            "text": "When the file is named schema.yml"
+          }
         ],
         "correctChoiceId": "b",
         "explanation": "You write the query that finds bad rows. No bad rows means the test passes. An exception is a broken test, not a pass, and schema.yml is where generic tests are declared."
@@ -39,10 +51,22 @@
         "type": "multiple_choice",
         "prompt": "Which rule is a better fit for a singular test than for unique or not_null?",
         "choices": [
-          { "id": "a", "text": "order_id is never null" },
-          { "id": "b", "text": "order_id is unique" },
-          { "id": "c", "text": "A completed order must have a positive amount and a non-null shipped_at" },
-          { "id": "d", "text": "The model file exists in git" }
+          {
+            "id": "a",
+            "text": "order_id is never null"
+          },
+          {
+            "id": "b",
+            "text": "order_id is unique"
+          },
+          {
+            "id": "c",
+            "text": "A completed order must have a positive amount and a non-null shipped_at"
+          },
+          {
+            "id": "d",
+            "text": "The model file exists in git"
+          }
         ],
         "correctChoiceId": "c",
         "explanation": "unique and not_null already cover a single column. A rule that combines status, amount, and shipped_at is a singular test. Git does not need a dbt test to know a file exists."
@@ -53,9 +77,178 @@
         "prompt": "Write the select for a singular test that finds stg_orders rows whose customer_id is null. Return order_id.",
         "rubric": "The query refs stg_orders, filters customer_id is null, and returns order_id. It does not wrap the result in count.",
         "sampleAnswer": "select order_id from {{ ref('stg_orders') }} where customer_id is null",
-        "keywords": ["order_id", "ref('stg_orders')", "customer_id is null"],
+        "keywords": [
+          "order_id",
+          "ref('stg_orders')",
+          "customer_id is null"
+        ],
         "explanation": "A singular test selects the failing rows. ref('stg_orders') keeps the dependency honest. Filtering with is null is the whole assertion."
+      },
+      {
+        "id": "tests-4",
+        "type": "multiple_choice",
+        "prompt": "What does a failing dbt test do to the build?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "It fails the command so a bad row is not silent"
+          },
+          {
+            "id": "b",
+            "text": "It deletes the warehouse"
+          },
+          {
+            "id": "c",
+            "text": "It commits a fix"
+          },
+          {
+            "id": "d",
+            "text": "It grants a role"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A test that fails is a stop, not a comment."
+      },
+      {
+        "id": "tests-5",
+        "type": "multiple_choice",
+        "prompt": "What is a not_null test checking?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "That the column has no empty values"
+          },
+          {
+            "id": "b",
+            "text": "That the table is a view"
+          },
+          {
+            "id": "c",
+            "text": "That the warehouse is suspended"
+          },
+          {
+            "id": "d",
+            "text": "That the docs site built"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "not_null fails when a required value is missing."
+      },
+      {
+        "id": "tests-6",
+        "type": "multiple_choice",
+        "prompt": "What is unique checking?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "That the key does not repeat"
+          },
+          {
+            "id": "b",
+            "text": "That the column is a string"
+          },
+          {
+            "id": "c",
+            "text": "That the model is incremental"
+          },
+          {
+            "id": "d",
+            "text": "That the role is public"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A unique test fails on a duplicate key."
+      },
+      {
+        "id": "tests-7",
+        "type": "multiple_choice",
+        "prompt": "Where do singular tests live?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "In SQL that returns the failing rows"
+          },
+          {
+            "id": "b",
+            "text": "In profiles.yml"
+          },
+          {
+            "id": "c",
+            "text": "In the warehouse password"
+          },
+          {
+            "id": "d",
+            "text": "In the dashboard color"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A singular test is a query. Rows returned are failures."
+      },
+      {
+        "id": "tests-8",
+        "type": "multiple_choice",
+        "prompt": "Why return the failing rows instead of a count only?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "So the person on call can see which keys broke"
+          },
+          {
+            "id": "b",
+            "text": "So the warehouse can drop the table"
+          },
+          {
+            "id": "c",
+            "text": "So git stores the rows"
+          },
+          {
+            "id": "d",
+            "text": "So dbt skips the parent"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A count without keys is a poor page."
+      },
+      {
+        "id": "tests-9",
+        "type": "multiple_choice",
+        "prompt": "A test on a model runs when?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "After that model is built, in the same graph"
+          },
+          {
+            "id": "b",
+            "text": "Before the parent exists"
+          },
+          {
+            "id": "c",
+            "text": "Only on laptops"
+          },
+          {
+            "id": "d",
+            "text": "Only if the docs site is open"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "dbt orders the test after the relation it checks."
+      },
+      {
+        "id": "tests-10",
+        "type": "short_answer",
+        "prompt": "What should a failing test show the person who has to fix it?",
+        "rubric": "The answer says the failing rows or the keys, not only a status word.",
+        "sampleAnswer": "A failing test should return the rows or keys that broke, not only a status word.",
+        "keywords": [
+          "rows",
+          "keys"
+        ],
+        "explanation": "The answer says the failing rows or the keys, not only a status word."
       }
     ]
-  }
+  },
+  "skillIds": [
+    "dbt"
+  ]
 }

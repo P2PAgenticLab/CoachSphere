@@ -1,0 +1,247 @@
+{
+  "id": "warehouse-cost",
+  "title": "Warehouse sizing and cost",
+  "summary": "Pick a size for the job, and suspend what you are not using.",
+  "durationMinutes": 25,
+  "objectives": [
+    "Name the grain before writing the select",
+    "Point at the test that would fail a wrong row"
+  ],
+  "exercise": true,
+  "skillIds": [
+    "snowflake"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P review, say the grain and which layer is allowed to rename a raw column.",
+    "client": "Your team should know which schema a dashboard may read, and which one it must not.",
+    "student": "Say the layer, the grain, and the failure you would test for."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "warehouse-cost-1",
+        "type": "multiple_choice",
+        "prompt": "What does a larger warehouse change?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Speed and credit burn, not how much data is stored"
+          },
+          {
+            "id": "b",
+            "text": "The number of rows you can store"
+          },
+          {
+            "id": "c",
+            "text": "The role hierarchy"
+          },
+          {
+            "id": "d",
+            "text": "The git history"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Size is compute. Storage is separate."
+      },
+      {
+        "id": "warehouse-cost-2",
+        "type": "multiple_choice",
+        "prompt": "Why separate a build warehouse from a browse warehouse?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "So a heavy build does not fight the dashboard, and you can suspend each on its own"
+          },
+          {
+            "id": "b",
+            "text": "So storage is deleted nightly"
+          },
+          {
+            "id": "c",
+            "text": "So dbt cannot see marts"
+          },
+          {
+            "id": "d",
+            "text": "So grants become public"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Different work, different compute."
+      },
+      {
+        "id": "warehouse-cost-3",
+        "type": "multiple_choice",
+        "prompt": "What does auto-suspend stop?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Credits for idle compute"
+          },
+          {
+            "id": "b",
+            "text": "Storage billing entirely"
+          },
+          {
+            "id": "c",
+            "text": "Time travel"
+          },
+          {
+            "id": "d",
+            "text": "The DAG"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Idle compute is the spend suspend prevents."
+      },
+      {
+        "id": "warehouse-cost-4",
+        "type": "multiple_choice",
+        "prompt": "A model scans the whole table every run. What should you fix first?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The filter or the incremental logic, not a larger warehouse"
+          },
+          {
+            "id": "b",
+            "text": "The warehouse size, and leave the scan"
+          },
+          {
+            "id": "c",
+            "text": "The role name"
+          },
+          {
+            "id": "d",
+            "text": "The docs color"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Buying speed can hide a bad scan."
+      },
+      {
+        "id": "warehouse-cost-5",
+        "type": "multiple_choice",
+        "prompt": "Where should a dev rebuild run?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "On a dev warehouse and a dev schema, not on prod compute"
+          },
+          {
+            "id": "b",
+            "text": "On the production warehouse, in the prod schema"
+          },
+          {
+            "id": "c",
+            "text": "On ACCOUNTADMIN's laptop"
+          },
+          {
+            "id": "d",
+            "text": "In git"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Dev spend and prod spend should be separable."
+      },
+      {
+        "id": "warehouse-cost-6",
+        "type": "multiple_choice",
+        "prompt": "A long suspend timeout does what overnight?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Keeps spending after the last query"
+          },
+          {
+            "id": "b",
+            "text": "Deletes the tables"
+          },
+          {
+            "id": "c",
+            "text": "Revokes select"
+          },
+          {
+            "id": "d",
+            "text": "Stops storage billing"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The warehouse stays up until the timeout."
+      },
+      {
+        "id": "warehouse-cost-7",
+        "type": "multiple_choice",
+        "prompt": "Queued queries mean what?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The warehouse is busy, so capacity is a decision"
+          },
+          {
+            "id": "b",
+            "text": "The SQL is free"
+          },
+          {
+            "id": "c",
+            "text": "Storage is full"
+          },
+          {
+            "id": "d",
+            "text": "dbt skipped the model"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Queueing is contention."
+      },
+      {
+        "id": "warehouse-cost-8",
+        "type": "multiple_choice",
+        "prompt": "Does suspending a warehouse delete tables?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "No. Storage remains."
+          },
+          {
+            "id": "b",
+            "text": "Yes. All schemas drop."
+          },
+          {
+            "id": "c",
+            "text": "Only marts drop."
+          },
+          {
+            "id": "d",
+            "text": "Only raw remains."
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Compute stops. Data stays."
+      },
+      {
+        "id": "warehouse-cost-9",
+        "type": "short_answer",
+        "prompt": "What should you check before raising a warehouse size?",
+        "rubric": "The answer uses the keywords and names the decision.",
+        "sampleAnswer": "Check the query or the filter before you buy a larger warehouse to hide a full scan.",
+        "keywords": [
+          "query",
+          "filter"
+        ],
+        "explanation": "Check the query or the filter before you buy a larger warehouse to hide a full scan."
+      },
+      {
+        "id": "warehouse-cost-10",
+        "type": "short_answer",
+        "prompt": "Why suspend an idle warehouse?",
+        "rubric": "The answer uses the keywords and names the decision.",
+        "sampleAnswer": "Suspend an idle warehouse so compute credits stop while the stored tables remain.",
+        "keywords": [
+          "suspend",
+          "credits"
+        ],
+        "explanation": "Suspend an idle warehouse so compute credits stop while the stored tables remain."
+      }
+    ]
+  }
+}

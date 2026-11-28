@@ -1,0 +1,247 @@
+{
+  "id": "staging-intermediate-marts",
+  "title": "Staging, intermediate, and marts",
+  "summary": "Three layers so a raw column name never reaches a dashboard.",
+  "durationMinutes": 25,
+  "objectives": [
+    "Name the grain before writing the select",
+    "Point at the test that would fail a wrong row"
+  ],
+  "exercise": true,
+  "skillIds": [
+    "dbt"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P review, say the grain and which layer is allowed to rename a raw column.",
+    "client": "Your team should know which schema a dashboard may read, and which one it must not.",
+    "student": "Say the layer, the grain, and the failure you would test for."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "staging-intermediate-marts-1",
+        "type": "multiple_choice",
+        "prompt": "What is staging allowed to do?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Rename, cast, and drop. Not compute the metric."
+          },
+          {
+            "id": "b",
+            "text": "Publish the number finance reads"
+          },
+          {
+            "id": "c",
+            "text": "Join every fact in the company"
+          },
+          {
+            "id": "d",
+            "text": "Grant warehouse admin"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Staging cleans the raw contract. Metrics belong later."
+      },
+      {
+        "id": "staging-intermediate-marts-2",
+        "type": "multiple_choice",
+        "prompt": "Where should a join used by two marts live?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "In an intermediate model, once"
+          },
+          {
+            "id": "b",
+            "text": "Copied into each mart"
+          },
+          {
+            "id": "c",
+            "text": "In the raw table"
+          },
+          {
+            "id": "d",
+            "text": "In the dashboard"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "One join, one place, then both marts ref it."
+      },
+      {
+        "id": "staging-intermediate-marts-3",
+        "type": "multiple_choice",
+        "prompt": "What is a mart?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A relation a dashboard may read, with a stated grain"
+          },
+          {
+            "id": "b",
+            "text": "A raw load"
+          },
+          {
+            "id": "c",
+            "text": "A personal worksheet"
+          },
+          {
+            "id": "d",
+            "text": "A warehouse size"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The mart is the public contract."
+      },
+      {
+        "id": "staging-intermediate-marts-4",
+        "type": "multiple_choice",
+        "prompt": "Why must a mart avoid selecting from raw?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A raw rename should be fixed in one staging model, not in every mart"
+          },
+          {
+            "id": "b",
+            "text": "Raw tables are faster"
+          },
+          {
+            "id": "c",
+            "text": "dbt cannot ref a model"
+          },
+          {
+            "id": "d",
+            "text": "Schemas cannot be split"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The rename boundary is staging."
+      },
+      {
+        "id": "staging-intermediate-marts-5",
+        "type": "multiple_choice",
+        "prompt": "What does a unique test on a mart key catch?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A join that multiplied rows"
+          },
+          {
+            "id": "b",
+            "text": "A missing warehouse"
+          },
+          {
+            "id": "c",
+            "text": "A docs typo only"
+          },
+          {
+            "id": "d",
+            "text": "A suspended role"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Fanout shows up as a duplicate key."
+      },
+      {
+        "id": "staging-intermediate-marts-6",
+        "type": "multiple_choice",
+        "prompt": "What belongs in the first sentence of the mart description?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The grain"
+          },
+          {
+            "id": "b",
+            "text": "The password"
+          },
+          {
+            "id": "c",
+            "text": "The warehouse size"
+          },
+          {
+            "id": "d",
+            "text": "The author's name only"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Grain first."
+      },
+      {
+        "id": "staging-intermediate-marts-7",
+        "type": "multiple_choice",
+        "prompt": "A metric added in staging is what kind of review?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A request for changes. Metrics are not staging."
+          },
+          {
+            "id": "b",
+            "text": "An automatic approve"
+          },
+          {
+            "id": "c",
+            "text": "A load problem"
+          },
+          {
+            "id": "d",
+            "text": "A role grant"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Keep the layer promise."
+      },
+      {
+        "id": "staging-intermediate-marts-8",
+        "type": "multiple_choice",
+        "prompt": "Which direction should the DAG read?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Source, then staging, then intermediate, then mart"
+          },
+          {
+            "id": "b",
+            "text": "Mart, then raw, then the password"
+          },
+          {
+            "id": "c",
+            "text": "Dashboard, then the load file"
+          },
+          {
+            "id": "d",
+            "text": "Role, then the warehouse"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Each layer refs the one before it."
+      },
+      {
+        "id": "staging-intermediate-marts-9",
+        "type": "short_answer",
+        "prompt": "Where is a raw column renamed?",
+        "rubric": "The answer uses the keywords and names the decision.",
+        "sampleAnswer": "A raw column is renamed in staging, once, so marts never see the load name.",
+        "keywords": [
+          "staging",
+          "renamed"
+        ],
+        "explanation": "A raw column is renamed in staging, once, so marts never see the load name."
+      },
+      {
+        "id": "staging-intermediate-marts-10",
+        "type": "short_answer",
+        "prompt": "What is the grain of a mart?",
+        "rubric": "The answer uses the keywords and names the decision.",
+        "sampleAnswer": "The grain is the one-sentence meaning of a row, such as one row per order.",
+        "keywords": [
+          "grain",
+          "row"
+        ],
+        "explanation": "The grain is the one-sentence meaning of a row, such as one row per order."
+      }
+    ]
+  }
+}
