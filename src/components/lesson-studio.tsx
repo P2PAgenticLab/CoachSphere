@@ -76,7 +76,7 @@ export function LessonStudio({
           ))}
         </nav>
 
-        <main className="min-w-0 rounded-[1.4rem] border border-line bg-card px-5 py-6 sm:px-8">
+        <main id="main" className="min-w-0 rounded-[1.4rem] border border-line bg-card px-5 py-6 sm:px-8">
           <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted">
             <span>{lesson.durationMinutes} min</span>
             {lesson.exercise ? <span className="rounded-full bg-paper-deep px-2 py-0.5 text-copper-deep">Exercise</span> : null}
@@ -89,8 +89,16 @@ export function LessonStudio({
                 key={value}
                 type="button"
                 role="tab"
+                id={`${value}-tab`}
                 aria-selected={tab === value}
+                aria-controls={`${value}-panel`}
+                tabIndex={tab === value ? 0 : -1}
                 onClick={() => setTab(value)}
+                onKeyDown={(event) => {
+                  if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+                  event.preventDefault();
+                  setTab(tab === "lesson" ? "quiz" : "lesson");
+                }}
                 className={`rounded-full px-4 py-1.5 text-sm font-semibold ${tab === value ? "bg-spruce text-paper" : "bg-paper text-ink"}`}
               >
                 {value === "lesson" ? "Lesson" : "Quiz"}
@@ -99,7 +107,7 @@ export function LessonStudio({
           </div>
 
           {tab === "lesson" ? (
-            <div role="tabpanel" className="mt-6">
+            <div role="tabpanel" id="lesson-panel" aria-labelledby="lesson-tab" className="mt-6">
               <aside className="mb-6 rounded-2xl bg-mist px-4 py-3 text-sm leading-6">
                 <p className="font-semibold text-spruce">Track lens · {track.name}</p>
                 <p className="mt-1">{lesson.trackNotes[track.id]}</p>
@@ -120,7 +128,7 @@ export function LessonStudio({
               </button>
             </div>
           ) : (
-            <div role="tabpanel" className="mt-6">
+            <div role="tabpanel" id="quiz-panel" aria-labelledby="quiz-tab" className="mt-6">
               <QuizPanel
                 lesson={lesson}
                 onPassed={(result) => learner.recordQuiz(lesson.subjectId, lesson.id, result)}
