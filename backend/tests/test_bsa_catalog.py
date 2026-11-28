@@ -5,7 +5,14 @@ def test_bsa_module_has_ten_question_banks():
     catalog = load_catalog()
     pega = next(subject for subject in catalog.subjects if subject.id == "pega")
     module = next(item for item in pega.modules if item.id == "bsa")
-    assert [lesson.id for lesson in module.lessons] == ["bsa-case-and-dco", "checkpoint-bsa"]
+    assert [lesson.id for lesson in module.lessons] == [
+        "bsa-case-and-dco",
+        "checkpoint-bsa",
+        "app-studio-for-bsa",
+        "user-stories-for-bsa",
+        "constellation-for-bsa",
+        "cpba-prep",
+    ]
     for lesson in module.lessons:
         assert lesson.status == "published"
         assert len(lesson.questions) == 10

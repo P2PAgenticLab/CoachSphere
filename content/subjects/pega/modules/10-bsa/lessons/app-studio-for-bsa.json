@@ -1,0 +1,249 @@
+{
+  "id": "app-studio-for-bsa",
+  "title": "App Studio for a business architect",
+  "summary": "Shape the case type, data, and views in App Studio before anyone opens a rule form.",
+  "durationMinutes": 35,
+  "objectives": [
+    "Name what App Studio is for",
+    "Say when Dev Studio is the next step"
+  ],
+  "exercise": false,
+  "checkpoint": false,
+  "skillIds": [
+    "pega-app-studio",
+    "pega-case-design"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, say which studio, which story, and which view before the sprint demo.",
+    "client": "For your team, the picture stays in App Studio so a sponsor can correct it.",
+    "student": "In an interview, give the definition first, then one case example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "app-studio-for-bsa-1",
+        "type": "multiple_choice",
+        "prompt": "What do you create in App Studio first?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The case type and its stages"
+          },
+          {
+            "id": "b",
+            "text": "A Java activity"
+          },
+          {
+            "id": "c",
+            "text": "A production ruleset lock"
+          },
+          {
+            "id": "d",
+            "text": "A pasted page layout"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The case type and stages stay visible in App Studio."
+      },
+      {
+        "id": "app-studio-for-bsa-2",
+        "type": "multiple_choice",
+        "prompt": "When is Dev Studio the right next step?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Before the case type exists"
+          },
+          {
+            "id": "b",
+            "text": "For every field label"
+          },
+          {
+            "id": "c",
+            "text": "When the guided option does not exist"
+          },
+          {
+            "id": "d",
+            "text": "To copy a CRM layout"
+          }
+        ],
+        "correctChoiceId": "c",
+        "explanation": "Leave App Studio only when the guided choice cannot express the rule, and say why."
+      },
+      {
+        "id": "app-studio-for-bsa-3",
+        "type": "multiple_choice",
+        "prompt": "What does a view own?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The business policy"
+          },
+          {
+            "id": "b",
+            "text": "The fields for one assignment"
+          },
+          {
+            "id": "c",
+            "text": "The operator password"
+          },
+          {
+            "id": "d",
+            "text": "The ruleset stack"
+          }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "A view shows fields. A when rule or decision owns the policy."
+      },
+      {
+        "id": "app-studio-for-bsa-4",
+        "type": "multiple_choice",
+        "prompt": "How is a Salesforce page layout different from a case type?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A layout arranges fields on one record. A case type arranges work across stages."
+          },
+          {
+            "id": "b",
+            "text": "They are the same object"
+          },
+          {
+            "id": "c",
+            "text": "A layout is a life cycle"
+          },
+          {
+            "id": "d",
+            "text": "A case type cannot have stages"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Keep the CRM layout and the Pega case type apart in the review."
+      },
+      {
+        "id": "app-studio-for-bsa-5",
+        "type": "multiple_choice",
+        "prompt": "What data belongs on the case in App Studio?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Every customer column"
+          },
+          {
+            "id": "b",
+            "text": "The database vendor name"
+          },
+          {
+            "id": "c",
+            "text": "The exam score"
+          },
+          {
+            "id": "d",
+            "text": "The data that stage needs"
+          }
+        ],
+        "correctChoiceId": "d",
+        "explanation": "Add only the data the stage needs. Do not copy every customer column."
+      },
+      {
+        "id": "app-studio-for-bsa-6",
+        "type": "multiple_choice",
+        "prompt": "Who should be able to point at a stage name and correct it?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A sponsor"
+          },
+          {
+            "id": "b",
+            "text": "Only a database administrator"
+          },
+          {
+            "id": "c",
+            "text": "Only the exam driver"
+          },
+          {
+            "id": "d",
+            "text": "Nobody. Names are locked"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A sponsor should be able to correct a stage name before a rule is written."
+      },
+      {
+        "id": "app-studio-for-bsa-7",
+        "type": "multiple_choice",
+        "prompt": "What is the habit at the end of the lesson?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Open Dev Studio first"
+          },
+          {
+            "id": "b",
+            "text": "Open App Studio, name the stages, add only the data the stage needs"
+          },
+          {
+            "id": "c",
+            "text": "Paste a page layout"
+          },
+          {
+            "id": "d",
+            "text": "Skip data until certification"
+          }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "Open App Studio, name the stages, and add only the data the stage needs."
+      },
+      {
+        "id": "app-studio-for-bsa-8",
+        "type": "multiple_choice",
+        "prompt": "Why say why you left App Studio?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The form requires a password"
+          },
+          {
+            "id": "b",
+            "text": "Dev Studio deletes the case"
+          },
+          {
+            "id": "c",
+            "text": "Otherwise you are probably hiding the case shape"
+          },
+          {
+            "id": "d",
+            "text": "Sponsors cannot read stage names"
+          }
+        ],
+        "correctChoiceId": "c",
+        "explanation": "If you cannot say why you left, the case shape is probably hidden."
+      },
+      {
+        "id": "app-studio-for-bsa-9",
+        "type": "short_answer",
+        "prompt": "What is App Studio for?",
+        "rubric": "The guided place to shape the case type, stages, data, and views.",
+        "sampleAnswer": "App Studio is where you shape the case type, its stages, the data, and the views.",
+        "keywords": [
+          "case type",
+          "stages"
+        ],
+        "explanation": "App Studio keeps the life cycle on the screen."
+      },
+      {
+        "id": "app-studio-for-bsa-10",
+        "type": "short_answer",
+        "prompt": "When do you open Dev Studio?",
+        "rubric": "When App Studio cannot express the rule you still need.",
+        "sampleAnswer": "Open Dev Studio when the guided option cannot express the rule, and say why.",
+        "keywords": [
+          "guided",
+          "why"
+        ],
+        "explanation": "Dev Studio is the next room, not the first."
+      }
+    ]
+  }
+}

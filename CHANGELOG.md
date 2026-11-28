@@ -26,3 +26,4 @@
 - LinkedIn sign-in uses OpenID Connect when configured, and stays off when the client id is unset.
 - Pega Academy courses are a curated catalog and are attached to plan days for the matching role.
 - Cloud Run deploy is a non-root image and the workflow stays skipped until the GCP repository variables are set.
+- Pega BSA now includes App Studio, user stories, Constellation, and CPBA prep, each with a 10-question bank.

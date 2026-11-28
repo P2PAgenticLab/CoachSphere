@@ -1,0 +1,248 @@
+{
+  "id": "constellation-for-bsa",
+  "title": "Constellation views for a business architect",
+  "summary": "Configure views after the case shape exists, and do not embed a traditional section.",
+  "durationMinutes": 30,
+  "objectives": [
+    "Say when a view is configured",
+    "Refuse to mix a section into a new Constellation case"
+  ],
+  "exercise": false,
+  "checkpoint": false,
+  "skillIds": [
+    "pega-constellation"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, say which studio, which story, and which view before the sprint demo.",
+    "client": "For your team, the picture stays in App Studio so a sponsor can correct it.",
+    "student": "In an interview, give the definition first, then one case example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "constellation-for-bsa-1",
+        "type": "multiple_choice",
+        "prompt": "What does a business architect do in Constellation?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Configure a view"
+          },
+          {
+            "id": "b",
+            "text": "Position fields by absolute coordinates"
+          },
+          {
+            "id": "c",
+            "text": "Paste a traditional section into the new case"
+          },
+          {
+            "id": "d",
+            "text": "Skip the case shape"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "You configure a view. You do not position fields by hand."
+      },
+      {
+        "id": "constellation-for-bsa-2",
+        "type": "multiple_choice",
+        "prompt": "What comes before the view?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A script that hides a field"
+          },
+          {
+            "id": "b",
+            "text": "The exam"
+          },
+          {
+            "id": "c",
+            "text": "Stages and a named step"
+          },
+          {
+            "id": "d",
+            "text": "A second UI"
+          }
+        ],
+        "correctChoiceId": "c",
+        "explanation": "The case shape comes first. A view for a nameless step is decoration."
+      },
+      {
+        "id": "constellation-for-bsa-3",
+        "type": "multiple_choice",
+        "prompt": "Where does field visibility policy live?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "In a one-off script inside the view"
+          },
+          {
+            "id": "b",
+            "text": "In a condition the view consults"
+          },
+          {
+            "id": "c",
+            "text": "In the portal color"
+          },
+          {
+            "id": "d",
+            "text": "In the operator password"
+          }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "The view consults a condition. It does not own the policy."
+      },
+      {
+        "id": "constellation-for-bsa-4",
+        "type": "multiple_choice",
+        "prompt": "An older case already uses sections. What do you do in this story?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Leave it on sections"
+          },
+          {
+            "id": "b",
+            "text": "Rebuild it and the new case in one story"
+          },
+          {
+            "id": "c",
+            "text": "Embed its section in the new Constellation case"
+          },
+          {
+            "id": "d",
+            "text": "Delete the life cycle"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "An older case can stay on sections. Do not mix that section into the new case."
+      },
+      {
+        "id": "constellation-for-bsa-5",
+        "type": "multiple_choice",
+        "prompt": "Why not embed a traditional section in a new Constellation case?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Views cannot show fields"
+          },
+          {
+            "id": "b",
+            "text": "Sections are required for every case"
+          },
+          {
+            "id": "c",
+            "text": "The sponsor asked for two portals"
+          },
+          {
+            "id": "d",
+            "text": "You would have two UIs to test"
+          }
+        ],
+        "correctChoiceId": "d",
+        "explanation": "Mixing them gives you two UIs and neither stays consistent."
+      },
+      {
+        "id": "constellation-for-bsa-6",
+        "type": "multiple_choice",
+        "prompt": "Where do labels come from?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Hard-coded layout text only"
+          },
+          {
+            "id": "b",
+            "text": "The field or the view configuration"
+          },
+          {
+            "id": "c",
+            "text": "A screenshot"
+          },
+          {
+            "id": "d",
+            "text": "The ruleset name"
+          }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "A wording change should not be a layout rewrite."
+      },
+      {
+        "id": "constellation-for-bsa-7",
+        "type": "multiple_choice",
+        "prompt": "A screen is wrong. What do you ask?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Which database vendor"
+          },
+          {
+            "id": "b",
+            "text": "Which exam id"
+          },
+          {
+            "id": "c",
+            "text": "Which view, which data it binds, and which condition hides the field"
+          },
+          {
+            "id": "d",
+            "text": "Which password"
+          }
+        ],
+        "correctChoiceId": "c",
+        "explanation": "Ask which view, which data, and which condition."
+      },
+      {
+        "id": "constellation-for-bsa-8",
+        "type": "multiple_choice",
+        "prompt": "What does the view bind to?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The case and the data the case already references"
+          },
+          {
+            "id": "b",
+            "text": "Every column in the customer system"
+          },
+          {
+            "id": "c",
+            "text": "A free-form section"
+          },
+          {
+            "id": "d",
+            "text": "The production lock"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The view uses the case and the data the case already references."
+      },
+      {
+        "id": "constellation-for-bsa-9",
+        "type": "short_answer",
+        "prompt": "What do you configure, and what do you refuse to embed?",
+        "rubric": "A view, and you refuse a traditional section in the new case.",
+        "sampleAnswer": "Configure a view, and do not embed a traditional section in the new Constellation case.",
+        "keywords": [
+          "view",
+          "section"
+        ],
+        "explanation": "Configure the view. Leave the old section out of the new case."
+      },
+      {
+        "id": "constellation-for-bsa-10",
+        "type": "short_answer",
+        "prompt": "Why is a view for a nameless step a problem?",
+        "rubric": "The step should exist before the screen does.",
+        "sampleAnswer": "A view for a nameless step is decoration because the step should exist first.",
+        "keywords": [
+          "step",
+          "decoration"
+        ],
+        "explanation": "Name the step, then choose its fields."
+      }
+    ]
+  }
+}

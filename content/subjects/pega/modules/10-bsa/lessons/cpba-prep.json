@@ -1,0 +1,250 @@
+{
+  "id": "cpba-prep",
+  "title": "CPBA prep",
+  "summary": "Sit the business architect exam after you can run DCO and defend a life cycle.",
+  "durationMinutes": 30,
+  "objectives": [
+    "Say what CPBA checks",
+    "Refuse to sit it before a life cycle exists"
+  ],
+  "exercise": true,
+  "checkpoint": true,
+  "skillIds": [
+    "pega-cpba",
+    "pega-dco",
+    "pega-case-design"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, say which studio, which story, and which view before the sprint demo.",
+    "client": "For your team, the picture stays in App Studio so a sponsor can correct it.",
+    "student": "In an interview, give the definition first, then one case example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "cpba-prep-1",
+        "type": "multiple_choice",
+        "prompt": "What does CPBA check?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "That you can capture an objective and explain a life cycle"
+          },
+          {
+            "id": "b",
+            "text": "That you memorized a system-architect rule form"
+          },
+          {
+            "id": "c",
+            "text": "That you hold a CRM certification"
+          },
+          {
+            "id": "d",
+            "text": "That you can lock a production ruleset"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "CPBA is the business architect exam, not a system-architect rule-form exam."
+      },
+      {
+        "id": "cpba-prep-2",
+        "type": "multiple_choice",
+        "prompt": "What is the study loop?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Question numbers only"
+          },
+          {
+            "id": "b",
+            "text": "Objective session, stages, three stories, one view, then questions"
+          },
+          {
+            "id": "c",
+            "text": "Dev Studio first"
+          },
+          {
+            "id": "d",
+            "text": "A copied page layout"
+          }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "The case is the work. Questions come after the case exists."
+      },
+      {
+        "id": "cpba-prep-3",
+        "type": "multiple_choice",
+        "prompt": "When are you early for the exam?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "After you can point at your stages without notes"
+          },
+          {
+            "id": "b",
+            "text": "After a DCO session and a life cycle"
+          },
+          {
+            "id": "c",
+            "text": "When you cannot point at your stages without notes"
+          },
+          {
+            "id": "d",
+            "text": "After three demo stories"
+          }
+        ],
+        "correctChoiceId": "c",
+        "explanation": "If you need notes to name the stages, you are early."
+      },
+      {
+        "id": "cpba-prep-4",
+        "type": "multiple_choice",
+        "prompt": "What are three years of Salesforce stories?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Practice at writing outcomes, not a Pega life cycle"
+          },
+          {
+            "id": "b",
+            "text": "Automatic CPBA credit"
+          },
+          {
+            "id": "c",
+            "text": "A finished case type"
+          },
+          {
+            "id": "d",
+            "text": "A Constellation view"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "CRM stories help the sentence. They are not the life cycle."
+      },
+      {
+        "id": "cpba-prep-5",
+        "type": "multiple_choice",
+        "prompt": "Which choice matches the guardrail in this prep?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A long script the business cannot see"
+          },
+          {
+            "id": "b",
+            "text": "Question numbers with no case"
+          },
+          {
+            "id": "c",
+            "text": "Dev Studio before a stage exists"
+          },
+          {
+            "id": "d",
+            "text": "A decision or condition the business can change"
+          }
+        ],
+        "correctChoiceId": "d",
+        "explanation": "Prefer a decision or a condition the business can change."
+      },
+      {
+        "id": "cpba-prep-6",
+        "type": "multiple_choice",
+        "prompt": "What will you not list in the checkpoint answer?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The four steps of the loop"
+          },
+          {
+            "id": "b",
+            "text": "Question numbers"
+          },
+          {
+            "id": "c",
+            "text": "Why CRM stories are not enough"
+          },
+          {
+            "id": "d",
+            "text": "That the case comes before the exam"
+          }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "Do not list question numbers."
+      },
+      {
+        "id": "cpba-prep-7",
+        "type": "multiple_choice",
+        "prompt": "Questions in this prep are what?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The checkpoint after the case exists"
+          },
+          {
+            "id": "b",
+            "text": "The whole study plan"
+          },
+          {
+            "id": "c",
+            "text": "A substitute for stages"
+          },
+          {
+            "id": "d",
+            "text": "The same as a CRM exam"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Questions are the checkpoint. The case is the work."
+      },
+      {
+        "id": "cpba-prep-8",
+        "type": "multiple_choice",
+        "prompt": "What should you be able to explain to someone who missed the session?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The database vendor"
+          },
+          {
+            "id": "b",
+            "text": "The operator id"
+          },
+          {
+            "id": "c",
+            "text": "The life cycle"
+          },
+          {
+            "id": "d",
+            "text": "The font"
+          }
+        ],
+        "correctChoiceId": "c",
+        "explanation": "You should be able to explain the life cycle without the original room."
+      },
+      {
+        "id": "cpba-prep-9",
+        "type": "short_answer",
+        "prompt": "What is the order of the practical loop?",
+        "rubric": "Session, stages, stories, view, then questions.",
+        "sampleAnswer": "Run the objective session, draw the stages, write three stories, name one view, then take questions.",
+        "keywords": [
+          "stages",
+          "stories"
+        ],
+        "explanation": "The case comes before the questions."
+      },
+      {
+        "id": "cpba-prep-10",
+        "type": "short_answer",
+        "prompt": "Why is a stack of CRM stories not enough for CPBA?",
+        "rubric": "They are not a Pega life cycle you can point at.",
+        "sampleAnswer": "CRM stories are not enough because they are not a Pega life cycle you can defend.",
+        "keywords": [
+          "life cycle",
+          "not enough"
+        ],
+        "explanation": "The exam wants the Pega case, not only the CRM habit."
+      }
+    ]
+  }
+}
