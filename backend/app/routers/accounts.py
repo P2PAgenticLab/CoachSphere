@@ -15,6 +15,7 @@ from app.db import get_db
 from app.export import learners_to_csv
 from app.linkedin import authorize_url, build_state, fetch_basic_profile, linkedin_configured, read_state
 from app.models import Certificate, Intake, LearningPlan, QuizResult, StudySession, User
+from app.reminders import deliver_reminder
 from app.rate_limit import allow
 from app.seed import DEMO_PASSWORD
 from app.security import create_token, current_admin, current_user, hash_password, verify_password
@@ -172,6 +173,17 @@ async def linkedin_callback(
         "user": _public_user(user),
         "picture": profile["picture"],
     }
+
+
+@router.post("/me/reminder")
+async def daily_reminder(user: User = Depends(current_user), db: AsyncSession = Depends(get_db)) -> dict:
+    plan = await db.scalar(select(LearningPlan).where(LearningPlan.user_id == user.id, LearningPlan.active.is_(True)))
+    return deliver_reminder(
+        get_settings(),
+        to=user.email,
+        display_name=user.display_name,
+        plan_title=plan.title if plan else None,
+    )
 
 
 @router.post("/auth/logout")

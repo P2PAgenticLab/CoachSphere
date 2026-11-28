@@ -44,3 +44,4 @@
 - Pega reporting and security each add a practice lesson, and Python adds OOP and typing practice, each with a 10-question bank.
 - The lesson page chat panel consumes that stream and shows citations. Conversational intake asks for the target role, technologies and years, then a level per technology, and calls the coach for a plan.
 - Text on copper meets WCAG AA contrast. The track control is labeled, a skip link targets the lesson, and the lesson tabs move with the arrow keys.
+- A daily reminder email stays off until SMTP_HOST is set. The reminder route returns the message without sending when SMTP is empty.
