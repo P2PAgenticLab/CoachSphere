@@ -31,3 +31,4 @@
 - A two-year SQL background still needs Python and FastAPI, and two new lessons teach that path.
 - API tests check that a plan, intake, quiz trend, and certificate stay on the learner who created them.
 - SEED_DEMO=1 creates the Koteswar demo learner, and the README shows docker run for the API.
+- Production refuses SEED_DEMO and the demo password. Login is rate limited, and responses send security headers.

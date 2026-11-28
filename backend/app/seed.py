@@ -1,3 +1,4 @@
+import os
 from datetime import date
 
 from sqlalchemy import select
@@ -11,7 +12,13 @@ DEMO_PASSWORD = "super-secret"
 DEMO_NAME = "Koteswar"
 
 
+def demo_seed_allowed() -> bool:
+    return os.environ.get("ENV", "development").lower() != "production"
+
+
 async def seed_demo(session: AsyncSession) -> str:
+    if not demo_seed_allowed():
+        raise RuntimeError("SEED_DEMO is refused when ENV=production")
     existing = await session.scalar(select(User).where(User.email == DEMO_EMAIL))
     if existing is not None:
         await session.commit()
