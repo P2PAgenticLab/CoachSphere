@@ -80,6 +80,169 @@
           "line"
         ],
         "explanation": "The total is derived. Declare expressions recompute. Activities do not notice that a line changed."
+      },
+      {
+        "id": "checkpoint-decisions-4",
+        "type": "multiple_choice",
+        "prompt": "Contractors cannot pick the executive medical plan. Which rule type fits?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A when rule"
+          },
+          {
+            "id": "b",
+            "text": "A decision table of percentages"
+          },
+          {
+            "id": "c",
+            "text": "A declare expression"
+          },
+          {
+            "id": "d",
+            "text": "An activity"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The first policy is a boolean. A when rule returns true or false."
+      },
+      {
+        "id": "checkpoint-decisions-5",
+        "type": "multiple_choice",
+        "prompt": "The discount is 0, 10, or 20 percent based on tier and amount. Which rule type fits?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A decision table"
+          },
+          {
+            "id": "b",
+            "text": "A when rule"
+          },
+          {
+            "id": "c",
+            "text": "A declare expression for a sum"
+          },
+          {
+            "id": "d",
+            "text": "An activity"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Several conditions map to a result. A table keeps the rows in an order a reviewer can read."
+      },
+      {
+        "id": "checkpoint-decisions-6",
+        "type": "multiple_choice",
+        "prompt": "The case total is always the sum of the line items. Which rule type fits?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A declare expression"
+          },
+          {
+            "id": "b",
+            "text": "A when rule"
+          },
+          {
+            "id": "c",
+            "text": "A decision table of discounts"
+          },
+          {
+            "id": "d",
+            "text": "An activity each screen must call"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The total is a calculation that should follow its inputs. That is a declare expression."
+      },
+      {
+        "id": "checkpoint-decisions-7",
+        "type": "multiple_choice",
+        "prompt": "Why is the discount not a when rule?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A when rule is only true or false, and the discount is one of three percents"
+          },
+          {
+            "id": "b",
+            "text": "When rules cannot be traced"
+          },
+          {
+            "id": "c",
+            "text": "Discounts must live in an activity"
+          },
+          {
+            "id": "d",
+            "text": "A when rule always returns a number"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A when rule cannot return 0, 10, or 20. The discount needs a table of conditions and a result."
+      },
+      {
+        "id": "checkpoint-decisions-8",
+        "type": "multiple_choice",
+        "prompt": "What does this checkpoint tell you not to write?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The table rows"
+          },
+          {
+            "id": "b",
+            "text": "The rule type for each policy"
+          },
+          {
+            "id": "c",
+            "text": "Why the discount is not a when rule"
+          },
+          {
+            "id": "d",
+            "text": "Why none of the policies is an activity"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Name the rule type for each policy. Do not write the rows. The point is the type."
+      },
+      {
+        "id": "checkpoint-decisions-9",
+        "type": "multiple_choice",
+        "prompt": "Which of these policies is an activity?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "None of them"
+          },
+          {
+            "id": "b",
+            "text": "The contractor plan check"
+          },
+          {
+            "id": "c",
+            "text": "The discount"
+          },
+          {
+            "id": "d",
+            "text": "The case total"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The boolean, the table, and the calculation are decision rules. None of them is an activity."
+      },
+      {
+        "id": "checkpoint-decisions-10",
+        "type": "short_answer",
+        "prompt": "Name the rule type for the contractor check, the discount, and the case total, in that order.",
+        "rubric": "When rule, then decision table, then declare expression.",
+        "sampleAnswer": "The contractor check is a when rule, the discount is a decision table, and the total is a declare expression.",
+        "keywords": [
+          "when",
+          "decision table",
+          "declare expression"
+        ],
+        "explanation": "Boolean, then a result from conditions, then a calculation that follows its inputs."
       }
     ]
   }

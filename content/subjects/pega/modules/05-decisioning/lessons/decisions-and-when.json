@@ -80,6 +80,168 @@
           "inputs"
         ],
         "explanation": "Declare expressions track inputs. Activities run only where you remembered to call them."
+      },
+      {
+        "id": "decisions-and-when-4",
+        "type": "multiple_choice",
+        "prompt": "When is a when rule enough?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When the question is yes or no"
+          },
+          {
+            "id": "b",
+            "text": "When the result is 0, 10, or 20 percent"
+          },
+          {
+            "id": "c",
+            "text": "When a total must follow line items"
+          },
+          {
+            "id": "d",
+            "text": "When you need to call a connector"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A when rule returns true or false. Visibility, skip step, and start stage all consume when rules. A decision table is extra machinery for a boolean."
+      },
+      {
+        "id": "decisions-and-when-5",
+        "type": "multiple_choice",
+        "prompt": "What does a decision table return by default?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The result of the first row that matches"
+          },
+          {
+            "id": "b",
+            "text": "The result of every matching row added together"
+          },
+          {
+            "id": "c",
+            "text": "True or false only"
+          },
+          {
+            "id": "d",
+            "text": "The last row, even when nothing matches"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Pega returns the first matching row unless you have a reason to evaluate more than one. Row order is the design."
+      },
+      {
+        "id": "decisions-and-when-6",
+        "type": "multiple_choice",
+        "prompt": "Why put an else row at the bottom of a decision table?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "It is the default you can explain when nothing else matches"
+          },
+          {
+            "id": "b",
+            "text": "It deletes the rows above it"
+          },
+          {
+            "id": "c",
+            "text": "It turns the table into an activity"
+          },
+          {
+            "id": "d",
+            "text": "It forces every row to run"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A table with no default falls through and does nothing. The else row is the default you can explain."
+      },
+      {
+        "id": "decisions-and-when-7",
+        "type": "multiple_choice",
+        "prompt": "When should a decision tree become a table or two when rules?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When you cannot read the tree aloud"
+          },
+          {
+            "id": "b",
+            "text": "When the policy is a short cascade"
+          },
+          {
+            "id": "c",
+            "text": "When the result is a single boolean"
+          },
+          {
+            "id": "d",
+            "text": "When the tracer shows the row that fired"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Trees are readable as a cascade. They become a maze when every branch is a different business concept."
+      },
+      {
+        "id": "decisions-and-when-8",
+        "type": "multiple_choice",
+        "prompt": "What belongs in an activity rather than a decision rule?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A procedural step such as calling a connector or writing a history note"
+          },
+          {
+            "id": "b",
+            "text": "A discount a business person should edit as a row"
+          },
+          {
+            "id": "c",
+            "text": "A yes-or-no visibility check"
+          },
+          {
+            "id": "d",
+            "text": "A total that must follow its inputs"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Activities are for procedural steps that are not policy. If a business person could change the answer by editing a row, it does not belong in an activity."
+      },
+      {
+        "id": "decisions-and-when-9",
+        "type": "multiple_choice",
+        "prompt": "How do you check which decision row fired?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Trace the decision from the case"
+          },
+          {
+            "id": "b",
+            "text": "Read the operator password"
+          },
+          {
+            "id": "c",
+            "text": "Lock the production ruleset"
+          },
+          {
+            "id": "d",
+            "text": "Add another activity on every screen"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The tracer shows which row fired. If you cannot say which row should fire for a gold customer with a high amount, you do not understand the table yet."
+      },
+      {
+        "id": "decisions-and-when-10",
+        "type": "short_answer",
+        "prompt": "Why is the total of line items a declare expression rather than an activity?",
+        "rubric": "The total should recalculate when its inputs change, without every screen remembering to call an activity.",
+        "sampleAnswer": "A declare expression recalculates the total when the line items change. An activity only runs where a screen remembered to call it.",
+        "keywords": [
+          "declare expression",
+          "activity"
+        ],
+        "explanation": "Declare expressions follow their inputs. Activities do not notice a line changed on a screen that forgot the call."
       }
     ]
   }

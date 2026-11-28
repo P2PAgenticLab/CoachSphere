@@ -13,3 +13,4 @@
 - The two Pega data-model lessons now have 10-question quiz banks.
 - The two Pega UI lessons now have 10-question quiz banks.
 - The two Python intermediate lessons now have 10-question quiz banks.
+- The two Pega decisioning lessons now have 10-question quiz banks.
