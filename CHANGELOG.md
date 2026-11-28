@@ -39,3 +39,4 @@
 - Pega decisioning and integrations each add a practice lesson, and Python adds async and pytest deep-dives, each with a 10-question bank.
 - Cloud Run docs describe the Cloud SQL connector socket and an Alembic job to run before a revision takes traffic.
 - `POST /v1/coach/chat` streams a lesson tutor over SSE and cites excerpts from that lesson. Demo mode still answers with no key.
+- A mocked-LLM eval walks Pega BSA, Pega CSA, Python backend, and data engineer intake goals into a four-week plan.
