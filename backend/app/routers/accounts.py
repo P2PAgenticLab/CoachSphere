@@ -69,6 +69,10 @@ class LabIn(BaseModel):
     total: int = Field(ge=1, le=20)
 
 
+class LeaderboardIn(BaseModel):
+    opt_in: bool
+
+
 class StudyIn(BaseModel):
     topic: str
     minutes: int = Field(gt=0, le=600)
@@ -209,6 +213,44 @@ async def logout(response: Response) -> dict:
 @router.get("/me")
 async def me(user: User = Depends(current_user)) -> dict:
     return _public_user(user)
+
+
+@router.put("/me/leaderboard")
+async def set_leaderboard(
+    body: LeaderboardIn,
+    user: User = Depends(current_user),
+    db: AsyncSession = Depends(get_db),
+) -> dict:
+    user.leaderboard_opt_in = body.opt_in
+    await db.commit()
+    return {"optIn": user.leaderboard_opt_in}
+
+
+@router.get("/me/leaderboard")
+async def cohort_leaderboard(user: User = Depends(current_user), db: AsyncSession = Depends(get_db)) -> dict:
+    if not user.org_id or not user.cohort_id:
+        raise HTTPException(status_code=404, detail="Join a cohort before opening the leaderboard")
+    people = list(
+        await db.scalars(
+            select(User).where(
+                User.org_id == user.org_id,
+                User.cohort_id == user.cohort_id,
+                User.leaderboard_opt_in.is_(True),
+            )
+        )
+    )
+    entries = []
+    for person in people:
+        board = await _dashboard_for(person, db)
+        entries.append(
+            {
+                "displayName": person.display_name,
+                "streak": board["streak"],
+                "percentComplete": board["percentComplete"],
+            }
+        )
+    entries.sort(key=lambda item: (-item["streak"], -item["percentComplete"], item["displayName"]))
+    return {"cohortId": user.cohort_id, "entries": entries}
 
 
 @router.get("/me/export")

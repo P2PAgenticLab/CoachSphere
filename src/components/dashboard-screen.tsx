@@ -109,6 +109,7 @@ export function DashboardScreen() {
           </button>
         </div>
       </div>
+      <Leaderboard />
       <section className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Stat label="Plan complete" value={`${Math.round(board.percentComplete * 100)}%`} />
         <Stat label="Streak" value={`${board.streak} day${board.streak === 1 ? "" : "s"}`} />
@@ -227,6 +228,53 @@ export function DashboardScreen() {
         </Link>
       </section>
     </main>
+  );
+}
+
+function Leaderboard() {
+  const [entries, setEntries] = useState<{ displayName: string; streak: number; percentComplete: number }[] | null>(null);
+  const [note, setNote] = useState("");
+
+  async function optIn(opt_in: boolean) {
+    const saved = await apiFetch("/v1/me/leaderboard", { method: "PUT", body: JSON.stringify({ opt_in }) });
+    if (!saved.ok) {
+      setNote("Sign in before joining the leaderboard.");
+      return;
+    }
+    const listed = await apiFetch("/v1/me/leaderboard");
+    if (!listed.ok) {
+      setNote("This account is not in a cohort yet.");
+      return;
+    }
+    const body = (await listed.json()) as { entries: { displayName: string; streak: number; percentComplete: number }[] };
+    setEntries(body.entries);
+    setNote(opt_in ? "You are visible to your cohort." : "You are hidden from the leaderboard.");
+  }
+
+  return (
+    <section className="mt-6 rounded-2xl border border-line bg-card p-5">
+      <h2 className="font-serif text-2xl">Cohort leaderboard</h2>
+      <p className="mt-2 text-sm text-muted">Only people who opt in appear. The list stays inside your organization and cohort.</p>
+      <div className="mt-3 flex flex-wrap gap-3">
+        <button type="button" className="rounded-full bg-spruce px-4 py-2 text-sm font-semibold text-paper" onClick={() => void optIn(true)}>
+          Show me
+        </button>
+        <button type="button" className="rounded-full border border-line px-4 py-2 text-sm font-semibold" onClick={() => void optIn(false)}>
+          Hide me
+        </button>
+      </div>
+      {note ? <p className="mt-3 text-sm">{note}</p> : null}
+      {entries ? (
+        <ol className="mt-3 space-y-1 text-sm">
+          {entries.length === 0 ? <li>Nobody in this cohort has opted in.</li> : null}
+          {entries.map((entry) => (
+            <li key={entry.displayName}>
+              {entry.displayName}: {entry.streak} day streak, {Math.round(entry.percentComplete * 100)}% complete
+            </li>
+          ))}
+        </ol>
+      ) : null}
+    </section>
   );
 }
 
