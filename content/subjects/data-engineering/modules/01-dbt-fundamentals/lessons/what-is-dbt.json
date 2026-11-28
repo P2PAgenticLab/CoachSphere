@@ -1,0 +1,56 @@
+{
+  "id": "what-is-dbt",
+  "title": "What dbt is, and what it is not",
+  "summary": "dbt transforms data inside the warehouse. It does not ingest rows, and it does not store them.",
+  "durationMinutes": 12,
+  "objectives": [
+    "Place dbt in an ELT workflow",
+    "Separate the dbt project from the warehouse connection",
+    "Name the commands that build and test a project"
+  ],
+  "exercise": false,
+  "trackNotes": {
+    "employee": "On a P2P kickoff, say this out loud: we will not rebuild Harbor & Co.'s ingestion. We will version the transforms that sit on top of RAW.APP.",
+    "client": "Your existing load can stay. The new work is the SQL that turns those raw tables into the orders number finance already asks for.",
+    "student": "Interviewers ask this to see if you confuse dbt with Fivetran or with Snowflake itself. A one-sentence answer is enough."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "what-is-dbt-1",
+        "type": "multiple_choice",
+        "prompt": "Where does a dbt model actually run?",
+        "choices": [
+          { "id": "a", "text": "On the dbt server, which stores a copy of the warehouse" },
+          { "id": "b", "text": "Inside the warehouse, which executes the compiled SQL" },
+          { "id": "c", "text": "In the git repository, which evaluates the select at commit time" },
+          { "id": "d", "text": "In profiles.yml, next to the account name" }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "dbt compiles and orchestrates SQL. The warehouse executes it and stores the resulting view or table. profiles.yml only holds connection settings."
+      },
+      {
+        "id": "what-is-dbt-2",
+        "type": "multiple_choice",
+        "prompt": "Which command builds models and runs their tests in dependency order?",
+        "choices": [
+          { "id": "a", "text": "dbt debug" },
+          { "id": "b", "text": "dbt seed" },
+          { "id": "c", "text": "dbt build" },
+          { "id": "d", "text": "dbt deps" }
+        ],
+        "correctChoiceId": "c",
+        "explanation": "dbt build runs seeds, models, snapshots, and tests in DAG order. dbt deps installs packages. dbt debug checks the connection. dbt seed loads CSV seeds only."
+      },
+      {
+        "id": "what-is-dbt-3",
+        "type": "short_answer",
+        "prompt": "In one or two sentences, name what dbt does and one thing it does not do.",
+        "rubric": "The answer says dbt transforms data by running SQL in the warehouse, and that it is not an ingestion tool or a place where the rows are stored.",
+        "sampleAnswer": "dbt transforms data by compiling SQL and running it in the warehouse. It is not an ingestion tool, and it does not store the rows.",
+        "keywords": ["transform", "warehouse", "ingestion"],
+        "explanation": "A clean answer names the job (transform SQL in the warehouse) and a boundary (not ingestion, and not the system of storage)."
+      }
+    ]
+  }
+}

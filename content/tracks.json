@@ -1,0 +1,29 @@
+[
+  {
+    "id": "employee",
+    "name": "P2P employee",
+    "audience": "P2P Softtek consultants and employees",
+    "summary": "Delivery language, review standards, and the way a P2P analytics engagement is expected to look.",
+    "tone": "Speak as a peer practitioner. Be direct, assume the learner will review someone else's pull request next week, and name the quality bar without lecturing.",
+    "exampleStyle": "Use a fictional retail client, Harbor & Co., and the dbt repo a P2P squad would inherit.",
+    "scenario": "Harbor & Co. is a regional grocer. P2P is building their analytics mart on Snowflake. Raw orders land in RAW.APP. The squad owns the dbt project and a transformer role, not ACCOUNTADMIN."
+  },
+  {
+    "id": "client",
+    "name": "Client team",
+    "audience": "People on a client's team who are learning with P2P",
+    "summary": "Plain language, your tables, and why a change matters to the business before the syntax.",
+    "tone": "Be respectful and concrete. Explain the business reason before the command. Avoid internal P2P jargon. You are the trainer sitting with the client's analysts and engineers.",
+    "exampleStyle": "Use the client's own orders and customers, and say 'your team' rather than 'the squad'.",
+    "scenario": "Your company sells through stores and a website. Orders already land in a raw schema. The work is to make a trusted orders table your finance and ops leads can use, without changing how data is loaded."
+  },
+  {
+    "id": "student",
+    "name": "Student or job seeker",
+    "audience": "Students and people preparing for a first analytics engineering role",
+    "summary": "Slower pacing, portfolio-sized examples, and the questions interviewers actually ask.",
+    "tone": "Be an encouraging coach. Define terms the first time, connect each idea to a portfolio project or a common interview question, and do not assume the learner has a production warehouse.",
+    "exampleStyle": "Use dbt's Jaffle Shop shape: customers and orders, small enough to put in a public repo.",
+    "scenario": "You are building a small public project in the shape of Jaffle Shop: raw customers and orders, staging models, and one mart. Interviewers will ask you to explain ref, a test, and why the warehouse is separate from storage."
+  }
+]

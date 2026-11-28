@@ -1,0 +1,13 @@
+{
+  "id": "snowflake-fundamentals",
+  "title": "Snowflake fundamentals",
+  "summary": "Warehouses, databases and schemas, roles, loading, and time travel. Enough Snowflake to run dbt safely.",
+  "status": "published",
+  "lessons": [
+    "warehouses",
+    "databases-and-schemas",
+    "roles-and-rbac",
+    "loading-data",
+    "time-travel"
+  ]
+}

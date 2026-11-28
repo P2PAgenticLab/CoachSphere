@@ -1,0 +1,61 @@
+{
+  "id": "roles-and-rbac",
+  "title": "Roles and RBAC",
+  "summary": "Grant privileges to roles, roles to users, and future grants so the next model is visible. Keep ACCOUNTADMIN off the dbt user.",
+  "durationMinutes": 18,
+  "objectives": [
+    "Explain why privileges are granted to roles",
+    "Include future grants when new tables should be readable",
+    "Choose a transformer role instead of ACCOUNTADMIN"
+  ],
+  "exercise": true,
+  "lab": {
+    "status": "planned",
+    "runtime": "snowflake",
+    "summary": "Phase 2 will apply a role grant in a sandbox account and show that a new mart is invisible until the future grant exists."
+  },
+  "trackNotes": {
+    "employee": "If a Harbor & Co. dbt profile uses ACCOUNTADMIN, stop the pull request. The service user gets a transformer role that rolls up to SYSADMIN.",
+    "client": "Your analysts need to read the marts, including tables we create next month. That is a future grant, not a new password.",
+    "student": "Be ready to draw user, role, and privilege as three different things. Interviewers notice when a candidate grants SELECT to a user by name."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "roles-and-rbac-1",
+        "type": "multiple_choice",
+        "prompt": "Why add a future-table grant after granting select on all current tables?",
+        "choices": [
+          { "id": "a", "text": "All covers tables that exist now. Future covers tables created later." },
+          { "id": "b", "text": "Future grants delete the old tables" },
+          { "id": "c", "text": "Future grants replace the need for USAGE on the schema" },
+          { "id": "d", "text": "All tables already includes every table that will ever be created" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "SELECT ON ALL TABLES is a snapshot of existing tables. SELECT ON FUTURE TABLES covers objects created after the grant. USAGE on the database and schema is still required."
+      },
+      {
+        "id": "roles-and-rbac-2",
+        "type": "multiple_choice",
+        "prompt": "Which role should a scheduled dbt job use?",
+        "choices": [
+          { "id": "a", "text": "ACCOUNTADMIN, so builds never fail on a missing grant" },
+          { "id": "b", "text": "PUBLIC, so every user can see the run" },
+          { "id": "c", "text": "A transformer role that can read raw and create objects in the target schemas" },
+          { "id": "d", "text": "SECURITYADMIN, because dbt manages grants" }
+        ],
+        "correctChoiceId": "c",
+        "explanation": "The job needs the privileges the project uses, and no more. ACCOUNTADMIN hides missing grants until they bite someone else. PUBLIC is shared by every user. SECURITYADMIN is for managing grants, not for building marts."
+      },
+      {
+        "id": "roles-and-rbac-3",
+        "type": "short_answer",
+        "prompt": "Name the privilege a dbt role needs in order to create marts, the privilege it needs on raw tables, and the account role it should not use.",
+        "rubric": "The answer includes creating tables (or ownership/usage plus create) in the analytics schema, select on raw, and says not ACCOUNTADMIN.",
+        "sampleAnswer": "The transformer role needs CREATE TABLE on the analytics schemas, SELECT on raw tables, and must not use ACCOUNTADMIN.",
+        "keywords": ["create table", "select", "accountadmin"],
+        "explanation": "dbt creates objects, so it needs more than SELECT on the target schema, and it only needs to read raw. ACCOUNTADMIN would hide privilege bugs and over-privilege the service user."
+      }
+    ]
+  }
+}

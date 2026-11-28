@@ -1,0 +1,56 @@
+{
+  "id": "warehouses",
+  "title": "Warehouses",
+  "summary": "A virtual warehouse is compute, not storage. Size doubles credits. Separate workloads so they do not queue.",
+  "durationMinutes": 16,
+  "objectives": [
+    "Separate storage, compute, and cloud services",
+    "Explain what a larger warehouse size does and does not do",
+    "Give dbt and BI different warehouses"
+  ],
+  "exercise": false,
+  "trackNotes": {
+    "employee": "Harbor & Co. gets a transform warehouse and a BI warehouse on day one. Sharing one cluster is how a dbt merge takes down the morning dashboard.",
+    "client": "Your tables stay where they are. A warehouse is the engine that reads them. We can resize the engine without copying the data.",
+    "student": "A standard interview trap is calling a warehouse a database. Say it is a compute cluster, billed while resumed, and that storage is separate."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "warehouses-1",
+        "type": "multiple_choice",
+        "prompt": "What does moving a warehouse from Small to Medium change?",
+        "choices": [
+          { "id": "a", "text": "It doubles the compute for a query and the credits per hour" },
+          { "id": "b", "text": "It doubles the amount of data the account can store" },
+          { "id": "c", "text": "It creates a second copy of every table" },
+          { "id": "d", "text": "It grants ACCOUNTADMIN to the dbt user" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Each size step doubles compute and the credit rate. Storage is independent of warehouse size, and tables are not copied when you resize."
+      },
+      {
+        "id": "warehouses-2",
+        "type": "multiple_choice",
+        "prompt": "Why is the 60-second minimum relevant to auto-suspend?",
+        "choices": [
+          { "id": "a", "text": "A warehouse that resumes very often pays the minimum again and again" },
+          { "id": "b", "text": "Auto-suspend deletes tables that have not been queried for 60 seconds" },
+          { "id": "c", "text": "Queries longer than 60 seconds are cancelled" },
+          { "id": "d", "text": "The minimum only applies to X-Small warehouses" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Billing is per second with a 60-second minimum on each resume. Suspending between every short query can cost more than staying resumed through the burst. It does not drop tables or cancel long queries."
+      },
+      {
+        "id": "warehouses-3",
+        "type": "short_answer",
+        "prompt": "Why should dbt use a different warehouse from the BI tool?",
+        "rubric": "The answer says the two workloads would otherwise queue on one cluster, and that they can suspend or be sized independently.",
+        "sampleAnswer": "dbt and BI would queue on one cluster. Separate warehouses let transforms and dashboards run at different sizes and suspend on different schedules.",
+        "keywords": ["queue", "suspend"],
+        "explanation": "Shared compute means a merge and a dashboard wait on each other. Separate warehouses also let you suspend the transform cluster after the build without turning off BI."
+      }
+    ]
+  }
+}

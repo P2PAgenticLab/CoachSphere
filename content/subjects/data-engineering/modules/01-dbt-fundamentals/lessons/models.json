@@ -1,0 +1,61 @@
+{
+  "id": "models",
+  "title": "Models and the DAG",
+  "summary": "A model is one select. The file name is the relation name. ref builds the graph that dbt runs.",
+  "durationMinutes": 15,
+  "objectives": [
+    "Write a model as a single select",
+    "Explain what the DAG is used for during dbt run",
+    "Keep create table out of the model file"
+  ],
+  "exercise": true,
+  "lab": {
+    "status": "planned",
+    "runtime": "dbt",
+    "summary": "Phase 2 will compile this staging model in a sandbox project and check the column names against the expected grain."
+  },
+  "trackNotes": {
+    "employee": "In a Harbor & Co. review, a model file that starts with create table is a request for changes. The materialization belongs in config.",
+    "client": "Think of a model as the definition of a table your team can name, not as a one-off worksheet query.",
+    "student": "If an interviewer asks what a dbt model is, say: a select in a file, named by that file, built in dependency order."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "models-1",
+        "type": "multiple_choice",
+        "prompt": "What determines the name of the relation dbt creates from a model file?",
+        "choices": [
+          { "id": "a", "text": "The name of the first column in the select" },
+          { "id": "b", "text": "The file name, without .sql" },
+          { "id": "c", "text": "The schema listed in profiles.yml only" },
+          { "id": "d", "text": "The alphabetical position of the file in models/" }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "stg_orders.sql creates a relation named stg_orders. The schema comes from the target and any custom schema config. File order does not name the relation and does not order the DAG."
+      },
+      {
+        "id": "models-2",
+        "type": "multiple_choice",
+        "prompt": "Why does dbt reject a cycle in the model graph?",
+        "choices": [
+          { "id": "a", "text": "A cycle means two models must each be built before the other, so no run order exists" },
+          { "id": "b", "text": "A cycle means the warehouse has run out of storage" },
+          { "id": "c", "text": "A cycle is only a warning and dbt still runs the models alphabetically" },
+          { "id": "d", "text": "A cycle means profiles.yml points at the wrong role" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The DAG is an execution order. If A depends on B and B depends on A, dbt cannot choose a first model, so the project fails before SQL is executed."
+      },
+      {
+        "id": "models-3",
+        "type": "short_answer",
+        "prompt": "Write the select for stg_orders. Map id to order_id and user_id to customer_id. Keep order_date and status. Point the from clause at raw.jaffle_shop.orders. Do not write a create statement.",
+        "rubric": "A single select renames id to order_id and user_id to customer_id, keeps order_date and status, and reads raw.jaffle_shop.orders. No create statement.",
+        "sampleAnswer": "select id as order_id, user_id as customer_id, order_date, status from raw.jaffle_shop.orders",
+        "keywords": ["order_id", "user_id", "customer_id", "raw.jaffle_shop.orders"],
+        "explanation": "The model is only the select. Renames happen in the select list. The relation name comes from the file, which is why the create wrapper stays out."
+      }
+    ]
+  }
+}

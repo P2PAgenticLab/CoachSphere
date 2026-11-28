@@ -1,0 +1,61 @@
+{
+  "id": "loading-data",
+  "title": "Loading data",
+  "summary": "Stages and file formats feed COPY INTO a raw table. dbt transforms after the load, and Snowpipe is still a copy.",
+  "durationMinutes": 18,
+  "objectives": [
+    "Order file format, stage, and COPY INTO",
+    "Land files in raw, not in a mart",
+    "Choose abort over a silent skip"
+  ],
+  "exercise": true,
+  "lab": {
+    "status": "planned",
+    "runtime": "snowflake",
+    "summary": "Phase 2 will copy a small CSV into a sandbox raw table and reject a script that targets a mart schema."
+  },
+  "trackNotes": {
+    "employee": "Harbor & Co. files land in RAW.LANDING. If a loader is pointed at a mart, we treat that as a design bug, not as a shortcut.",
+    "client": "Your bucket can stay the system that receives files. We add a stage and a raw table. The mart remains something dbt can rebuild.",
+    "student": "A take-home that COPY-es into the final table usually loses points. Say raw first, then a model."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "loading-data-1",
+        "type": "multiple_choice",
+        "prompt": "What does a file format describe?",
+        "choices": [
+          { "id": "a", "text": "How to parse files in a stage, such as CSV options" },
+          { "id": "b", "text": "Which role owns ACCOUNTADMIN" },
+          { "id": "c", "text": "The warehouse size used for the load" },
+          { "id": "d", "text": "The dbt model that will later read the table" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A file format is parsing rules. The warehouse is compute, the role is access, and the dbt model is a later transform. None of those belong in the file format."
+      },
+      {
+        "id": "loading-data-2",
+        "type": "multiple_choice",
+        "prompt": "Why is on_error = continue risky as a default?",
+        "choices": [
+          { "id": "a", "text": "It can skip bad rows and still report a finished load" },
+          { "id": "b", "text": "It refuses to load CSV files" },
+          { "id": "c", "text": "It grants the stage to PUBLIC" },
+          { "id": "d", "text": "It forces a full dbt rebuild" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "continue drops rows that fail to parse. Unless you are reading the reject output, the table is simply missing data. abort_statement makes the failure obvious."
+      },
+      {
+        "id": "loading-data-3",
+        "type": "short_answer",
+        "prompt": "In order, what do you create or run to load a CSV from a bucket into raw.landing.payments, and which schema do you avoid?",
+        "rubric": "The answer mentions a file format, a stage aimed at the bucket, COPY INTO the raw landing table, and refuses a mart schema.",
+        "sampleAnswer": "Create a CSV file format, create an external stage on the bucket, COPY INTO raw.landing.payments, and do not load into a mart schema.",
+        "keywords": ["file format", "stage", "copy into", "mart"],
+        "explanation": "Format, then stage, then COPY into raw. The mart is rebuilt by dbt from that raw table, so the file is not loaded there."
+      }
+    ]
+  }
+}

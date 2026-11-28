@@ -1,0 +1,61 @@
+{
+  "id": "tests",
+  "title": "Tests",
+  "summary": "Generic tests live in YAML. Singular tests are SQL that must return zero rows to pass.",
+  "durationMinutes": 16,
+  "objectives": [
+    "Describe how a dbt test passes or fails",
+    "Choose a generic test or a singular test",
+    "Write a singular test that returns failing rows"
+  ],
+  "exercise": true,
+  "lab": {
+    "status": "planned",
+    "runtime": "dbt",
+    "summary": "Phase 2 will run the singular test against a sandbox table that contains one null customer_id and expect a failure."
+  },
+  "trackNotes": {
+    "employee": "A Harbor & Co. pull request that adds a key column without unique and not_null does not merge. Add the YAML in the same change as the model.",
+    "client": "A failed test is a list of bad rows, not a vague red status. That list is what your team fixes in the source system or in the model.",
+    "student": "Interviewers ask what a dbt test returns. The answer is the failing rows. Zero rows is a pass."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "tests-1",
+        "type": "multiple_choice",
+        "prompt": "When does a singular test pass?",
+        "choices": [
+          { "id": "a", "text": "When the query returns exactly one row" },
+          { "id": "b", "text": "When the query returns zero rows" },
+          { "id": "c", "text": "When the query raises a SQL exception" },
+          { "id": "d", "text": "When the file is named schema.yml" }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "You write the query that finds bad rows. No bad rows means the test passes. An exception is a broken test, not a pass, and schema.yml is where generic tests are declared."
+      },
+      {
+        "id": "tests-2",
+        "type": "multiple_choice",
+        "prompt": "Which rule is a better fit for a singular test than for unique or not_null?",
+        "choices": [
+          { "id": "a", "text": "order_id is never null" },
+          { "id": "b", "text": "order_id is unique" },
+          { "id": "c", "text": "A completed order must have a positive amount and a non-null shipped_at" },
+          { "id": "d", "text": "The model file exists in git" }
+        ],
+        "correctChoiceId": "c",
+        "explanation": "unique and not_null already cover a single column. A rule that combines status, amount, and shipped_at is a singular test. Git does not need a dbt test to know a file exists."
+      },
+      {
+        "id": "tests-3",
+        "type": "short_answer",
+        "prompt": "Write the select for a singular test that finds stg_orders rows whose customer_id is null. Return order_id.",
+        "rubric": "The query refs stg_orders, filters customer_id is null, and returns order_id. It does not wrap the result in count.",
+        "sampleAnswer": "select order_id from {{ ref('stg_orders') }} where customer_id is null",
+        "keywords": ["order_id", "ref('stg_orders')", "customer_id is null"],
+        "explanation": "A singular test selects the failing rows. ref('stg_orders') keeps the dependency honest. Filtering with is null is the whole assertion."
+      }
+    ]
+  }
+}

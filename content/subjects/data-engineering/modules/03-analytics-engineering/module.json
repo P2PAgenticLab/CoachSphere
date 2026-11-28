@@ -1,0 +1,49 @@
+{
+  "id": "analytics-engineering",
+  "title": "Analytics engineering practice",
+  "summary": "Outlined next: layering, incremental models, snapshots, warehouse cost, and a full project that becomes a Phase 2 lab.",
+  "status": "outlined",
+  "lessons": [
+    {
+      "id": "staging-intermediate-marts",
+      "title": "Staging, intermediate, and marts",
+      "summary": "How a project is layered so raw column names never leak into a dashboard.",
+      "durationMinutes": 25
+    },
+    {
+      "id": "incremental-models",
+      "title": "Incremental models and late-arriving facts",
+      "summary": "When a full refresh stops being affordable, and how late rows are merged.",
+      "durationMinutes": 30,
+      "exercise": true,
+      "lab": {
+        "status": "planned",
+        "runtime": "dbt",
+        "summary": "Phase 2 will run an incremental model in a sandbox project and check that a late update replaces the prior row."
+      }
+    },
+    {
+      "id": "snapshots",
+      "title": "Snapshots and slowly changing dimensions",
+      "summary": "dbt snapshots for attributes that change, and when a snapshot is the wrong tool.",
+      "durationMinutes": 25
+    },
+    {
+      "id": "warehouse-cost",
+      "title": "Warehouse sizing and cost",
+      "summary": "How to pick a warehouse size for dbt, and what to suspend overnight.",
+      "durationMinutes": 20
+    },
+    {
+      "id": "project-walkthrough",
+      "title": "A project walkthrough",
+      "summary": "One repo from raw orders to a mart, reviewed the way a pull request is reviewed.",
+      "durationMinutes": 40,
+      "lab": {
+        "status": "planned",
+        "runtime": "dbt",
+        "summary": "Phase 2 is this walkthrough as a real dbt and Snowflake lab, with the learner's SQL executed in a sandbox."
+      }
+    }
+  ]
+}
