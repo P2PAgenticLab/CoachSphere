@@ -183,6 +183,28 @@ def estimate_cost(provider: str, input_tokens: int, output_tokens: int) -> float
     return (input_tokens * in_rate + output_tokens * out_rate) / 1_000_000
 
 
+async def usage_summary(db: AsyncSession) -> list[dict]:
+    from app.models import User
+
+    rows = (
+        await db.execute(
+            select(LlmUsage, User.email).join(User, User.id == LlmUsage.user_id).order_by(User.email, LlmUsage.used_on)
+        )
+    ).all()
+    grouped: dict[tuple[str, str], dict] = {}
+    for usage, email in rows:
+        day = usage.used_on.isoformat()
+        key = (email, day)
+        bucket = grouped.get(key)
+        if bucket is None:
+            bucket = {"email": email, "day": day, "tokens": 0, "costUsd": 0.0, "calls": 0}
+            grouped[key] = bucket
+        bucket["tokens"] += usage.input_tokens + usage.output_tokens
+        bucket["costUsd"] = round(bucket["costUsd"] + usage.cost_usd, 6)
+        bucket["calls"] += 1
+    return list(grouped.values())
+
+
 async def tokens_used_today(db: AsyncSession, user_id: str) -> int:
     today = date.today()
     rows = list(await db.scalars(select(LlmUsage).where(LlmUsage.user_id == user_id, LlmUsage.used_on == today)))

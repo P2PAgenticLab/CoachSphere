@@ -4,6 +4,14 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { apiFetch } from "@/lib/auth/client";
 
+type Usage = {
+  email: string;
+  day: string;
+  tokens: number;
+  costUsd: number;
+  calls: number;
+};
+
 type Row = {
   id: string;
   email: string;
@@ -17,6 +25,7 @@ type Row = {
 export function AdminScreen() {
   const router = useRouter();
   const [rows, setRows] = useState<Row[] | null>(null);
+  const [usage, setUsage] = useState<Usage[] | null>(null);
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -32,6 +41,12 @@ export function AdminScreen() {
       })
       .then((body) => {
         if (body) setRows(body.learners);
+      })
+      .then(() => apiFetch("/v1/admin/usage"))
+      .then(async (response) => {
+        if (!response || !response.ok) return;
+        const body = (await response.json()) as { usage: Usage[] };
+        setUsage(body.usage);
       })
       .catch((reason: Error) => setError(reason.message));
   }, [router]);
@@ -85,6 +100,40 @@ export function AdminScreen() {
                 <td>{row.certificate ?? "—"}</td>
               </tr>
             ))}
+          </tbody>
+        </table>
+      ) : null}
+      <h2 className="mt-10 font-serif text-3xl">Tokens and cost</h2>
+      <p className="mt-2 text-muted">Live coach calls, per learner per day. Demo mode does not spend tokens.</p>
+      {usage ? (
+        <table className="mt-4 w-full border-collapse text-sm">
+          <thead>
+            <tr className="border-b border-line text-left">
+              <th className="py-2">Learner</th>
+              <th>Day</th>
+              <th>Tokens</th>
+              <th>Cost USD</th>
+              <th>Calls</th>
+            </tr>
+          </thead>
+          <tbody>
+            {usage.length === 0 ? (
+              <tr>
+                <td className="py-2 text-muted" colSpan={5}>
+                  No live coach calls yet.
+                </td>
+              </tr>
+            ) : (
+              usage.map((row) => (
+                <tr key={`${row.email}-${row.day}`} className="border-b border-line">
+                  <td className="py-2">{row.email}</td>
+                  <td>{row.day}</td>
+                  <td>{row.tokens}</td>
+                  <td>{row.costUsd}</td>
+                  <td>{row.calls}</td>
+                </tr>
+              ))
+            )}
           </tbody>
         </table>
       ) : null}

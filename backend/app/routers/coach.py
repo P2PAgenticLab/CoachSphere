@@ -13,9 +13,9 @@ from app.config import get_settings
 from app.content import get_catalog
 from app.db import get_db
 from app.guard import injection_reason
-from app.llm import coaching_mode, get_llm, record_usage, tokens_used_today
+from app.llm import coaching_mode, get_llm, record_usage, tokens_used_today, usage_summary
 from app.models import LlmUsage, User
-from app.security import current_user
+from app.security import current_admin, current_user
 
 router = APIRouter(prefix="/v1")
 
@@ -198,6 +198,11 @@ async def coach_chat(body: ChatIn, user: User = Depends(current_user), db: Async
         yield _sse("done", {"mode": mode, "provider": provider, "model": model, "citations": len(citations)})
 
     return StreamingResponse(events(), media_type="text/event-stream")
+
+
+@router.get("/admin/usage")
+async def admin_usage(_: User = Depends(current_admin), db: AsyncSession = Depends(get_db)) -> dict:
+    return {"usage": await usage_summary(db)}
 
 
 @router.get("/coach/usage")
