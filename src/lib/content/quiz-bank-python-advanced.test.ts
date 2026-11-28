@@ -10,7 +10,7 @@ describe("Python advanced quiz bank", () => {
     assert.ok(course);
     assert.deepEqual(
       course.lessons.map((lesson) => lesson.id),
-      ["async-typing-performance", "checkpoint-advanced", "async-deep-dive"],
+      ["async-typing-performance", "checkpoint-advanced", "async-deep-dive", "typing-practice"],
     );
     for (const lesson of course.lessons) {
       assert.equal(lesson.status, "published");

@@ -5,6 +5,7 @@
   "status": "published",
   "lessons": [
     "access-groups",
-    "checkpoint-security"
+    "checkpoint-security",
+    "access-when-practice"
   ]
 }

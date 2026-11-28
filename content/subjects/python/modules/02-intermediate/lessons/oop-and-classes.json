@@ -1,0 +1,248 @@
+{
+  "id": "oop-and-classes",
+  "title": "Objects and classes",
+  "summary": "Put behavior on the object that owns the data, and keep a class small enough to name.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Give the class one responsibility you can name",
+    "Pass collaborators in instead of building them inside the method"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "python"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, write the choice, the reason, and what you will not do.",
+    "client": "For your team, a reviewer who missed the meeting should still be able to check the answer.",
+    "student": "In an interview, give the definition first, then one small example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "oop-and-classes-1",
+        "type": "multiple_choice",
+        "prompt": "When is a class too big?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When it has an initializer"
+          },
+          {
+            "id": "b",
+            "text": "When a test passes a stand-in"
+          },
+          {
+            "id": "c",
+            "text": "When the method returns a result"
+          },
+          {
+            "id": "d",
+            "text": "When you cannot name one responsibility"
+          }
+        ],
+        "correctChoiceId": "d",
+        "explanation": "One sentence, one job."
+      },
+      {
+        "id": "oop-and-classes-2",
+        "type": "multiple_choice",
+        "prompt": "Where does a method belong?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "In a print"
+          },
+          {
+            "id": "b",
+            "text": "On a subclass that only changes the name"
+          },
+          {
+            "id": "c",
+            "text": "On the object that owns the data it changes"
+          },
+          {
+            "id": "d",
+            "text": "On whichever class is open"
+          }
+        ],
+        "correctChoiceId": "c",
+        "explanation": "The data and the behavior stay together."
+      },
+      {
+        "id": "oop-and-classes-3",
+        "type": "multiple_choice",
+        "prompt": "How should a class get a database client?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The test skips it"
+          },
+          {
+            "id": "b",
+            "text": "The caller passes it in"
+          },
+          {
+            "id": "c",
+            "text": "The method constructs it"
+          },
+          {
+            "id": "d",
+            "text": "The class reads a secret from the source file"
+          }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "A collaborator is an argument. A test can pass a stand-in."
+      },
+      {
+        "id": "oop-and-classes-4",
+        "type": "multiple_choice",
+        "prompt": "What does a test pass?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A stand-in for the collaborator, then it asserts the result"
+          },
+          {
+            "id": "b",
+            "text": "The production password"
+          },
+          {
+            "id": "c",
+            "text": "Nothing, and it hopes no exception is raised"
+          },
+          {
+            "id": "d",
+            "text": "The machine name"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The assert stays next to the input."
+      },
+      {
+        "id": "oop-and-classes-5",
+        "type": "multiple_choice",
+        "prompt": "What should __repr__ leave out?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The object's name"
+          },
+          {
+            "id": "b",
+            "text": "A field a developer needs"
+          },
+          {
+            "id": "c",
+            "text": "The class name"
+          },
+          {
+            "id": "d",
+            "text": "A password or token"
+          }
+        ],
+        "correctChoiceId": "d",
+        "explanation": "A representation is for debugging, not for secrets."
+      },
+      {
+        "id": "oop-and-classes-6",
+        "type": "multiple_choice",
+        "prompt": "When is inheritance the wrong tool?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When there is one level and a real substitution"
+          },
+          {
+            "id": "b",
+            "text": "When the method uses the parent's data"
+          },
+          {
+            "id": "c",
+            "text": "When the subclass cannot stand in for the parent"
+          },
+          {
+            "id": "d",
+            "text": "When the child really is the parent"
+          }
+        ],
+        "correctChoiceId": "c",
+        "explanation": "If you cannot substitute it, do not inherit it."
+      },
+      {
+        "id": "oop-and-classes-7",
+        "type": "multiple_choice",
+        "prompt": "What is a collaborator?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A global password"
+          },
+          {
+            "id": "b",
+            "text": "Another object the class uses and does not construct in secret"
+          },
+          {
+            "id": "c",
+            "text": "A subclass with no methods"
+          },
+          {
+            "id": "d",
+            "text": "A printed line"
+          }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "Pass it in. Do not hide the construction."
+      },
+      {
+        "id": "oop-and-classes-8",
+        "type": "multiple_choice",
+        "prompt": "What will you not store beside the domain data?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A secret"
+          },
+          {
+            "id": "b",
+            "text": "The identifier the object owns"
+          },
+          {
+            "id": "c",
+            "text": "A count the method returns"
+          },
+          {
+            "id": "d",
+            "text": "The name of the responsibility"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A token is a collaborator, not a field you print."
+      },
+      {
+        "id": "oop-and-classes-9",
+        "type": "short_answer",
+        "prompt": "What is the class responsible for, and what do you pass in?",
+        "rubric": "One named job, and the collaborator the caller provides.",
+        "sampleAnswer": "Name one responsibility, and pass the collaborator in instead of constructing it inside the method.",
+        "keywords": [
+          "responsibility",
+          "collaborator"
+        ],
+        "explanation": "One job. The collaborator is an argument."
+      },
+      {
+        "id": "oop-and-classes-10",
+        "type": "short_answer",
+        "prompt": "What will you not store on the instance?",
+        "rubric": "A secret.",
+        "sampleAnswer": "Do not store a password or token on the instance next to the domain data.",
+        "keywords": [
+          "secret",
+          "token"
+        ],
+        "explanation": "A secret is not a field you print."
+      }
+    ]
+  }
+}

@@ -6,6 +6,7 @@
   "lessons": [
     "async-typing-performance",
     "checkpoint-advanced",
-    "async-deep-dive"
+    "async-deep-dive",
+    "typing-practice"
   ]
 }
