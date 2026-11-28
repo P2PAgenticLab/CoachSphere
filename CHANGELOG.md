@@ -33,3 +33,4 @@
 - SEED_DEMO=1 creates the Koteswar demo learner, and the README shows docker run for the API.
 - Production refuses SEED_DEMO and the demo password. Login is rate limited, and responses send security headers.
 - Local development stays on SQLite. Docker Compose and CI can run the same API tests on Postgres.
+- Admins can download cohort progress as CSV. Other learners cannot.

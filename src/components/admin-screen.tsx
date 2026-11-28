@@ -40,6 +40,26 @@ export function AdminScreen() {
     <main className="mx-auto max-w-5xl px-4 py-8">
       <h1 className="font-serif text-4xl tracking-tight">Learners</h1>
       <p className="mt-2 text-muted">Progress for every account. Admins are the addresses in ADMIN_EMAILS.</p>
+      <button
+        type="button"
+        className="mt-4 rounded-full border border-line px-4 py-2 text-sm font-semibold"
+        onClick={async () => {
+          const response = await apiFetch("/v1/admin/learners.csv");
+          if (!response.ok) {
+            setError("The CSV could not be downloaded.");
+            return;
+          }
+          const blob = await response.blob();
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement("a");
+          link.href = url;
+          link.download = "learners.csv";
+          link.click();
+          URL.revokeObjectURL(url);
+        }}
+      >
+        Download CSV
+      </button>
       {error ? <p className="mt-6 text-bad">{error}</p> : null}
       {rows ? (
         <table className="mt-6 w-full border-collapse text-sm">
