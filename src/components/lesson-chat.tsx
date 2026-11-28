@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useState, type Dispatch, type SetStateAction } from "react";
 import { apiBase, readToken } from "@/lib/auth/client";
 import type { PublicLesson } from "@/lib/content/types";
@@ -133,17 +132,11 @@ export function LessonChat({
             onChange={(event) => setDraft(event.target.value)}
             className="min-w-0 flex-1 rounded-xl border border-line bg-paper px-3 py-2"
           />
-          <button type="submit" disabled={busy} className="rounded-full bg-spruce px-4 py-2 text-sm font-semibold text-paper disabled:opacity-50">
-            Send
-          </button>
-        </div>
-        <p className="mt-2 text-xs text-muted">
-          <Link href="/login" className="font-semibold text-copper-deep">
-            Sign in
-          </Link>{" "}
-          if this browser does not have a session yet.
-        </p>
-      </form>
+            <button type="submit" disabled={busy} className="rounded-full bg-spruce px-4 py-2 text-sm font-semibold text-paper disabled:opacity-50">
+              Send
+            </button>
+          </div>
+        </form>
     </section>
   );
 }
