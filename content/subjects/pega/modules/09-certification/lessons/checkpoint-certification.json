@@ -80,6 +80,168 @@
           "shipped"
         ],
         "explanation": "Lead architect work sits on senior delivery, not on vocabulary."
+      },
+      {
+        "id": "checkpoint-certification-4",
+        "type": "multiple_choice",
+        "prompt": "A consultant who has never opened App Studio is on which path?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "CSA: platform, case life cycle, data, and UI"
+          },
+          {
+            "id": "b",
+            "text": "LSA this quarter"
+          },
+          {
+            "id": "c",
+            "text": "CSSA integrations only"
+          },
+          {
+            "id": "d",
+            "text": "No path until they buy a practice test"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The new consultant is on the CSA path."
+      },
+      {
+        "id": "checkpoint-certification-5",
+        "type": "multiple_choice",
+        "prompt": "A senior who has shipped three case types and now owns integrations is on which path?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "CSSA: decisioning, connectors, and design tradeoffs"
+          },
+          {
+            "id": "b",
+            "text": "CSA flash cards"
+          },
+          {
+            "id": "c",
+            "text": "LSA reuse across applications"
+          },
+          {
+            "id": "d",
+            "text": "The same path as the new consultant"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The senior is on the CSSA path. Neither of them is an LSA candidate this quarter."
+      },
+      {
+        "id": "checkpoint-certification-6",
+        "type": "multiple_choice",
+        "prompt": "Where does a ruleset stack belong in this checkpoint?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "CSA"
+          },
+          {
+            "id": "b",
+            "text": "LSA only"
+          },
+          {
+            "id": "c",
+            "text": "Neither exam"
+          },
+          {
+            "id": "d",
+            "text": "CSSA instead of the case life cycle"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The ruleset stack is platform work. That is the CSA core."
+      },
+      {
+        "id": "checkpoint-certification-7",
+        "type": "multiple_choice",
+        "prompt": "Where does Connect REST belong?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "CSSA"
+          },
+          {
+            "id": "b",
+            "text": "CSA, before the case life cycle"
+          },
+          {
+            "id": "c",
+            "text": "LSA this quarter"
+          },
+          {
+            "id": "d",
+            "text": "Neither. It is a UI topic"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Connectors and design tradeoffs are the senior path."
+      },
+      {
+        "id": "checkpoint-certification-8",
+        "type": "multiple_choice",
+        "prompt": "Why is LSA not this quarter's goal?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "LSA is the reuse and deployment conversation after the senior work is real"
+          },
+          {
+            "id": "b",
+            "text": "LSA is the first exam"
+          },
+          {
+            "id": "c",
+            "text": "The new consultant should skip CSA"
+          },
+          {
+            "id": "d",
+            "text": "Exam question IDs are the study plan"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "LSA comes after the senior work is real. This quarter is CSA for the new consultant and CSSA for the senior."
+      },
+      {
+        "id": "checkpoint-certification-9",
+        "type": "multiple_choice",
+        "prompt": "What will you not list?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Exam question IDs"
+          },
+          {
+            "id": "b",
+            "text": "Which topics are CSA"
+          },
+          {
+            "id": "c",
+            "text": "Which topics are CSSA"
+          },
+          {
+            "id": "d",
+            "text": "Why LSA waits"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Sort the topics. Do not list exam question IDs."
+      },
+      {
+        "id": "checkpoint-certification-10",
+        "type": "short_answer",
+        "prompt": "Put ruleset stack and Connect REST on CSA or CSSA, and say why LSA waits.",
+        "rubric": "Ruleset stack is CSA. Connect REST is CSSA. LSA waits until senior design work is real.",
+        "sampleAnswer": "The ruleset stack is CSA. Connect REST is CSSA. LSA waits because reuse and deployment come after the senior work is real.",
+        "keywords": [
+          "csa",
+          "cssa"
+        ],
+        "explanation": "The path is sequential. LSA is not this quarter."
       }
     ]
   }

@@ -81,6 +81,168 @@
           "case"
         ],
         "explanation": "The exam words are easier after you have watched a case run."
+      },
+      {
+        "id": "csa-cssa-lsa-4",
+        "type": "multiple_choice",
+        "prompt": "What does CSA check?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "That you can build a small application the platform's way"
+          },
+          {
+            "id": "b",
+            "text": "Reuse across an application family"
+          },
+          {
+            "id": "c",
+            "text": "Only integration design"
+          },
+          {
+            "id": "d",
+            "text": "Deployment of several applications"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "CSA is Certified System Architect. It checks case types, data, UI, decisions, and the studios."
+      },
+      {
+        "id": "csa-cssa-lsa-5",
+        "type": "multiple_choice",
+        "prompt": "What does CSSA add on top of CSA?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Design: integrations, case design choices, performance, and rules you should not write"
+          },
+          {
+            "id": "b",
+            "text": "Nothing. The exams are interchangeable"
+          },
+          {
+            "id": "c",
+            "text": "Only flash cards from CSA"
+          },
+          {
+            "id": "d",
+            "text": "Lead responsibility for an application family"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "CSSA assumes the CSA skills and asks you to design."
+      },
+      {
+        "id": "csa-cssa-lsa-6",
+        "type": "multiple_choice",
+        "prompt": "What is LSA about?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "An application family: reuse, guardrail scores, deployment, and a design another team can extend"
+          },
+          {
+            "id": "b",
+            "text": "The first case life cycle"
+          },
+          {
+            "id": "c",
+            "text": "Memorizing CSA flash cards"
+          },
+          {
+            "id": "d",
+            "text": "A single section"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "LSA is Lead System Architect. It is about an application family, not the first case you can draw."
+      },
+      {
+        "id": "csa-cssa-lsa-7",
+        "type": "multiple_choice",
+        "prompt": "What is the practical loop at every level?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Build a small case, trace it, read the clipboard, explain the ruleset, then take questions"
+          },
+          {
+            "id": "b",
+            "text": "Buy another practice test"
+          },
+          {
+            "id": "c",
+            "text": "Skip the case and memorize question IDs"
+          },
+          {
+            "id": "d",
+            "text": "Sit LSA first"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Questions are the checkpoint. The case is the study."
+      },
+      {
+        "id": "csa-cssa-lsa-8",
+        "type": "multiple_choice",
+        "prompt": "How do guardrails show up as you climb?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "CSA knows they exist, CSSA chooses the preferred rule type, LSA wants a reusable application that scores well"
+          },
+          {
+            "id": "b",
+            "text": "Only LSA has heard of them"
+          },
+          {
+            "id": "c",
+            "text": "They replace the case life cycle"
+          },
+          {
+            "id": "d",
+            "text": "They are suppressed so the score looks good"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "LSA wants the application to score well because the design is reusable, not because someone suppressed warnings."
+      },
+      {
+        "id": "csa-cssa-lsa-9",
+        "type": "multiple_choice",
+        "prompt": "How does P2P read the titles?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A CSA implements a specified case, a CSSA designs the case and the integration, an LSA says how applications share rules"
+          },
+          {
+            "id": "b",
+            "text": "The titles are interchangeable"
+          },
+          {
+            "id": "c",
+            "text": "Three CSAs cover an LSA problem"
+          },
+          {
+            "id": "d",
+            "text": "CSSA is only a practice test"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The titles are not interchangeable. A project that staffs three CSAs for an LSA problem will slip."
+      },
+      {
+        "id": "csa-cssa-lsa-10",
+        "type": "short_answer",
+        "prompt": "Which course topics are the CSA core, and which are the senior work?",
+        "rubric": "Platform, case, data, and UI are CSA. Decisioning, integrations, security, and reporting are senior work.",
+        "sampleAnswer": "CSA practice starts with a case life cycle. Senior practice is where a connector and an integration design belong.",
+        "keywords": [
+          "case",
+          "integration"
+        ],
+        "explanation": "Use the course in that order. Certification prep is where you say which exam a topic belongs to."
       }
     ]
   }
