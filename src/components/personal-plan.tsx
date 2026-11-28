@@ -6,6 +6,7 @@ import type { PublicCatalog, PublicQuestion, TrackId } from "@/lib/content/types
 import type { AcademyCourse } from "@/lib/plan/academy";
 import { planLevelsFromInferences, startFromIntake } from "@/lib/plan/from-intake";
 import { buildSprintDays } from "@/lib/plan/sprint-days";
+import { linkedInShareUrl, planPdf, planSummary } from "@/lib/plan/share";
 import {
   answerInterview,
   buildPersonalPlan,
@@ -326,6 +327,30 @@ export function PersonalPlanStudio({
             </button>
             <button type="button" className="rounded-full border border-line px-4 py-2 text-sm font-semibold" onClick={() => window.print()}>
               Print
+            </button>
+            <a
+              className="rounded-full border border-line px-4 py-2 text-sm font-semibold"
+              href={linkedInShareUrl(planSummary(plan))}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Share on LinkedIn
+            </a>
+            <button
+              type="button"
+              className="rounded-full border border-line px-4 py-2 text-sm font-semibold"
+              onClick={() => {
+                const bytes = planPdf(plan);
+                const blob = new Blob([bytes], { type: "application/pdf" });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement("a");
+                link.href = url;
+                link.download = "coachsphere-plan.pdf";
+                link.click();
+                URL.revokeObjectURL(url);
+              }}
+            >
+              Download PDF
             </button>
           </div>
           {markdown ? (
