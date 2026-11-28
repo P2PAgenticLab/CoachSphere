@@ -51,3 +51,4 @@
 - Pega BSA adds a requirements workshop and a DCO practice, and Python adds a pandas lesson. Each has a 10-question bank.
 - An Agentic AI starter publishes lessons on model calls, retrieval, tools, agents, and evaluation, each with a 10-question bank, and maps them to the AI engineer role.
 - Mock interviews for Pega BSA, Pega CSA, and Python backend score from a rubric and stay in demo mode without a model key.
+- Organizations and cohorts keep P2P and client teams apart. An admin sees only their org, and an invite link joins the right cohort.
