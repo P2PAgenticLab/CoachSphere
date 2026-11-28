@@ -1,0 +1,249 @@
+{
+  "id": "sql-from-python",
+  "title": "SQL from Python",
+  "summary": "Call a join you already understand from a Python function, with parameters and a stated grain.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Keep the SQL grain when calling it from Python",
+    "Pass request values as parameters"
+  ],
+  "exercise": false,
+  "checkpoint": false,
+  "skillIds": [
+    "sql",
+    "python"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P service, say which query the route runs and which status it returns.",
+    "client": "For your team, the route is the contract and the query is the grain you already know from SQL.",
+    "student": "In an interview, start from the SQL you know, then show the Python function that runs it."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "sql-from-python-1",
+        "type": "multiple_choice",
+        "prompt": "Who decides which rows belong together?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The SQL you already trust"
+          },
+          {
+            "id": "b",
+            "text": "A Python loop over two full tables"
+          },
+          {
+            "id": "c",
+            "text": "A print statement"
+          },
+          {
+            "id": "d",
+            "text": "The HTTP status code"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Python calls the statement. The SQL still decides the grain."
+      },
+      {
+        "id": "sql-from-python-2",
+        "type": "multiple_choice",
+        "prompt": "How should a request value enter the statement?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Formatted into the SQL string"
+          },
+          {
+            "id": "b",
+            "text": "Concatenated after SELECT"
+          },
+          {
+            "id": "c",
+            "text": "As a parameter placeholder"
+          },
+          {
+            "id": "d",
+            "text": "Only in a comment"
+          }
+        ],
+        "correctChoiceId": "c",
+        "explanation": "A placeholder keeps the statement the same shape you would run in a worksheet."
+      },
+      {
+        "id": "sql-from-python-3",
+        "type": "multiple_choice",
+        "prompt": "What should the function return?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A printed table"
+          },
+          {
+            "id": "b",
+            "text": "Rows the caller can test"
+          },
+          {
+            "id": "c",
+            "text": "The database password"
+          },
+          {
+            "id": "d",
+            "text": "An HTML page"
+          }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "Return rows. The next lesson puts them behind a route."
+      },
+      {
+        "id": "sql-from-python-4",
+        "type": "multiple_choice",
+        "prompt": "When should the connection close?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When the call ends, including when the database raises"
+          },
+          {
+            "id": "b",
+            "text": "Only on success"
+          },
+          {
+            "id": "c",
+            "text": "Never. Leave it open"
+          },
+          {
+            "id": "d",
+            "text": "After the process restarts"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A context manager closes the connection on the way out."
+      },
+      {
+        "id": "sql-from-python-5",
+        "type": "multiple_choice",
+        "prompt": "What do you say before writing the query?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The framework name"
+          },
+          {
+            "id": "b",
+            "text": "The font"
+          },
+          {
+            "id": "c",
+            "text": "The exam id"
+          },
+          {
+            "id": "d",
+            "text": "What one row means"
+          }
+        ],
+        "correctChoiceId": "d",
+        "explanation": "State the grain first. One row is one order, or one learner, and you say which."
+      },
+      {
+        "id": "sql-from-python-6",
+        "type": "multiple_choice",
+        "prompt": "Why not join two tables in a Python loop?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Python cannot loop"
+          },
+          {
+            "id": "b",
+            "text": "The database should do the join it is built for"
+          },
+          {
+            "id": "c",
+            "text": "Loops are always faster"
+          },
+          {
+            "id": "d",
+            "text": "SQL cannot join"
+          }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "If the database can join, it should. Python is the caller."
+      },
+      {
+        "id": "sql-from-python-7",
+        "type": "multiple_choice",
+        "prompt": "What can a test assert without a real database?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The production password"
+          },
+          {
+            "id": "b",
+            "text": "The color of the terminal"
+          },
+          {
+            "id": "c",
+            "text": "The parameter that was sent and the row count"
+          },
+          {
+            "id": "d",
+            "text": "Nothing"
+          }
+        ],
+        "correctChoiceId": "c",
+        "explanation": "A fake cursor is enough to see the parameter and the row count."
+      },
+      {
+        "id": "sql-from-python-8",
+        "type": "multiple_choice",
+        "prompt": "Which error should you let surface?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "One you did not expect"
+          },
+          {
+            "id": "b",
+            "text": "Every error, by hiding it"
+          },
+          {
+            "id": "c",
+            "text": "Only a missing font"
+          },
+          {
+            "id": "d",
+            "text": "A successful read"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Catch the error you expect. Let the others surface."
+      },
+      {
+        "id": "sql-from-python-9",
+        "type": "short_answer",
+        "prompt": "What stays in SQL, and what does Python do?",
+        "rubric": "SQL keeps the grain. Python runs the statement and returns rows.",
+        "sampleAnswer": "The SQL keeps the grain of the rows. Python opens the connection, runs that statement, and returns the rows.",
+        "keywords": [
+          "sql",
+          "rows"
+        ],
+        "explanation": "SQL decides the rows. Python calls it."
+      },
+      {
+        "id": "sql-from-python-10",
+        "type": "short_answer",
+        "prompt": "Why use a placeholder instead of formatting the id into the SQL?",
+        "rubric": "So the statement shape stays stable and the value is data.",
+        "sampleAnswer": "A placeholder keeps the statement shape stable and treats the id as data, not as SQL text.",
+        "keywords": [
+          "placeholder",
+          "data"
+        ],
+        "explanation": "The value is data. It is not part of the statement text."
+      }
+    ]
+  }
+}
