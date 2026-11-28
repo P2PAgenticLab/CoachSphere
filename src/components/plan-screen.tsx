@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import type { PublicCatalog } from "@/lib/content/types";
+import type { PublicCatalog, PublicQuestion } from "@/lib/content/types";
+import type { AcademyCourse } from "@/lib/plan/academy";
 import {
   buildSkillPlan,
   currentStep,
@@ -17,7 +18,15 @@ import { PersonalPlanStudio } from "./personal-plan";
 import { TopBar } from "./top-bar";
 import { useLearner } from "./use-learner";
 
-export function PlanScreen({ catalog }: { catalog: PublicCatalog }) {
+export function PlanScreen({
+  catalog,
+  academy = [],
+  quizzes = {},
+}: {
+  catalog: PublicCatalog;
+  academy?: AcademyCourse[];
+  quizzes?: Record<string, PublicQuestion[]>;
+}) {
   const learner = useLearner();
   const [plan, setPlan] = useState<SkillPlan | null | undefined>(undefined);
   const goals = listPlanGoals(catalog);
@@ -58,7 +67,7 @@ export function PlanScreen({ catalog }: { catalog: PublicCatalog }) {
     <>
       <TopBar catalog={catalog} profile={profile} onTrackChange={learner.setTrack} />
       <main className="mx-auto max-w-4xl px-4 py-8 lg:px-6">
-        <PersonalPlanStudio catalog={catalog} trackId={profile.trackId} />
+        <PersonalPlanStudio catalog={catalog} trackId={profile.trackId} academy={academy} quizzes={quizzes} />
         <p className="mt-12 text-xs uppercase tracking-[0.16em] text-muted">Module path</p>
         <h2 className="mt-2 font-serif text-3xl tracking-tight">Or follow a subject in order</h2>
         <p className="mt-3 max-w-2xl text-muted">

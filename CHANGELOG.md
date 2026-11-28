@@ -27,3 +27,4 @@
 - Pega Academy courses are a curated catalog and are attached to plan days for the matching role.
 - Cloud Run deploy is a non-root image and the workflow stays skipped until the GCP repository variables are set.
 - Pega BSA now includes App Studio, user stories, Constellation, and CPBA prep, each with a 10-question bank.
+- Each sprint day shows its lesson, a Pega Academy link, and a 10-question quiz. A score under 70 percent repeats that topic the next day and can be saved on the dashboard.

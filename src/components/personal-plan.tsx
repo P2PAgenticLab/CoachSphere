@@ -2,8 +2,10 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import type { PublicCatalog, TrackId } from "@/lib/content/types";
+import type { PublicCatalog, PublicQuestion, TrackId } from "@/lib/content/types";
+import type { AcademyCourse } from "@/lib/plan/academy";
 import { planLevelsFromInferences, startFromIntake } from "@/lib/plan/from-intake";
+import { buildSprintDays } from "@/lib/plan/sprint-days";
 import {
   answerInterview,
   buildPersonalPlan,
@@ -16,6 +18,7 @@ import {
   type Interview,
   type PersonalPlan,
 } from "@/lib/plan/personal";
+import { SprintDays } from "./sprint-days";
 
 const STORAGE_KEY = "coachsphere.personal-plan.v1";
 const INTAKE_KEY = "coachsphere.intake.v1";
@@ -36,7 +39,17 @@ function readIntake(): { text: string; roleTitle: string; inferences: { skillId:
   }
 }
 
-export function PersonalPlanStudio({ catalog, trackId }: { catalog: PublicCatalog; trackId: TrackId }) {
+export function PersonalPlanStudio({
+  catalog,
+  trackId,
+  academy = [],
+  quizzes = {},
+}: {
+  catalog: PublicCatalog;
+  trackId: TrackId;
+  academy?: AcademyCourse[];
+  quizzes?: Record<string, PublicQuestion[]>;
+}) {
   const [profileText, setProfileText] = useState(() => (typeof window === "undefined" ? "" : (readIntake()?.text ?? "")));
   const [currentTitle, setCurrentTitle] = useState("");
   const [targetJob, setTargetJob] = useState(() => (typeof window === "undefined" ? "" : (readIntake()?.roleTitle ?? "")));
@@ -212,6 +225,7 @@ export function PersonalPlanStudio({ catalog, trackId }: { catalog: PublicCatalo
           <p className="text-sm text-muted">
             {plan.weeks} weeks · {plan.hoursPerWeek} hours a week · {progressLabel}
           </p>
+          <SprintDays days={buildSprintDays(plan, academy, quizzes)} />
           <section className="rounded-2xl border border-line bg-card p-5">
             <h3 className="font-serif text-2xl">Gaps</h3>
             <ul className="mt-3 space-y-1 text-sm">
