@@ -38,7 +38,7 @@ printf '%s' 'replace-with-a-long-random-string' | \
   gcloud secrets create JWT_SECRET --data-file=-
 ```
 
-Cloud Run's disk is ephemeral. Use Cloud SQL Postgres for `DATABASE_URL` before real learners sign up. LinkedIn client id and secret, if you use them, are additional Secret Manager values you pass with `--set-secrets` the same way.
+Cloud Run's disk is ephemeral. Use Cloud SQL Postgres for `DATABASE_URL` before real learners sign up. LinkedIn client id and secret, if you use them, are additional Secret Manager values you pass with `--set-secrets` the same way. The Cloud SQL section below is the connection and the migration step. This document does not deploy anything.
 
 8. Set the repository variables listed above. The next push to `main` runs `.github/workflows/deploy-cloud-run.yml`. Until those variables exist, that workflow's deploy job stays skipped.
 
@@ -49,3 +49,43 @@ gcloud run services describe coachsphere-api --region us-central1 --format 'valu
 ```
 
 `GET /healthz` returns `{"status":"ok"}`.
+
+## Cloud SQL
+
+Create a Postgres 16 instance, a database named `coachsphere`, and a user. Enable `sqladmin.googleapis.com`. Grant the runtime service account `roles/cloudsql.client`.
+
+Cloud Run mounts the Cloud SQL connector socket when the service is deployed with the instance attached:
+
+```bash
+gcloud run deploy coachsphere-api \
+  --add-cloudsql-instances PROJECT:REGION:INSTANCE \
+  --set-secrets DATABASE_URL=DATABASE_URL:latest,JWT_SECRET=JWT_SECRET:latest
+```
+
+`DATABASE_URL` uses that socket. asyncpg reads the `host` query parameter as the unix socket directory:
+
+```text
+postgresql+asyncpg://USER:PASSWORD@/coachsphere?host=/cloudsql/PROJECT:REGION:INSTANCE
+```
+
+Do not put the instance's public IP in the URL. Alembic rewrites `postgresql+asyncpg://` to `postgresql+psycopg://` for migrations, and psycopg uses the same socket path.
+
+Outside Cloud Run, the [Cloud SQL Python Connector](https://github.com/GoogleCloudPlatform/cloud-sql-python-connector) can open the instance with the same IAM identity. The app still expects `DATABASE_URL`. On Cloud Run, prefer `--add-cloudsql-instances` and the socket URL above so the image does not need a second connection library.
+
+### Migrations on deploy
+
+Run Alembic against Cloud SQL before the new revision takes traffic. The image already contains `alembic.ini` and `alembic/` and its working directory is `/app`, so a Cloud Run job can use the same image:
+
+```bash
+gcloud run jobs create coachsphere-migrate \
+  --image IMAGE \
+  --region REGION \
+  --set-cloudsql-instances PROJECT:REGION:INSTANCE \
+  --set-secrets DATABASE_URL=DATABASE_URL:latest \
+  --command python \
+  --args=-m,alembic,upgrade,head
+
+gcloud run jobs execute coachsphere-migrate --region REGION --wait
+```
+
+`python -m alembic upgrade head` applies `backend/alembic/versions`. Execute the job on each schema change, then deploy the service. A failed migration should stop the rollout. The GitHub deploy workflow stays skipped until the GCP repository variables are set, and it does not run this job for you.
