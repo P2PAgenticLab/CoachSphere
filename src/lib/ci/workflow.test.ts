@@ -1,0 +1,17 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { describe, it } from "node:test";
+
+const workflow = fs.readFileSync(path.join(process.cwd(), ".github", "workflows", "ci.yml"), "utf8");
+
+describe("pull request CI", () => {
+  it("runs the Node suite, lint, and the API tests on every pull request", () => {
+    assert.match(workflow, /pull_request:/);
+    assert.match(workflow, /npm test/);
+    assert.match(workflow, /npm run lint/);
+    assert.match(workflow, /python -m pytest/);
+    assert.match(workflow, /node-version: 22/);
+    assert.match(workflow, /python-version: "3.12"/);
+  });
+});
