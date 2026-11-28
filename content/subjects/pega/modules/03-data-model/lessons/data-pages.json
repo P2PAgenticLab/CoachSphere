@@ -80,6 +80,93 @@
           "connector"
         ],
         "explanation": "Scope says who shares the cache. The source says how the page is filled."
+      },
+      {
+        "id": "data-pages-4",
+        "type": "multiple_choice",
+        "prompt": "What is reference data?",
+        "choices": [
+          { "id": "a", "text": "Facts that already live in a system of record, such as a customer or a product list" },
+          { "id": "b", "text": "The only facts a case is allowed to store" },
+          { "id": "c", "text": "A ruleset version" },
+          { "id": "d", "text": "The operator password" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The case holds the work. Reference data is everything else that already lives in a system of record."
+      },
+      {
+        "id": "data-pages-5",
+        "type": "multiple_choice",
+        "prompt": "What does thread scope mean?",
+        "choices": [
+          { "id": "a", "text": "This request's work" },
+          { "id": "b", "text": "Every request on the server" },
+          { "id": "c", "text": "The operator's whole session" },
+          { "id": "d", "text": "A list that changes once a morning" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Thread scope is this request. Requestor scope is this operator's session. Node scope is every request on that server."
+      },
+      {
+        "id": "data-pages-6",
+        "type": "multiple_choice",
+        "prompt": "When is node scope the wrong choice?",
+        "choices": [
+          { "id": "a", "text": "One operator's cart" },
+          { "id": "b", "text": "A branch-address list that changes rarely" },
+          { "id": "c", "text": "A product list shared by every user" },
+          { "id": "d", "text": "A catalog published each morning" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Node scope is right for a list that changes rarely and is shared. It is wrong for one operator's cart."
+      },
+      {
+        "id": "data-pages-7",
+        "type": "multiple_choice",
+        "prompt": "What is a savable data page for?",
+        "choices": [
+          { "id": "a", "text": "Creating or updating a record without a hand-rolled activity per screen" },
+          { "id": "b", "text": "Copying the customer into every case" },
+          { "id": "c", "text": "Replacing the clipboard viewer" },
+          { "id": "d", "text": "Storing the ruleset stack" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Savable data pages read and write data types. The case references the data. It does not become the database of record."
+      },
+      {
+        "id": "data-pages-8",
+        "type": "multiple_choice",
+        "prompt": "A screen is blank. What do you check before adding another property to the case?",
+        "choices": [
+          { "id": "a", "text": "The page name, the scope, and the source" },
+          { "id": "b", "text": "The operator email signature" },
+          { "id": "c", "text": "Only the database vendor" },
+          { "id": "d", "text": "A new child case" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The tracer and the clipboard show what a data page returned. Look at the page name, the scope, and the source first."
+      },
+      {
+        "id": "data-pages-9",
+        "type": "multiple_choice",
+        "prompt": "Which refresh strategy fits a customer's balance?",
+        "choices": [
+          { "id": "a", "text": "Read it when the case needs it, not a cache that lives for hours" },
+          { "id": "b", "text": "A node-scoped page that lives all day" },
+          { "id": "c", "text": "Paste the balance onto every old case" },
+          { "id": "d", "text": "Refresh it only when the ruleset is locked" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A node-scoped page of branch addresses can live for hours. A page of this customer's balance cannot."
+      },
+      {
+        "id": "data-pages-10",
+        "type": "short_answer",
+        "prompt": "In one or two sentences, what does the case store, and what do data pages do?",
+        "rubric": "Says the case stores the work and data pages borrow or save reference data at a matching scope.",
+        "sampleAnswer": "The case stores the work. Data pages borrow or save reference data at a scope that matches how often it changes and who may see it.",
+        "keywords": ["case", "data page"],
+        "explanation": "That is the design sentence: the case stores the work, and data pages borrow or save reference data."
       }
     ]
   }
