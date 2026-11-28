@@ -80,6 +80,168 @@
           "none"
         ],
         "explanation": "The annotation is the contract the checker and the reader share."
+      },
+      {
+        "id": "checkpoint-advanced-4",
+        "type": "multiple_choice",
+        "prompt": "Should count_passing become async because async is modern?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "No. It only walks a list"
+          },
+          {
+            "id": "b",
+            "text": "Yes. Every function should be async"
+          },
+          {
+            "id": "c",
+            "text": "Yes, so the type checker can run"
+          },
+          {
+            "id": "d",
+            "text": "Only if you also cache the network"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The function only walks a list. Async would add a scheduler to a CPU walk."
+      },
+      {
+        "id": "checkpoint-advanced-5",
+        "type": "multiple_choice",
+        "prompt": "What annotation allows a missing score and says every present score is an int?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "list[int | None]"
+          },
+          {
+            "id": "b",
+            "text": "list"
+          },
+          {
+            "id": "c",
+            "text": "async def"
+          },
+          {
+            "id": "d",
+            "text": "Any"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "int | None says a missing score is allowed. The list holds those values."
+      },
+      {
+        "id": "checkpoint-advanced-6",
+        "type": "multiple_choice",
+        "prompt": "What would you measure if someone still claimed the function was slow?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The hot call, with perf_counter or a profiler"
+          },
+          {
+            "id": "b",
+            "text": "How modern the keyword looks"
+          },
+          {
+            "id": "c",
+            "text": "Whether the type checker is green"
+          },
+          {
+            "id": "d",
+            "text": "The lesson title"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Performance work starts with a measurement. The hot function is rarely the one you find ugly."
+      },
+      {
+        "id": "checkpoint-advanced-7",
+        "type": "multiple_choice",
+        "prompt": "What will you not do in this checkpoint?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Rewrite the whole module"
+          },
+          {
+            "id": "b",
+            "text": "Say whether the function should be async"
+          },
+          {
+            "id": "c",
+            "text": "Annotate the scores argument"
+          },
+          {
+            "id": "d",
+            "text": "Name what you would measure"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Answer the async question, the annotation, and the measurement. Do not rewrite the whole module."
+      },
+      {
+        "id": "checkpoint-advanced-8",
+        "type": "multiple_choice",
+        "prompt": "What does the first proposed change actually add?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A scheduler around a CPU walk"
+          },
+          {
+            "id": "b",
+            "text": "A faster numerical loop"
+          },
+          {
+            "id": "c",
+            "text": "A correct annotation"
+          },
+          {
+            "id": "d",
+            "text": "A measured speedup"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Making count_passing async because async is modern adds a scheduler. The function only walks a list."
+      },
+      {
+        "id": "checkpoint-advanced-9",
+        "type": "multiple_choice",
+        "prompt": "What does the second proposed change do?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Tells the next reader that a missing score is allowed and present scores are ints"
+          },
+          {
+            "id": "b",
+            "text": "Makes the walk use more than one CPU"
+          },
+          {
+            "id": "c",
+            "text": "Caches the network"
+          },
+          {
+            "id": "d",
+            "text": "Rewrites the package"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The annotation tells the next reader the truth. It does not claim a speedup."
+      },
+      {
+        "id": "checkpoint-advanced-10",
+        "type": "short_answer",
+        "prompt": "Should count_passing be async, and what annotation fits scores?",
+        "rubric": "No, because it only walks a list. The scores annotation is list[int | None].",
+        "sampleAnswer": "Do not make count_passing async. Annotate scores as list[int | None].",
+        "keywords": [
+          "async",
+          "list"
+        ],
+        "explanation": "Async is for waiting. The annotation is the change that tells the truth."
       }
     ]
   }

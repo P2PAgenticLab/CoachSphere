@@ -81,6 +81,168 @@
           "time"
         ],
         "explanation": "A hunch about ugly code is not a measurement."
+      },
+      {
+        "id": "async-typing-performance-4",
+        "type": "multiple_choice",
+        "prompt": "What is async for?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Waiting on I/O so another request can run"
+          },
+          {
+            "id": "b",
+            "text": "Making a tight numerical loop faster"
+          },
+          {
+            "id": "c",
+            "text": "Replacing a type checker"
+          },
+          {
+            "id": "d",
+            "text": "Caching the clock"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Async is for waiting. A tight numerical loop gets slower if you add a scheduler and still have one CPU."
+      },
+      {
+        "id": "async-typing-performance-5",
+        "type": "multiple_choice",
+        "prompt": "What does an async function return before you await it?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A coroutine that has not run yet"
+          },
+          {
+            "id": "b",
+            "text": "The final HTTP body"
+          },
+          {
+            "id": "c",
+            "text": "A process pool"
+          },
+          {
+            "id": "d",
+            "text": "A green type-check"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Nothing happens until you await it, or until a runner such as asyncio.run starts it. Forgetting the await looks like the function did nothing."
+      },
+      {
+        "id": "async-typing-performance-6",
+        "type": "multiple_choice",
+        "prompt": "Why not mix a sync client into an async call stack?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The sync request blocks the event loop"
+          },
+          {
+            "id": "b",
+            "text": "Types stop working"
+          },
+          {
+            "id": "c",
+            "text": "perf_counter cannot measure it"
+          },
+          {
+            "id": "d",
+            "text": "list[int] becomes a list"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Pick one client and stay there. A sync request inside the loop is why async did not help."
+      },
+      {
+        "id": "async-typing-performance-7",
+        "type": "multiple_choice",
+        "prompt": "What does int | None tell the next reader?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A missing score is allowed"
+          },
+          {
+            "id": "b",
+            "text": "The function is async"
+          },
+          {
+            "id": "c",
+            "text": "The program has been tested"
+          },
+          {
+            "id": "d",
+            "text": "The hot function is the ugly one"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "int | None says the missing score is allowed. list[int] is not the same as list."
+      },
+      {
+        "id": "async-typing-performance-8",
+        "type": "multiple_choice",
+        "prompt": "A type checker is green and there is no test. What do you still lack?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A test. Types and tests answer different questions"
+          },
+          {
+            "id": "b",
+            "text": "Another async wrapper"
+          },
+          {
+            "id": "c",
+            "text": "A cache of the clock"
+          },
+          {
+            "id": "d",
+            "text": "Nothing. The checker ran the program"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A type checker does not run the program. A green checker and a missing test is still an untested program."
+      },
+      {
+        "id": "async-typing-performance-9",
+        "type": "multiple_choice",
+        "prompt": "When do you keep a performance change?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "After you measure again and the number moved"
+          },
+          {
+            "id": "b",
+            "text": "When the function looks ugly"
+          },
+          {
+            "id": "c",
+            "text": "When you add async to a CPU walk"
+          },
+          {
+            "id": "d",
+            "text": "When you cache a function that reads the network"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Measure, change the hot function, measure again, and keep the change only if the number moved."
+      },
+      {
+        "id": "async-typing-performance-10",
+        "type": "short_answer",
+        "prompt": "When is caching a function a stale bug?",
+        "rubric": "When the function reads the clock or the network, a cache can return a stale answer.",
+        "sampleAnswer": "Caching is a stale bug when the function reads the clock or the network.",
+        "keywords": [
+          "cache",
+          "network"
+        ],
+        "explanation": "Caching a pure function is fair. Caching a function that reads the clock or the network is a stale bug."
       }
     ]
   }
