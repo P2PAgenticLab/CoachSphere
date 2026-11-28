@@ -1,0 +1,252 @@
+{
+  "id": "bsa-case-and-dco",
+  "title": "Case design and DCO",
+  "summary": "A business architect captures the objective, draws the case, and only then writes stories.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Run a DCO session before opening Dev Studio",
+    "Trace a requirement to a stage and a user story"
+  ],
+  "exercise": false,
+  "checkpoint": false,
+  "skillIds": [
+    "pega-requirements",
+    "pega-case-design",
+    "pega-dco",
+    "pega-app-studio",
+    "pega-user-stories"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, a BSA is expected to show the case life cycle before a sprint demo.",
+    "client": "For your team, the life cycle is the picture sponsors can correct before build starts.",
+    "student": "In an interview, name the studio first, then one case stage, then the story a team could finish."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "bsa-case-and-dco-1",
+        "type": "multiple_choice",
+        "prompt": "What is Direct Capture of Objectives?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A script that hides policy in an activity"
+          },
+          {
+            "id": "b",
+            "text": "A working session that writes the outcome down before build"
+          },
+          {
+            "id": "c",
+            "text": "The production ruleset lock"
+          },
+          {
+            "id": "d",
+            "text": "A Salesforce page layout"
+          }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "DCO is the session where stakeholders say what must be true when the work is done."
+      },
+      {
+        "id": "bsa-case-and-dco-2",
+        "type": "multiple_choice",
+        "prompt": "Which studio does a business architect open first?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "App Studio"
+          },
+          {
+            "id": "b",
+            "text": "Dev Studio"
+          },
+          {
+            "id": "c",
+            "text": "The database console"
+          },
+          {
+            "id": "d",
+            "text": "A Salesforce page layout editor"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "App Studio keeps the case type, data, and views visible. Dev Studio is for the rule form."
+      },
+      {
+        "id": "bsa-case-and-dco-3",
+        "type": "multiple_choice",
+        "prompt": "What is a user story on a Pega delivery?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The whole application"
+          },
+          {
+            "id": "b",
+            "text": "A copied opportunity page"
+          },
+          {
+            "id": "c",
+            "text": "One outcome a team can build and demo"
+          },
+          {
+            "id": "d",
+            "text": "A locked production ruleset"
+          }
+        ],
+        "correctChoiceId": "c",
+        "explanation": "A story is small enough to finish. Build the application is not a story."
+      },
+      {
+        "id": "bsa-case-and-dco-4",
+        "type": "multiple_choice",
+        "prompt": "A requirement that names no stage is what?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A wish"
+          },
+          {
+            "id": "b",
+            "text": "A finished case type"
+          },
+          {
+            "id": "c",
+            "text": "A Constellation view"
+          },
+          {
+            "id": "d",
+            "text": "An access group"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Requirements trace to a case. A requirement with no stage is a wish."
+      },
+      {
+        "id": "bsa-case-and-dco-5",
+        "type": "multiple_choice",
+        "prompt": "What transfers from Salesforce story writing?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The Pega case life cycle"
+          },
+          {
+            "id": "b",
+            "text": "The habit of writing a story a team can finish"
+          },
+          {
+            "id": "c",
+            "text": "The App Studio case type"
+          },
+          {
+            "id": "d",
+            "text": "CPBA exam credit"
+          }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "Salesforce experience transfers the habit of writing stories. It does not transfer the case life cycle."
+      },
+      {
+        "id": "bsa-case-and-dco-6",
+        "type": "multiple_choice",
+        "prompt": "What is the case?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The unit of work"
+          },
+          {
+            "id": "b",
+            "text": "A page layout"
+          },
+          {
+            "id": "c",
+            "text": "An operator record"
+          },
+          {
+            "id": "d",
+            "text": "A report filter"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The case is the unit of work. Stages are the picture you can defend."
+      },
+      {
+        "id": "bsa-case-and-dco-7",
+        "type": "multiple_choice",
+        "prompt": "Why not start the design in Dev Studio?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Dev Studio cannot open a rule"
+          },
+          {
+            "id": "b",
+            "text": "App Studio cannot show a case type"
+          },
+          {
+            "id": "c",
+            "text": "Stories must be written in a database console"
+          },
+          {
+            "id": "d",
+            "text": "The case shape stays hidden from the people who own the policy"
+          }
+        ],
+        "correctChoiceId": "d",
+        "explanation": "A BSA who starts in Dev Studio hides the case shape from the people who own the policy."
+      },
+      {
+        "id": "bsa-case-and-dco-8",
+        "type": "multiple_choice",
+        "prompt": "What is the order of the design sentence?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Stories, then a script, then a stage"
+          },
+          {
+            "id": "b",
+            "text": "Capture the objective, draw the case, then write stories"
+          },
+          {
+            "id": "c",
+            "text": "Certification, then DCO, then a page layout"
+          },
+          {
+            "id": "d",
+            "text": "Dev Studio, then a wish, then a lock"
+          }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "Capture the objective, draw the case, then write stories a team can finish."
+      },
+      {
+        "id": "bsa-case-and-dco-9",
+        "type": "short_answer",
+        "prompt": "What is a DCO session for?",
+        "rubric": "Stakeholders state the outcome, and that scope is written down before Dev Studio.",
+        "sampleAnswer": "DCO writes the outcome down with the stakeholders before anyone opens Dev Studio.",
+        "keywords": [
+          "outcome",
+          "stakeholders"
+        ],
+        "explanation": "DCO is the working session. It is not a script."
+      },
+      {
+        "id": "bsa-case-and-dco-10",
+        "type": "short_answer",
+        "prompt": "Why is a Sales Cloud opportunity not a Pega stage?",
+        "rubric": "A CRM record is not the case life cycle. You still draw stages a sponsor can name.",
+        "sampleAnswer": "A Sales Cloud opportunity is a CRM record. A Pega stage is a phase in the case life cycle you still have to draw.",
+        "keywords": [
+          "stage",
+          "life cycle"
+        ],
+        "explanation": "The CRM habit does not replace the life cycle."
+      }
+    ]
+  }
+}
