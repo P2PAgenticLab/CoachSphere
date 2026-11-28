@@ -1,44 +1,12 @@
 {
   "id": "agentic-ai",
   "title": "AI and agentic AI",
-  "summary": "Outlined subject. How a model is called, how tools change an agent, and how you evaluate one. Not taught in Phase 1.",
-  "status": "outlined",
+  "summary": "How a model is called, how retrieval and tools change an agent, and how you evaluate one.",
+  "status": "published",
   "level": "Beginner to intermediate",
   "order": 40,
+  "featured": true,
   "modules": [
-    {
-      "id": "calling-models",
-      "title": "Calling a model",
-      "summary": "Prompts, structured output, and what a model call does and does not guarantee.",
-      "lessons": [
-        {
-          "id": "prompts-and-outputs",
-          "title": "Prompts and structured output",
-          "summary": "Ask for a shape, and check the shape before you trust it."
-        },
-        {
-          "id": "failure-modes",
-          "title": "Failure modes worth testing",
-          "summary": "Hallucinated columns, skipped constraints, and answers that sound finished."
-        }
-      ]
-    },
-    {
-      "id": "tools-and-evals",
-      "title": "Tools and evaluation",
-      "summary": "Give an agent a narrow tool, then measure whether it used it well.",
-      "lessons": [
-        {
-          "id": "tool-design",
-          "title": "Designing a tool",
-          "summary": "Inputs, side effects, and what the model is allowed to see."
-        },
-        {
-          "id": "eval-a-tutor",
-          "title": "Evaluating a tutor",
-          "summary": "Fixtures for hinting, quizzing, and refusing to dump an exercise answer."
-        }
-      ]
-    }
+    "01-starter"
   ]
 }

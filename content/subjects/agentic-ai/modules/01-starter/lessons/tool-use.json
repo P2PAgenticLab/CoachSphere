@@ -1,0 +1,248 @@
+{
+  "id": "tool-use",
+  "title": "Tool use",
+  "summary": "A tool is a named action with inputs you can test. The model does not get every side effect.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Give a tool one job and a schema",
+    "Keep secrets and writes behind an allow list"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "agentic-systems"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name the choice, the reason, and what the model must not do.",
+    "client": "For your team, a reviewer should be able to check the answer without running the model.",
+    "student": "In an interview, give the definition first, then one small example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "tool-use-1",
+        "type": "multiple_choice",
+        "prompt": "What is a tool?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A second prompt called help"
+          },
+          {
+            "id": "b",
+            "text": "A secret stored in the model"
+          },
+          {
+            "id": "c",
+            "text": "Any function the model writes at runtime"
+          },
+          {
+            "id": "d",
+            "text": "A named action with inputs you can test"
+          }
+        ],
+        "correctChoiceId": "d",
+        "explanation": "The schema and the job are the tool."
+      },
+      {
+        "id": "tool-use-2",
+        "type": "multiple_choice",
+        "prompt": "Who decides to run the call?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The log"
+          },
+          {
+            "id": "b",
+            "text": "The temperature"
+          },
+          {
+            "id": "c",
+            "text": "Your code, after the model proposes it"
+          },
+          {
+            "id": "d",
+            "text": "Only the model"
+          }
+        ],
+        "correctChoiceId": "c",
+        "explanation": "The model proposes. The program allows."
+      },
+      {
+        "id": "tool-use-3",
+        "type": "multiple_choice",
+        "prompt": "What can be allowed without an extra rule?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A change to a case"
+          },
+          {
+            "id": "b",
+            "text": "A read of a lesson"
+          },
+          {
+            "id": "c",
+            "text": "A payment"
+          },
+          {
+            "id": "d",
+            "text": "A message sent to a customer"
+          }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "A read is not a write."
+      },
+      {
+        "id": "tool-use-4",
+        "type": "multiple_choice",
+        "prompt": "How do you test the tool?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Without the model, with an input and an expected result"
+          },
+          {
+            "id": "b",
+            "text": "Only by chatting"
+          },
+          {
+            "id": "c",
+            "text": "By hoping the phrasing works"
+          },
+          {
+            "id": "d",
+            "text": "By printing the secret"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The tool has to stand on its own."
+      },
+      {
+        "id": "tool-use-5",
+        "type": "multiple_choice",
+        "prompt": "What does the log keep?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The secret the tool used"
+          },
+          {
+            "id": "b",
+            "text": "The customer's password"
+          },
+          {
+            "id": "c",
+            "text": "Nothing"
+          },
+          {
+            "id": "d",
+            "text": "The name, the safe inputs, and the result"
+          }
+        ],
+        "correctChoiceId": "d",
+        "explanation": "You should be able to see the call without seeing the secret."
+      },
+      {
+        "id": "tool-use-6",
+        "type": "multiple_choice",
+        "prompt": "What do you return when the call fails?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "An empty approval"
+          },
+          {
+            "id": "b",
+            "text": "The key"
+          },
+          {
+            "id": "c",
+            "text": "The failure"
+          },
+          {
+            "id": "d",
+            "text": "A made-up success"
+          }
+        ],
+        "correctChoiceId": "c",
+        "explanation": "Do not keep the loop moving with a fake payload."
+      },
+      {
+        "id": "tool-use-7",
+        "type": "multiple_choice",
+        "prompt": "What is not a tool yet?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A read of a lesson"
+          },
+          {
+            "id": "b",
+            "text": "A description that only says help the user"
+          },
+          {
+            "id": "c",
+            "text": "A schema with one job"
+          },
+          {
+            "id": "d",
+            "text": "A test with an expected result"
+          }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "Help is not a job you can test."
+      },
+      {
+        "id": "tool-use-8",
+        "type": "multiple_choice",
+        "prompt": "Where does the secret live?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "In the program, not in the model"
+          },
+          {
+            "id": "b",
+            "text": "In the prompt"
+          },
+          {
+            "id": "c",
+            "text": "In the tool result the user sees"
+          },
+          {
+            "id": "d",
+            "text": "In the log line"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The model does not need the secret to ask for the call."
+      },
+      {
+        "id": "tool-use-9",
+        "type": "short_answer",
+        "prompt": "What does a tool need before the model may call it?",
+        "rubric": "A name, inputs, and one job.",
+        "sampleAnswer": "Give the tool a name, a schema for the inputs, and one job a test can assert.",
+        "keywords": [
+          "schema",
+          "job"
+        ],
+        "explanation": "A vague help prompt is not a tool."
+      },
+      {
+        "id": "tool-use-10",
+        "type": "short_answer",
+        "prompt": "What side effect will you not let the model trigger alone?",
+        "rubric": "A write, a payment, or a message.",
+        "sampleAnswer": "Do not let the model alone send a payment, change a case, or message a customer.",
+        "keywords": [
+          "write",
+          "allow"
+        ],
+        "explanation": "Your code allows the call. The model only proposes it."
+      }
+    ]
+  }
+}

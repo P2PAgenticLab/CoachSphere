@@ -486,5 +486,28 @@
         "targetLevel": "beginner"
       }
     ]
+  },
+  {
+    "id": "ai-engineer",
+    "title": "AI engineer",
+    "summary": "Ships model calls with a checkable shape, retrieval, tools, and an evaluation that includes the refusal.",
+    "skills": [
+      {
+        "id": "llm-foundations",
+        "targetLevel": "intermediate"
+      },
+      {
+        "id": "agentic-systems",
+        "targetLevel": "intermediate"
+      },
+      {
+        "id": "evals-and-guardrails",
+        "targetLevel": "intermediate"
+      },
+      {
+        "id": "python",
+        "targetLevel": "intermediate"
+      }
+    ]
   }
 ]

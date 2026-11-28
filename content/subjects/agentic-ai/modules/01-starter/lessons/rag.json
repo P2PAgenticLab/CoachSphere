@@ -1,0 +1,248 @@
+{
+  "id": "rag",
+  "title": "Retrieval for answers",
+  "summary": "Retrieve a passage you can cite, and do not answer from memory when the lesson has the line.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Cite the passage the answer came from",
+    "Refuse when the retrieved text does not contain the fact"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "llm-foundations"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name the choice, the reason, and what the model must not do.",
+    "client": "For your team, a reviewer should be able to check the answer without running the model.",
+    "student": "In an interview, give the definition first, then one small example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "rag-1",
+        "type": "multiple_choice",
+        "prompt": "What is the check on a retrieved answer?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A confident tone"
+          },
+          {
+            "id": "b",
+            "text": "A longer prompt"
+          },
+          {
+            "id": "c",
+            "text": "A second model"
+          },
+          {
+            "id": "d",
+            "text": "A citation you can open"
+          }
+        ],
+        "correctChoiceId": "d",
+        "explanation": "If you cannot point at the line, you do not have the answer yet."
+      },
+      {
+        "id": "rag-2",
+        "type": "multiple_choice",
+        "prompt": "What is a bad passage?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A short excerpt from the lesson"
+          },
+          {
+            "id": "b",
+            "text": "A source the reviewer can open"
+          },
+          {
+            "id": "c",
+            "text": "A nearby paragraph about a different topic"
+          },
+          {
+            "id": "d",
+            "text": "The line that states the fact"
+          }
+        ],
+        "correctChoiceId": "c",
+        "explanation": "Nearby is not the same as support."
+      },
+      {
+        "id": "rag-3",
+        "type": "multiple_choice",
+        "prompt": "Why not paste the whole library?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Search is forbidden"
+          },
+          {
+            "id": "b",
+            "text": "The one sentence gets hidden, and the call costs more than the question"
+          },
+          {
+            "id": "c",
+            "text": "The model cannot read text"
+          },
+          {
+            "id": "d",
+            "text": "Citations require it"
+          }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "Keep the excerpt short enough to read."
+      },
+      {
+        "id": "rag-4",
+        "type": "multiple_choice",
+        "prompt": "What do you do when the text does not contain the fact?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Say you do not know"
+          },
+          {
+            "id": "b",
+            "text": "Let the model fill the gap"
+          },
+          {
+            "id": "c",
+            "text": "Invent a citation"
+          },
+          {
+            "id": "d",
+            "text": "Drop the question"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A miss is an honest result."
+      },
+      {
+        "id": "rag-5",
+        "type": "multiple_choice",
+        "prompt": "What should a reviewer be able to do?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Trust the tone"
+          },
+          {
+            "id": "b",
+            "text": "Skip the source"
+          },
+          {
+            "id": "c",
+            "text": "Read the secret"
+          },
+          {
+            "id": "d",
+            "text": "Open the same lesson and find the excerpt"
+          }
+        ],
+        "correctChoiceId": "d",
+        "explanation": "The citation is the check."
+      },
+      {
+        "id": "rag-6",
+        "type": "multiple_choice",
+        "prompt": "What do you record on a miss?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A password"
+          },
+          {
+            "id": "b",
+            "text": "Nothing"
+          },
+          {
+            "id": "c",
+            "text": "That the search did not find the fact"
+          },
+          {
+            "id": "d",
+            "text": "A guessed answer"
+          }
+        ],
+        "correctChoiceId": "c",
+        "explanation": "The next search should be better because you wrote the miss down."
+      },
+      {
+        "id": "rag-7",
+        "type": "multiple_choice",
+        "prompt": "What belongs in the prompt with the question?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A made-up citation"
+          },
+          {
+            "id": "b",
+            "text": "The short passage you kept"
+          },
+          {
+            "id": "c",
+            "text": "Every document you have"
+          },
+          {
+            "id": "d",
+            "text": "The API key"
+          }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "The passage is the evidence. The rest stays out."
+      },
+      {
+        "id": "rag-8",
+        "type": "multiple_choice",
+        "prompt": "What will you not treat as support?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A paragraph that does not state the fact"
+          },
+          {
+            "id": "b",
+            "text": "An excerpt that does"
+          },
+          {
+            "id": "c",
+            "text": "A lesson title plus the line"
+          },
+          {
+            "id": "d",
+            "text": "A source the team owns"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Support is the line, not the neighborhood."
+      },
+      {
+        "id": "rag-9",
+        "type": "short_answer",
+        "prompt": "What do you keep with the answer?",
+        "rubric": "A citation the reviewer can open.",
+        "sampleAnswer": "Keep a short citation the reviewer can open in the same lesson.",
+        "keywords": [
+          "citation",
+          "excerpt"
+        ],
+        "explanation": "The passage is the evidence."
+      },
+      {
+        "id": "rag-10",
+        "type": "short_answer",
+        "prompt": "What do you say when retrieval misses?",
+        "rubric": "That you do not know.",
+        "sampleAnswer": "Say you do not know, and do not let the model fill the gap with a confident sentence.",
+        "keywords": [
+          "do not know",
+          "miss"
+        ],
+        "explanation": "A miss stays a miss."
+      }
+    ]
+  }
+}

@@ -41,7 +41,7 @@ describe("curriculum catalog", () => {
         .reduce((count, module) => count + module.lessons.length, 0),
       11,
     );
-    assert.equal(catalog.subjects.filter((subject) => subject.status === "outlined").length, 3);
+    assert.equal(catalog.subjects.filter((subject) => subject.status === "outlined").length, 2);
   });
 
   it("gives every published lesson a body, both question types, and track notes", () => {
