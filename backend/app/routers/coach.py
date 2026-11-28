@@ -1,11 +1,16 @@
+import json
 from datetime import date
 
 from fastapi import APIRouter, Depends, HTTPException
+from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.citations import lesson_citations
+from app.coach import coach_reply
 from app.config import get_settings
+from app.content import get_catalog
 from app.db import get_db
 from app.guard import injection_reason
 from app.llm import coaching_mode, get_llm, record_usage, tokens_used_today
@@ -22,6 +27,13 @@ class PlanIn(BaseModel):
 
 class QuizIn(BaseModel):
     topic: str = Field(min_length=1, max_length=200)
+
+
+class ChatIn(BaseModel):
+    subjectId: str = Field(min_length=1, max_length=80)
+    lessonId: str = Field(min_length=1, max_length=80)
+    trackId: str = "employee"
+    message: str = Field(min_length=1, max_length=2000)
 
 
 def _check_weeks(weeks: int) -> None:
@@ -127,6 +139,65 @@ async def coach_quiz(body: QuizIn, user: User = Depends(current_user), db: Async
     if mode == "live":
         await record_usage(db, user, "quiz", result)
     return {"mode": mode, "provider": result.provider, "model": result.model, "quiz": quiz}
+
+
+def _sse(event: str, data: dict) -> str:
+    return f"event: {event}\ndata: {json.dumps(data)}\n\n"
+
+
+def _chunks(text: str, size: int = 24) -> list[str]:
+    if not text:
+        return [""]
+    return [text[index : index + size] for index in range(0, len(text), size)]
+
+
+@router.post("/coach/chat")
+async def coach_chat(body: ChatIn, user: User = Depends(current_user), db: AsyncSession = Depends(get_db)) -> StreamingResponse:
+    if body.trackId not in {"employee", "client", "student"}:
+        raise HTTPException(status_code=422, detail="Choose a learner track.")
+    reason = injection_reason(body.message)
+    if reason:
+        raise HTTPException(status_code=400, detail=reason)
+    lesson = get_catalog().lesson(body.subjectId, body.lessonId)
+    if lesson is None or lesson.status != "published":
+        raise HTTPException(status_code=404, detail="Open a published lesson first.")
+    citations = lesson_citations(lesson, body.message)
+    mode = coaching_mode()
+    if mode == "live":
+        await _require_cap(db, user)
+        excerpt = citations[0]["excerpt"] if citations else lesson.summary
+        try:
+            result = await get_llm().complete_text(user_text=body.message, lesson_title=lesson.title, excerpt=excerpt)
+        except (ValueError, KeyError, TypeError) as error:
+            raise HTTPException(status_code=502, detail="The coach returned an empty reply") from error
+        text = str(result.parsed.get("reply") or "").strip()
+        if not text:
+            raise HTTPException(status_code=502, detail="The coach returned an empty reply")
+        await record_usage(db, user, "chat", result)
+        provider = result.provider
+        model = result.model
+    else:
+        text = coach_reply(
+            get_catalog(),
+            display_name=user.display_name,
+            track_id=body.trackId,
+            subject_id=body.subjectId,
+            lesson_id=body.lessonId,
+            completed_ids=[],
+            history=[{"role": "user", "text": body.message}],
+            plan=None,
+        )
+        provider = "demo"
+        model = "demo"
+
+    async def events():
+        for citation in citations:
+            yield _sse("citation", citation)
+        for chunk in _chunks(text):
+            yield _sse("delta", {"text": chunk})
+        yield _sse("done", {"mode": mode, "provider": provider, "model": model, "citations": len(citations)})
+
+    return StreamingResponse(events(), media_type="text/event-stream")
 
 
 @router.get("/coach/usage")
