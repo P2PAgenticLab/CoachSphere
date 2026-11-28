@@ -35,6 +35,8 @@ npm run lint
 npm run build
 ```
 
+Pull requests run the same Node tests and lint, plus `python -m pytest` in `backend/`, through `.github/workflows/ci.yml`.
+
 ## Environment variables
 
 Copy `.env.example` to `.env.local`.
