@@ -81,6 +81,93 @@
           "ruleset"
         ],
         "explanation": "The checkpoint is placement: studio, rule type, and ruleset. A correct answer can say decision instead of when, as long as it is not an activity and not a locked platform ruleset."
+      },
+      {
+        "id": "checkpoint-platform-4",
+        "type": "multiple_choice",
+        "prompt": "Gold customers should skip a manual approval, and the policy will change next quarter. Where does that policy not belong?",
+        "choices": [
+          { "id": "a", "text": "In a long activity buried on the work class" },
+          { "id": "b", "text": "In a when rule or decision" },
+          { "id": "c", "text": "Where App Studio can show the case shape" },
+          { "id": "d", "text": "In the ruleset the case-type team owns" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "An activity buried on the work class can pass a demo and fail the next release. The policy belongs in a decision or when rule."
+      },
+      {
+        "id": "checkpoint-platform-5",
+        "type": "multiple_choice",
+        "prompt": "Which ruleset should not hold your team's approval change?",
+        "choices": [
+          { "id": "a", "text": "PegaRULES" },
+          { "id": "b", "text": "The unlocked application ruleset your team owns" },
+          { "id": "c", "text": "The ruleset for the case type" },
+          { "id": "d", "text": "The ruleset listed on the application record for your layer" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The change belongs in the application ruleset your team owns, at the unlocked version. It is not PegaRULES and it is not a locked production ruleset."
+      },
+      {
+        "id": "checkpoint-platform-6",
+        "type": "multiple_choice",
+        "prompt": "Two teams share an application. Who should own the gold-customer skip rule?",
+        "choices": [
+          { "id": "a", "text": "The team that owns the case type, in their ruleset" },
+          { "id": "b", "text": "Whoever has the production database password" },
+          { "id": "c", "text": "A locked ruleset neither team can open" },
+          { "id": "d", "text": "Both teams, by editing the same activity" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The policy belongs to the team that owns the case type so the other team can upgrade without merging the approval rule by accident."
+      },
+      {
+        "id": "checkpoint-platform-7",
+        "type": "multiple_choice",
+        "prompt": "Why is a locked production ruleset the wrong place to save this policy?",
+        "choices": [
+          { "id": "a", "text": "You cannot ship the next change to that version" },
+          { "id": "b", "text": "Locked rulesets only store UI themes" },
+          { "id": "c", "text": "Locking deletes the case type" },
+          { "id": "d", "text": "App Studio cannot see any ruleset" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Save the rule in the unlocked version your team owns. A locked production ruleset is not where the next quarter's policy change can land."
+      },
+      {
+        "id": "checkpoint-platform-8",
+        "type": "multiple_choice",
+        "prompt": "When is Dev Studio the right next step for this policy?",
+        "choices": [
+          { "id": "a", "text": "When the guided view cannot express the rule you still need" },
+          { "id": "b", "text": "Before you have named the case type" },
+          { "id": "c", "text": "Whenever a one-line policy exists" },
+          { "id": "d", "text": "Only to reset operator passwords" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Start in App Studio. Drop to Dev Studio for the rule form, the tracer, or the class the guided view cannot reach, and say why."
+      },
+      {
+        "id": "checkpoint-platform-9",
+        "type": "multiple_choice",
+        "prompt": "What is this checkpoint asking you to produce?",
+        "choices": [
+          { "id": "a", "text": "Placement: studio, rule type, and ruleset" },
+          { "id": "b", "text": "A full case life cycle diagram" },
+          { "id": "c", "text": "A pasted rule form" },
+          { "id": "d", "text": "A new access group for every customer" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The checkpoint is three lines of placement. The case life cycle is the next module, and a finished rule form is not the deliverable."
+      },
+      {
+        "id": "checkpoint-platform-10",
+        "type": "short_answer",
+        "prompt": "Why would you refuse to save the gold-customer skip in a locked production ruleset?",
+        "rubric": "The answer says the policy will change and a locked ruleset is not the unlocked application ruleset the team owns.",
+        "sampleAnswer": "The skip will change next quarter, so it has to stay in the team's unlocked application ruleset rather than a locked production ruleset.",
+        "keywords": ["locked", "ruleset"],
+        "explanation": "A locked ruleset blocks the next change. The team's unlocked application ruleset is the package that can ship it."
       }
     ]
   }

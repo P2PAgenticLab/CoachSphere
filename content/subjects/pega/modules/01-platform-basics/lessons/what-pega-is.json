@@ -81,6 +81,93 @@
           "version"
         ],
         "explanation": "Rulesets are how Pega ships and overrides behavior. They are not a folder you copy by hand."
+      },
+      {
+        "id": "what-pega-is-4",
+        "type": "multiple_choice",
+        "prompt": "Which studio do you open first so the case shape stays coherent?",
+        "choices": [
+          { "id": "a", "text": "App Studio" },
+          { "id": "b", "text": "The database console" },
+          { "id": "c", "text": "Dev Studio, for every field" },
+          { "id": "d", "text": "The production access group" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "App Studio is the guided surface for case types, data, and channels. Dev Studio is where you open the rule form when the guided option is not enough."
+      },
+      {
+        "id": "what-pega-is-5",
+        "type": "multiple_choice",
+        "prompt": "A rule saved on the wrong class shows up on one case and vanishes on the next. Why?",
+        "choices": [
+          { "id": "a", "text": "The browser cache dropped it" },
+          { "id": "b", "text": "Rule resolution walks the class pattern, so a rule on the wrong class is not found for the other case type" },
+          { "id": "c", "text": "Rulesets cannot hold case types" },
+          { "id": "d", "text": "Access groups delete rules at midnight" }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "When a rule is not on the class that is running, Pega walks the class pattern. A rule built on the wrong class is easy to miss on the next case type."
+      },
+      {
+        "id": "what-pega-is-6",
+        "type": "multiple_choice",
+        "prompt": "Where do guardrails want changeable business policy to live?",
+        "choices": [
+          { "id": "a", "text": "In a long activity, because it was the first tool you opened" },
+          { "id": "b", "text": "In decisions and declare expressions" },
+          { "id": "c", "text": "Only in a locked PegaRULES ruleset" },
+          { "id": "d", "text": "In the operator password record" }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "Guardrails say build for change and leave business policy in decisions and declare expressions, not buried in an activity."
+      },
+      {
+        "id": "what-pega-is-7",
+        "type": "multiple_choice",
+        "prompt": "What does the application record list that decides which rule wins?",
+        "choices": [
+          { "id": "a", "text": "The ruleset stack" },
+          { "id": "b", "text": "The operator's email signature" },
+          { "id": "c", "text": "A single unversioned folder" },
+          { "id": "d", "text": "Only the database schema name" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The application record lists the ruleset stack. A higher ruleset overrides the same rule name lower in the stack."
+      },
+      {
+        "id": "what-pega-is-8",
+        "type": "multiple_choice",
+        "prompt": "What do data classes hold, compared with work classes?",
+        "choices": [
+          { "id": "a", "text": "Data types" },
+          { "id": "b", "text": "The operator password hash" },
+          { "id": "c", "text": "The production deployment log" },
+          { "id": "d", "text": "Only the browser theme" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Work classes sit under the application work pool. Data classes hold data types."
+      },
+      {
+        "id": "what-pega-is-9",
+        "type": "multiple_choice",
+        "prompt": "How should a change you want to ship be packaged?",
+        "choices": [
+          { "id": "a", "text": "As a ruleset version" },
+          { "id": "b", "text": "As a folder of files someone copies by hand" },
+          { "id": "c", "text": "As a screenshot of Dev Studio" },
+          { "id": "d", "text": "As a change to the operator id" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A change you want to ship is a ruleset version. It is not a folder of files you hope someone copied."
+      },
+      {
+        "id": "what-pega-is-10",
+        "type": "short_answer",
+        "prompt": "In one or two sentences, say what a case, a rule, and a ruleset are.",
+        "rubric": "The answer says a case is the work, a rule is the definition, and a ruleset is the package.",
+        "sampleAnswer": "A case is the work, a rule is the versioned definition of how that work behaves, and a ruleset is the package that ships those rules.",
+        "keywords": ["case", "rule", "ruleset"],
+        "explanation": "That sentence is the day-one model: work, definition, and the package you ship."
       }
     ]
   }
