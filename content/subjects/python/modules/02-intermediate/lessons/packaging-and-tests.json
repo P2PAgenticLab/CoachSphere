@@ -1,0 +1,249 @@
+{
+  "id": "packaging-and-tests",
+  "title": "Packaging and tests",
+  "summary": "Make the module installable and assert a result, not just a lack of errors.",
+  "durationMinutes": 35,
+  "objectives": [
+    "Name the project in pyproject.toml",
+    "Assert an expected result in pytest"
+  ],
+  "exercise": false,
+  "checkpoint": false,
+  "skillIds": [
+    "python",
+    "testing"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P service, name the collection or the package file before you change it.",
+    "client": "For your team, the choice should be something a reviewer can check without running the product.",
+    "student": "In an interview, give the definition first, then one small example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "packaging-and-tests-1",
+        "type": "multiple_choice",
+        "prompt": "What file names the project and its dependencies?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A README only"
+          },
+          {
+            "id": "b",
+            "text": "A private import path"
+          },
+          {
+            "id": "c",
+            "text": "A print"
+          },
+          {
+            "id": "d",
+            "text": "pyproject.toml"
+          }
+        ],
+        "correctChoiceId": "d",
+        "explanation": "pyproject.toml is the packaging file."
+      },
+      {
+        "id": "packaging-and-tests-2",
+        "type": "multiple_choice",
+        "prompt": "What does an editable install let tests do?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Set a secret"
+          },
+          {
+            "id": "b",
+            "text": "Avoid the virtual environment"
+          },
+          {
+            "id": "c",
+            "text": "Import the package the way a user will"
+          },
+          {
+            "id": "d",
+            "text": "Skip assertions"
+          }
+        ],
+        "correctChoiceId": "c",
+        "explanation": "An editable install is how tests import the real package."
+      },
+      {
+        "id": "packaging-and-tests-3",
+        "type": "multiple_choice",
+        "prompt": "Which test is weak?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "One that uses a fixture"
+          },
+          {
+            "id": "b",
+            "text": "One that only checks that nothing raised"
+          },
+          {
+            "id": "c",
+            "text": "One that asserts an expected count"
+          },
+          {
+            "id": "d",
+            "text": "One whose name starts with test_"
+          }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "Give the test an input and an expected result."
+      },
+      {
+        "id": "packaging-and-tests-4",
+        "type": "multiple_choice",
+        "prompt": "What are the three paths?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The module, the test file, and the project file"
+          },
+          {
+            "id": "b",
+            "text": "Three passwords"
+          },
+          {
+            "id": "c",
+            "text": "Three branches"
+          },
+          {
+            "id": "d",
+            "text": "Three screenshots"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Module, test, and project file."
+      },
+      {
+        "id": "packaging-and-tests-5",
+        "type": "multiple_choice",
+        "prompt": "Why is a hand-set import path not packaging?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Python forbids imports"
+          },
+          {
+            "id": "b",
+            "text": "pytest cannot find tests"
+          },
+          {
+            "id": "c",
+            "text": "A virtual environment cannot see files"
+          },
+          {
+            "id": "d",
+            "text": "The next person will not know that trick"
+          }
+        ],
+        "correctChoiceId": "d",
+        "explanation": "If it only runs after a private path trick, it is not packaged."
+      },
+      {
+        "id": "packaging-and-tests-6",
+        "type": "multiple_choice",
+        "prompt": "What does pytest discover?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Only files named main"
+          },
+          {
+            "id": "b",
+            "text": "The project name"
+          },
+          {
+            "id": "c",
+            "text": "Functions whose names start with test_"
+          },
+          {
+            "id": "d",
+            "text": "Any function that prints"
+          }
+        ],
+        "correctChoiceId": "c",
+        "explanation": "Name the test so pytest can discover it."
+      },
+      {
+        "id": "packaging-and-tests-7",
+        "type": "multiple_choice",
+        "prompt": "What should a fixture do?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Install the system interpreter"
+          },
+          {
+            "id": "b",
+            "text": "Build a shared input once"
+          },
+          {
+            "id": "c",
+            "text": "Hide the expected answer"
+          },
+          {
+            "id": "d",
+            "text": "Print the result"
+          }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "A fixture is shared setup, not a hidden answer."
+      },
+      {
+        "id": "packaging-and-tests-8",
+        "type": "multiple_choice",
+        "prompt": "What is the intermediate bar?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "One module, asserting tests, and a project file"
+          },
+          {
+            "id": "b",
+            "text": "A web framework"
+          },
+          {
+            "id": "c",
+            "text": "Forty unrelated methods"
+          },
+          {
+            "id": "d",
+            "text": "A test that only prints"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Keep the package small enough to install."
+      },
+      {
+        "id": "packaging-and-tests-9",
+        "type": "short_answer",
+        "prompt": "What three paths make the code installable?",
+        "rubric": "Module, test file, and project file.",
+        "sampleAnswer": "The module, a test file pytest can discover, and pyproject.toml.",
+        "keywords": [
+          "pyproject",
+          "test"
+        ],
+        "explanation": "Those three paths are the package."
+      },
+      {
+        "id": "packaging-and-tests-10",
+        "type": "short_answer",
+        "prompt": "What does a useful test assert?",
+        "rubric": "An input and an expected result.",
+        "sampleAnswer": "A useful test calls the function with an input and asserts the expected result.",
+        "keywords": [
+          "assert",
+          "result"
+        ],
+        "explanation": "Do not stop at a test that only checks nothing crashed."
+      }
+    ]
+  }
+}

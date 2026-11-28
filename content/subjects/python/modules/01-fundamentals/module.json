@@ -5,6 +5,7 @@
   "status": "published",
   "lessons": [
     "first-programs",
-    "checkpoint-fundamentals"
+    "checkpoint-fundamentals",
+    "lists-dicts-sets"
   ]
 }

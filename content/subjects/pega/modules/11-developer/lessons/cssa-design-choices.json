@@ -1,0 +1,250 @@
+{
+  "id": "cssa-design-choices",
+  "title": "CSSA design choices",
+  "summary": "Choose the rule type, the failure behavior, and what you will not write.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Place a policy in a decision or when rule",
+    "Stop a case when a connector times out"
+  ],
+  "exercise": true,
+  "checkpoint": true,
+  "skillIds": [
+    "pega-decisioning",
+    "pega-integrations",
+    "pega-security"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, say which exam the choice belongs to before you build it.",
+    "client": "For your team, CSA work is the case you can click through. CSSA work is the design you can defend.",
+    "student": "In an interview, separate what you can build from what you would design."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "cssa-design-choices-1",
+        "type": "multiple_choice",
+        "prompt": "What does the senior exam ask beyond the first case?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Only another happy-path click"
+          },
+          {
+            "id": "b",
+            "text": "A CRM exam"
+          },
+          {
+            "id": "c",
+            "text": "Memorized question numbers"
+          },
+          {
+            "id": "d",
+            "text": "Design: rule type, failure, and what you will not write"
+          }
+        ],
+        "correctChoiceId": "d",
+        "explanation": "The senior exam is the design exam. The case still has to exist."
+      },
+      {
+        "id": "cssa-design-choices-2",
+        "type": "multiple_choice",
+        "prompt": "Where does a changeable policy belong?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "In a pasted password"
+          },
+          {
+            "id": "b",
+            "text": "In a screenshot"
+          },
+          {
+            "id": "c",
+            "text": "In a decision or a when rule"
+          },
+          {
+            "id": "d",
+            "text": "In a long activity"
+          }
+        ],
+        "correctChoiceId": "c",
+        "explanation": "If the business can change the answer, it is not an activity."
+      },
+      {
+        "id": "cssa-design-choices-3",
+        "type": "multiple_choice",
+        "prompt": "Where does a connector read live?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "In the operator record"
+          },
+          {
+            "id": "b",
+            "text": "On a data page, with the secret in an authentication profile"
+          },
+          {
+            "id": "c",
+            "text": "Only inside the approval step"
+          },
+          {
+            "id": "d",
+            "text": "In the section"
+          }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "One read, one profile."
+      },
+      {
+        "id": "cssa-design-choices-4",
+        "type": "multiple_choice",
+        "prompt": "What happens on a timeout?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The case waits or stops in a visible status"
+          },
+          {
+            "id": "b",
+            "text": "The happy path continues with an empty payload"
+          },
+          {
+            "id": "c",
+            "text": "The case is deleted"
+          },
+          {
+            "id": "d",
+            "text": "The password rotates"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Do not approve work that was never checked."
+      },
+      {
+        "id": "cssa-design-choices-5",
+        "type": "multiple_choice",
+        "prompt": "What does a report use?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A second filter that lives only in the insight"
+          },
+          {
+            "id": "b",
+            "text": "Unrestricted vision"
+          },
+          {
+            "id": "c",
+            "text": "A guessed status"
+          },
+          {
+            "id": "d",
+            "text": "The class and the status the life cycle writes"
+          }
+        ],
+        "correctChoiceId": "d",
+        "explanation": "If the life cycle never sets the status, the report cannot filter on it."
+      },
+      {
+        "id": "cssa-design-choices-6",
+        "type": "multiple_choice",
+        "prompt": "Why not test the report only as an unrestricted operator?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The class changes"
+          },
+          {
+            "id": "b",
+            "text": "Insights require it"
+          },
+          {
+            "id": "c",
+            "text": "That operator can see rows the worker must not see"
+          },
+          {
+            "id": "d",
+            "text": "That operator cannot run reports"
+          }
+        ],
+        "correctChoiceId": "c",
+        "explanation": "Run the report as the worker so access rules still filter the rows."
+      },
+      {
+        "id": "cssa-design-choices-7",
+        "type": "multiple_choice",
+        "prompt": "What should a design answer include?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A font name"
+          },
+          {
+            "id": "b",
+            "text": "The choice, the reason, and what you will not do"
+          },
+          {
+            "id": "c",
+            "text": "Only a question number"
+          },
+          {
+            "id": "d",
+            "text": "A secret"
+          }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "A reviewer who missed the meeting should still be able to check it."
+      },
+      {
+        "id": "cssa-design-choices-8",
+        "type": "multiple_choice",
+        "prompt": "What is not a design?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A list of question numbers"
+          },
+          {
+            "id": "b",
+            "text": "A decision table for a discount"
+          },
+          {
+            "id": "c",
+            "text": "A data page for a read"
+          },
+          {
+            "id": "d",
+            "text": "A status for a timeout"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Question numbers are not a design."
+      },
+      {
+        "id": "cssa-design-choices-9",
+        "type": "short_answer",
+        "prompt": "Where do a changeable policy and a connector secret belong?",
+        "rubric": "A decision or when rule, and an authentication profile.",
+        "sampleAnswer": "Put the policy in a decision or when rule, and put the secret in an authentication profile.",
+        "keywords": [
+          "decision",
+          "profile"
+        ],
+        "explanation": "Policy is a rule the business can change. The secret is a profile."
+      },
+      {
+        "id": "cssa-design-choices-10",
+        "type": "short_answer",
+        "prompt": "What do you refuse to do on a timeout?",
+        "rubric": "Continue with an empty payload.",
+        "sampleAnswer": "Refuse to continue the happy path with an empty payload. Wait or stop in a status a person can find.",
+        "keywords": [
+          "timeout",
+          "status"
+        ],
+        "explanation": "Unchecked work should not look approved."
+      }
+    ]
+  }
+}

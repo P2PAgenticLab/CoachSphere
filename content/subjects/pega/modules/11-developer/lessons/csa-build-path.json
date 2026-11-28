@@ -1,0 +1,249 @@
+{
+  "id": "csa-build-path",
+  "title": "Building the CSA case",
+  "summary": "Build a small case the platform's way: stages, ruleset, and a trace.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Build a case you can trace",
+    "Keep the change in the team's ruleset"
+  ],
+  "exercise": false,
+  "checkpoint": false,
+  "skillIds": [
+    "pega-platform",
+    "pega-case-management"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, a CSA can click the happy path and name the ruleset.",
+    "client": "For your team, the case shape stays visible before a rule form is opened.",
+    "student": "In an interview, describe the case, then the ruleset, then one trace."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "csa-build-path-1",
+        "type": "multiple_choice",
+        "prompt": "What does a CSA need to be able to build?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "An application family for several teams"
+          },
+          {
+            "id": "b",
+            "text": "Only a CRM page layout"
+          },
+          {
+            "id": "c",
+            "text": "A locked platform ruleset"
+          },
+          {
+            "id": "d",
+            "text": "A small application the platform's way"
+          }
+        ],
+        "correctChoiceId": "d",
+        "explanation": "CSA is the build exam. The case is the work."
+      },
+      {
+        "id": "csa-build-path-2",
+        "type": "multiple_choice",
+        "prompt": "How is status different from a stage?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Status chooses the ruleset"
+          },
+          {
+            "id": "b",
+            "text": "A stage is a password"
+          },
+          {
+            "id": "c",
+            "text": "Status is the label reports filter on"
+          },
+          {
+            "id": "d",
+            "text": "They are the same word"
+          }
+        ],
+        "correctChoiceId": "c",
+        "explanation": "Stage is the phase. Status is the label."
+      },
+      {
+        "id": "csa-build-path-3",
+        "type": "multiple_choice",
+        "prompt": "Where do you save the team's change?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "In a screenshot"
+          },
+          {
+            "id": "b",
+            "text": "In a ruleset version the team owns"
+          },
+          {
+            "id": "c",
+            "text": "In a locked platform ruleset"
+          },
+          {
+            "id": "d",
+            "text": "In the operator password"
+          }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "Your ruleset, not the platform ruleset."
+      },
+      {
+        "id": "csa-build-path-4",
+        "type": "multiple_choice",
+        "prompt": "When do you open Dev Studio?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When the guided choice cannot express the rule"
+          },
+          {
+            "id": "b",
+            "text": "Before the case type exists"
+          },
+          {
+            "id": "c",
+            "text": "For every label"
+          },
+          {
+            "id": "d",
+            "text": "To avoid tracing"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Say why you left App Studio."
+      },
+      {
+        "id": "csa-build-path-5",
+        "type": "multiple_choice",
+        "prompt": "What owns show-or-hide?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A script in the layout"
+          },
+          {
+            "id": "b",
+            "text": "The portal color"
+          },
+          {
+            "id": "c",
+            "text": "The database vendor"
+          },
+          {
+            "id": "d",
+            "text": "A when rule"
+          }
+        ],
+        "correctChoiceId": "d",
+        "explanation": "The layout consults the when rule."
+      },
+      {
+        "id": "csa-build-path-6",
+        "type": "multiple_choice",
+        "prompt": "What is the CSA study loop?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Copy a page layout"
+          },
+          {
+            "id": "b",
+            "text": "Skip the happy path"
+          },
+          {
+            "id": "c",
+            "text": "Build the case, trace it, read the clipboard, explain the ruleset"
+          },
+          {
+            "id": "d",
+            "text": "Memorize question numbers only"
+          }
+        ],
+        "correctChoiceId": "c",
+        "explanation": "The case comes before the question drill."
+      },
+      {
+        "id": "csa-build-path-7",
+        "type": "multiple_choice",
+        "prompt": "When are you early for the exam?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "After a view shows the step"
+          },
+          {
+            "id": "b",
+            "text": "When you cannot click through the happy path"
+          },
+          {
+            "id": "c",
+            "text": "After you can trace the case"
+          },
+          {
+            "id": "d",
+            "text": "After the ruleset is explained"
+          }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "Click the happy path before you sit the exam."
+      },
+      {
+        "id": "csa-build-path-8",
+        "type": "multiple_choice",
+        "prompt": "What should data on the case be?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The data that step needs, referenced rather than fully copied"
+          },
+          {
+            "id": "b",
+            "text": "Every external column"
+          },
+          {
+            "id": "c",
+            "text": "Only a password"
+          },
+          {
+            "id": "d",
+            "text": "A second case type"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Reference the data. Do not copy every column onto the case."
+      },
+      {
+        "id": "csa-build-path-9",
+        "type": "short_answer",
+        "prompt": "What do you build before you drill exam questions?",
+        "rubric": "A small case you can trace.",
+        "sampleAnswer": "Build a small case, trace it, and explain the ruleset before you drill questions.",
+        "keywords": [
+          "case",
+          "trace"
+        ],
+        "explanation": "The case is the study. Questions come after."
+      },
+      {
+        "id": "csa-build-path-10",
+        "type": "short_answer",
+        "prompt": "Where does a CSA save a change, and which studio comes first?",
+        "rubric": "The team's ruleset, and App Studio first.",
+        "sampleAnswer": "Save the change in the team's ruleset and start in App Studio.",
+        "keywords": [
+          "ruleset",
+          "app studio"
+        ],
+        "explanation": "App Studio first. Your ruleset, not the platform ruleset."
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "developer",
+  "title": "Pega developer path",
+  "summary": "What a CSA builds, and the design choices a CSSA has to make.",
+  "status": "published",
+  "lessons": [
+    "csa-build-path",
+    "cssa-design-choices"
+  ]
+}
