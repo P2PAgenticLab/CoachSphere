@@ -34,3 +34,4 @@
 - Production refuses SEED_DEMO and the demo password. Login is rate limited, and responses send security headers.
 - Local development stays on SQLite. Docker Compose and CI can run the same API tests on Postgres.
 - Admins can download cohort progress as CSV. Other learners cannot.
+- Python fundamentals and intermediate each add a lesson, and a Pega developer module covers CSA build practice and CSSA design, each with a 10-question bank.

@@ -3,14 +3,14 @@ import { describe, it } from "node:test";
 import { loadCatalog } from "./load";
 
 describe("Python intermediate quiz bank", () => {
-  it("gives both intermediate lessons ten questions", () => {
+  it("gives the intermediate lessons ten questions", () => {
     const catalog = loadCatalog();
     const python = catalog.subjects.find((subject) => subject.id === "python");
     const course = python?.modules.find((courseModule) => courseModule.id === "intermediate");
     assert.ok(course);
     assert.deepEqual(
       course.lessons.map((lesson) => lesson.id),
-      ["objects-files-tests", "checkpoint-intermediate"],
+      ["objects-files-tests", "checkpoint-intermediate", "packaging-and-tests"],
     );
     for (const lesson of course.lessons) {
       assert.equal(lesson.status, "published");

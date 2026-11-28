@@ -5,6 +5,7 @@
   "status": "published",
   "lessons": [
     "objects-files-tests",
-    "checkpoint-intermediate"
+    "checkpoint-intermediate",
+    "packaging-and-tests"
   ]
 }

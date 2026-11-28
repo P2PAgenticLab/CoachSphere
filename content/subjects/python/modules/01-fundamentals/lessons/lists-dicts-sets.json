@@ -1,0 +1,248 @@
+{
+  "id": "lists-dicts-sets",
+  "title": "Lists, dicts, and sets",
+  "summary": "Pick a list, a dict, or a set on purpose, and do not treat None as zero.",
+  "durationMinutes": 35,
+  "objectives": [
+    "Choose a list, dict, or set for the question you are asking",
+    "Skip None when counting scores"
+  ],
+  "exercise": false,
+  "checkpoint": false,
+  "skillIds": [
+    "python"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P service, name the collection or the package file before you change it.",
+    "client": "For your team, the choice should be something a reviewer can check without running the product.",
+    "student": "In an interview, give the definition first, then one small example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "lists-dicts-sets-1",
+        "type": "multiple_choice",
+        "prompt": "Which structure keeps order and allows duplicates?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A set"
+          },
+          {
+            "id": "b",
+            "text": "None"
+          },
+          {
+            "id": "c",
+            "text": "A boolean"
+          },
+          {
+            "id": "d",
+            "text": "A list"
+          }
+        ],
+        "correctChoiceId": "d",
+        "explanation": "Lists keep order and duplicates. Sets hold unique items."
+      },
+      {
+        "id": "lists-dicts-sets-2",
+        "type": "multiple_choice",
+        "prompt": "When is a set the honest structure?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When a score is missing"
+          },
+          {
+            "id": "b",
+            "text": "When you want to print"
+          },
+          {
+            "id": "c",
+            "text": "When you only need to know whether an id is present"
+          },
+          {
+            "id": "d",
+            "text": "When you need arrival order"
+          }
+        ],
+        "correctChoiceId": "c",
+        "explanation": "A set answers membership. A list keeps order."
+      },
+      {
+        "id": "lists-dicts-sets-3",
+        "type": "multiple_choice",
+        "prompt": "What is a score of zero?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A dict key"
+          },
+          {
+            "id": "b",
+            "text": "A real attempt"
+          },
+          {
+            "id": "c",
+            "text": "The same as a missing score"
+          },
+          {
+            "id": "d",
+            "text": "A reason to skip the item"
+          }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "Zero is a real score. Missing is None."
+      },
+      {
+        "id": "lists-dicts-sets-4",
+        "type": "multiple_choice",
+        "prompt": "What should a counting function return?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The count"
+          },
+          {
+            "id": "b",
+            "text": "A printed line"
+          },
+          {
+            "id": "c",
+            "text": "None for every zero"
+          },
+          {
+            "id": "d",
+            "text": "The whole file"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Return the number. The caller can print it."
+      },
+      {
+        "id": "lists-dicts-sets-5",
+        "type": "multiple_choice",
+        "prompt": "Why not walk a huge id list for every membership check?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Lists cannot hold ids"
+          },
+          {
+            "id": "b",
+            "text": "Sets keep duplicates"
+          },
+          {
+            "id": "c",
+            "text": "Print is faster"
+          },
+          {
+            "id": "d",
+            "text": "A set answers membership without that walk"
+          }
+        ],
+        "correctChoiceId": "d",
+        "explanation": "Membership in a long list walks the list."
+      },
+      {
+        "id": "lists-dicts-sets-6",
+        "type": "multiple_choice",
+        "prompt": "What does a dict map?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "None to zero"
+          },
+          {
+            "id": "b",
+            "text": "A file to a password"
+          },
+          {
+            "id": "c",
+            "text": "A key to a value"
+          },
+          {
+            "id": "d",
+            "text": "Arrival order to duplicates"
+          }
+        ],
+        "correctChoiceId": "c",
+        "explanation": "A dict is for lookup by name."
+      },
+      {
+        "id": "lists-dicts-sets-7",
+        "type": "multiple_choice",
+        "prompt": "What will you not treat as a number you can add?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "An integer score"
+          },
+          {
+            "id": "b",
+            "text": "A missing score"
+          },
+          {
+            "id": "c",
+            "text": "A real zero"
+          },
+          {
+            "id": "d",
+            "text": "A count"
+          }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "A missing score is not zero."
+      },
+      {
+        "id": "lists-dicts-sets-8",
+        "type": "multiple_choice",
+        "prompt": "What should a reviewer be able to check without running the program?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Which collection you picked and why"
+          },
+          {
+            "id": "b",
+            "text": "The terminal color"
+          },
+          {
+            "id": "c",
+            "text": "A secret"
+          },
+          {
+            "id": "d",
+            "text": "The machine name"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Name the collection and the reason."
+      },
+      {
+        "id": "lists-dicts-sets-9",
+        "type": "short_answer",
+        "prompt": "When do you pick a list instead of a set?",
+        "rubric": "When order matters.",
+        "sampleAnswer": "Pick a list when you need arrival order. Pick a set when you only need membership.",
+        "keywords": [
+          "list",
+          "order"
+        ],
+        "explanation": "Order is the list. Membership is the set."
+      },
+      {
+        "id": "lists-dicts-sets-10",
+        "type": "short_answer",
+        "prompt": "How should a function report how many scores passed?",
+        "rubric": "Return the count and skip a missing score.",
+        "sampleAnswer": "Return the count, and skip a missing score rather than treating it as zero.",
+        "keywords": [
+          "return",
+          "missing"
+        ],
+        "explanation": "Return a number. Do not print it and do not count a missing score."
+      }
+    ]
+  }
+}
