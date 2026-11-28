@@ -18,6 +18,20 @@ export type LabPlan = {
   summary: string;
 };
 
+export type CodingTest = {
+  id: string;
+  name: string;
+  code: string;
+};
+
+export type CodingLab = {
+  id: string;
+  title: string;
+  prompt: string;
+  starter: string;
+  tests: CodingTest[];
+};
+
 export type Choice = {
   id: string;
   text: string;
@@ -73,6 +87,7 @@ export type LessonBase = {
   checkpoint?: boolean;
   skillIds?: string[];
   lab?: LabPlan;
+  codingLabs?: CodingLab[];
 };
 
 export type PublishedLesson = LessonBase & {
@@ -156,6 +171,7 @@ export type PublicLesson = {
   trackNotes: Record<TrackId, string>;
   body: string;
   lab?: LabPlan;
+  codingLabs?: CodingLab[];
   quiz: PublicQuestion[];
 };
 

@@ -14,7 +14,7 @@ from app.dashboard import build_dashboard
 from app.db import get_db
 from app.export import learners_to_csv
 from app.linkedin import authorize_url, build_state, fetch_basic_profile, linkedin_configured, read_state
-from app.models import Certificate, Intake, LearningPlan, QuizResult, StudySession, User
+from app.models import Certificate, Intake, LabResult, LearningPlan, QuizResult, StudySession, User
 from app.reminders import deliver_reminder
 from app.rate_limit import allow
 from app.seed import DEMO_PASSWORD
@@ -59,6 +59,14 @@ class QuizIn(BaseModel):
     total: int = Field(default=10, ge=1)
     day_label: str
     taken_on: date | None = None
+
+
+class LabIn(BaseModel):
+    subject_id: str = Field(min_length=1, max_length=80)
+    lesson_id: str = Field(min_length=1, max_length=80)
+    lab_id: str = Field(min_length=1, max_length=80)
+    passed: int = Field(ge=0, le=20)
+    total: int = Field(ge=1, le=20)
 
 
 class StudyIn(BaseModel):
@@ -250,6 +258,26 @@ async def save_quiz(body: QuizIn, user: User = Depends(current_user), db: AsyncS
     return {"id": result.id, "score": result.score}
 
 
+@router.post("/me/labs", status_code=201)
+async def save_lab(body: LabIn, user: User = Depends(current_user), db: AsyncSession = Depends(get_db)) -> dict:
+    if body.passed > body.total:
+        raise HTTPException(status_code=422, detail="Passed tests cannot exceed the total")
+    result = LabResult(
+        user_id=user.id,
+        subject_id=body.subject_id,
+        lesson_id=body.lesson_id,
+        lab_id=body.lab_id,
+        passed=body.passed,
+        total=body.total,
+        score=body.passed / body.total,
+        taken_on=date.today(),
+        created_at=datetime.now(timezone.utc),
+    )
+    db.add(result)
+    await db.commit()
+    return {"id": result.id, "score": result.score}
+
+
 @router.post("/me/study", status_code=201)
 async def save_study(body: StudyIn, user: User = Depends(current_user), db: AsyncSession = Depends(get_db)) -> dict:
     session = StudySession(
@@ -388,7 +416,8 @@ async def _dashboard_for(user: User, db: AsyncSession) -> dict:
     certificate = await db.scalar(
         select(Certificate).where(Certificate.user_id == user.id).order_by(Certificate.created_at.desc())
     )
-    return build_dashboard(
+    labs = list(await db.scalars(select(LabResult).where(LabResult.user_id == user.id)))
+    board = build_dashboard(
         display_name=user.display_name,
         plan=None if plan_row is None else plan_row.body,
         quizzes=[
@@ -407,6 +436,25 @@ async def _dashboard_for(user: User, db: AsyncSession) -> dict:
         else {"id": certificate.id, "title": certificate.title, "score": certificate.score, "issuedOn": certificate.issued_on.isoformat()},
         today=date.today(),
     )
+    board["labs"] = _latest_labs(labs)
+    return board
+
+
+def _latest_labs(rows: list[LabResult]) -> list[dict]:
+    ordered = sorted(rows, key=lambda item: item.created_at or datetime.min.replace(tzinfo=timezone.utc))
+    latest: dict[tuple[str, str], LabResult] = {}
+    for item in ordered:
+        latest[(item.lesson_id, item.lab_id)] = item
+    return [
+        {
+            "lessonId": item.lesson_id,
+            "labId": item.lab_id,
+            "passed": item.passed,
+            "total": item.total,
+            "score": item.score,
+        }
+        for item in latest.values()
+    ]
 
 
 def _set_cookie(response: Response, token: str) -> None:

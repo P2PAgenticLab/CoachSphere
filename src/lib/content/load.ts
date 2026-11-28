@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import type { z } from "zod";
 import {
+  codingLabsFileSchema,
   lessonFileSchema,
   moduleFileSchema,
   outlinedSubjectSchema,
@@ -11,6 +12,7 @@ import {
 import type {
   AnyLesson,
   Catalog,
+  CodingLab,
   Module,
   OutlinedLesson,
   PublishedLesson,
@@ -252,8 +254,22 @@ function loadPublishedLesson(
     trackNotes: parsed.trackNotes,
     body,
     lab: parsed.lab,
+    codingLabs: subjectId === "python" ? codingLabsFor(parsed.id) : undefined,
     quiz: parsed.quiz,
   };
+}
+
+function codingLabsFor(lessonId: string): CodingLab[] {
+  const found = readCodingLabs()[lessonId];
+  if (!found) {
+    throw new Error(`Python lesson "${lessonId}" needs at least two coding labs`);
+  }
+  return found;
+}
+
+function readCodingLabs(): Record<string, CodingLab[]> {
+  const file = path.join(CONTENT_ROOT, "subjects", "python", "coding-labs.json");
+  return parseFile(file, codingLabsFileSchema, readJson(file));
 }
 
 function outlinedLesson(

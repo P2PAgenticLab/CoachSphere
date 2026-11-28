@@ -19,6 +19,7 @@ type Dashboard = {
   checkpoints: { title: string; completed: boolean }[];
   finalStatus: { title: string; completed: boolean } | null;
   certificate: { id: string; title: string; score: number; issuedOn: string } | null;
+  labs?: { lessonId: string; labId: string; passed: number; total: number; score: number }[];
 };
 
 export function DashboardScreen() {
@@ -70,6 +71,20 @@ export function DashboardScreen() {
         <Stat label="Streak" value={`${board.streak} day${board.streak === 1 ? "" : "s"}`} />
         <Stat label="Hours" value={String(board.hoursSpent)} />
         <Stat label="Today" value={board.today?.title ?? "Nothing scheduled"} />
+      </section>
+      <section className="mt-8 rounded-2xl border border-line bg-card p-5">
+        <h2 className="font-serif text-2xl">Python labs</h2>
+        {(board.labs ?? []).length === 0 ? (
+          <p className="mt-2 text-sm text-muted">No browser lab scores yet.</p>
+        ) : (
+          <ul className="mt-3 space-y-1 text-sm">
+            {(board.labs ?? []).map((lab) => (
+              <li key={`${lab.lessonId}-${lab.labId}`}>
+                {lab.lessonId} · {lab.labId}: {lab.passed} of {lab.total}
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
       <section className="mt-8 rounded-2xl border border-line bg-card p-5">
         <h2 className="font-serif text-2xl">Quiz trend</h2>

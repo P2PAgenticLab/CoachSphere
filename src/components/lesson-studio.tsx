@@ -7,6 +7,7 @@ import { MarkdownBody } from "./markdown-body";
 import { QuizPanel } from "./quiz-panel";
 import { TopBar } from "./top-bar";
 import { LessonChat } from "./lesson-chat";
+import { PythonLab } from "./python-lab";
 import { useLearner } from "./use-learner";
 
 export function LessonStudio({
@@ -113,6 +114,9 @@ export function LessonStudio({
                 <p className="mt-1">{lesson.trackNotes[track.id]}</p>
               </aside>
               <MarkdownBody source={lesson.body} />
+              {lesson.codingLabs && lesson.codingLabs.length > 0 ? (
+                <PythonLab subjectId={lesson.subjectId} lessonId={lesson.id} labs={lesson.codingLabs} />
+              ) : null}
               {lesson.lab ? (
                 <p className="mt-6 rounded-2xl border border-dashed border-copper/50 bg-paper px-4 py-3 text-sm leading-6">
                   <span className="font-semibold">Phase 2 lab ({lesson.lab.runtime}). </span>
