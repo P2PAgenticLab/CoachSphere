@@ -24,3 +24,4 @@
 - A four-week plan has a Friday checkpoint each week and a final assessment that passes at 80 percent.
 - A passing final assessment issues a P2P Agentic AI certificate PDF and a public verify page.
 - LinkedIn sign-in uses OpenID Connect when configured, and stays off when the client id is unset.
+- Pega Academy courses are a curated catalog and are attached to plan days for the matching role.
