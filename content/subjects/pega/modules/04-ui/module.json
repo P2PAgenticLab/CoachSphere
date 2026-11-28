@@ -1,0 +1,10 @@
+{
+  "id": "ui",
+  "title": "UI: sections, harnesses, and Constellation",
+  "summary": "Traditional sections and harnesses, and when Constellation views replace them.",
+  "status": "published",
+  "lessons": [
+    "sections-and-constellation",
+    "checkpoint-ui"
+  ]
+}

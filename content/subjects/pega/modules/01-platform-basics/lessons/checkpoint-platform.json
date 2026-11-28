@@ -1,0 +1,87 @@
+{
+  "id": "checkpoint-platform",
+  "title": "Checkpoint: platform basics",
+  "summary": "Check that you can place a change in a ruleset and pick the right studio.",
+  "durationMinutes": 30,
+  "objectives": [
+    "Place a business policy change in the right studio",
+    "Name the ruleset that should contain the change"
+  ],
+  "exercise": true,
+  "checkpoint": true,
+  "skillIds": [
+    "pega-platform"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, a checkpoint on studios and rulesets is something we expect a consultant to explain in a design review before the first sprint demo.",
+    "client": "For your team, a checkpoint on studios and rulesets is how the application will behave for the people who actually work the cases.",
+    "student": "If an interviewer asks about a checkpoint on studios and rulesets, give the definition first, then one concrete case example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "checkpoint-platform-1",
+        "type": "multiple_choice",
+        "prompt": "Where should a changeable approval policy live?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "In a long activity, because activities can call anything"
+          },
+          {
+            "id": "b",
+            "text": "In a decision or when rule the case can call"
+          },
+          {
+            "id": "c",
+            "text": "In the operator password"
+          },
+          {
+            "id": "d",
+            "text": "In a locked Pega ruleset"
+          }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "Policy that changes belongs in a decision or when rule. Activities are for procedural work that has no better rule type."
+      },
+      {
+        "id": "checkpoint-platform-2",
+        "type": "multiple_choice",
+        "prompt": "Which studio do you open first for a case-type policy the guided view can express?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "App Studio"
+          },
+          {
+            "id": "b",
+            "text": "The database console"
+          },
+          {
+            "id": "c",
+            "text": "Only the production portal"
+          },
+          {
+            "id": "d",
+            "text": "The access group"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "App Studio keeps the case shape visible. Dev Studio is the next step when the guided tool cannot express the rule."
+      },
+      {
+        "id": "checkpoint-platform-3",
+        "type": "short_answer",
+        "prompt": "Name the studio you open first for the gold-customer skip, the rule type that should hold it, and what kind of ruleset it belongs in.",
+        "rubric": "Mentions App Studio first, a decision or when rule, and the team's unlocked application ruleset.",
+        "sampleAnswer": "Open App Studio first, store the skip in a when rule, and save it in the team's unlocked application ruleset.",
+        "keywords": [
+          "app studio",
+          "when",
+          "ruleset"
+        ],
+        "explanation": "The checkpoint is placement: studio, rule type, and ruleset. A correct answer can say decision instead of when, as long as it is not an activity and not a locked platform ruleset."
+      }
+    ]
+  }
+}

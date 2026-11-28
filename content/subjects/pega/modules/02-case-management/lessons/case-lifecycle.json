@@ -1,0 +1,87 @@
+{
+  "id": "case-lifecycle",
+  "title": "Case lifecycle",
+  "summary": "A case moves through stages and processes. Status tells a person where the work is.",
+  "durationMinutes": 45,
+  "objectives": [
+    "Read a stage and a process",
+    "Separate status from stage",
+    "Say when a child case is warranted"
+  ],
+  "exercise": false,
+  "checkpoint": false,
+  "skillIds": [
+    "pega-case-management"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, stages, processes, and status is something we expect a consultant to explain in a design review before the first sprint demo.",
+    "client": "For your team, stages, processes, and status is how the application will behave for the people who actually work the cases.",
+    "student": "If an interviewer asks about stages, processes, and status, give the definition first, then one concrete case example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "case-lifecycle-1",
+        "type": "multiple_choice",
+        "prompt": "What is a stage?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A database index"
+          },
+          {
+            "id": "b",
+            "text": "A business phase in the case life cycle"
+          },
+          {
+            "id": "c",
+            "text": "An operator's access role"
+          },
+          {
+            "id": "d",
+            "text": "A REST header"
+          }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "Stages are the phases people recognize. Processes and steps sit inside them."
+      },
+      {
+        "id": "case-lifecycle-2",
+        "type": "multiple_choice",
+        "prompt": "When is a child case the better shape?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When a separate team must finish their own work item before the parent can resolve"
+          },
+          {
+            "id": "b",
+            "text": "When you need a single yes or no from the same operator"
+          },
+          {
+            "id": "c",
+            "text": "When you want a shorter rule name"
+          },
+          {
+            "id": "d",
+            "text": "When the case has no assignments"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A child case has its own life and resolution. A single approval in the same flow is a step."
+      },
+      {
+        "id": "case-lifecycle-3",
+        "type": "short_answer",
+        "prompt": "Explain the difference between a stage and a status in one or two sentences.",
+        "rubric": "Stage is the phase in the life cycle. Status is the label used for routing and reporting.",
+        "sampleAnswer": "A stage is the phase in the life cycle. A status is the work label reports and operators filter on.",
+        "keywords": [
+          "stage",
+          "status"
+        ],
+        "explanation": "People mix these up because both describe where the work is. The stage is the design. The status is the label."
+      }
+    ]
+  }
+}

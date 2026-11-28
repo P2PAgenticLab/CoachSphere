@@ -1,0 +1,10 @@
+{
+  "id": "security",
+  "title": "Security and access groups",
+  "summary": "Operators, access groups, roles, and privileges. Daily work is not Administrator.",
+  "status": "published",
+  "lessons": [
+    "access-groups",
+    "checkpoint-security"
+  ]
+}

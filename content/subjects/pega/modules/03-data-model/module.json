@@ -1,0 +1,10 @@
+{
+  "id": "data-model",
+  "title": "Data model and data pages",
+  "summary": "Case data, savable types, and data pages with a scope and a source.",
+  "status": "published",
+  "lessons": [
+    "data-pages",
+    "checkpoint-data"
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "id": "sections-and-constellation",
+  "title": "Sections, harnesses, and Constellation",
+  "summary": "A harness frames the portal. A section lays out fields. Constellation uses views and the design system instead.",
+  "durationMinutes": 45,
+  "objectives": [
+    "Tell a harness from a section",
+    "Say what Constellation changes",
+    "Keep visibility rules out of random scripts"
+  ],
+  "exercise": false,
+  "checkpoint": false,
+  "skillIds": [
+    "pega-ui"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, sections, harnesses, and Constellation should be obvious in the design review, not discovered in production.",
+    "client": "For your team, sections, harnesses, and Constellation is what the people working cases will feel every day.",
+    "student": "Interviewers want a plain definition of sections, harnesses, and Constellation, then one example from a case you could draw."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "sections-and-constellation-1",
+        "type": "multiple_choice",
+        "prompt": "In traditional UI, what is a harness?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The frame around the work in a portal"
+          },
+          {
+            "id": "b",
+            "text": "A decision table"
+          },
+          {
+            "id": "c",
+            "text": "A node-scoped data page"
+          },
+          {
+            "id": "d",
+            "text": "An access group"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The harness frames the portal. Sections lay out the fields inside it."
+      },
+      {
+        "id": "sections-and-constellation-2",
+        "type": "multiple_choice",
+        "prompt": "What does Constellation author instead of free-form sections?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Views on the design system, served through the DX API"
+          },
+          {
+            "id": "b",
+            "text": "Only activities"
+          },
+          {
+            "id": "c",
+            "text": "SQL stored procedures"
+          },
+          {
+            "id": "d",
+            "text": "Operator passwords"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Constellation views replace hand-built sections for those applications. The DX API is how the front end reads the case."
+      },
+      {
+        "id": "sections-and-constellation-3",
+        "type": "short_answer",
+        "prompt": "Where should a show-or-hide policy live, instead of inside the layout?",
+        "rubric": "Names a when rule or a view condition, not a script in the layout.",
+        "sampleAnswer": "Put the show-or-hide policy in a when rule the view or section calls, not in the layout itself.",
+        "keywords": [
+          "when",
+          "not in the layout"
+        ],
+        "explanation": "Policy stays in a when rule. The layout only consults it."
+      }
+    ]
+  }
+}

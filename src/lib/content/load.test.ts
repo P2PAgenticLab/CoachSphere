@@ -10,7 +10,7 @@ describe("curriculum catalog", () => {
   it("loads the four subjects in teaching order", () => {
     assert.deepEqual(
       catalog.subjects.map((subject) => subject.id),
-      ["data-engineering", "agentic-ai", "cloud-devops", "interview-readiness"],
+      ["pega", "python", "data-engineering", "agentic-ai", "cloud-devops", "interview-readiness"],
     );
   });
 

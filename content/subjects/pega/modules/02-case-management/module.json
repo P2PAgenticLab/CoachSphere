@@ -1,0 +1,10 @@
+{
+  "id": "case-management",
+  "title": "Case management and case lifecycle",
+  "summary": "Stages, processes, steps, statuses, and child cases.",
+  "status": "published",
+  "lessons": [
+    "case-lifecycle",
+    "checkpoint-cases"
+  ]
+}

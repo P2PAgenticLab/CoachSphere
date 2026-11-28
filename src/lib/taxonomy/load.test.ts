@@ -33,10 +33,11 @@ describe("skills taxonomy", () => {
       "cloud-devops-engineer",
       "job-seeker",
     ];
-    assert.deepEqual(
-      taxonomy.roles.map((role) => role.id).sort(),
-      expected.sort(),
-    );
+    const ids = new Set(taxonomy.roles.map((role) => role.id));
+    for (const roleId of expected) assert.ok(ids.has(roleId), roleId);
+    for (const roleId of ["pega-bsa", "pega-csa", "pega-cssa", "pega-lsa", "pega-developer"]) {
+      assert.ok(ids.has(roleId), roleId);
+    }
   });
 
   it("points recommended lessons at published curriculum ids", () => {

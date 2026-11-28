@@ -1,0 +1,87 @@
+{
+  "id": "what-pega-is",
+  "title": "What the Pega platform is",
+  "summary": "Pega applications are built from versioned rules that run case work, not from a pile of one-off scripts.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Describe a Pega application as rules that run cases",
+    "Tell App Studio from Dev Studio",
+    "Name a ruleset as the package for a change"
+  ],
+  "exercise": false,
+  "checkpoint": false,
+  "skillIds": [
+    "pega-platform"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, the split between App Studio and Dev Studio is something we expect a consultant to explain in a design review before the first sprint demo.",
+    "client": "For your team, the split between App Studio and Dev Studio is how the application will behave for the people who actually work the cases.",
+    "student": "If an interviewer asks about the split between App Studio and Dev Studio, give the definition first, then one concrete case example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "what-pega-is-1",
+        "type": "multiple_choice",
+        "prompt": "What is the unit of work a Pega application is organized around?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A Java class compiled at deploy"
+          },
+          {
+            "id": "b",
+            "text": "A case"
+          },
+          {
+            "id": "c",
+            "text": "A single database table named RULES"
+          },
+          {
+            "id": "d",
+            "text": "An access group"
+          }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "Cases are the work item. Rules define how cases behave. Access groups decide who can run the application."
+      },
+      {
+        "id": "what-pega-is-2",
+        "type": "multiple_choice",
+        "prompt": "Why does the ruleset stack order matter?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "It sets the operator's password"
+          },
+          {
+            "id": "b",
+            "text": "A higher ruleset overrides the same rule name lower in the stack"
+          },
+          {
+            "id": "c",
+            "text": "It chooses the browser theme only"
+          },
+          {
+            "id": "d",
+            "text": "It deletes unused case types"
+          }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "Rule resolution walks the stack. The winning rule is the one in the highest applicable ruleset version."
+      },
+      {
+        "id": "what-pega-is-3",
+        "type": "short_answer",
+        "prompt": "In one or two sentences, say what a ruleset is for.",
+        "rubric": "The answer says a ruleset packages versioned rules so a change can be shipped and overridden.",
+        "sampleAnswer": "A ruleset is the versioned package of rules that an application includes so a change can be moved and overridden.",
+        "keywords": [
+          "ruleset",
+          "version"
+        ],
+        "explanation": "Rulesets are how Pega ships and overrides behavior. They are not a folder you copy by hand."
+      }
+    ]
+  }
+}

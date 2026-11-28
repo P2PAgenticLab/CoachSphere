@@ -1,0 +1,88 @@
+{
+  "id": "objects-files-tests",
+  "title": "Objects, files, tests, and packaging",
+  "summary": "A class with a purpose, pathlib, pytest, and a pyproject so the code is installable.",
+  "durationMinutes": 50,
+  "objectives": [
+    "Give a class one reason to exist",
+    "Test with pytest",
+    "Point packaging at pyproject"
+  ],
+  "exercise": false,
+  "checkpoint": false,
+  "skillIds": [
+    "python",
+    "testing"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P build, objects, tests, and packaging is how we keep the next change small.",
+    "client": "For your team, objects, tests, and packaging is the part we want you to be able to change without a rewrite.",
+    "student": "A hiring loop will ask you to show objects, tests, and packaging on a small program, not to recite a glossary."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "objects-files-tests-1",
+        "type": "multiple_choice",
+        "prompt": "When do you not need a class?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When a function and a dict have no invariant to protect"
+          },
+          {
+            "id": "b",
+            "text": "When the file is longer than ten lines"
+          },
+          {
+            "id": "c",
+            "text": "When pytest is installed"
+          },
+          {
+            "id": "d",
+            "text": "Never. Classes are required"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Classes protect invariants. A plain function is the right tool when there is nothing to protect."
+      },
+      {
+        "id": "objects-files-tests-2",
+        "type": "multiple_choice",
+        "prompt": "What closes a file even if the block raises?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A with statement"
+          },
+          {
+            "id": "b",
+            "text": "Hoping the program ends"
+          },
+          {
+            "id": "c",
+            "text": "A print"
+          },
+          {
+            "id": "d",
+            "text": "A class named File"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "with closes the file on the way out, including on an exception."
+      },
+      {
+        "id": "objects-files-tests-3",
+        "type": "short_answer",
+        "prompt": "What file declares the project name and dependencies for a modern package?",
+        "rubric": "Names pyproject.toml.",
+        "sampleAnswer": "pyproject.toml declares the project name, the Python version, and the dependencies.",
+        "keywords": [
+          "pyproject.toml",
+          "dependencies"
+        ],
+        "explanation": "pyproject.toml is the current packaging file. setup.py is the older path."
+      }
+    ]
+  }
+}

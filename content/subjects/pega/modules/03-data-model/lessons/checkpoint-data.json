@@ -1,0 +1,86 @@
+{
+  "id": "checkpoint-data",
+  "title": "Checkpoint: data pages",
+  "summary": "Choose scope and source for one list and one customer lookup.",
+  "durationMinutes": 30,
+  "objectives": [
+    "Pick node versus requestor scope",
+    "Refuse to copy a system of record into the case"
+  ],
+  "exercise": true,
+  "checkpoint": true,
+  "skillIds": [
+    "pega-data-model"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, a data page checkpoint should be obvious in the design review, not discovered in production.",
+    "client": "For your team, a data page checkpoint is what the people working cases will feel every day.",
+    "student": "Interviewers want a plain definition of a data page checkpoint, then one example from a case you could draw."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "checkpoint-data-1",
+        "type": "multiple_choice",
+        "prompt": "The member address used for today's letter should be which scope?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Thread or requestor, read when the case needs it"
+          },
+          {
+            "id": "b",
+            "text": "Node, cached for a week"
+          },
+          {
+            "id": "c",
+            "text": "The ruleset stack"
+          },
+          {
+            "id": "d",
+            "text": "An access role"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The address must be current for this request. A week-long node cache will mail the old address."
+      },
+      {
+        "id": "checkpoint-data-2",
+        "type": "multiple_choice",
+        "prompt": "The plan catalog published each morning is a better fit for what?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A node-scoped data page with a refresh"
+          },
+          {
+            "id": "b",
+            "text": "A new child case per plan"
+          },
+          {
+            "id": "c",
+            "text": "An operator ID"
+          },
+          {
+            "id": "d",
+            "text": "A stage named Plans"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A shared catalog is reference data. Node scope plus a refresh matches a morning publish."
+      },
+      {
+        "id": "checkpoint-data-3",
+        "type": "short_answer",
+        "prompt": "What does the case store about the member, instead of a full copy of the customer system?",
+        "rubric": "Says the case stores the work and a reference, not a full duplicate of the customer record.",
+        "sampleAnswer": "The case stores the work and a reference to the member, not a full copy of the customer system.",
+        "keywords": [
+          "reference",
+          "not a full copy"
+        ],
+        "explanation": "Reference data stays in its system. The case points at it."
+      }
+    ]
+  }
+}

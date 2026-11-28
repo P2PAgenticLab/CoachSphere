@@ -1,0 +1,10 @@
+{
+  "id": "reporting",
+  "title": "Reporting",
+  "summary": "Report definitions and Constellation insights, filtered on purpose.",
+  "status": "published",
+  "lessons": [
+    "report-definitions",
+    "checkpoint-reporting"
+  ]
+}

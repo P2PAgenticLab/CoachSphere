@@ -4,7 +4,7 @@
   "summary": "Outlined subject. How a model is called, how tools change an agent, and how you evaluate one. Not taught in Phase 1.",
   "status": "outlined",
   "level": "Beginner to intermediate",
-  "order": 2,
+  "order": 40,
   "modules": [
     {
       "id": "calling-models",

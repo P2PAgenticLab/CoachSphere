@@ -1,0 +1,10 @@
+{
+  "id": "integrations",
+  "title": "Integrations",
+  "summary": "REST and SOAP connectors, called from data pages, with errors you can explain.",
+  "status": "published",
+  "lessons": [
+    "rest-connectors",
+    "checkpoint-integrations"
+  ]
+}

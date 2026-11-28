@@ -1,0 +1,10 @@
+{
+  "id": "certification",
+  "title": "Certification prep",
+  "summary": "The CSA, CSSA, and LSA path, and what each exam is actually about.",
+  "status": "published",
+  "lessons": [
+    "csa-cssa-lsa",
+    "checkpoint-certification"
+  ]
+}

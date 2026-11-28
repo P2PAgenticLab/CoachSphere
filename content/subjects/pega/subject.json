@@ -1,0 +1,20 @@
+{
+  "id": "pega",
+  "title": "Pega platform",
+  "summary": "Case-driven work on Pega: platform basics through certification prep. This is a featured Phase 1 track.",
+  "status": "published",
+  "level": "Beginner to lead",
+  "order": 1,
+  "featured": true,
+  "modules": [
+    "01-platform-basics",
+    "02-case-management",
+    "03-data-model",
+    "04-ui",
+    "05-decisioning",
+    "06-integrations",
+    "07-security",
+    "08-reporting",
+    "09-certification"
+  ]
+}

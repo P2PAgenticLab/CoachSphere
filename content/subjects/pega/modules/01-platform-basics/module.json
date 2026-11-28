@@ -1,0 +1,10 @@
+{
+  "id": "platform-basics",
+  "title": "Pega platform basics",
+  "summary": "What Pega is, where rules live, and how App Studio differs from Dev Studio.",
+  "status": "published",
+  "lessons": [
+    "what-pega-is",
+    "checkpoint-platform"
+  ]
+}

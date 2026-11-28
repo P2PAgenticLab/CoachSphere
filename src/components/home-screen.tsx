@@ -49,7 +49,7 @@ export function HomeScreen({ catalog }: { catalog: PublicCatalog }) {
           <div className="rounded-[1.6rem] bg-spruce px-7 py-8 text-paper shadow-sm">
             <p className="text-xs uppercase tracking-[0.18em] text-paper/70">{track.name}</p>
             <h1 className="mt-3 max-w-xl font-serif text-4xl leading-tight tracking-tight">
-              {profile.displayName}, pick up the next model.
+              {profile.displayName}, start with Pega or Python.
             </h1>
             <p className="mt-4 max-w-xl text-paper/85">{track.summary}</p>
             <div className="mt-6 flex flex-wrap gap-3">
@@ -96,7 +96,34 @@ export function HomeScreen({ catalog }: { catalog: PublicCatalog }) {
         </section>
 
         <section className="mt-10">
-          <h2 className="font-serif text-3xl tracking-tight">Data engineering path</h2>
+          <h2 className="font-serif text-3xl tracking-tight">Featured paths</h2>
+          <div className="mt-4 grid gap-4 lg:grid-cols-2">
+            {catalog.subjects
+              .filter((subject) => subject.featured)
+              .map((subject) => (
+                <article key={subject.id} className="rounded-2xl border border-line bg-card p-5">
+                  <p className="text-xs uppercase tracking-[0.14em] text-muted">Phase 1</p>
+                  <h3 className="mt-2 font-serif text-2xl leading-tight">{subject.title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-muted">{subject.summary}</p>
+                  <ol className="mt-4 space-y-2 text-sm">
+                    {subject.modules.map((module) => (
+                      <li key={module.id}>
+                        <Link
+                          href={`/learn/${subject.id}/${module.lessons.find((lesson) => lesson.status === "published")?.id ?? ""}`}
+                          className="font-semibold text-spruce hover:text-copper-deep"
+                        >
+                          {module.title}
+                        </Link>
+                      </li>
+                    ))}
+                  </ol>
+                </article>
+              ))}
+          </div>
+        </section>
+        <section className="mt-10">
+          <h2 className="font-serif text-3xl tracking-tight">Later track: data engineering</h2>
+          <p className="mt-2 max-w-2xl text-sm text-muted">dbt and Snowflake stay in the catalog. They are no longer the default path.</p>
           <div className="mt-4 grid gap-4 lg:grid-cols-3">
             {catalog.subjects
               .find((subject) => subject.id === "data-engineering")
@@ -157,9 +184,9 @@ function Onboarding({
           </div>
         </div>
         <div className="max-w-md py-12">
-          <h1 className="font-serif text-5xl leading-[1.05] tracking-tight">Train the people who move the data.</h1>
+          <h1 className="font-serif text-5xl leading-[1.05] tracking-tight">Pega and Python, coached.</h1>
           <p className="mt-5 text-lg leading-8 text-paper/85">
-            One coach, three tracks. Phase 1 teaches dbt and Snowflake. New subjects are added as content, not as a rewrite.
+            Phase 1 features Pega platform work and Python, from a first case or a first function through a sprint plan. dbt and Snowflake stay available as a later track.
           </p>
         </div>
         <p className="text-sm text-paper/70">Labs on a real warehouse arrive in Phase 2.</p>

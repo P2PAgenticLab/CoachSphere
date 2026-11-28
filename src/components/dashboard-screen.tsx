@@ -1,0 +1,145 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { apiFetch, clearToken } from "@/lib/auth/client";
+
+type Dashboard = {
+  learner: string;
+  planTitle: string | null;
+  today: { title: string; topic: string; date: string } | null;
+  trend: { date: string; score: number; topic: string; dayLabel: string }[];
+  streak: number;
+  percentComplete: number;
+  strongTopics: string[];
+  weakTopics: string[];
+  hoursSpent: number;
+  upcoming: { title: string; topic: string; date: string }[];
+  checkpoints: { title: string; completed: boolean }[];
+  finalStatus: { title: string; completed: boolean } | null;
+  certificate: { id: string; title: string; score: number; issuedOn: string } | null;
+};
+
+export function DashboardScreen() {
+  const router = useRouter();
+  const [board, setBoard] = useState<Dashboard | null>(null);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    apiFetch("/v1/me/dashboard")
+      .then(async (response) => {
+        if (response.status === 401) {
+          router.push("/login");
+          return null;
+        }
+        if (!response.ok) throw new Error("The dashboard could not be loaded.");
+        return (await response.json()) as Dashboard;
+      })
+      .then((body) => {
+        if (body) setBoard(body);
+      })
+      .catch((reason: Error) => setError(reason.message));
+  }, [router]);
+
+  if (error) return <p className="px-6 py-16 text-bad">{error}</p>;
+  if (!board) return <p className="px-6 py-16 text-muted">Opening your dashboard…</p>;
+
+  return (
+    <main className="mx-auto max-w-5xl px-4 py-8 lg:px-6">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p className="text-xs uppercase tracking-[0.16em] text-muted">Daily progress</p>
+          <h1 className="mt-2 font-serif text-4xl tracking-tight">{board.learner}</h1>
+          <p className="mt-2 text-muted">{board.planTitle ?? "No active plan yet. Build one from Plan."}</p>
+        </div>
+        <button
+          type="button"
+          className="text-sm font-semibold text-copper-deep"
+          onClick={() => {
+            clearToken();
+            router.push("/login");
+          }}
+        >
+          Sign out
+        </button>
+      </div>
+      <section className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <Stat label="Plan complete" value={`${Math.round(board.percentComplete * 100)}%`} />
+        <Stat label="Streak" value={`${board.streak} day${board.streak === 1 ? "" : "s"}`} />
+        <Stat label="Hours" value={String(board.hoursSpent)} />
+        <Stat label="Today" value={board.today?.title ?? "Nothing scheduled"} />
+      </section>
+      <section className="mt-8 rounded-2xl border border-line bg-card p-5">
+        <h2 className="font-serif text-2xl">Quiz trend</h2>
+        {board.trend.length === 0 ? (
+          <p className="mt-2 text-sm text-muted">No 10-question scores yet.</p>
+        ) : (
+          <ol className="mt-4 space-y-2">
+            {board.trend.map((point) => (
+              <li key={`${point.date}-${point.dayLabel}`} className="grid grid-cols-[6rem_1fr_3rem] items-center gap-3 text-sm">
+                <span>{point.date}</span>
+                <span className="h-2 overflow-hidden rounded-full bg-paper-deep">
+                  <span className="block h-full bg-spruce" style={{ width: `${Math.round(point.score * 100)}%` }} />
+                </span>
+                <span>{Math.round(point.score * 100)}%</span>
+              </li>
+            ))}
+          </ol>
+        )}
+      </section>
+      <section className="mt-6 grid gap-4 lg:grid-cols-2">
+        <article className="rounded-2xl border border-line bg-card p-5">
+          <h2 className="font-serif text-2xl">Topics</h2>
+          <p className="mt-2 text-sm">Strong: {board.strongTopics.join(", ") || "None yet"}</p>
+          <p className="mt-1 text-sm">Weak: {board.weakTopics.join(", ") || "None yet"}</p>
+        </article>
+        <article className="rounded-2xl border border-line bg-card p-5">
+          <h2 className="font-serif text-2xl">Coming up</h2>
+          <ul className="mt-2 space-y-1 text-sm">
+            {board.upcoming.length === 0 ? <li>The scheduled days are done.</li> : null}
+            {board.upcoming.map((day) => (
+              <li key={day.date}>
+                {day.date}: {day.title}
+              </li>
+            ))}
+          </ul>
+        </article>
+      </section>
+      <section className="mt-6 rounded-2xl border border-line bg-card p-5 text-sm">
+        <h2 className="font-serif text-2xl">Checks</h2>
+        <p className="mt-2">
+          Checkpoints:{" "}
+          {board.checkpoints.length === 0
+            ? "None on this plan"
+            : board.checkpoints.map((item) => `${item.title} (${item.completed ? "done" : "open"})`).join(", ")}
+        </p>
+        <p className="mt-1">
+          Final: {board.finalStatus ? `${board.finalStatus.title} (${board.finalStatus.completed ? "done" : "open"})` : "Not scheduled"}
+        </p>
+        <p className="mt-1">
+          Certificate:{" "}
+          {board.certificate ? (
+            <>
+              {board.certificate.title} · {Math.round(board.certificate.score * 100)}% · {board.certificate.issuedOn}
+            </>
+          ) : (
+            "Not issued. A final score of at least 80% issues one."
+          )}
+        </p>
+        <Link href="/plan" className="mt-3 inline-block font-semibold text-copper-deep">
+          Open the plan builder
+        </Link>
+      </section>
+    </main>
+  );
+}
+
+function Stat({ label, value }: { label: string; value: string }) {
+  return (
+    <article className="rounded-2xl border border-line bg-card p-4">
+      <p className="text-xs uppercase tracking-[0.14em] text-muted">{label}</p>
+      <p className="mt-2 font-serif text-2xl">{value}</p>
+    </article>
+  );
+}

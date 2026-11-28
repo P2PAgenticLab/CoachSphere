@@ -1,0 +1,10 @@
+{
+  "id": "advanced",
+  "title": "Advanced Python",
+  "summary": "Async for I/O, types that match the runtime, and performance you measured.",
+  "status": "published",
+  "lessons": [
+    "async-typing-performance",
+    "checkpoint-advanced"
+  ]
+}

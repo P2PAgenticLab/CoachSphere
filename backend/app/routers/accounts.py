@@ -1,0 +1,261 @@
+from datetime import date, datetime, timezone
+
+from fastapi import APIRouter, Depends, HTTPException, Response
+from pydantic import BaseModel, Field
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.config import get_settings
+from app.dashboard import build_dashboard
+from app.db import get_db
+from app.models import Certificate, Intake, LearningPlan, QuizResult, StudySession, User
+from app.security import create_token, current_admin, current_user, hash_password, verify_password
+
+router = APIRouter(prefix="/v1")
+
+
+class SignupIn(BaseModel):
+    email: str
+    password: str = Field(min_length=8)
+    display_name: str = Field(min_length=1, max_length=80)
+
+
+class LoginIn(BaseModel):
+    email: str
+    password: str
+
+
+class IntakeIn(BaseModel):
+    answers: dict
+
+
+class PlanDayIn(BaseModel):
+    id: str
+    title: str
+    topic: str
+    date: str
+    kind: str = "learn"
+    completed: bool = False
+
+
+class PlanIn(BaseModel):
+    title: str
+    days: list[PlanDayIn]
+
+
+class QuizIn(BaseModel):
+    topic: str
+    correct: int = Field(ge=0)
+    total: int = Field(default=10, ge=1)
+    day_label: str
+    taken_on: date | None = None
+
+
+class StudyIn(BaseModel):
+    topic: str
+    minutes: int = Field(gt=0, le=600)
+    studied_on: date | None = None
+
+
+def _public_user(user: User) -> dict:
+    return {
+        "id": user.id,
+        "email": user.email,
+        "displayName": user.display_name,
+        "isAdmin": user.is_admin,
+    }
+
+
+def _normalize_email(email: str) -> str:
+    cleaned = email.strip().lower()
+    if "@" not in cleaned or "." not in cleaned.split("@")[-1]:
+        raise HTTPException(status_code=422, detail="Enter a valid email")
+    return cleaned
+
+
+@router.post("/auth/signup", status_code=201)
+async def signup(body: SignupIn, response: Response, db: AsyncSession = Depends(get_db)) -> dict:
+    email = _normalize_email(body.email)
+    existing = await db.scalar(select(User).where(User.email == email))
+    if existing is not None:
+        raise HTTPException(status_code=409, detail="An account with that email already exists")
+    settings = get_settings()
+    user = User(
+        email=email,
+        password_hash=hash_password(body.password),
+        display_name=body.display_name.strip(),
+        is_admin=email in settings.admin_email_set,
+    )
+    db.add(user)
+    await db.commit()
+    await db.refresh(user)
+    token = create_token(user)
+    _set_cookie(response, token)
+    return {"token": token, "user": _public_user(user)}
+
+
+@router.post("/auth/login")
+async def login(body: LoginIn, response: Response, db: AsyncSession = Depends(get_db)) -> dict:
+    email = _normalize_email(body.email)
+    user = await db.scalar(select(User).where(User.email == email))
+    if user is None or not verify_password(user.password_hash, body.password):
+        raise HTTPException(status_code=401, detail="Email or password is wrong")
+    token = create_token(user)
+    _set_cookie(response, token)
+    return {"token": token, "user": _public_user(user)}
+
+
+@router.post("/auth/logout")
+async def logout(response: Response) -> dict:
+    response.delete_cookie("coachsphere_session")
+    return {"ok": True}
+
+
+@router.get("/me")
+async def me(user: User = Depends(current_user)) -> dict:
+    return _public_user(user)
+
+
+@router.put("/me/intake")
+async def save_intake(body: IntakeIn, user: User = Depends(current_user), db: AsyncSession = Depends(get_db)) -> dict:
+    record = await db.get(Intake, user.id)
+    if record is None:
+        record = Intake(user_id=user.id, answers=body.answers)
+        db.add(record)
+    else:
+        record.answers = body.answers
+        record.updated_at = datetime.now(timezone.utc)
+    await db.commit()
+    return {"ok": True}
+
+
+@router.post("/me/plan", status_code=201)
+async def save_plan(body: PlanIn, user: User = Depends(current_user), db: AsyncSession = Depends(get_db)) -> dict:
+    existing = await db.scalars(select(LearningPlan).where(LearningPlan.user_id == user.id, LearningPlan.active.is_(True)))
+    for plan in existing:
+        plan.active = False
+    plan = LearningPlan(
+        user_id=user.id,
+        title=body.title,
+        body={"title": body.title, "days": [day.model_dump() for day in body.days]},
+        active=True,
+    )
+    db.add(plan)
+    await db.commit()
+    return {"id": plan.id, "title": plan.title}
+
+
+@router.post("/me/quizzes", status_code=201)
+async def save_quiz(body: QuizIn, user: User = Depends(current_user), db: AsyncSession = Depends(get_db)) -> dict:
+    if body.correct > body.total:
+        raise HTTPException(status_code=422, detail="Correct answers cannot exceed the total")
+    result = QuizResult(
+        user_id=user.id,
+        day_label=body.day_label,
+        topic=body.topic,
+        correct=body.correct,
+        total=body.total,
+        score=body.correct / body.total,
+        taken_on=body.taken_on or date.today(),
+    )
+    db.add(result)
+    await db.commit()
+    return {"id": result.id, "score": result.score}
+
+
+@router.post("/me/study", status_code=201)
+async def save_study(body: StudyIn, user: User = Depends(current_user), db: AsyncSession = Depends(get_db)) -> dict:
+    session = StudySession(
+        user_id=user.id,
+        topic=body.topic,
+        minutes=body.minutes,
+        studied_on=body.studied_on or date.today(),
+    )
+    db.add(session)
+    await db.commit()
+    return {"id": session.id}
+
+
+@router.post("/me/certificates", status_code=201)
+async def issue_certificate(user: User = Depends(current_user), db: AsyncSession = Depends(get_db)) -> dict:
+    quizzes = list(await db.scalars(select(QuizResult).where(QuizResult.user_id == user.id)))
+    if not quizzes:
+        raise HTTPException(status_code=422, detail="Pass the final assessment before a certificate is issued")
+    final = max(quizzes, key=lambda item: item.created_at or datetime.min.replace(tzinfo=timezone.utc))
+    if final.score < 0.8:
+        raise HTTPException(status_code=422, detail="A certificate needs a final score of at least 80%")
+    plan = await db.scalar(
+        select(LearningPlan).where(LearningPlan.user_id == user.id, LearningPlan.active.is_(True))
+    )
+    title = f"P2P Agentic AI — {plan.title if plan else 'Learning'} Certificate"
+    certificate = Certificate(user_id=user.id, title=title, score=final.score, issued_on=date.today())
+    db.add(certificate)
+    await db.commit()
+    return {"id": certificate.id, "title": certificate.title, "score": certificate.score}
+
+
+@router.get("/me/dashboard")
+async def my_dashboard(user: User = Depends(current_user), db: AsyncSession = Depends(get_db)) -> dict:
+    return await _dashboard_for(user, db)
+
+
+@router.get("/admin/learners")
+async def admin_learners(_: User = Depends(current_admin), db: AsyncSession = Depends(get_db)) -> dict:
+    users = list(await db.scalars(select(User).order_by(User.email)))
+    rows = []
+    for user in users:
+        dashboard = await _dashboard_for(user, db)
+        rows.append(
+            {
+                "id": user.id,
+                "email": user.email,
+                "displayName": user.display_name,
+                "percentComplete": dashboard["percentComplete"],
+                "streak": dashboard["streak"],
+                "hoursSpent": dashboard["hoursSpent"],
+                "certificate": None if dashboard["certificate"] is None else dashboard["certificate"]["title"],
+            }
+        )
+    return {"learners": rows}
+
+
+async def _dashboard_for(user: User, db: AsyncSession) -> dict:
+    plan_row = await db.scalar(
+        select(LearningPlan).where(LearningPlan.user_id == user.id, LearningPlan.active.is_(True))
+    )
+    quizzes = list(await db.scalars(select(QuizResult).where(QuizResult.user_id == user.id)))
+    sessions = list(await db.scalars(select(StudySession).where(StudySession.user_id == user.id)))
+    certificate = await db.scalar(
+        select(Certificate).where(Certificate.user_id == user.id).order_by(Certificate.created_at.desc())
+    )
+    return build_dashboard(
+        display_name=user.display_name,
+        plan=None if plan_row is None else plan_row.body,
+        quizzes=[
+            {
+                "taken_on": item.taken_on.isoformat(),
+                "score": item.score,
+                "topic": item.topic,
+                "day_label": item.day_label,
+                "created_at": item.created_at.isoformat() if item.created_at else "",
+            }
+            for item in quizzes
+        ],
+        sessions=[{"minutes": item.minutes, "topic": item.topic} for item in sessions],
+        certificate=None
+        if certificate is None
+        else {"id": certificate.id, "title": certificate.title, "score": certificate.score, "issuedOn": certificate.issued_on.isoformat()},
+        today=date.today(),
+    )
+
+
+def _set_cookie(response: Response, token: str) -> None:
+    response.set_cookie(
+        "coachsphere_session",
+        token,
+        httponly=True,
+        samesite="lax",
+        secure=False,
+        max_age=7 * 24 * 3600,
+        path="/",
+    )

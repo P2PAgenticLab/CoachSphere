@@ -1,0 +1,15 @@
+{
+  "id": "python",
+  "title": "Python",
+  "summary": "From a first function to FastAPI, pandas, and a small agent. A featured Phase 1 track.",
+  "status": "published",
+  "level": "Beginner to applied",
+  "order": 2,
+  "featured": true,
+  "modules": [
+    "01-fundamentals",
+    "02-intermediate",
+    "03-advanced",
+    "04-applied"
+  ]
+}

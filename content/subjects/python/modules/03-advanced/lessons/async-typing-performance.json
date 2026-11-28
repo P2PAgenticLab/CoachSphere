@@ -1,0 +1,87 @@
+{
+  "id": "async-typing-performance",
+  "title": "Async, typing, and performance",
+  "summary": "await for I/O, annotations the checker can use, and a profile before you optimize.",
+  "durationMinutes": 50,
+  "objectives": [
+    "Use async for waiting, not for CPU",
+    "Add types on a public function",
+    "Measure before changing a hot loop"
+  ],
+  "exercise": false,
+  "checkpoint": false,
+  "skillIds": [
+    "python"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P build, async, typing, and measurement is how we keep the next change small.",
+    "client": "For your team, async, typing, and measurement is the part we want you to be able to change without a rewrite.",
+    "student": "A hiring loop will ask you to show async, typing, and measurement on a small program, not to recite a glossary."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "async-typing-performance-1",
+        "type": "multiple_choice",
+        "prompt": "Async helps most when the program is doing what?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Waiting on I/O"
+          },
+          {
+            "id": "b",
+            "text": "A tight CPU loop"
+          },
+          {
+            "id": "c",
+            "text": "Renaming a variable"
+          },
+          {
+            "id": "d",
+            "text": "Writing a docstring"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Async overlaps waits. A CPU loop still needs CPU."
+      },
+      {
+        "id": "async-typing-performance-2",
+        "type": "multiple_choice",
+        "prompt": "What runs an async function you defined?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Awaiting it, or a runner such as asyncio.run"
+          },
+          {
+            "id": "b",
+            "text": "Defining it"
+          },
+          {
+            "id": "c",
+            "text": "Adding a type annotation"
+          },
+          {
+            "id": "d",
+            "text": "Importing pathlib"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The def only creates a coroutine function. Await runs it."
+      },
+      {
+        "id": "async-typing-performance-3",
+        "type": "short_answer",
+        "prompt": "What do you measure before you claim a function is the slow part?",
+        "rubric": "A profile or a timed call that names the hot function.",
+        "sampleAnswer": "Time the call or read a profile before you rewrite anything, and keep the change only if the number moves.",
+        "keywords": [
+          "profile",
+          "time"
+        ],
+        "explanation": "A hunch about ugly code is not a measurement."
+      }
+    ]
+  }
+}

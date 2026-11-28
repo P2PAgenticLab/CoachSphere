@@ -1,0 +1,87 @@
+{
+  "id": "report-definitions",
+  "title": "Report definitions and insights",
+  "summary": "A report is a query with a class, columns, and filters. Insights surface those numbers in Constellation.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Name the class a report runs on",
+    "Filter on status you set on purpose",
+    "Keep a report from scanning the world"
+  ],
+  "exercise": false,
+  "checkpoint": false,
+  "skillIds": [
+    "pega-reporting"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, report definitions should be obvious in the design review, not discovered in production.",
+    "client": "For your team, report definitions is what the people working cases will feel every day.",
+    "student": "Interviewers want a plain definition of report definitions, then one example from a case you could draw."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "report-definitions-1",
+        "type": "multiple_choice",
+        "prompt": "What does the class on a report definition decide?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Which records the query is about"
+          },
+          {
+            "id": "b",
+            "text": "The operator password"
+          },
+          {
+            "id": "c",
+            "text": "The ruleset password"
+          },
+          {
+            "id": "d",
+            "text": "The browser"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The class is the grain of the rows. Work reports run on a work class."
+      },
+      {
+        "id": "report-definitions-2",
+        "type": "multiple_choice",
+        "prompt": "Why can a report not ignore access when rules?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Row security still applies when the report runs as that operator"
+          },
+          {
+            "id": "b",
+            "text": "Reports do not read data"
+          },
+          {
+            "id": "c",
+            "text": "Access when rules are only for UI"
+          },
+          {
+            "id": "d",
+            "text": "Because of the harness"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A report is another way to read rows. The same access when rule has to hold."
+      },
+      {
+        "id": "report-definitions-3",
+        "type": "short_answer",
+        "prompt": "Why filter a frequent work report by status or date?",
+        "rubric": "An unfiltered scan of all work is slow and usually the wrong grain.",
+        "sampleAnswer": "Filter by status or a date range so the report reads the rows the manager needs instead of scanning every case.",
+        "keywords": [
+          "filter",
+          "status"
+        ],
+        "explanation": "Frequent reports need a selective filter. Status and date are the usual ones because the life cycle sets them."
+      }
+    ]
+  }
+}

@@ -43,6 +43,8 @@ export const lessonFileSchema = z
     durationMinutes: z.number().int().positive(),
     objectives: z.array(z.string().min(1)).min(2),
     exercise: z.boolean(),
+    checkpoint: z.boolean().optional(),
+    skillIds: z.array(z.string().min(1)).min(1).optional(),
     trackNotes: z.object({
       employee: z.string().min(1),
       client: z.string().min(1),
@@ -110,6 +112,7 @@ export const publishedSubjectSchema = z.object({
   status: z.literal("published"),
   level: z.string().min(1),
   order: z.number().int(),
+  featured: z.boolean().optional(),
   modules: z.array(z.string().min(1)).min(1),
 });
 

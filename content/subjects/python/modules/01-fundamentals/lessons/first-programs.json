@@ -1,0 +1,86 @@
+{
+  "id": "first-programs",
+  "title": "First Python programs",
+  "summary": "Names, types, if, loops, and functions that return values.",
+  "durationMinutes": 45,
+  "objectives": [
+    "Write a function that returns a value",
+    "Pick a list or a dict on purpose"
+  ],
+  "exercise": false,
+  "checkpoint": false,
+  "skillIds": [
+    "python"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P build, functions and collections is how we keep the next change small.",
+    "client": "For your team, functions and collections is the part we want you to be able to change without a rewrite.",
+    "student": "A hiring loop will ask you to show functions and collections on a small program, not to recite a glossary."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "first-programs-1",
+        "type": "multiple_choice",
+        "prompt": "What should a function do when the caller needs the result?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Return it"
+          },
+          {
+            "id": "b",
+            "text": "Only print it"
+          },
+          {
+            "id": "c",
+            "text": "Write it to a ruleset"
+          },
+          {
+            "id": "d",
+            "text": "Store it on the class before the class exists"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Return gives the value to the caller. Print only shows it."
+      },
+      {
+        "id": "first-programs-2",
+        "type": "multiple_choice",
+        "prompt": "Which structure fits unique ids you only need to test for membership?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A set"
+          },
+          {
+            "id": "b",
+            "text": "A list you scan every time"
+          },
+          {
+            "id": "c",
+            "text": "A string of commas"
+          },
+          {
+            "id": "d",
+            "text": "None"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A set answers membership without a scan you wrote yourself."
+      },
+      {
+        "id": "first-programs-3",
+        "type": "short_answer",
+        "prompt": "Why is None different from 0 and from an empty string?",
+        "rubric": "None means no value. Zero and empty string are real values.",
+        "sampleAnswer": "None means there is no value. Zero and an empty string are actual values a caller might have sent.",
+        "keywords": [
+          "none",
+          "no value"
+        ],
+        "explanation": "Using None as a stand-in for zero breaks every check that asks whether the value was provided."
+      }
+    ]
+  }
+}

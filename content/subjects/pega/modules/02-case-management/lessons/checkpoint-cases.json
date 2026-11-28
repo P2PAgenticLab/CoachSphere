@@ -1,0 +1,86 @@
+{
+  "id": "checkpoint-cases",
+  "title": "Checkpoint: case lifecycle",
+  "summary": "Place one real process on a stage and mark the status that reports will use.",
+  "durationMinutes": 30,
+  "objectives": [
+    "Choose a stage for approval",
+    "Name the status a report should filter"
+  ],
+  "exercise": true,
+  "checkpoint": true,
+  "skillIds": [
+    "pega-case-management"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, a checkpoint on stage and status is something we expect a consultant to explain in a design review before the first sprint demo.",
+    "client": "For your team, a checkpoint on stage and status is how the application will behave for the people who actually work the cases.",
+    "student": "If an interviewer asks about a checkpoint on stage and status, give the definition first, then one concrete case example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "checkpoint-cases-1",
+        "type": "multiple_choice",
+        "prompt": "Waiting on a manager is best represented first as what?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "An assignment in an approval stage, with a status such as Pending-Approval"
+          },
+          {
+            "id": "b",
+            "text": "A new access group"
+          },
+          {
+            "id": "c",
+            "text": "A locked ruleset"
+          },
+          {
+            "id": "d",
+            "text": "A data page scope"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The manager's work is an assignment. The status is what a report filters on while that assignment is open."
+      },
+      {
+        "id": "checkpoint-cases-2",
+        "type": "multiple_choice",
+        "prompt": "Where does cancellation belong if it can happen from several primary stages?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "As an alternate stage"
+          },
+          {
+            "id": "b",
+            "text": "As the operator password"
+          },
+          {
+            "id": "c",
+            "text": "Only as a column comment"
+          },
+          {
+            "id": "d",
+            "text": "As a node-scoped data page"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Alternate stages hold real paths that are not the happy path, and they can be reached from more than one primary stage."
+      },
+      {
+        "id": "checkpoint-cases-3",
+        "type": "short_answer",
+        "prompt": "Give a status name you would set while the manager has the assignment, and say whether that status is the same thing as the stage.",
+        "rubric": "Includes a pending approval status and says status is not the stage.",
+        "sampleAnswer": "Set status Pending-Approval while the manager assignment is open. That status is not the same thing as the Approval stage.",
+        "keywords": [
+          "pending-approval",
+          "not the same"
+        ],
+        "explanation": "Status is the label. The stage is the phase. Using one name for both is how reports lie."
+      }
+    ]
+  }
+}

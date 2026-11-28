@@ -4,7 +4,7 @@
   "summary": "Outlined subject. Environments, CI for a data project, and secrets. Not taught in Phase 1.",
   "status": "outlined",
   "level": "Beginner to intermediate",
-  "order": 3,
+  "order": 41,
   "modules": [
     {
       "id": "environments",

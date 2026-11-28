@@ -359,5 +359,132 @@
         "targetLevel": "intermediate"
       }
     ]
+  },
+  {
+    "id": "pega-developer",
+    "title": "Pega Developer",
+    "summary": "Implements case types in App Studio and Dev Studio under a design.",
+    "skills": [
+      {
+        "id": "pega-platform",
+        "targetLevel": "intermediate"
+      },
+      {
+        "id": "pega-case-management",
+        "targetLevel": "intermediate"
+      },
+      {
+        "id": "pega-ui",
+        "targetLevel": "beginner"
+      }
+    ]
+  },
+  {
+    "id": "pega-csa",
+    "title": "Pega CSA",
+    "summary": "Certified System Architect core: platform, case, data, and UI.",
+    "skills": [
+      {
+        "id": "pega-platform",
+        "targetLevel": "intermediate"
+      },
+      {
+        "id": "pega-case-management",
+        "targetLevel": "intermediate"
+      },
+      {
+        "id": "pega-data-model",
+        "targetLevel": "intermediate"
+      },
+      {
+        "id": "pega-ui",
+        "targetLevel": "intermediate"
+      },
+      {
+        "id": "pega-certification",
+        "targetLevel": "beginner"
+      }
+    ]
+  },
+  {
+    "id": "pega-cssa",
+    "title": "Pega CSSA",
+    "summary": "Senior architect: decisions, integrations, and design choices.",
+    "skills": [
+      {
+        "id": "pega-decisioning",
+        "targetLevel": "intermediate"
+      },
+      {
+        "id": "pega-integrations",
+        "targetLevel": "intermediate"
+      },
+      {
+        "id": "pega-security",
+        "targetLevel": "intermediate"
+      },
+      {
+        "id": "pega-case-management",
+        "targetLevel": "senior"
+      }
+    ]
+  },
+  {
+    "id": "pega-lsa",
+    "title": "Pega LSA",
+    "summary": "Lead architect: reuse, reporting, security, and the certification path.",
+    "skills": [
+      {
+        "id": "pega-certification",
+        "targetLevel": "senior"
+      },
+      {
+        "id": "pega-security",
+        "targetLevel": "senior"
+      },
+      {
+        "id": "pega-reporting",
+        "targetLevel": "intermediate"
+      },
+      {
+        "id": "pega-platform",
+        "targetLevel": "senior"
+      }
+    ]
+  },
+  {
+    "id": "pega-bsa",
+    "title": "Pega BSA",
+    "summary": "Business architect: requirements, case design, DCO, App Studio, user stories, Constellation, and CPBA.",
+    "skills": [
+      {
+        "id": "pega-requirements",
+        "targetLevel": "intermediate"
+      },
+      {
+        "id": "pega-case-design",
+        "targetLevel": "intermediate"
+      },
+      {
+        "id": "pega-dco",
+        "targetLevel": "intermediate"
+      },
+      {
+        "id": "pega-app-studio",
+        "targetLevel": "intermediate"
+      },
+      {
+        "id": "pega-user-stories",
+        "targetLevel": "intermediate"
+      },
+      {
+        "id": "pega-constellation",
+        "targetLevel": "beginner"
+      },
+      {
+        "id": "pega-cpba",
+        "targetLevel": "beginner"
+      }
+    ]
   }
 ]
