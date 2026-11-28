@@ -9,3 +9,4 @@
 - The two Pega platform-basics lessons now have 10-question quiz banks.
 - Daily quizzes grade all ten questions with an explanation each, and a score under 70 percent repeats that topic the next day.
 - The two Python fundamentals lessons now have 10-question quiz banks.
+- A saved intake skips plan questions the profile already answered, including the target role and rated skills.
