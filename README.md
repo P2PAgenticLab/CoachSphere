@@ -83,6 +83,12 @@ Create `content/subjects/<id>/subject.json`. Use `"status": "outlined"` and inli
 
 `npm test` loads the whole catalog and will fail if the new files do not match the schema.
 
+## Personalized skill plan
+
+Open **Plan**. Paste a resume or LinkedIn summary, your current title, and a target job description. The coach then asks follow-up questions one at a time: what you want to become, the target role if it is still vague, your level in the areas the job needs, hours per week, a deadline, and how you like to learn. That interview does not need a model API key. Demo answers are available on each question.
+
+The result is a 4-week plan, or 2 weeks if you choose the short option or say you have about three hours a week. Each sprint has a goal, linked lessons and quizzes, an outside practice task, a mini project, and a checkpoint. Mark tasks done, then send a sprint review. If you say the week was too fast, the coach puts a repeat at the front of the next sprint. Export writes markdown, and Print uses the browser print dialog. The project wording follows the employee, client, or student track.
+
 ## Learner accounts
 
 The API in `backend/` stores accounts in SQLite for local use and can point at Postgres with `DATABASE_URL`. See [docs/storage.md](docs/storage.md). Cloud Run's disk is ephemeral, so production must use Cloud SQL Postgres before real learners sign up.

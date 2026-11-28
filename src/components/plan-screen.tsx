@@ -13,6 +13,7 @@ import {
   type SkillPlan,
 } from "@/lib/plan/build";
 import { createBrowserPlanStore } from "@/lib/plan/storage";
+import { PersonalPlanStudio } from "./personal-plan";
 import { TopBar } from "./top-bar";
 import { useLearner } from "./use-learner";
 
@@ -57,8 +58,9 @@ export function PlanScreen({ catalog }: { catalog: PublicCatalog }) {
     <>
       <TopBar catalog={catalog} profile={profile} onTrackChange={learner.setTrack} />
       <main className="mx-auto max-w-4xl px-4 py-8 lg:px-6">
-        <p className="text-xs uppercase tracking-[0.16em] text-muted">Skill plan</p>
-        <h1 className="mt-2 font-serif text-4xl tracking-tight">Build the path, then follow it.</h1>
+        <PersonalPlanStudio catalog={catalog} trackId={profile.trackId} />
+        <p className="mt-12 text-xs uppercase tracking-[0.16em] text-muted">Module path</p>
+        <h2 className="mt-2 font-serif text-3xl tracking-tight">Or follow a subject in order</h2>
         <p className="mt-3 max-w-2xl text-muted">
           A plan is an ordered set of lessons for one goal. Finished lessons stay done. The first unfinished published lesson is the one the coach treats as current.
         </p>
