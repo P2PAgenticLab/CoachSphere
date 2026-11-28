@@ -1,0 +1,86 @@
+{
+  "id": "checkpoint-advanced",
+  "title": "Checkpoint: advanced",
+  "summary": "Choose async or not, and name the type of a score list.",
+  "durationMinutes": 30,
+  "objectives": [
+    "Reject async for a CPU count",
+    "Write a precise annotation"
+  ],
+  "exercise": true,
+  "checkpoint": true,
+  "skillIds": [
+    "python"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P build, an advanced checkpoint is how we keep the next change small.",
+    "client": "For your team, an advanced checkpoint is the part we want you to be able to change without a rewrite.",
+    "student": "A hiring loop will ask you to show an advanced checkpoint on a small program, not to recite a glossary."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "checkpoint-advanced-1",
+        "type": "multiple_choice",
+        "prompt": "Should count_passing be async?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "No. It does not wait on I/O"
+          },
+          {
+            "id": "b",
+            "text": "Yes. Every function should be async"
+          },
+          {
+            "id": "c",
+            "text": "Only on Windows"
+          },
+          {
+            "id": "d",
+            "text": "Only if it returns None"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "There is no wait to overlap. Async would not make the loop faster."
+      },
+      {
+        "id": "checkpoint-advanced-2",
+        "type": "multiple_choice",
+        "prompt": "A score that may be missing is which annotation?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "int | None"
+          },
+          {
+            "id": "b",
+            "text": "str"
+          },
+          {
+            "id": "c",
+            "text": "Any, always"
+          },
+          {
+            "id": "d",
+            "text": "No annotation, ever"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "int | None says each item is an int or missing. Any turns the checker off."
+      },
+      {
+        "id": "checkpoint-advanced-3",
+        "type": "short_answer",
+        "prompt": "Write the annotation for a list of scores that may include None.",
+        "rubric": "Uses list and int | None, or an equivalent optional int.",
+        "sampleAnswer": "scores: list[int | None]",
+        "keywords": [
+          "list",
+          "none"
+        ],
+        "explanation": "The annotation is the contract the checker and the reader share."
+      }
+    ]
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "id": "checkpoint-security",
+  "title": "Checkpoint: security",
+  "summary": "Name the access group for a case worker and the one thing it must not be.",
+  "durationMinutes": 25,
+  "objectives": [
+    "Specify a worker access group",
+    "Refuse Administrator for daily work"
+  ],
+  "exercise": true,
+  "checkpoint": true,
+  "skillIds": [
+    "pega-security"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, a security checkpoint should be obvious in the design review, not discovered in production.",
+    "client": "For your team, a security checkpoint is what the people working cases will feel every day.",
+    "student": "Interviewers want a plain definition of a security checkpoint, then one example from a case you could draw."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "checkpoint-security-1",
+        "type": "multiple_choice",
+        "prompt": "A case worker's operator should point at what?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "An access group for the worker application, portal, and role"
+          },
+          {
+            "id": "b",
+            "text": "The Administrator access group"
+          },
+          {
+            "id": "c",
+            "text": "A data page"
+          },
+          {
+            "id": "d",
+            "text": "A decision tree"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The operator points at an access group. The group is the application plus the roles."
+      },
+      {
+        "id": "checkpoint-security-2",
+        "type": "multiple_choice",
+        "prompt": "Rule checkout belongs to whom?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A developer access group on an unlocked ruleset, not the case worker"
+          },
+          {
+            "id": "b",
+            "text": "Every operator"
+          },
+          {
+            "id": "c",
+            "text": "The report definition"
+          },
+          {
+            "id": "d",
+            "text": "The harness"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Workers run the locked application. Developers check out rules in a separate access group."
+      },
+      {
+        "id": "checkpoint-security-3",
+        "type": "short_answer",
+        "prompt": "Name the access group a daily case worker must not use.",
+        "rubric": "Says Administrator or an equivalent break-glass group.",
+        "sampleAnswer": "A daily case worker must not use the Administrator access group.",
+        "keywords": [
+          "administrator",
+          "access"
+        ],
+        "explanation": "Administrator is break-glass. Daily work uses a role that can process cases and cannot edit rules."
+      }
+    ]
+  }
+}

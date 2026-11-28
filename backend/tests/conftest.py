@@ -1,0 +1,51 @@
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+from httpx import ASGITransport, AsyncClient
+
+BACKEND = Path(__file__).resolve().parents[1]
+DB_FILE = BACKEND / "data" / "pytest.sqlite"
+
+
+def _prepare_database() -> None:
+    if DB_FILE.exists():
+        DB_FILE.unlink()
+    DB_FILE.parent.mkdir(parents=True, exist_ok=True)
+    os.environ["DATABASE_URL"] = f"sqlite+aiosqlite:///{DB_FILE}"
+    os.environ["JWT_SECRET"] = "test-secret"
+    os.environ["ADMIN_EMAILS"] = "admin@p2psofttek.com"
+    subprocess.run(
+        [sys.executable, "-m", "alembic", "upgrade", "head"],
+        cwd=BACKEND,
+        check=True,
+        env=os.environ.copy(),
+    )
+
+
+_prepare_database()
+
+from app.config import get_settings
+from app.db import init_db
+from app.main import app
+
+get_settings.cache_clear()
+init_db(os.environ["DATABASE_URL"])
+
+
+@pytest.fixture
+async def client():
+    transport = ASGITransport(app=app)
+    async with AsyncClient(transport=transport, base_url="http://test") as http:
+        yield http
+
+
+async def signup(client: AsyncClient, email: str, password: str = "super-secret", name: str = "Learner") -> dict:
+    response = await client.post(
+        "/v1/auth/signup",
+        json={"email": email, "password": password, "display_name": name},
+    )
+    assert response.status_code == 201, response.text
+    return response.json()

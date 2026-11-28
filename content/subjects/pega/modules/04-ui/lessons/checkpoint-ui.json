@@ -1,0 +1,86 @@
+{
+  "id": "checkpoint-ui",
+  "title": "Checkpoint: UI",
+  "summary": "Choose Constellation or traditional UI for one case, and name the visibility rule.",
+  "durationMinutes": 30,
+  "objectives": [
+    "Pick one UI architecture",
+    "Keep visibility in a when rule"
+  ],
+  "exercise": true,
+  "checkpoint": true,
+  "skillIds": [
+    "pega-ui"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, a UI checkpoint should be obvious in the design review, not discovered in production.",
+    "client": "For your team, a UI checkpoint is what the people working cases will feel every day.",
+    "student": "Interviewers want a plain definition of a UI checkpoint, then one example from a case you could draw."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "checkpoint-ui-1",
+        "type": "multiple_choice",
+        "prompt": "A brand-new case type on a Constellation application should be built with what?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Views"
+          },
+          {
+            "id": "b",
+            "text": "A copied harness from a ten-year-old application"
+          },
+          {
+            "id": "c",
+            "text": "Only an activity"
+          },
+          {
+            "id": "d",
+            "text": "A node data page"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "New Constellation work is views. Importing a legacy harness splits the UI into two systems."
+      },
+      {
+        "id": "checkpoint-ui-2",
+        "type": "multiple_choice",
+        "prompt": "The same hide-unless-contractor policy should be implemented as what?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "One when rule both UIs can call"
+          },
+          {
+            "id": "b",
+            "text": "Two unrelated scripts"
+          },
+          {
+            "id": "c",
+            "text": "A password rule"
+          },
+          {
+            "id": "d",
+            "text": "A stage"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "One when rule keeps the policy in one place. Each UI consults it."
+      },
+      {
+        "id": "checkpoint-ui-3",
+        "type": "short_answer",
+        "prompt": "Why not drop a traditional section into the new Constellation onboarding case?",
+        "rubric": "Says Constellation uses views and mixing a section forks the UI.",
+        "sampleAnswer": "Constellation onboarding should stay on views. A traditional section would fork the UI into two systems to test.",
+        "keywords": [
+          "views",
+          "fork"
+        ],
+        "explanation": "Mixing UI architectures doubles the test and breaks the design system."
+      }
+    ]
+  }
+}

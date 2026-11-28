@@ -1,0 +1,87 @@
+{
+  "id": "access-groups",
+  "title": "Access groups, roles, and privileges",
+  "summary": "An operator points at an access group. The group picks the application and the roles.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Read an access group",
+    "Separate a role from a privilege",
+    "Keep Administrator off daily work"
+  ],
+  "exercise": false,
+  "checkpoint": false,
+  "skillIds": [
+    "pega-security"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, access groups and privileges should be obvious in the design review, not discovered in production.",
+    "client": "For your team, access groups and privileges is what the people working cases will feel every day.",
+    "student": "Interviewers want a plain definition of access groups and privileges, then one example from a case you could draw."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "access-groups-1",
+        "type": "multiple_choice",
+        "prompt": "What does an access group decide?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The application, portal, and roles an operator runs with"
+          },
+          {
+            "id": "b",
+            "text": "The database vendor"
+          },
+          {
+            "id": "c",
+            "text": "The REST payload"
+          },
+          {
+            "id": "d",
+            "text": "The stage names"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The access group binds the operator to an application version, a portal, and roles."
+      },
+      {
+        "id": "access-groups-2",
+        "type": "multiple_choice",
+        "prompt": "Who should use the Administrator access group for daily case work?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Nobody. It is break-glass, not the worker login"
+          },
+          {
+            "id": "b",
+            "text": "Every case worker"
+          },
+          {
+            "id": "c",
+            "text": "The data page"
+          },
+          {
+            "id": "d",
+            "text": "The decision table"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Administrator hides missing permissions. Case workers need their own access group, and you test with it."
+      },
+      {
+        "id": "access-groups-3",
+        "type": "short_answer",
+        "prompt": "What is the difference between an access role and a privilege?",
+        "rubric": "A role is the set of class permissions. A privilege is a finer switch a rule can demand.",
+        "sampleAnswer": "An access role holds class permissions. A privilege is a specific switch a rule can require, granted through a role.",
+        "keywords": [
+          "role",
+          "privilege"
+        ],
+        "explanation": "Roles are the bundle. Privileges are the fine switches inside the work the role allows."
+      }
+    ]
+  }
+}

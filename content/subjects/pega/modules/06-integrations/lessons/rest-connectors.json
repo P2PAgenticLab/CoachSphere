@@ -1,0 +1,87 @@
+{
+  "id": "rest-connectors",
+  "title": "REST and SOAP connectors",
+  "summary": "Connectors leave the Pega process. Data pages call them. Errors are part of the design.",
+  "durationMinutes": 45,
+  "objectives": [
+    "Call a connector from a data page",
+    "Separate REST from SOAP",
+    "Treat timeouts as a case outcome"
+  ],
+  "exercise": false,
+  "checkpoint": false,
+  "skillIds": [
+    "pega-integrations"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, REST and SOAP connectors should be obvious in the design review, not discovered in production.",
+    "client": "For your team, REST and SOAP connectors is what the people working cases will feel every day.",
+    "student": "Interviewers want a plain definition of REST and SOAP connectors, then one example from a case you could draw."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "rest-connectors-1",
+        "type": "multiple_choice",
+        "prompt": "Where should a REST call used by several screens live?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "As the source of a data page"
+          },
+          {
+            "id": "b",
+            "text": "Copied into each section"
+          },
+          {
+            "id": "c",
+            "text": "Inside an access role"
+          },
+          {
+            "id": "d",
+            "text": "In the operator record"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A data page gives every caller the same read and the same mapping."
+      },
+      {
+        "id": "rest-connectors-2",
+        "type": "multiple_choice",
+        "prompt": "What holds the OAuth client or password for a connector?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "An authentication profile"
+          },
+          {
+            "id": "b",
+            "text": "A when rule"
+          },
+          {
+            "id": "c",
+            "text": "A stage label"
+          },
+          {
+            "id": "d",
+            "text": "The harness"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Authentication profiles keep secrets out of the connector rule so rotation is one change."
+      },
+      {
+        "id": "rest-connectors-3",
+        "type": "short_answer",
+        "prompt": "What is the difference between a Connect REST rule and a Service REST rule?",
+        "rubric": "Connect REST calls out. Service REST lets another system call Pega.",
+        "sampleAnswer": "Connect REST calls another system. Service REST exposes Pega so another system can call in.",
+        "keywords": [
+          "calls",
+          "call in"
+        ],
+        "explanation": "Direction matters. Connectors leave. Services are the door in."
+      }
+    ]
+  }
+}

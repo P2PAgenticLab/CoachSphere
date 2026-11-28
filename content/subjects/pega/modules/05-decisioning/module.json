@@ -1,0 +1,10 @@
+{
+  "id": "decisioning",
+  "title": "Decisioning and rules",
+  "summary": "When rules, decision tables, decision trees, and where not to use an activity.",
+  "status": "published",
+  "lessons": [
+    "decisions-and-when",
+    "checkpoint-decisions"
+  ]
+}

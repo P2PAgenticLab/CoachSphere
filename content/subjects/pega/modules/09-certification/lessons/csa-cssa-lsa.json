@@ -1,0 +1,87 @@
+{
+  "id": "csa-cssa-lsa",
+  "title": "CSA, CSSA, and LSA",
+  "summary": "Three credentials in order. Each one assumes you can do the previous job, not only pass a quiz.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Order CSA, CSSA, and LSA",
+    "Say what each level is for",
+    "Practice on a case, not only on flash cards"
+  ],
+  "exercise": false,
+  "checkpoint": false,
+  "skillIds": [
+    "pega-certification"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, the certification path should be obvious in the design review, not discovered in production.",
+    "client": "For your team, the certification path is what the people working cases will feel every day.",
+    "student": "Interviewers want a plain definition of the certification path, then one example from a case you could draw."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "csa-cssa-lsa-1",
+        "type": "multiple_choice",
+        "prompt": "Which credential comes first?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "CSA"
+          },
+          {
+            "id": "b",
+            "text": "LSA"
+          },
+          {
+            "id": "c",
+            "text": "CSSA"
+          },
+          {
+            "id": "d",
+            "text": "They are the same exam"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "CSA, then CSSA, then LSA. Each level assumes the previous work."
+      },
+      {
+        "id": "csa-cssa-lsa-2",
+        "type": "multiple_choice",
+        "prompt": "What is CSSA mainly about, beyond CSA building skills?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Design choices: integration, case design, and which rule type to use"
+          },
+          {
+            "id": "b",
+            "text": "Only the portal color"
+          },
+          {
+            "id": "c",
+            "text": "Writing a new database"
+          },
+          {
+            "id": "d",
+            "text": "Avoiding cases"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Senior architects design. They still build, but the exam is the design judgment."
+      },
+      {
+        "id": "csa-cssa-lsa-3",
+        "type": "short_answer",
+        "prompt": "Why is a practice case worth more than a stack of flash cards before CSA?",
+        "rubric": "You need to trace a case, see the clipboard, and name the ruleset. Flash cards do not do that.",
+        "sampleAnswer": "Build and trace a small case so you can see rule resolution and the clipboard. Flash cards never show that.",
+        "keywords": [
+          "trace",
+          "case"
+        ],
+        "explanation": "The exam words are easier after you have watched a case run."
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "fundamentals",
+  "title": "Beginner fundamentals",
+  "summary": "Types, control flow, functions, and the collections you actually use.",
+  "status": "published",
+  "lessons": [
+    "first-programs",
+    "checkpoint-fundamentals"
+  ]
+}

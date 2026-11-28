@@ -1,0 +1,86 @@
+{
+  "id": "checkpoint-integrations",
+  "title": "Checkpoint: integrations",
+  "summary": "Design one member lookup: connector, data page, and the timeout outcome.",
+  "durationMinutes": 30,
+  "objectives": [
+    "Name the data page as the caller",
+    "Give a timeout a visible case result"
+  ],
+  "exercise": true,
+  "checkpoint": true,
+  "skillIds": [
+    "pega-integrations"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, an integration checkpoint should be obvious in the design review, not discovered in production.",
+    "client": "For your team, an integration checkpoint is what the people working cases will feel every day.",
+    "student": "Interviewers want a plain definition of an integration checkpoint, then one example from a case you could draw."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "checkpoint-integrations-1",
+        "type": "multiple_choice",
+        "prompt": "Who should call the member API for every screen that needs it?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A data page"
+          },
+          {
+            "id": "b",
+            "text": "Each section, separately"
+          },
+          {
+            "id": "c",
+            "text": "The access group"
+          },
+          {
+            "id": "d",
+            "text": "The stage name"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "One data page is the read. Sections consume the page."
+      },
+      {
+        "id": "checkpoint-integrations-2",
+        "type": "multiple_choice",
+        "prompt": "A timeout should become what?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A visible case status or wait, not a silent continue"
+          },
+          {
+            "id": "b",
+            "text": "An empty approval"
+          },
+          {
+            "id": "c",
+            "text": "A deleted ruleset"
+          },
+          {
+            "id": "d",
+            "text": "A node-scoped cache of nothing"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A timeout is an outcome. Continuing with an empty member approves work that was never checked."
+      },
+      {
+        "id": "checkpoint-integrations-3",
+        "type": "short_answer",
+        "prompt": "Name the rule that stores the OAuth client used by Connect REST.",
+        "rubric": "Names an authentication profile.",
+        "sampleAnswer": "The OAuth client lives in an authentication profile the connector references.",
+        "keywords": [
+          "authentication profile",
+          "connector"
+        ],
+        "explanation": "Secrets and clients belong in an authentication profile, not in the connector steps."
+      }
+    ]
+  }
+}

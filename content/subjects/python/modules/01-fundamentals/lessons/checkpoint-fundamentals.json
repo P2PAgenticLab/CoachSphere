@@ -1,0 +1,86 @@
+{
+  "id": "checkpoint-fundamentals",
+  "title": "Checkpoint: fundamentals",
+  "summary": "Write the shape of a function that scores a list of attempts.",
+  "durationMinutes": 30,
+  "objectives": [
+    "Choose a collection",
+    "Return a result"
+  ],
+  "exercise": true,
+  "checkpoint": true,
+  "skillIds": [
+    "python"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P build, a fundamentals checkpoint is how we keep the next change small.",
+    "client": "For your team, a fundamentals checkpoint is the part we want you to be able to change without a rewrite.",
+    "student": "A hiring loop will ask you to show a fundamentals checkpoint on a small program, not to recite a glossary."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "checkpoint-fundamentals-1",
+        "type": "multiple_choice",
+        "prompt": "A missing score should be represented as what?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "None"
+          },
+          {
+            "id": "b",
+            "text": "Zero"
+          },
+          {
+            "id": "c",
+            "text": "An empty dict"
+          },
+          {
+            "id": "d",
+            "text": "The string skip"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "None means the score was not provided. Zero would count as a real attempt."
+      },
+      {
+        "id": "checkpoint-fundamentals-2",
+        "type": "multiple_choice",
+        "prompt": "The function should hand the count back by what?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A return"
+          },
+          {
+            "id": "b",
+            "text": "A print and nothing else"
+          },
+          {
+            "id": "c",
+            "text": "A global variable"
+          },
+          {
+            "id": "d",
+            "text": "Writing a ruleset"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The caller prints. The function returns."
+      },
+      {
+        "id": "checkpoint-fundamentals-3",
+        "type": "short_answer",
+        "prompt": "Write a one-line def for a function count_passing that takes scores and returns an int. Describe the skip in words if you need to.",
+        "rubric": "Includes def count_passing and says None is skipped while values of 70 or more count.",
+        "sampleAnswer": "def count_passing(scores: list) -> int: skip None and count values that are 70 or more.",
+        "keywords": [
+          "def count_passing",
+          "none"
+        ],
+        "explanation": "The def line names the contract. The skip rule keeps zero as a real score."
+      }
+    ]
+  }
+}

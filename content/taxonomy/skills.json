@@ -1901,5 +1901,521 @@
         "Submits or shepherds a paper through review and records the decision."
       ]
     }
+  },
+  {
+    "id": "pega-platform",
+    "area": "data-engineering",
+    "title": "Pega platform",
+    "description": "Rules, rulesets, and the two studios. Taught as a Pega or business-architecture skill on CoachSphere.",
+    "prerequisites": [],
+    "aliases": [
+      "pega",
+      "app studio",
+      "dev studio"
+    ],
+    "recommendedLessons": [],
+    "resources": [
+      "https://academy.pega.com/"
+    ],
+    "levels": {
+      "beginner": [
+        "Can describe Pega platform in a design conversation and point at one example."
+      ],
+      "intermediate": [
+        "Can apply Pega platform on a small case without hiding the policy in a script."
+      ],
+      "senior": [
+        "Can review someone else's use of Pega platform and name the guardrail it should follow."
+      ],
+      "principal": [
+        "Can set the team standard for Pega platform across more than one application."
+      ],
+      "research": [
+        "Can compare a Pega platform claim with what a traced case actually did."
+      ]
+    }
+  },
+  {
+    "id": "pega-case-management",
+    "area": "data-engineering",
+    "title": "Pega case management",
+    "description": "Stages, processes, and status. Taught as a Pega or business-architecture skill on CoachSphere.",
+    "prerequisites": [],
+    "aliases": [
+      "case lifecycle",
+      "stage",
+      "child case"
+    ],
+    "recommendedLessons": [],
+    "resources": [
+      "https://academy.pega.com/"
+    ],
+    "levels": {
+      "beginner": [
+        "Can describe Pega case management in a design conversation and point at one example."
+      ],
+      "intermediate": [
+        "Can apply Pega case management on a small case without hiding the policy in a script."
+      ],
+      "senior": [
+        "Can review someone else's use of Pega case management and name the guardrail it should follow."
+      ],
+      "principal": [
+        "Can set the team standard for Pega case management across more than one application."
+      ],
+      "research": [
+        "Can compare a Pega case management claim with what a traced case actually did."
+      ]
+    }
+  },
+  {
+    "id": "pega-data-model",
+    "area": "data-engineering",
+    "title": "Pega data model",
+    "description": "Case data and data pages. Taught as a Pega or business-architecture skill on CoachSphere.",
+    "prerequisites": [],
+    "aliases": [
+      "data page",
+      "clipboard"
+    ],
+    "recommendedLessons": [],
+    "resources": [
+      "https://academy.pega.com/"
+    ],
+    "levels": {
+      "beginner": [
+        "Can describe Pega data model in a design conversation and point at one example."
+      ],
+      "intermediate": [
+        "Can apply Pega data model on a small case without hiding the policy in a script."
+      ],
+      "senior": [
+        "Can review someone else's use of Pega data model and name the guardrail it should follow."
+      ],
+      "principal": [
+        "Can set the team standard for Pega data model across more than one application."
+      ],
+      "research": [
+        "Can compare a Pega data model claim with what a traced case actually did."
+      ]
+    }
+  },
+  {
+    "id": "pega-ui",
+    "area": "data-engineering",
+    "title": "Pega UI",
+    "description": "Sections, harnesses, and Constellation views. Taught as a Pega or business-architecture skill on CoachSphere.",
+    "prerequisites": [],
+    "aliases": [
+      "constellation",
+      "section",
+      "harness"
+    ],
+    "recommendedLessons": [],
+    "resources": [
+      "https://academy.pega.com/"
+    ],
+    "levels": {
+      "beginner": [
+        "Can describe Pega UI in a design conversation and point at one example."
+      ],
+      "intermediate": [
+        "Can apply Pega UI on a small case without hiding the policy in a script."
+      ],
+      "senior": [
+        "Can review someone else's use of Pega UI and name the guardrail it should follow."
+      ],
+      "principal": [
+        "Can set the team standard for Pega UI across more than one application."
+      ],
+      "research": [
+        "Can compare a Pega UI claim with what a traced case actually did."
+      ]
+    }
+  },
+  {
+    "id": "pega-decisioning",
+    "area": "data-engineering",
+    "title": "Pega decisioning",
+    "description": "When rules, decision tables, and trees. Taught as a Pega or business-architecture skill on CoachSphere.",
+    "prerequisites": [],
+    "aliases": [
+      "decision table",
+      "when rule"
+    ],
+    "recommendedLessons": [],
+    "resources": [
+      "https://academy.pega.com/"
+    ],
+    "levels": {
+      "beginner": [
+        "Can describe Pega decisioning in a design conversation and point at one example."
+      ],
+      "intermediate": [
+        "Can apply Pega decisioning on a small case without hiding the policy in a script."
+      ],
+      "senior": [
+        "Can review someone else's use of Pega decisioning and name the guardrail it should follow."
+      ],
+      "principal": [
+        "Can set the team standard for Pega decisioning across more than one application."
+      ],
+      "research": [
+        "Can compare a Pega decisioning claim with what a traced case actually did."
+      ]
+    }
+  },
+  {
+    "id": "pega-integrations",
+    "area": "data-engineering",
+    "title": "Pega integrations",
+    "description": "REST and SOAP connectors. Taught as a Pega or business-architecture skill on CoachSphere.",
+    "prerequisites": [],
+    "aliases": [
+      "connect rest",
+      "connector"
+    ],
+    "recommendedLessons": [],
+    "resources": [
+      "https://academy.pega.com/"
+    ],
+    "levels": {
+      "beginner": [
+        "Can describe Pega integrations in a design conversation and point at one example."
+      ],
+      "intermediate": [
+        "Can apply Pega integrations on a small case without hiding the policy in a script."
+      ],
+      "senior": [
+        "Can review someone else's use of Pega integrations and name the guardrail it should follow."
+      ],
+      "principal": [
+        "Can set the team standard for Pega integrations across more than one application."
+      ],
+      "research": [
+        "Can compare a Pega integrations claim with what a traced case actually did."
+      ]
+    }
+  },
+  {
+    "id": "pega-security",
+    "area": "data-engineering",
+    "title": "Pega security",
+    "description": "Access groups, roles, and privileges. Taught as a Pega or business-architecture skill on CoachSphere.",
+    "prerequisites": [],
+    "aliases": [
+      "access group",
+      "privilege"
+    ],
+    "recommendedLessons": [],
+    "resources": [
+      "https://academy.pega.com/"
+    ],
+    "levels": {
+      "beginner": [
+        "Can describe Pega security in a design conversation and point at one example."
+      ],
+      "intermediate": [
+        "Can apply Pega security on a small case without hiding the policy in a script."
+      ],
+      "senior": [
+        "Can review someone else's use of Pega security and name the guardrail it should follow."
+      ],
+      "principal": [
+        "Can set the team standard for Pega security across more than one application."
+      ],
+      "research": [
+        "Can compare a Pega security claim with what a traced case actually did."
+      ]
+    }
+  },
+  {
+    "id": "pega-reporting",
+    "area": "data-engineering",
+    "title": "Pega reporting",
+    "description": "Report definitions and insights. Taught as a Pega or business-architecture skill on CoachSphere.",
+    "prerequisites": [],
+    "aliases": [
+      "report definition",
+      "insight"
+    ],
+    "recommendedLessons": [],
+    "resources": [
+      "https://academy.pega.com/"
+    ],
+    "levels": {
+      "beginner": [
+        "Can describe Pega reporting in a design conversation and point at one example."
+      ],
+      "intermediate": [
+        "Can apply Pega reporting on a small case without hiding the policy in a script."
+      ],
+      "senior": [
+        "Can review someone else's use of Pega reporting and name the guardrail it should follow."
+      ],
+      "principal": [
+        "Can set the team standard for Pega reporting across more than one application."
+      ],
+      "research": [
+        "Can compare a Pega reporting claim with what a traced case actually did."
+      ]
+    }
+  },
+  {
+    "id": "pega-certification",
+    "area": "data-engineering",
+    "title": "Pega certification",
+    "description": "CSA, CSSA, and LSA in that order. Taught as a Pega or business-architecture skill on CoachSphere.",
+    "prerequisites": [],
+    "aliases": [
+      "csa",
+      "cssa",
+      "lsa"
+    ],
+    "recommendedLessons": [],
+    "resources": [
+      "https://academy.pega.com/"
+    ],
+    "levels": {
+      "beginner": [
+        "Can describe Pega certification in a design conversation and point at one example."
+      ],
+      "intermediate": [
+        "Can apply Pega certification on a small case without hiding the policy in a script."
+      ],
+      "senior": [
+        "Can review someone else's use of Pega certification and name the guardrail it should follow."
+      ],
+      "principal": [
+        "Can set the team standard for Pega certification across more than one application."
+      ],
+      "research": [
+        "Can compare a Pega certification claim with what a traced case actually did."
+      ]
+    }
+  },
+  {
+    "id": "pega-requirements",
+    "area": "data-engineering",
+    "title": "Requirements",
+    "description": "Business outcomes and scope a BSA can trace to a case. Taught as a Pega or business-architecture skill on CoachSphere.",
+    "prerequisites": [],
+    "aliases": [
+      "requirements",
+      "scope"
+    ],
+    "recommendedLessons": [],
+    "resources": [
+      "https://academy.pega.com/"
+    ],
+    "levels": {
+      "beginner": [
+        "Can describe Requirements in a design conversation and point at one example."
+      ],
+      "intermediate": [
+        "Can apply Requirements on a small case without hiding the policy in a script."
+      ],
+      "senior": [
+        "Can review someone else's use of Requirements and name the guardrail it should follow."
+      ],
+      "principal": [
+        "Can set the team standard for Requirements across more than one application."
+      ],
+      "research": [
+        "Can compare a Requirements claim with what a traced case actually did."
+      ]
+    }
+  },
+  {
+    "id": "pega-case-design",
+    "area": "data-engineering",
+    "title": "Case design",
+    "description": "The case life cycle a business architect draws before build. Taught as a Pega or business-architecture skill on CoachSphere.",
+    "prerequisites": [],
+    "aliases": [
+      "case design",
+      "case life cycle"
+    ],
+    "recommendedLessons": [],
+    "resources": [
+      "https://academy.pega.com/"
+    ],
+    "levels": {
+      "beginner": [
+        "Can describe Case design in a design conversation and point at one example."
+      ],
+      "intermediate": [
+        "Can apply Case design on a small case without hiding the policy in a script."
+      ],
+      "senior": [
+        "Can review someone else's use of Case design and name the guardrail it should follow."
+      ],
+      "principal": [
+        "Can set the team standard for Case design across more than one application."
+      ],
+      "research": [
+        "Can compare a Case design claim with what a traced case actually did."
+      ]
+    }
+  },
+  {
+    "id": "pega-dco",
+    "area": "data-engineering",
+    "title": "Directly Capture Objectives",
+    "description": "DCO sessions that turn stakeholder words into case design. Taught as a Pega or business-architecture skill on CoachSphere.",
+    "prerequisites": [],
+    "aliases": [
+      "dco",
+      "directly capture objectives"
+    ],
+    "recommendedLessons": [],
+    "resources": [
+      "https://academy.pega.com/"
+    ],
+    "levels": {
+      "beginner": [
+        "Can describe Directly Capture Objectives in a design conversation and point at one example."
+      ],
+      "intermediate": [
+        "Can apply Directly Capture Objectives on a small case without hiding the policy in a script."
+      ],
+      "senior": [
+        "Can review someone else's use of Directly Capture Objectives and name the guardrail it should follow."
+      ],
+      "principal": [
+        "Can set the team standard for Directly Capture Objectives across more than one application."
+      ],
+      "research": [
+        "Can compare a Directly Capture Objectives claim with what a traced case actually did."
+      ]
+    }
+  },
+  {
+    "id": "pega-app-studio",
+    "area": "data-engineering",
+    "title": "App Studio",
+    "description": "The business-architect studio for case types, data, and views. Taught as a Pega or business-architecture skill on CoachSphere.",
+    "prerequisites": [],
+    "aliases": [
+      "app studio"
+    ],
+    "recommendedLessons": [],
+    "resources": [
+      "https://academy.pega.com/"
+    ],
+    "levels": {
+      "beginner": [
+        "Can describe App Studio in a design conversation and point at one example."
+      ],
+      "intermediate": [
+        "Can apply App Studio on a small case without hiding the policy in a script."
+      ],
+      "senior": [
+        "Can review someone else's use of App Studio and name the guardrail it should follow."
+      ],
+      "principal": [
+        "Can set the team standard for App Studio across more than one application."
+      ],
+      "research": [
+        "Can compare a App Studio claim with what a traced case actually did."
+      ]
+    }
+  },
+  {
+    "id": "pega-user-stories",
+    "area": "data-engineering",
+    "title": "User stories",
+    "description": "Small stories a delivery team can build and demo. Taught as a Pega or business-architecture skill on CoachSphere.",
+    "prerequisites": [],
+    "aliases": [
+      "user story",
+      "user stories"
+    ],
+    "recommendedLessons": [],
+    "resources": [
+      "https://academy.pega.com/"
+    ],
+    "levels": {
+      "beginner": [
+        "Can describe User stories in a design conversation and point at one example."
+      ],
+      "intermediate": [
+        "Can apply User stories on a small case without hiding the policy in a script."
+      ],
+      "senior": [
+        "Can review someone else's use of User stories and name the guardrail it should follow."
+      ],
+      "principal": [
+        "Can set the team standard for User stories across more than one application."
+      ],
+      "research": [
+        "Can compare a User stories claim with what a traced case actually did."
+      ]
+    }
+  },
+  {
+    "id": "pega-constellation",
+    "area": "data-engineering",
+    "title": "Constellation",
+    "description": "Views on the Constellation design system. Taught as a Pega or business-architecture skill on CoachSphere.",
+    "prerequisites": [],
+    "aliases": [
+      "constellation",
+      "views"
+    ],
+    "recommendedLessons": [],
+    "resources": [
+      "https://academy.pega.com/"
+    ],
+    "levels": {
+      "beginner": [
+        "Can describe Constellation in a design conversation and point at one example."
+      ],
+      "intermediate": [
+        "Can apply Constellation on a small case without hiding the policy in a script."
+      ],
+      "senior": [
+        "Can review someone else's use of Constellation and name the guardrail it should follow."
+      ],
+      "principal": [
+        "Can set the team standard for Constellation across more than one application."
+      ],
+      "research": [
+        "Can compare a Constellation claim with what a traced case actually did."
+      ]
+    }
+  },
+  {
+    "id": "pega-cpba",
+    "area": "data-engineering",
+    "title": "CPBA certification",
+    "description": "The business architect certification path. Taught as a Pega or business-architecture skill on CoachSphere.",
+    "prerequisites": [],
+    "aliases": [
+      "cpba",
+      "pcba",
+      "business architect exam"
+    ],
+    "recommendedLessons": [],
+    "resources": [
+      "https://academy.pega.com/"
+    ],
+    "levels": {
+      "beginner": [
+        "Can describe CPBA certification in a design conversation and point at one example."
+      ],
+      "intermediate": [
+        "Can apply CPBA certification on a small case without hiding the policy in a script."
+      ],
+      "senior": [
+        "Can review someone else's use of CPBA certification and name the guardrail it should follow."
+      ],
+      "principal": [
+        "Can set the team standard for CPBA certification across more than one application."
+      ],
+      "research": [
+        "Can compare a CPBA certification claim with what a traced case actually did."
+      ]
+    }
   }
 ]

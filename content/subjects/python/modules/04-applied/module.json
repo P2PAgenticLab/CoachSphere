@@ -1,0 +1,10 @@
+{
+  "id": "applied",
+  "title": "Applied Python",
+  "summary": "FastAPI, pandas, and a small LLM or agent call with a stop.",
+  "status": "published",
+  "lessons": [
+    "fastapi-pandas-agents",
+    "checkpoint-applied"
+  ]
+}

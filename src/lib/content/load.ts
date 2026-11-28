@@ -128,8 +128,9 @@ function loadSubject(directory: string): Subject {
       summary: parsed.summary,
       status: "outlined",
       level: parsed.level,
-      order: parsed.order,
-      modules: parsed.modules.map((module) => ({
+        order: parsed.order,
+        featured: false,
+        modules: parsed.modules.map((module) => ({
         id: module.id,
         title: module.title,
         summary: module.summary,
@@ -151,8 +152,9 @@ function loadSubject(directory: string): Subject {
     summary: parsed.summary,
     status: "published",
     level: parsed.level,
-    order: parsed.order,
-    modules: parsed.modules.map((folderName) =>
+      order: parsed.order,
+      featured: parsed.featured ?? false,
+      modules: parsed.modules.map((folderName) =>
       loadModule(parsed.id, path.join(directory, "modules", folderName)),
     ),
   };
@@ -243,6 +245,8 @@ function loadPublishedLesson(
     moduleId,
     durationMinutes: parsed.durationMinutes,
     exercise: parsed.exercise,
+    checkpoint: parsed.checkpoint ?? false,
+    skillIds: parsed.skillIds ?? [],
     status: "published",
     objectives: parsed.objectives,
     trackNotes: parsed.trackNotes,

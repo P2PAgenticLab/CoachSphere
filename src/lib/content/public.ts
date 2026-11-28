@@ -50,6 +50,8 @@ export function toLessonSummary(lesson: Catalog["subjects"][number]["modules"][n
     moduleId: lesson.moduleId,
     durationMinutes: lesson.durationMinutes,
     exercise: lesson.exercise,
+    checkpoint: lesson.checkpoint,
+    skillIds: lesson.skillIds,
     status: lesson.status,
     lab: lesson.lab,
   };
@@ -65,6 +67,7 @@ export function toPublicCatalog(catalog: Catalog): PublicCatalog {
       status: subject.status,
       level: subject.level,
       order: subject.order,
+      featured: subject.featured,
       modules: subject.modules.map((module) => ({
         id: module.id,
         title: module.title,

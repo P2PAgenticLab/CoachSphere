@@ -4,7 +4,8 @@
   "summary": "Learn to transform data in Snowflake with dbt, from a first model through roles, loading, and time travel.",
   "status": "published",
   "level": "Beginner to intermediate",
-  "order": 1,
+  "order": 30,
+  "featured": false,
   "modules": [
     "01-dbt-fundamentals",
     "02-snowflake-fundamentals",

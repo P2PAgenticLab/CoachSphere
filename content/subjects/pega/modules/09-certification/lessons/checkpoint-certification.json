@@ -1,0 +1,86 @@
+{
+  "id": "checkpoint-certification",
+  "title": "Checkpoint: certification path",
+  "summary": "Place six topics on CSA, CSSA, or LSA.",
+  "durationMinutes": 30,
+  "objectives": [
+    "Sort topics onto the three levels",
+    "Refuse to skip CSA"
+  ],
+  "exercise": true,
+  "checkpoint": true,
+  "skillIds": [
+    "pega-certification"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, a certification checkpoint should be obvious in the design review, not discovered in production.",
+    "client": "For your team, a certification checkpoint is what the people working cases will feel every day.",
+    "student": "Interviewers want a plain definition of a certification checkpoint, then one example from a case you could draw."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "checkpoint-certification-1",
+        "type": "multiple_choice",
+        "prompt": "Connect REST design belongs first with which credential?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "CSSA"
+          },
+          {
+            "id": "b",
+            "text": "A portal color exam"
+          },
+          {
+            "id": "c",
+            "text": "Before the person can open App Studio"
+          },
+          {
+            "id": "d",
+            "text": "Instead of CSA"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Integration design is senior material. CSA still has to know a connector exists, but the design is CSSA."
+      },
+      {
+        "id": "checkpoint-certification-2",
+        "type": "multiple_choice",
+        "prompt": "Ruleset stack and stages are which level's core?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "CSA"
+          },
+          {
+            "id": "b",
+            "text": "Only LSA"
+          },
+          {
+            "id": "c",
+            "text": "Only a database administrator"
+          },
+          {
+            "id": "d",
+            "text": "Not on any exam"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Platform structure and case life cycle are the CSA core."
+      },
+      {
+        "id": "checkpoint-certification-3",
+        "type": "short_answer",
+        "prompt": "Why is LSA the wrong goal for someone who has not shipped a case?",
+        "rubric": "LSA assumes reuse across applications. You cannot lead that if you have not built one.",
+        "sampleAnswer": "LSA is about reuse across applications, which assumes you have already designed and shipped case applications.",
+        "keywords": [
+          "reuse",
+          "shipped"
+        ],
+        "explanation": "Lead architect work sits on senior delivery, not on vocabulary."
+      }
+    ]
+  }
+}

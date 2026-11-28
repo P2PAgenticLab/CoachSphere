@@ -1,0 +1,87 @@
+{
+  "id": "checkpoint-applied",
+  "title": "Checkpoint: applied Python",
+  "summary": "Sketch one route, one frame, and a fake model.",
+  "durationMinutes": 35,
+  "objectives": [
+    "Name a route and a status code",
+    "Keep the agent fake until a key exists"
+  ],
+  "exercise": true,
+  "checkpoint": true,
+  "skillIds": [
+    "python",
+    "apis-fastapi"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P build, an applied checkpoint is how we keep the next change small.",
+    "client": "For your team, an applied checkpoint is the part we want you to be able to change without a rewrite.",
+    "student": "A hiring loop will ask you to show an applied checkpoint on a small program, not to recite a glossary."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "checkpoint-applied-1",
+        "type": "multiple_choice",
+        "prompt": "With no model key, the hint text should come from where?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A demo lookup you wrote and can test"
+          },
+          {
+            "id": "b",
+            "text": "A live vendor call that will fail"
+          },
+          {
+            "id": "c",
+            "text": "The operator password"
+          },
+          {
+            "id": "d",
+            "text": "A locked Pega ruleset"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Demo mode is a canned, testable answer. The shape stays when a key is added."
+      },
+      {
+        "id": "checkpoint-applied-2",
+        "type": "multiple_choice",
+        "prompt": "A read of a hint that exists should return what status?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "200"
+          },
+          {
+            "id": "b",
+            "text": "500"
+          },
+          {
+            "id": "c",
+            "text": "201 for every read"
+          },
+          {
+            "id": "d",
+            "text": "No status"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "200 is the ordinary success for a read."
+      },
+      {
+        "id": "checkpoint-applied-3",
+        "type": "short_answer",
+        "prompt": "What is the stop for a demo agent that only looks up a hint?",
+        "rubric": "One tool call, or a single step, then stop.",
+        "sampleAnswer": "Stop after one lookup. The demo tool returns the hint and the loop does not continue.",
+        "keywords": [
+          "one",
+          "stop"
+        ],
+        "explanation": "The stop is what keeps a missing key from turning into a retry storm."
+      }
+    ]
+  }
+}

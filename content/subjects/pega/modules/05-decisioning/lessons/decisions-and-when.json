@@ -1,0 +1,86 @@
+{
+  "id": "decisions-and-when",
+  "title": "When rules, tables, and trees",
+  "summary": "Boolean when rules, row-based decision tables, and trees for nested policy.",
+  "durationMinutes": 45,
+  "objectives": [
+    "Pick a when rule, a table, or a tree",
+    "Keep business policy out of activities"
+  ],
+  "exercise": false,
+  "checkpoint": false,
+  "skillIds": [
+    "pega-decisioning"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, decision tables and when rules should be obvious in the design review, not discovered in production.",
+    "client": "For your team, decision tables and when rules is what the people working cases will feel every day.",
+    "student": "Interviewers want a plain definition of decision tables and when rules, then one example from a case you could draw."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "decisions-and-when-1",
+        "type": "multiple_choice",
+        "prompt": "A yes-or-no condition for skipping a step should be what?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A when rule"
+          },
+          {
+            "id": "b",
+            "text": "An activity with a Java step"
+          },
+          {
+            "id": "c",
+            "text": "An access group"
+          },
+          {
+            "id": "d",
+            "text": "A harness"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "When rules return true or false and are what skip conditions call."
+      },
+      {
+        "id": "decisions-and-when-2",
+        "type": "multiple_choice",
+        "prompt": "How does a decision table choose a result by default?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The first matching row wins, so row order matters"
+          },
+          {
+            "id": "b",
+            "text": "It always returns the last row"
+          },
+          {
+            "id": "c",
+            "text": "It averages the rows"
+          },
+          {
+            "id": "d",
+            "text": "It asks the operator to pick a row"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "First matching row wins unless you configure the table to evaluate differently. Order is the policy."
+      },
+      {
+        "id": "decisions-and-when-3",
+        "type": "short_answer",
+        "prompt": "When would you choose a declare expression instead of an activity?",
+        "rubric": "A calculated value that should update when its inputs change, without being called from every screen.",
+        "sampleAnswer": "Use a declare expression when a value should recalculate as its inputs change, instead of an activity every screen must remember to call.",
+        "keywords": [
+          "declare expression",
+          "inputs"
+        ],
+        "explanation": "Declare expressions track inputs. Activities run only where you remembered to call them."
+      }
+    ]
+  }
+}

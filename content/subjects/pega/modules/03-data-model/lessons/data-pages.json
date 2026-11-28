@@ -1,0 +1,86 @@
+{
+  "id": "data-pages",
+  "title": "Data pages and the case data model",
+  "summary": "Data pages load or save reference data. The case stores the work, not a private copy of the world.",
+  "durationMinutes": 45,
+  "objectives": [
+    "Separate case data from reference data",
+    "Name a data page scope and source"
+  ],
+  "exercise": false,
+  "checkpoint": false,
+  "skillIds": [
+    "pega-data-model"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, data pages and case data should be obvious in the design review, not discovered in production.",
+    "client": "For your team, data pages and case data is what the people working cases will feel every day.",
+    "student": "Interviewers want a plain definition of data pages and case data, then one example from a case you could draw."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "data-pages-1",
+        "type": "multiple_choice",
+        "prompt": "Which scope fits a product list that every user can share and that changes a few times a day?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Node"
+          },
+          {
+            "id": "b",
+            "text": "The operator password"
+          },
+          {
+            "id": "c",
+            "text": "A ruleset version"
+          },
+          {
+            "id": "d",
+            "text": "An alternate stage"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Node scope shares a cache on the server. Requestor scope is one operator. Thread scope is one interaction."
+      },
+      {
+        "id": "data-pages-2",
+        "type": "multiple_choice",
+        "prompt": "What should the case store about a customer?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The work's reference to the customer, not a private copy of every customer field"
+          },
+          {
+            "id": "b",
+            "text": "A full duplicate of the customer system"
+          },
+          {
+            "id": "c",
+            "text": "The access group's password"
+          },
+          {
+            "id": "d",
+            "text": "Nothing, cases cannot refer to data"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The case stores the work and points at reference data. Copying the whole customer record makes every case stale."
+      },
+      {
+        "id": "data-pages-3",
+        "type": "short_answer",
+        "prompt": "Name a data page scope and a source you would use for a shared product list.",
+        "rubric": "Names node scope and a connector, report, or data transform as the source.",
+        "sampleAnswer": "Use node scope and a connector source for a product list that every user shares.",
+        "keywords": [
+          "node",
+          "connector"
+        ],
+        "explanation": "Scope says who shares the cache. The source says how the page is filled."
+      }
+    ]
+  }
+}

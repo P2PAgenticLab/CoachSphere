@@ -1,0 +1,88 @@
+{
+  "id": "fastapi-pandas-agents",
+  "title": "FastAPI, pandas, and a small agent",
+  "summary": "An HTTP route, a table with an explicit grain, and a model call that can be audited.",
+  "durationMinutes": 55,
+  "objectives": [
+    "Expose one FastAPI route",
+    "State a pandas grain",
+    "Log a model call instead of trusting it"
+  ],
+  "exercise": false,
+  "checkpoint": false,
+  "skillIds": [
+    "python",
+    "apis-fastapi"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P build, FastAPI, pandas, and agents is how we keep the next change small.",
+    "client": "For your team, FastAPI, pandas, and agents is the part we want you to be able to change without a rewrite.",
+    "student": "A hiring loop will ask you to show FastAPI, pandas, and agents on a small program, not to recite a glossary."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "fastapi-pandas-agents-1",
+        "type": "multiple_choice",
+        "prompt": "A successful create in HTTP is usually which status?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "201"
+          },
+          {
+            "id": "b",
+            "text": "404"
+          },
+          {
+            "id": "c",
+            "text": "500"
+          },
+          {
+            "id": "d",
+            "text": "302 with no body ever"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "201 Created is the status for a successful create. 200 is a fine read. 404 means missing."
+      },
+      {
+        "id": "fastapi-pandas-agents-2",
+        "type": "multiple_choice",
+        "prompt": "What do you state before a pandas groupby?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The grain of a row"
+          },
+          {
+            "id": "b",
+            "text": "The operator password"
+          },
+          {
+            "id": "c",
+            "text": "The ruleset stack"
+          },
+          {
+            "id": "d",
+            "text": "Nothing. Groupby defines the grain later"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The grain says what one row is. The aggregation is meaningless without it."
+      },
+      {
+        "id": "fastapi-pandas-agents-3",
+        "type": "short_answer",
+        "prompt": "What stop does an agent loop need, besides a prompt?",
+        "rubric": "A maximum number of steps or a done signal, so the loop cannot run forever.",
+        "sampleAnswer": "Stop after a fixed number of tool calls, or when a tool says the task is done.",
+        "keywords": [
+          "stop",
+          "step"
+        ],
+        "explanation": "A loop without a stop is not a design. The stop is the part you can test without a model key."
+      }
+    ]
+  }
+}

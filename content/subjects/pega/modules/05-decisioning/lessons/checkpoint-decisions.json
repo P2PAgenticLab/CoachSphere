@@ -1,0 +1,86 @@
+{
+  "id": "checkpoint-decisions",
+  "title": "Checkpoint: decisioning",
+  "summary": "Choose the rule type for three policies.",
+  "durationMinutes": 30,
+  "objectives": [
+    "Match a policy to a when rule or a table",
+    "Leave activities for procedure"
+  ],
+  "exercise": true,
+  "checkpoint": true,
+  "skillIds": [
+    "pega-decisioning"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, a decisioning checkpoint should be obvious in the design review, not discovered in production.",
+    "client": "For your team, a decisioning checkpoint is what the people working cases will feel every day.",
+    "student": "Interviewers want a plain definition of a decisioning checkpoint, then one example from a case you could draw."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "checkpoint-decisions-1",
+        "type": "multiple_choice",
+        "prompt": "The contractor medical restriction is best as what?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A when rule"
+          },
+          {
+            "id": "b",
+            "text": "A report definition"
+          },
+          {
+            "id": "c",
+            "text": "A portal harness"
+          },
+          {
+            "id": "d",
+            "text": "A node data page"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "It is a yes or no. A when rule is the tool visibility and process skips already understand."
+      },
+      {
+        "id": "checkpoint-decisions-2",
+        "type": "multiple_choice",
+        "prompt": "The tier-and-amount discount is best as what?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A decision table"
+          },
+          {
+            "id": "b",
+            "text": "Three copied activities"
+          },
+          {
+            "id": "c",
+            "text": "An operator ID"
+          },
+          {
+            "id": "d",
+            "text": "A stage"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Several conditions map to a result. A table keeps the rows in an order a reviewer can read."
+      },
+      {
+        "id": "checkpoint-decisions-3",
+        "type": "short_answer",
+        "prompt": "Which rule type should maintain the case total, and why not an activity?",
+        "rubric": "Names a declare expression because the total depends on inputs that change.",
+        "sampleAnswer": "Use a declare expression for the total so it follows the line items, not an activity each screen must call.",
+        "keywords": [
+          "declare expression",
+          "line"
+        ],
+        "explanation": "The total is derived. Declare expressions recompute. Activities do not notice that a line changed."
+      }
+    ]
+  }
+}

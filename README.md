@@ -83,6 +83,25 @@ Create `content/subjects/<id>/subject.json`. Use `"status": "outlined"` and inli
 
 `npm test` loads the whole catalog and will fail if the new files do not match the schema.
 
+## Learner accounts
+
+The API in `backend/` stores accounts in SQLite for local use and can point at Postgres with `DATABASE_URL`. See [docs/storage.md](docs/storage.md). Cloud Run's disk is ephemeral, so production must use Cloud SQL Postgres before real learners sign up.
+
+```bash
+cd backend
+python -m venv .venv
+. .venv/bin/activate
+pip install -r requirements.txt
+alembic upgrade head
+uvicorn app.main:app --port 8080
+```
+
+Sign up at `/signup`. The dashboard is `/dashboard`. Admins are the emails in `ADMIN_EMAILS` and use `/admin`. Passwords are hashed with Argon2. The API returns a JWT and also sets an HttpOnly cookie.
+
+```bash
+cd backend && python -m pytest
+```
+
 ## Skills taxonomy and LinkedIn intake
 
 `content/taxonomy/` holds the skills library as data: `levels.json`, `skills.json`, and `roles.json`. Each skill has an area, a description, prerequisites, resources, recommended lessons, and observable criteria at five levels: beginner, intermediate, senior, architect/principal, and research. Roles map to a target level on each skill. Areas include data engineering, AI and agentic AI, cloud and DevOps, interview readiness, coding, senior engineering, application architecture, solution architecture, principal work, and research.

@@ -1,0 +1,87 @@
+{
+  "id": "checkpoint-intermediate",
+  "title": "Checkpoint: intermediate",
+  "summary": "Sketch a package layout for the score counter.",
+  "durationMinutes": 30,
+  "objectives": [
+    "Name the test file",
+    "Name the project file"
+  ],
+  "exercise": true,
+  "checkpoint": true,
+  "skillIds": [
+    "python",
+    "testing"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P build, an intermediate checkpoint is how we keep the next change small.",
+    "client": "For your team, an intermediate checkpoint is the part we want you to be able to change without a rewrite.",
+    "student": "A hiring loop will ask you to show an intermediate checkpoint on a small program, not to recite a glossary."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "checkpoint-intermediate-1",
+        "type": "multiple_choice",
+        "prompt": "Which filename will pytest discover by default?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "test_scores.py"
+          },
+          {
+            "id": "b",
+            "text": "scores_test_notes.md"
+          },
+          {
+            "id": "c",
+            "text": "pyproject.toml"
+          },
+          {
+            "id": "d",
+            "text": "README.md"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "pytest collects test_*.py files and test functions inside them."
+      },
+      {
+        "id": "checkpoint-intermediate-2",
+        "type": "multiple_choice",
+        "prompt": "Why install the package editable instead of setting PYTHONPATH?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Imports then match what a user will run"
+          },
+          {
+            "id": "b",
+            "text": "It deletes tests"
+          },
+          {
+            "id": "c",
+            "text": "It compiles Pega rules"
+          },
+          {
+            "id": "d",
+            "text": "It removes the need for assertions"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "An editable install uses the real package name. PYTHONPATH hides a layout that will break for the next person."
+      },
+      {
+        "id": "checkpoint-intermediate-3",
+        "type": "short_answer",
+        "prompt": "What should the test assert about count_passing, in one sentence?",
+        "rubric": "An input list and an expected count, including a None that is skipped.",
+        "sampleAnswer": "Assert that count_passing on a list with a None and two scores of 70 or more returns 2.",
+        "keywords": [
+          "assert",
+          "none"
+        ],
+        "explanation": "The assertion names an input and a count. Printing is not the test."
+      }
+    ]
+  }
+}

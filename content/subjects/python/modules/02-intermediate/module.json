@@ -1,0 +1,10 @@
+{
+  "id": "intermediate",
+  "title": "Intermediate Python",
+  "summary": "Objects, files, pytest, and a package another person can install.",
+  "status": "published",
+  "lessons": [
+    "objects-files-tests",
+    "checkpoint-intermediate"
+  ]
+}

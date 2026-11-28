@@ -4,7 +4,7 @@
   "summary": "Outlined subject. SQL drills, design questions, and how to tell a project story. Not taught in Phase 1.",
   "status": "outlined",
   "level": "Beginner to intermediate",
-  "order": 4,
+  "order": 42,
   "modules": [
     {
       "id": "sql-drills",

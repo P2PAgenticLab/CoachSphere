@@ -56,6 +56,8 @@ export type LessonBase = {
   moduleId: string;
   durationMinutes: number;
   exercise: boolean;
+  checkpoint?: boolean;
+  skillIds?: string[];
   lab?: LabPlan;
 };
 
@@ -93,6 +95,7 @@ export type Subject = {
   status: "published" | "outlined";
   level: string;
   order: number;
+  featured?: boolean;
   modules: Module[];
 };
 
