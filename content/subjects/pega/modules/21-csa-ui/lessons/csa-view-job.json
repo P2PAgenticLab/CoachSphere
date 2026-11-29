@@ -1,0 +1,248 @@
+{
+  "id": "csa-view-job",
+  "title": "A view with one job",
+  "summary": "The view title is the decision the user finishes, and every field has a source.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Name the failure before you call the work done",
+    "Leave a check someone else can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "pega-ui"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name the check and what this week will not ship.",
+    "client": "A reviewer should rerun the check without you in the room.",
+    "student": "Define the check, then give one example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "view-1",
+        "type": "multiple_choice",
+        "prompt": "What does the view title name?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The one decision or list the user finishes"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The one decision or list the user finishes"
+      },
+      {
+        "id": "view-2",
+        "type": "multiple_choice",
+        "prompt": "What does a field need before you add it?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The property that fills it, and the meaning of blank"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The property that fills it, and the meaning of blank"
+      },
+      {
+        "id": "view-3",
+        "type": "multiple_choice",
+        "prompt": "When does an action stay on the view?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When it finishes the job you named"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "When it finishes the job you named"
+      },
+      {
+        "id": "view-4",
+        "type": "multiple_choice",
+        "prompt": "What is wrong with one empty message for every miss?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The user cannot tell no rows from a failed load"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The user cannot tell no rows from a failed load"
+      },
+      {
+        "id": "view-5",
+        "type": "multiple_choice",
+        "prompt": "When do you stop adding to the view?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When you can describe the one job without the screen name"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "When you can describe the one job without the screen name"
+      },
+      {
+        "id": "view-6",
+        "type": "multiple_choice",
+        "prompt": "What is a field with no source?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A label pretending to be data"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A label pretending to be data"
+      },
+      {
+        "id": "view-7",
+        "type": "multiple_choice",
+        "prompt": "What belongs in the title?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Words a user would use for the decision"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Words a user would use for the decision"
+      },
+      {
+        "id": "view-8",
+        "type": "multiple_choice",
+        "prompt": "What do you remove when you cannot say why it is there?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The action that opens unrelated work"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The action that opens unrelated work"
+      },
+      {
+        "id": "view-9",
+        "type": "short_answer",
+        "prompt": "What do you write for a blank field?",
+        "rubric": "Say what a blank value means for that property.",
+        "sampleAnswer": "Expected reply: Say what a blank value means for that property.",
+        "keywords": [
+          "blank",
+          "means"
+        ],
+        "explanation": "Say what a blank value means for that property."
+      },
+      {
+        "id": "view-10",
+        "type": "short_answer",
+        "prompt": "What makes a view a tour?",
+        "rubric": "A second job, such as history plus another case type, turns the view into a tour.",
+        "sampleAnswer": "Expected reply: A second job, such as history plus another case type, turns the view into a tour.",
+        "keywords": [
+          "job",
+          "tour"
+        ],
+        "explanation": "A second job, such as history plus another case type, turns the view into a tour."
+      }
+    ]
+  }
+}

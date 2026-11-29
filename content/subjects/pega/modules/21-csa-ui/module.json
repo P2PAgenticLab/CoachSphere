@@ -1,0 +1,10 @@
+{
+  "id": "csa-ui",
+  "title": "CSA views",
+  "summary": "A view with one job and a table with a source.",
+  "status": "published",
+  "lessons": [
+    "csa-view-job",
+    "csa-table-rows"
+  ]
+}
