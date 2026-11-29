@@ -72,19 +72,21 @@ def prepare_async_engine(url: str, *, pool_size: int, max_overflow: int) -> tupl
     cleaned: list[tuple[str, str]] = []
     sslmode = None
     seen = set()
+    statement_cache = 0
     for key, value in query:
         if key in {"sslmode", "ssl"}:
             sslmode = value
             continue
         if key == "channel_binding":
             continue
+        if key == "statement_cache_size":
+            statement_cache = int(value)
+            continue
         cleaned.append((key, value))
         seen.add(key)
     if "prepared_statement_cache_size" not in seen:
         cleaned.append(("prepared_statement_cache_size", "0"))
-    if "statement_cache_size" not in seen:
-        cleaned.append(("statement_cache_size", "0"))
-    connect_args: dict = {}
+    connect_args: dict = {"statement_cache_size": statement_cache}
     if sslmode and sslmode.lower() not in _SSL_OFF:
         connect_args["ssl"] = ssl.create_default_context()
     return _rebuild(parts, cleaned), {
