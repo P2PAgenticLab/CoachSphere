@@ -19,3 +19,7 @@
 - senior-software-engineer: a hidden duplicate of visible text must not make a loose text query match twice.
 - agentic-learning-app-builder: a mentor note needs the task and the result before it is saved.
 - nextjs-react-architect: a fetched public result is announced with aria-live polite.
+- agentic-learning-app-builder: today's planned task is a link from the dashboard.
+- agentic-app-architect: a signed-out learner does not start a model call, and that refusal is the visible status line.
+- nextjs-react-architect: put aria-live on the visible status sentence, not a hidden duplicate.
+- principal-web-compliance-accessibility: in-progress work is polite and a blocked action is assertive.

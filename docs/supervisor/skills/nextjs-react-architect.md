@@ -35,6 +35,7 @@ Goal: design and build a Next.js/React front end that is fast, accessible, and s
 - A page that reads route params must do that read inside `<Suspense>`. Otherwise a client navigation can sit on an empty shell and the controls never appear.
 - When a nav link shows a count, put the number in the accessible name (`Reviews (3)`), not only in a colored badge.
 - Fetched public content, such as a certificate lookup, announces the result with `aria-live="polite"` when the page was already open.
+- Put the live region on the visible status sentence. A hidden duplicate makes text queries match twice.
 
 ## Output
 A screen and data-fetching plan, the server/client split, test coverage for the critical paths, and deploy notes for the chosen host.

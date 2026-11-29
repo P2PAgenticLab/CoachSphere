@@ -19,6 +19,7 @@ Goal: design an agentic system that is tool-using, observable, evaluable, and sa
 - Separate short-term conversation state from long-term learner or user memory. Persist only what the product needs; define retention and deletion.
 - If the agent must ground answers in a corpus (lessons, docs, prior progress), use embeddings plus a vector store (for example pgvector) with citations. Retrieval quality is part of the design, not an afterthought.
 - Demo mode must work without keys: canned or fixture answers that still exercise the same API shape.
+- A signed-out learner does not start a model call. Say that refusal in the same status line the learner can see. Progress ("writing") is polite. A blocked send is assertive. Do not add a second hidden copy of those words.
 
 ## 3. Evals, guardrails, and cost
 - Keep a golden set of conversations and tasks; re-run them when prompts, tools, or models change.
