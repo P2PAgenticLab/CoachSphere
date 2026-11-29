@@ -141,3 +141,4 @@
 - The month 2 end-to-end check accepts the plan title when it is shown both as the saved plan and as the confirmation.
 - Pega CSA month 2 adds 16 lesson days, four Friday checkpoints, and an advanced final. Each lesson has a 10-question bank and a Pega Academy link.
 - Python backend month 2 adds 16 lesson days, four Friday checkpoints, and an advanced final. Each lesson has two browser labs and a 10-question bank.
+- AI engineer month 2 adds 16 lesson days, four Friday checkpoints, and an advanced final. Each lesson has a 10-question bank.
