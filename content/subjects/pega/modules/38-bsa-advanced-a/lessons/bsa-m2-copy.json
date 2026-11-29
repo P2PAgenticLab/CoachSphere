@@ -1,0 +1,249 @@
+{
+  "id": "bsa-m2-copy",
+  "title": "Data the case must not copy",
+  "summary": "A case stores the decision, not a second copy of a system of record. Name the field you will not duplicate.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Name the failure before you call the day done",
+    "Leave a sentence someone else can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "planMonth": 2,
+  "skillIds": [
+    "pega-case-design"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, this month 2 day stays off the month 1 case.",
+    "client": "A reviewer repeats the check without you.",
+    "student": "Write the four beats, then one failure."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "ba5-1",
+        "type": "multiple_choice",
+        "prompt": "What is the first check in Data the case must not copy?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "the check named by Data the case must not copy"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy last month's answer"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "the check named by Data the case must not copy"
+      },
+      {
+        "id": "ba5-2",
+        "type": "multiple_choice",
+        "prompt": "What do you write down before you extend Data the case must not copy?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The failure someone else can rerun"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy last month's answer"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The failure someone else can rerun"
+      },
+      {
+        "id": "ba5-3",
+        "type": "multiple_choice",
+        "prompt": "What makes Data the case must not copy finished for the day?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "One sentence a reviewer can repeat"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy last month's answer"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "One sentence a reviewer can repeat"
+      },
+      {
+        "id": "ba5-4",
+        "type": "multiple_choice",
+        "prompt": "What do you refuse to add to Data the case must not copy?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A second topic that hides the check"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy last month's answer"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A second topic that hides the check"
+      },
+      {
+        "id": "ba5-5",
+        "type": "multiple_choice",
+        "prompt": "Who is Data the case must not copy for?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The next person who was not in the room"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy last month's answer"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The next person who was not in the room"
+      },
+      {
+        "id": "ba5-6",
+        "type": "multiple_choice",
+        "prompt": "When do you stop Data the case must not copy?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When the check and the failure are both written"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy last month's answer"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "When the check and the failure are both written"
+      },
+      {
+        "id": "ba5-7",
+        "type": "multiple_choice",
+        "prompt": "What is not evidence for Data the case must not copy?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A screenshot with no sentence"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy last month's answer"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A screenshot with no sentence"
+      },
+      {
+        "id": "ba5-8",
+        "type": "multiple_choice",
+        "prompt": "What belongs in the note for Data the case must not copy?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "the check named by Data the case must not copy"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy last month's answer"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "the check named by Data the case must not copy"
+      },
+      {
+        "id": "ba5-9",
+        "type": "short_answer",
+        "prompt": "What check does Data the case must not copy demand?",
+        "rubric": "The failure and the sentence a reviewer can repeat.",
+        "sampleAnswer": "Expected reply: The failure and the sentence a reviewer can repeat.",
+        "keywords": [
+          "failure",
+          "reviewer"
+        ],
+        "explanation": "The failure and the sentence a reviewer can repeat."
+      },
+      {
+        "id": "ba5-10",
+        "type": "short_answer",
+        "prompt": "What do you leave out of Data the case must not copy?",
+        "rubric": "A second topic that the day did not name.",
+        "sampleAnswer": "Expected reply: A second topic that the day did not name.",
+        "keywords": [
+          "second",
+          "topic"
+        ],
+        "explanation": "A second topic that the day did not name."
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "bsa-advanced-a",
+  "title": "BSA month 2, first half",
+  "summary": "Stakeholders, exceptions, and the data a case does not copy.",
+  "status": "published",
+  "lessons": [
+    "bsa-m2-stakeholder",
+    "bsa-m2-exception",
+    "bsa-m2-sla",
+    "bsa-m2-letter",
+    "bsa-m2-copy",
+    "bsa-m2-persona",
+    "bsa-m2-approval",
+    "bsa-m2-child"
+  ]
+}
