@@ -44,6 +44,21 @@ export function DashboardScreen() {
       .catch((reason: Error) => setError(reason.message));
   }, [router]);
 
+  async function downloadCalendar() {
+    const response = await apiFetch("/v1/me/plan.ics");
+    if (!response.ok) {
+      setError("The calendar could not be downloaded.");
+      return;
+    }
+    const blob = new Blob([await response.text()], { type: "text/calendar" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "coachsphere.ics";
+    link.click();
+    URL.revokeObjectURL(url);
+  }
+
   async function downloadExport() {
     const response = await apiFetch("/v1/me/export");
     if (!response.ok) {
@@ -89,6 +104,9 @@ export function DashboardScreen() {
             onClick={() => void downloadExport()}
           >
             Download my data
+          </button>
+          <button type="button" className="text-sm font-semibold text-copper-deep" onClick={() => void downloadCalendar()}>
+            Calendar
           </button>
           <button
             type="button"

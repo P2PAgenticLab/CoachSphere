@@ -9,6 +9,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.certificate_pdf import render_certificate_pdf
+from app.ics import render_ics
 from app.config import get_settings
 from app.dashboard import build_dashboard
 from app.db import get_db
@@ -296,6 +297,21 @@ async def save_plan(body: PlanIn, user: User = Depends(current_user), db: AsyncS
     db.add(plan)
     await db.commit()
     return {"id": plan.id, "title": plan.title}
+
+
+@router.get("/me/plan.ics")
+async def plan_calendar(user: User = Depends(current_user), db: AsyncSession = Depends(get_db)) -> Response:
+    plan = await db.scalar(
+        select(LearningPlan).where(LearningPlan.user_id == user.id, LearningPlan.active.is_(True))
+    )
+    title = "CoachSphere" if plan is None else plan.title
+    days = [] if plan is None else list((plan.body or {}).get("days") or [])
+    body = render_ics(title, days)
+    return Response(
+        content=body,
+        media_type="text/calendar",
+        headers={"Content-Disposition": "attachment; filename=coachsphere.ics"},
+    )
 
 
 @router.post("/me/quizzes", status_code=201)
