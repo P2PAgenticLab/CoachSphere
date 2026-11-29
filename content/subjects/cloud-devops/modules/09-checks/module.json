@@ -1,0 +1,10 @@
+{
+  "id": "checks",
+  "title": "Friday gates",
+  "summary": "The secret scan and the page, checked on Friday.",
+  "status": "published",
+  "lessons": [
+    "scan-checkpoint",
+    "page-checkpoint"
+  ]
+}

@@ -1,0 +1,248 @@
+{
+  "id": "scan-checkpoint",
+  "title": "Friday checkpoint: the secret scan",
+  "summary": "Name the job, the branch it protects, and the last time it failed on a real token shape.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Name the failure before you call the work done",
+    "Leave a check someone else can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": true,
+  "skillIds": [
+    "cicd"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name the check and what this week will not ship.",
+    "client": "A reviewer should rerun the check without you in the room.",
+    "student": "Define the check, then give one example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "scan-1",
+        "type": "multiple_choice",
+        "prompt": "What three facts are the scan checkpoint?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The job, the branch it protects, and the last real failure or the drill"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The job, the branch it protects, and the last real failure or the drill"
+      },
+      {
+        "id": "scan-2",
+        "type": "multiple_choice",
+        "prompt": "Where does the deploy sit relative to the scan?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "After it"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "After it"
+      },
+      {
+        "id": "scan-3",
+        "type": "multiple_choice",
+        "prompt": "What do you refuse to do during the checkpoint?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Waive a finding"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Waive a finding"
+      },
+      {
+        "id": "scan-4",
+        "type": "multiple_choice",
+        "prompt": "What pattern does the Friday secret scan match?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A token shape"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A token shape"
+      },
+      {
+        "id": "scan-5",
+        "type": "multiple_choice",
+        "prompt": "When does the scan checkpoint stop?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When the job, the branch, and the failure or drill are written"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "When the job, the branch, and the failure or drill are written"
+      },
+      {
+        "id": "scan-6",
+        "type": "multiple_choice",
+        "prompt": "What does never-failed require?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A drill that proves the job can fail"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A drill that proves the job can fail"
+      },
+      {
+        "id": "scan-7",
+        "type": "multiple_choice",
+        "prompt": "What does the checkpoint record about today?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Whether the job is red or green"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Whether the job is red or green"
+      },
+      {
+        "id": "scan-8",
+        "type": "multiple_choice",
+        "prompt": "Who owns a waiver?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A named person, with a date, outside this checkpoint"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A named person, with a date, outside this checkpoint"
+      },
+      {
+        "id": "scan-9",
+        "type": "short_answer",
+        "prompt": "What order do scan and deploy use?",
+        "rubric": "Point at a pipeline where the scan finishes before the deploy.",
+        "sampleAnswer": "Expected reply: Point at a pipeline where the scan finishes before the deploy.",
+        "keywords": [
+          "scan",
+          "deploy"
+        ],
+        "explanation": "Point at a pipeline where the scan finishes before the deploy."
+      },
+      {
+        "id": "scan-10",
+        "type": "short_answer",
+        "prompt": "What proves a scanner that has never failed can fail?",
+        "rubric": "Run a drill, or name the last time a token shape failed the job.",
+        "sampleAnswer": "Expected reply: Run a drill, or name the last time a token shape failed the job.",
+        "keywords": [
+          "drill",
+          "fail"
+        ],
+        "explanation": "Run a drill, or name the last time a token shape failed the job."
+      }
+    ]
+  }
+}
