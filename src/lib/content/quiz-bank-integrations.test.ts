@@ -10,7 +10,7 @@ describe("integrations quiz bank", () => {
     assert.ok(course);
     assert.deepEqual(
       course.lessons.map((lesson) => lesson.id),
-      ["rest-connectors", "checkpoint-integrations", "connector-failure-practice"],
+      ["rest-connectors", "checkpoint-integrations", "connector-failure-practice", "queue-processors", "job-schedulers"],
     );
     for (const lesson of course.lessons) {
       assert.equal(lesson.status, "published");

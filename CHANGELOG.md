@@ -72,6 +72,8 @@
 - Admins can read a cohort funnel from sign-up through intake, plan, first quiz, checkpoint, and certificate, and download it as CSV. The counts stay inside the admin's organization.
 
 - SQLAlchemy is 2.1.9 with the asyncio extra, so greenlet is installed and the async engine can start.
+
+- Python adds a FastAPI capstone starter, and Pega integrations add queue processors and job schedulers. Each lesson has a 10-question bank.
 - Each of Python, Pega BSA, Pega CSA, Agentic AI, Cloud/DevOps, and dbt has a capstone brief and rubric. A link or write-up is reviewed in demo mode, or by a model when one is configured. A passing capstone is averaged into that track's certificate.
 - An organization admin can name a mentor and assign learners in that organization. The mentor can see those learners and comment on a plan or a capstone.
 - Missed quiz questions become a review deck. A card is due the day you miss it, stays due tomorrow if you mark it again, and waits longer when you mark it good.

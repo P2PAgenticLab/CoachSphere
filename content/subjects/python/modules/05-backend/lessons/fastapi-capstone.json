@@ -1,0 +1,248 @@
+{
+  "id": "fastapi-capstone",
+  "title": "FastAPI capstone starter",
+  "summary": "A small route that returns a value, with a test and an empty-input path.",
+  "durationMinutes": 30,
+  "objectives": [
+    "Name the contract before the implementation",
+    "Point at the test or the failure path"
+  ],
+  "exercise": true,
+  "skillIds": [
+    "python",
+    "apis-fastapi"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P review, say what the function returns and which test would fail a bad row.",
+    "client": "Your team should be able to name the contract and the failure you refuse to hide.",
+    "student": "An interview answer names the return value or the queue, not a slogan."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "fastapi-capstone-1",
+        "type": "multiple_choice",
+        "prompt": "What should the capstone function do with its result?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Return it to the caller"
+          },
+          {
+            "id": "b",
+            "text": "Only print it"
+          },
+          {
+            "id": "c",
+            "text": "Store it in a global before the test"
+          },
+          {
+            "id": "d",
+            "text": "Write it into the route decorator"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The caller and the test need the value."
+      },
+      {
+        "id": "fastapi-capstone-2",
+        "type": "multiple_choice",
+        "prompt": "What does a useful test assert?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The expected result for a known input"
+          },
+          {
+            "id": "b",
+            "text": "That the process started"
+          },
+          {
+            "id": "c",
+            "text": "That a password is present"
+          },
+          {
+            "id": "d",
+            "text": "That print was called"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Assert the result."
+      },
+      {
+        "id": "fastapi-capstone-3",
+        "type": "multiple_choice",
+        "prompt": "How should an empty list be treated if the function sums it?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "As a real input with a defined return, not as a crash"
+          },
+          {
+            "id": "b",
+            "text": "As a reason to skip the test"
+          },
+          {
+            "id": "c",
+            "text": "As zero only if you also call it missing"
+          },
+          {
+            "id": "d",
+            "text": "As a 500"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Empty is a case you name."
+      },
+      {
+        "id": "fastapi-capstone-4",
+        "type": "multiple_choice",
+        "prompt": "Where does a bad JSON body fail?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "In validation, before the function runs"
+          },
+          {
+            "id": "b",
+            "text": "Inside the database"
+          },
+          {
+            "id": "c",
+            "text": "In the test name"
+          },
+          {
+            "id": "d",
+            "text": "After the response is sent"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "422 comes from the model that parses the body."
+      },
+      {
+        "id": "fastapi-capstone-5",
+        "type": "multiple_choice",
+        "prompt": "What is the route allowed to do?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Call the function and return its result"
+          },
+          {
+            "id": "b",
+            "text": "Own the business rule by itself"
+          },
+          {
+            "id": "c",
+            "text": "Print the password"
+          },
+          {
+            "id": "d",
+            "text": "Skip the empty case"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The route is a thin wrapper."
+      },
+      {
+        "id": "fastapi-capstone-6",
+        "type": "multiple_choice",
+        "prompt": "Where does the database password live?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "In configuration, not as a default argument"
+          },
+          {
+            "id": "b",
+            "text": "In the function signature"
+          },
+          {
+            "id": "c",
+            "text": "In the test assertion"
+          },
+          {
+            "id": "d",
+            "text": "In the route path"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Secrets stay out of the code you submit."
+      },
+      {
+        "id": "fastapi-capstone-7",
+        "type": "multiple_choice",
+        "prompt": "Why can the test avoid a live database?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The function takes the rows it needs as an argument"
+          },
+          {
+            "id": "b",
+            "text": "FastAPI refuses databases"
+          },
+          {
+            "id": "c",
+            "text": "Assertions cannot see data"
+          },
+          {
+            "id": "d",
+            "text": "The capstone forbids functions"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Pass the rows in. Assert the return."
+      },
+      {
+        "id": "fastapi-capstone-8",
+        "type": "multiple_choice",
+        "prompt": "What does the write-up need besides a link?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The function, the assertion, and the empty or missing case"
+          },
+          {
+            "id": "b",
+            "text": "Only the repository URL"
+          },
+          {
+            "id": "c",
+            "text": "A screenshot of Swagger"
+          },
+          {
+            "id": "d",
+            "text": "The production password"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The rubric reads the text."
+      },
+      {
+        "id": "fastapi-capstone-9",
+        "type": "short_answer",
+        "prompt": "What must the function do with the total?",
+        "rubric": "The answer names the decision and uses both keywords.",
+        "sampleAnswer": "The function must return the total so the caller and the test can use it.",
+        "keywords": [
+          "return",
+          "total"
+        ],
+        "explanation": "The function must return the total so the caller and the test can use it."
+      },
+      {
+        "id": "fastapi-capstone-10",
+        "type": "short_answer",
+        "prompt": "What does the test assert?",
+        "rubric": "The answer names the decision and uses both keywords.",
+        "sampleAnswer": "The test asserts the expected result, including the empty input.",
+        "keywords": [
+          "assert",
+          "empty"
+        ],
+        "explanation": "The test asserts the expected result, including the empty input."
+      }
+    ]
+  }
+}

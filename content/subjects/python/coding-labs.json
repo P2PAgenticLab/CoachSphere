@@ -669,5 +669,43 @@
         }
       ]
     }
+  ],
+  "fastapi-capstone": [
+    {
+      "id": "status-for",
+      "title": "Status for a total",
+      "prompt": "Write status_for(total) so a total of 0 returns 204 and any other total returns 200.",
+      "starter": "def status_for(total):\n    return 200\n",
+      "tests": [
+        {
+          "id": "empty",
+          "name": "Zero is 204",
+          "code": "assert status_for(0) == 204"
+        },
+        {
+          "id": "some",
+          "name": "A total is 200",
+          "code": "assert status_for(3) == 200"
+        }
+      ]
+    },
+    {
+      "id": "body-ok",
+      "title": "A JSON body",
+      "prompt": "Write response_body(total) so it returns {'total': total}. An empty total of 0 still returns that key.",
+      "starter": "def response_body(total):\n    return {}\n",
+      "tests": [
+        {
+          "id": "three",
+          "name": "Keeps the total",
+          "code": "assert response_body(3) == {'total': 3}"
+        },
+        {
+          "id": "zero",
+          "name": "Zero is still a total",
+          "code": "assert response_body(0) == {'total': 0}"
+        }
+      ]
+    }
   ]
 }

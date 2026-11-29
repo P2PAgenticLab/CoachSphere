@@ -5,6 +5,7 @@
   "status": "published",
   "lessons": [
     "sql-from-python",
-    "fastapi-service"
+    "fastapi-service",
+    "fastapi-capstone"
   ]
 }
