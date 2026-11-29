@@ -31,6 +31,15 @@ class InviteIn(BaseModel):
     make_admin: bool = False
 
 
+class BrandIn(BaseModel):
+    brand_name: str = Field(default="", max_length=120)
+    logo_url: str = Field(default="", max_length=400)
+    brand_color: str = Field(default="", max_length=7)
+
+
+_COLOR = re.compile(r"^#[0-9a-fA-F]{6}$")
+
+
 async def membership_for_signup(db: AsyncSession, invite_token: str | None) -> tuple[str | None, str | None, bool]:
     if invite_token:
         invite = await db.get(Invite, invite_token)
@@ -143,6 +152,42 @@ def _invite_emails(raw: str) -> list[str]:
         seen.add(key)
         emails.append(value)
     return emails
+
+
+@router.patch("/orgs/{org_id}/branding")
+async def update_branding(
+    org_id: str,
+    body: BrandIn,
+    admin: User = Depends(current_admin),
+    db: AsyncSession = Depends(get_db),
+) -> dict:
+    if admin.org_id != org_id:
+        raise HTTPException(status_code=404, detail="Organization not found")
+    org = await db.get(Organization, org_id)
+    if org is None:
+        raise HTTPException(status_code=404, detail="Organization not found")
+    color = body.brand_color.strip()
+    if color and not _COLOR.match(color):
+        raise HTTPException(status_code=422, detail="Use a color like #1F4D3A")
+    logo = body.logo_url.strip()
+    if logo and not (logo.startswith("https://") or logo.startswith("http://")):
+        raise HTTPException(status_code=422, detail="The logo must be an http or https URL")
+    org.brand_name = body.brand_name.strip() or None
+    org.logo_url = logo or None
+    org.brand_color = color or None
+    await db.commit()
+    return _brand_view(org)
+
+
+def _brand_view(org: Organization) -> dict:
+    return {
+        "orgId": org.id,
+        "name": org.name,
+        "brandName": org.brand_name or org.name,
+        "logoUrl": org.logo_url or "",
+        "brandColor": org.brand_color or "",
+        "issuer": "P2P Softtek LLC",
+    }
 
 
 @router.get("/orgs/{org_id}/seats")

@@ -5,6 +5,7 @@ def render_certificate_pdf(
     score: float,
     issued_on: str,
     certificate_id: str,
+    brand_name: str = "",
 ) -> bytes:
     lines = [
         "P2P Softtek LLC",
@@ -13,7 +14,10 @@ def render_certificate_pdf(
         f"Score {round(score * 100)} percent",
         f"Issued {issued_on}",
         f"Certificate {certificate_id}",
+        "Issued by P2P Softtek LLC",
     ]
+    if brand_name.strip():
+        lines.insert(1, f"Prepared for {brand_name.strip()}")
     commands = ["BT", "/F1 18 Tf", "72 720 Td"]
     for index, line in enumerate(lines):
         if index:
