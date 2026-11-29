@@ -1,0 +1,248 @@
+{
+  "id": "testing-pipelines",
+  "title": "Testing data pipelines",
+  "summary": "A pipeline test uses a fixture, asserts a grain, and fails when a late row is counted twice.",
+  "durationMinutes": 35,
+  "objectives": [
+    "State the boundary before the build",
+    "Keep one check the next person can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "testing"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name the grain or the stage, the owner, and what you will not build yet.",
+    "client": "For your team, a reviewer should see the same boundary without opening the tool.",
+    "student": "In an interview, give the definition first, then one small example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "pipe-1",
+        "type": "multiple_choice",
+        "prompt": "What is a pipeline test?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A small input with a known output"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope it is fine"
+          },
+          {
+            "id": "d",
+            "text": "Hide the grain"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The expected table is part of the test."
+      },
+      {
+        "id": "pipe-2",
+        "type": "multiple_choice",
+        "prompt": "What should a unit test not need?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A secret to reach the production warehouse"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope it is fine"
+          },
+          {
+            "id": "d",
+            "text": "Hide the grain"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Pass a frame or a temporary table."
+      },
+      {
+        "id": "pipe-3",
+        "type": "multiple_choice",
+        "prompt": "What does a schema test miss?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A doubled row count"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope it is fine"
+          },
+          {
+            "id": "d",
+            "text": "Hide the grain"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Types can be right while the grain is wrong."
+      },
+      {
+        "id": "pipe-4",
+        "type": "multiple_choice",
+        "prompt": "What does a grain test check?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "That one key appears once"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope it is fine"
+          },
+          {
+            "id": "d",
+            "text": "Hide the grain"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A rename can still pass a grain test."
+      },
+      {
+        "id": "pipe-5",
+        "type": "multiple_choice",
+        "prompt": "How do you test an incremental load?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Run the fixture twice and keep the same count"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope it is fine"
+          },
+          {
+            "id": "d",
+            "text": "Hide the grain"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The second run is the replay."
+      },
+      {
+        "id": "pipe-6",
+        "type": "multiple_choice",
+        "prompt": "What belongs in the failure message?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The key that was duplicated"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope it is fine"
+          },
+          {
+            "id": "d",
+            "text": "Hide the grain"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "'assertion failed' hides the grain."
+      },
+      {
+        "id": "pipe-7",
+        "type": "multiple_choice",
+        "prompt": "Which two tests do you run together?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Schema and grain"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope it is fine"
+          },
+          {
+            "id": "d",
+            "text": "Hide the grain"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Each one misses the other's bug."
+      },
+      {
+        "id": "pipe-8",
+        "type": "multiple_choice",
+        "prompt": "What is an integration check?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A test that needs the warehouse secret"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope it is fine"
+          },
+          {
+            "id": "d",
+            "text": "Hide the grain"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Do not call that the unit you run on every edit."
+      },
+      {
+        "id": "pipe-9",
+        "type": "short_answer",
+        "prompt": "What do you assert instead of 'the function returned something'?",
+        "rubric": "The grain and the number.",
+        "sampleAnswer": "Expected reply: Assert the grain and the expected number.",
+        "keywords": [
+          "grain",
+          "number"
+        ],
+        "explanation": "A return value alone is not the mart."
+      },
+      {
+        "id": "pipe-10",
+        "type": "short_answer",
+        "prompt": "What must stay the same on the second incremental run?",
+        "rubric": "The row count.",
+        "sampleAnswer": "Expected reply: The count must stay the same on the replay.",
+        "keywords": [
+          "count",
+          "replay"
+        ],
+        "explanation": "Growth means the key was inserted again."
+      }
+    ]
+  }
+}

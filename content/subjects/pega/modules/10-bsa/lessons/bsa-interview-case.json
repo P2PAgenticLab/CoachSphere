@@ -1,0 +1,248 @@
+{
+  "id": "bsa-interview-case",
+  "title": "A BSA case interview",
+  "summary": "In a case interview you name the stages, the primary path, and the alternate you will not hide in an activity.",
+  "durationMinutes": 35,
+  "objectives": [
+    "State the boundary before the build",
+    "Keep one check the next person can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "pega-requirements"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name the grain or the stage, the owner, and what you will not build yet.",
+    "client": "For your team, a reviewer should see the same boundary without opening the tool.",
+    "student": "In an interview, give the definition first, then one small example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "bcase-1",
+        "type": "multiple_choice",
+        "prompt": "What do you name before the rule type?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The outcome and who the case is for"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope it is fine"
+          },
+          {
+            "id": "d",
+            "text": "Hide the grain"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The person comes before the shape."
+      },
+      {
+        "id": "bcase-2",
+        "type": "multiple_choice",
+        "prompt": "What is a stage in a BSA interview case?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A business word for a stretch of the case"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope it is fine"
+          },
+          {
+            "id": "d",
+            "text": "Hide the grain"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A screen is a step."
+      },
+      {
+        "id": "bcase-3",
+        "type": "multiple_choice",
+        "prompt": "What do you ask for besides the happy path?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "One alternate and where it rejoins"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope it is fine"
+          },
+          {
+            "id": "d",
+            "text": "Hide the grain"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A path that never rejoins is another case."
+      },
+      {
+        "id": "bcase-4",
+        "type": "multiple_choice",
+        "prompt": "Where does a changeable decision live?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "In a decision rule or a when condition"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope it is fine"
+          },
+          {
+            "id": "d",
+            "text": "Hide the grain"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Not in an activity."
+      },
+      {
+        "id": "bcase-5",
+        "type": "multiple_choice",
+        "prompt": "What do you do with an SLA you were not given?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "State it as an assumption"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope it is fine"
+          },
+          {
+            "id": "d",
+            "text": "Hide the grain"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Do not draw a shape you cannot defend."
+      },
+      {
+        "id": "bcase-6",
+        "type": "multiple_choice",
+        "prompt": "How do you close the interview?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Trace one case id from create to resolve"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope it is fine"
+          },
+          {
+            "id": "d",
+            "text": "Hide the grain"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Name the stage, the assignment, and the note."
+      },
+      {
+        "id": "bcase-7",
+        "type": "multiple_choice",
+        "prompt": "What is a utility that hides a cancel?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The wrong place for an alternate the business can see"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope it is fine"
+          },
+          {
+            "id": "d",
+            "text": "Hide the grain"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The alternate is a stage or a process."
+      },
+      {
+        "id": "bcase-8",
+        "type": "multiple_choice",
+        "prompt": "What field matters at a stage?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The one that decides the next stage"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope it is fine"
+          },
+          {
+            "id": "d",
+            "text": "Hide the grain"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Not the whole data model."
+      },
+      {
+        "id": "bcase-9",
+        "type": "short_answer",
+        "prompt": "What three things does the opening sentence cover?",
+        "rubric": "Who the case is for, what done means, and the happy-path stage.",
+        "sampleAnswer": "Expected reply: Name who the case is for, what done means, and which stage the happy path crosses.",
+        "keywords": [
+          "done",
+          "stage"
+        ],
+        "explanation": "The outcome is first."
+      },
+      {
+        "id": "bcase-10",
+        "type": "short_answer",
+        "prompt": "What does a manager need to read on the trace?",
+        "rubric": "The stage, the assignment, and the audit note.",
+        "sampleAnswer": "Expected reply: Name the stage, the assignment, and the audit note.",
+        "keywords": [
+          "assignment",
+          "audit"
+        ],
+        "explanation": "The interview is that trace."
+      }
+    ]
+  }
+}
