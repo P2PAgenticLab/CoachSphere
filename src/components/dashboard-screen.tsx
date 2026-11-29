@@ -259,7 +259,10 @@ export function DashboardScreen() {
             className="mt-1 block rounded-xl border border-line bg-paper px-3 py-2"
           >
             <option value="pega-bsa">Pega BSA</option>
+            <option value="pega-csa">Pega CSA</option>
             <option value="python-developer">Python developer</option>
+            <option value="backend-api-engineer">Python backend</option>
+            <option value="ai-engineer">AI engineer</option>
           </select>
         </label>
         <button

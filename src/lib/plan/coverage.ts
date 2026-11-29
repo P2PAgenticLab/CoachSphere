@@ -22,6 +22,9 @@ export const COVERAGE_ROLES = [
 export const MONTH2_ROLES = [
   { id: "pega-bsa", label: "Pega BSA" },
   { id: "python-developer", label: "Python developer" },
+  { id: "pega-csa", label: "Pega CSA" },
+  { id: "backend-api-engineer", label: "Python backend" },
+  { id: "ai-engineer", label: "AI engineer" },
 ] as const;
 
 export type RoleCoverage = {

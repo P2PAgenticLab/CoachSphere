@@ -8,7 +8,7 @@ async def test_month2_opens_only_after_the_month1_certificate(client):
     assert blocked.status_code == 403
     assert blocked.json()["detail"] == "Month 2 opens after the month 1 certificate"
 
-    unknown = await client.post("/v1/me/plan/month2", headers=headers, json={"role": "pega-csa"})
+    unknown = await client.post("/v1/me/plan/month2", headers=headers, json={"role": "pega-lsa"})
     assert unknown.status_code == 422
 
     passed = await client.post(

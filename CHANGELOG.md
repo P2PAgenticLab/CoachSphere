@@ -136,3 +136,4 @@
 - Python developer month 2 adds eight advanced lesson days, from errors as values through a paged list. Each has two browser labs and a 10-question bank.
 - Python developer month 2 adds eight more lesson days, from a required field through the review checklist. Each has two browser labs and a 10-question bank.
 - Python developer month 2 adds four Friday checkpoints and an advanced final. Each lesson has two browser labs and a 10-question bank.
+- The month 2 coverage table includes Pega CSA, Python backend, and AI engineer. Each opens after that role's month 1 certificate.
