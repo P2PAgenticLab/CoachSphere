@@ -1,0 +1,10 @@
+{
+  "id": "branch",
+  "title": "Protect main",
+  "summary": "Main requires the gate, and the review looks at the commit the gate ran.",
+  "status": "published",
+  "lessons": [
+    "main-needs-gate",
+    "review-sees-gate"
+  ]
+}

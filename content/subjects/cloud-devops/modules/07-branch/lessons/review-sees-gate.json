@@ -1,0 +1,248 @@
+{
+  "id": "review-sees-gate",
+  "title": "The review looks at the gate",
+  "summary": "The reviewer asks what fails closed, on the commit that is about to merge.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Name the failure before you call the work done",
+    "Leave a check someone else can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "git"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name the check and what this week will not ship.",
+    "client": "A reviewer should rerun the check without you in the room.",
+    "student": "Define the check, then give one example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "rev-1",
+        "type": "multiple_choice",
+        "prompt": "Who reviews when the team has two people?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The person who did not write the change"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The person who did not write the change"
+      },
+      {
+        "id": "rev-2",
+        "type": "multiple_choice",
+        "prompt": "What does the reviewer look at first?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The gate result for this commit"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The gate result for this commit"
+      },
+      {
+        "id": "rev-3",
+        "type": "multiple_choice",
+        "prompt": "What question can the reviewer always ask?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "What fails closed"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "What fails closed"
+      },
+      {
+        "id": "rev-4",
+        "type": "multiple_choice",
+        "prompt": "When can the reviewer skip a laptop rerun?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When the gate ran on this commit and the commit id matches"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "When the gate ran on this commit and the commit id matches"
+      },
+      {
+        "id": "rev-5",
+        "type": "multiple_choice",
+        "prompt": "What is the approval button?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The last step, after the question"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The last step, after the question"
+      },
+      {
+        "id": "rev-6",
+        "type": "multiple_choice",
+        "prompt": "What does the branch rule enforce?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "That the approver is not the author"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "That the approver is not the author"
+      },
+      {
+        "id": "rev-7",
+        "type": "multiple_choice",
+        "prompt": "What is not ready?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A change whose author cannot name the failing command"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A change whose author cannot name the failing command"
+      },
+      {
+        "id": "rev-8",
+        "type": "multiple_choice",
+        "prompt": "What matches between the review and the job?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The commit id"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The commit id"
+      },
+      {
+        "id": "rev-9",
+        "type": "short_answer",
+        "prompt": "What does the reviewer compare to the green job?",
+        "rubric": "The gate must have run on the commit being merged.",
+        "sampleAnswer": "Expected reply: The gate must have run on the commit being merged.",
+        "keywords": [
+          "commit",
+          "id"
+        ],
+        "explanation": "The gate must have run on the commit being merged."
+      },
+      {
+        "id": "rev-10",
+        "type": "short_answer",
+        "prompt": "What does the author name when asked what fails closed?",
+        "rubric": "Name the command that stops the deploy.",
+        "sampleAnswer": "Expected reply: Name the command that stops the deploy.",
+        "keywords": [
+          "command",
+          "exit"
+        ],
+        "explanation": "Name the command that stops the deploy."
+      }
+    ]
+  }
+}
