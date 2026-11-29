@@ -155,3 +155,4 @@
 - An advanced certificate is issued only after the month 1 certificate for that track. The verify page and the PDF show the advanced title.
 - A SQLite-to-Postgres copy prints row counts in a dry run, writes only when MIGRATE_CONFIRM=yes, and verifies the counts.
 - Signup is limited per IP. Coach chat and quiz submission are limited per learner. The counter lives in the API process and resets every minute.
+- `GET /healthz` stays a liveness check. `GET /readyz` checks the database and that migrations are at the current head for Cloud Run readiness.
