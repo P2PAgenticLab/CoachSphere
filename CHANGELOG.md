@@ -107,3 +107,4 @@
 - Pega CSA adds a view with one job and a table that names its source. Each lesson has a 10-question bank and a Pega Academy link.
 - Pega CSA adds lessons on why a rule exists and which class owns it. Each has a 10-question bank and a Pega Academy link.
 - Pega CSA adds a lesson on missed practice items and a lesson on a case note the next owner can use. Each has a 10-question bank and a Pega Academy link.
+- Pega CSA adds a final: the class, the view that finishes the step, and the route. The lesson has a 10-question bank and a Pega Academy link.

@@ -1,0 +1,9 @@
+{
+  "id": "csa-final",
+  "title": "CSA final",
+  "summary": "One case: the class, the view, and the route.",
+  "status": "published",
+  "lessons": [
+    "pega-csa-final"
+  ]
+}
