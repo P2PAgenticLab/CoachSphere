@@ -140,7 +140,11 @@ export function DashboardScreen() {
         <Stat label="Plan complete" value={`${Math.round(board.percentComplete * 100)}%`} />
         <Stat label="Streak" value={`${board.streak} day${board.streak === 1 ? "" : "s"}`} />
         <Stat label="Hours" value={String(board.hoursSpent)} />
-        <Stat label="Today" value={board.today?.title ?? "Nothing scheduled"} />
+        <Stat
+          label="Today"
+          value={board.today?.title ?? "Nothing scheduled"}
+          href={board.today ? "/plan" : undefined}
+        />
       </section>
       <p className="mt-4 text-sm">
         <Link href="/reviews" className="font-semibold text-copper-deep">
@@ -405,11 +409,18 @@ function AddToLinkedIn({ name, issuedOn, certId }: { name: string; issuedOn: str
   );
 }
 
-function Stat({ label, value }: { label: string; value: string }) {
+function Stat({ label, value, href }: { label: string; value: string; href?: string }) {
+  const valueClass = "mt-2 block font-serif text-2xl";
   return (
     <article className="rounded-2xl border border-line bg-card p-4">
       <p className="text-xs uppercase tracking-[0.14em] text-muted">{label}</p>
-      <p className="mt-2 font-serif text-2xl">{value}</p>
+      {href ? (
+        <Link href={href} className={`${valueClass} text-copper-deep`}>
+          {value}
+        </Link>
+      ) : (
+        <p className={valueClass}>{value}</p>
+      )}
     </article>
   );
 }
