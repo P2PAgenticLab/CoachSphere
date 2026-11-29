@@ -23,3 +23,6 @@
 - agentic-app-architect: a signed-out learner does not start a model call, and that refusal is the visible status line.
 - nextjs-react-architect: put aria-live on the visible status sentence, not a hidden duplicate.
 - principal-web-compliance-accessibility: in-progress work is polite and a blocked action is assertive.
+- agentic-learning-app-builder: a new lesson has one worked example and a ten-question quiz; the coach quotes that section and says it is not the key.
+- agentic-app-architect: a worked-example request is its own intent and does not include the answer key.
+- senior-software-engineer: a published Python lesson needs two coding labs, and the module's lesson-id test includes the new id.

@@ -41,6 +41,7 @@ Goal: build a training and learning product that interviews the learner, maps a 
 - From the screen where the learner is studying, link to the practice deck and show how many items are due.
 - A mentor note needs the task and the result before it is saved. An empty form is not feedback.
 - Today's planned task should be a link from the dashboard, not only a label.
+- A new lesson has one worked example and then a ten-question quiz. When the learner asks for the example, quote that section from the open page and say it is not the quiz key. If the page has no such section, say so. Do not claim a measured gain unless you measured one.
 
 ## Output
 Taxonomy and role maps, intake and plan contracts, quiz and grading rules, dashboard fields, and tests for plan structure and the no-key demo path.

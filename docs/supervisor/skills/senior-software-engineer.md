@@ -34,6 +34,7 @@ Goal: write, review, and plan code that is clear, tested, and safe to merge. App
 - The production typecheck must not import a test harness that the image build excludes. Exclude that harness from the app program.
 - An end-to-end test must enter the product the way a learner does. If a lesson waits for a saved profile, the test creates that profile before it looks for the quiz.
 - A visually hidden copy of visible text will make a loose text query match twice. Point the existing test at the visible line.
+- A published Python lesson needs the two coding labs the catalog loader requires. Add the new lesson id to the test that lists that module. Quiz prompts stay unique within the subject.
 
 ## Output
 Working code, tests, and a short note of risks or follow-ups. In review, a clear pass/fail with evidence (commands run, cases covered).
