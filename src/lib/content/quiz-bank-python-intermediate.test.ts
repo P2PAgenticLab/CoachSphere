@@ -10,7 +10,7 @@ describe("Python intermediate quiz bank", () => {
     assert.ok(course);
     assert.deepEqual(
       course.lessons.map((lesson) => lesson.id),
-      ["objects-files-tests", "checkpoint-intermediate", "packaging-and-tests", "pytest-deep-dive", "oop-and-classes"],
+      ["objects-files-tests", "comprehensions", "checkpoint-intermediate", "packaging-and-tests", "pytest-deep-dive", "oop-and-classes"],
     );
     for (const lesson of course.lessons) {
       assert.equal(lesson.status, "published");

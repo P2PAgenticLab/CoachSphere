@@ -199,6 +199,44 @@
       ]
     }
   ],
+  "comprehensions": [
+    {
+      "id": "squares-list",
+      "title": "Squares",
+      "prompt": "Write squares(nums) so it returns a new list of each number squared. An empty list returns an empty list. Do not change nums.",
+      "starter": "def squares(nums):\n    return nums\n",
+      "tests": [
+        {
+          "id": "three",
+          "name": "Three squares",
+          "code": "assert squares([1, 2, 3]) == [1, 4, 9]"
+        },
+        {
+          "id": "empty",
+          "name": "Empty input stays empty",
+          "code": "assert squares([]) == []"
+        }
+      ]
+    },
+    {
+      "id": "passing-scores",
+      "title": "Passing scores",
+      "prompt": "Write passing(scores, bar=80) so it returns a new list of the scores that are at least bar, in the same order.",
+      "starter": "def passing(scores, bar=80):\n    return []\n",
+      "tests": [
+        {
+          "id": "two",
+          "name": "Two scores clear 80",
+          "code": "assert passing([70, 80, 90]) == [80, 90]"
+        },
+        {
+          "id": "none",
+          "name": "None clear a high bar",
+          "code": "assert passing([70, 79], bar=80) == []"
+        }
+      ]
+    }
+  ],
   "objects-files-tests": [
     {
       "id": "parse-line",

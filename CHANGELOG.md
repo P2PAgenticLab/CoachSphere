@@ -200,3 +200,4 @@
 - A published Python lesson teaches functions, return values, and why a default list is shared.
 - A published Pega lesson teaches field types: a single value, a page list, and a data reference.
 - A published Pega lesson teaches routing: a work queue for a team step, a worklist for a named owner, and Get Next Work for the pull.
+- A published Python lesson teaches list and dict comprehensions, including when a plain loop is the right tool.
