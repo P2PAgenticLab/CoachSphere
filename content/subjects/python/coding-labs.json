@@ -85,6 +85,44 @@
       ]
     }
   ],
+  "functions-and-return": [
+    {
+      "id": "passing-count",
+      "title": "Count passing scores",
+      "prompt": "Write passing_count(scores, bar=80) so it returns how many scores are at least bar. An empty list returns 0. Do not print.",
+      "starter": "def passing_count(scores, bar=80):\n    return 0\n",
+      "tests": [
+        {
+          "id": "empty",
+          "name": "Empty scores return zero",
+          "code": "assert passing_count([]) == 0"
+        },
+        {
+          "id": "two",
+          "name": "Two of three pass the default bar",
+          "code": "assert passing_count([70, 80, 90]) == 2"
+        }
+      ]
+    },
+    {
+      "id": "fresh-bucket",
+      "title": "A fresh list each call",
+      "prompt": "Write collect(item, bucket=None) so each call with no bucket returns a new list containing only that item. Do not use a list as the default.",
+      "starter": "def collect(item, bucket=[]):\n    bucket.append(item)\n    return bucket\n",
+      "tests": [
+        {
+          "id": "first",
+          "name": "One call returns a one-item list",
+          "code": "assert collect('a') == ['a']"
+        },
+        {
+          "id": "second",
+          "name": "A second call does not keep the first item",
+          "code": "assert collect('b') == ['b']"
+        }
+      ]
+    }
+  ],
   "lists-dicts-sets": [
     {
       "id": "unique-sorted",

@@ -6,6 +6,7 @@
   "lessons": [
     "first-programs",
     "exceptions-and-with",
+    "functions-and-return",
     "checkpoint-fundamentals",
     "lists-dicts-sets"
   ]
