@@ -14,6 +14,7 @@ from app.content import get_catalog
 from app.db import get_db
 from app.guard import injection_reason
 from app.llm import coaching_mode, get_llm, record_usage, tokens_used_today, usage_summary
+from app.memory import memory_text
 from app.models import LlmUsage, User
 from app.security import current_admin, current_user
 
@@ -114,7 +115,9 @@ async def coach_plan(body: PlanIn, user: User = Depends(current_user), db: Async
     if mode == "live":
         await _require_cap(db, user)
     try:
-        result = await get_llm().complete_json(kind="plan", user_text=body.goal, weeks=body.weeks)
+        note = await memory_text(db, user.id)
+        goal = f"Progress note: {note}\n{body.goal}" if note else body.goal
+        result = await get_llm().complete_json(kind="plan", user_text=goal, weeks=body.weeks)
         plan = validate_plan(result.parsed, body.weeks)
     except (ValueError, KeyError, TypeError) as error:
         raise HTTPException(status_code=502, detail="The coach returned a plan that did not match the schema") from error
@@ -167,7 +170,9 @@ async def coach_chat(body: ChatIn, user: User = Depends(current_user), db: Async
         await _require_cap(db, user)
         excerpt = citations[0]["excerpt"] if citations else lesson.summary
         try:
-            result = await get_llm().complete_text(user_text=body.message, lesson_title=lesson.title, excerpt=excerpt)
+            note = await memory_text(db, user.id)
+            message = f"Progress note: {note}\n{body.message}" if note else body.message
+            result = await get_llm().complete_text(user_text=message, lesson_title=lesson.title, excerpt=excerpt)
         except (ValueError, KeyError, TypeError) as error:
             raise HTTPException(status_code=502, detail="The coach returned an empty reply") from error
         text = str(result.parsed.get("reply") or "").strip()
