@@ -18,7 +18,7 @@ from app.db import ensure_sqlite_parent, get_db, init_db, sync_database_url
 from app.llm import usage_summary
 from app.logging_config import RequestIdMiddleware, configure_logging
 from app.models import User
-from app.security import current_admin
+from app.security import current_admin, require_runtime_secret
 from app.routers.accounts import router as accounts_router
 from app.routers.funnel import router as funnel_router
 from app.routers.capstones import router as capstones_router
@@ -60,6 +60,8 @@ def _migrate_sqlite() -> None:
 
 @asynccontextmanager
 async def _lifespan(_app: FastAPI) -> AsyncIterator[None]:
+    settings = get_settings()
+    require_runtime_secret(settings.env, settings.jwt_secret)
     _migrate_sqlite()
     if os.environ.get("SEED_DEMO") == "1":
         from app.db import _sessionmaker
