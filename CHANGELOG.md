@@ -199,3 +199,4 @@
 - Retro 08 records features 15 and 16. The builder skills now cover a visible plan sentence for the worked example, showing that sentence beside the lesson link, and testing the screen when it can hide the sentence.
 - A published Python lesson teaches functions, return values, and why a default list is shared.
 - A published Pega lesson teaches field types: a single value, a page list, and a data reference.
+- A published Pega lesson teaches routing: a work queue for a team step, a worklist for a named owner, and Get Next Work for the pull.

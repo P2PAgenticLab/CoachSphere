@@ -1,0 +1,149 @@
+{
+  "id": "routing-and-queues",
+  "title": "Routing and work queues",
+  "summary": "Send a team step to a work queue, a named step to a worklist, and let Get Next Work pull by urgency.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Route a team step to a work queue instead of the operator who created the case",
+    "Separate the route from Get Next Work"
+  ],
+  "exercise": false,
+  "checkpoint": false,
+  "skillIds": ["pega-case-management"],
+  "trackNotes": {
+    "employee": "On a P2P delivery, a team step routed to the creator is a design-review defect. Name the queue.",
+    "client": "For your team, intake belongs to the queue. The specialist who already owns the file belongs on a worklist.",
+    "student": "A hiring loop will ask the difference between a work queue and a worklist, and what Get Next Work does not decide."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "routing-and-queues-1",
+        "type": "multiple_choice",
+        "prompt": "Where should a team intake step be routed?",
+        "choices": [
+          {"id": "a", "text": "A work queue the team shares"},
+          {"id": "b", "text": "The worklist of whoever created the case"},
+          {"id": "c", "text": "The case status field"},
+          {"id": "d", "text": "A screen section"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Any qualified person on the team should be able to pull intake. A queue is that list."
+      },
+      {
+        "id": "routing-and-queues-2",
+        "type": "multiple_choice",
+        "prompt": "Where should a step go when one named underwriter already owns the file?",
+        "choices": [
+          {"id": "a", "text": "That underwriter's worklist"},
+          {"id": "b", "text": "A node-scoped data page"},
+          {"id": "c", "text": "The product catalog"},
+          {"id": "d", "text": "Every operator's worklist"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A named owner gets a worklist assignment. A shared queue is for work anyone qualified can take."
+      },
+      {
+        "id": "routing-and-queues-3",
+        "type": "multiple_choice",
+        "prompt": "What does Get Next Work decide?",
+        "choices": [
+          {"id": "a", "text": "Which assignment this operator pulls next"},
+          {"id": "b", "text": "Which queue the step was routed to"},
+          {"id": "c", "text": "The case id"},
+          {"id": "d", "text": "The stage name"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The route already chose the queue or the worklist. Get Next Work only pulls from what this operator can see."
+      },
+      {
+        "id": "routing-and-queues-4",
+        "type": "multiple_choice",
+        "prompt": "What should the route name?",
+        "choices": [
+          {"id": "a", "text": "The skill or the team that owns the step"},
+          {"id": "b", "text": "The operator id used in the demo"},
+          {"id": "c", "text": "The screen name"},
+          {"id": "d", "text": "The case prefix"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A hardcoded name breaks when that person changes roles. A skill or a work group survives the org change."
+      },
+      {
+        "id": "routing-and-queues-5",
+        "type": "multiple_choice",
+        "prompt": "Why is routing a team step to the creator a defect?",
+        "choices": [
+          {"id": "a", "text": "The rest of the team never sees the work"},
+          {"id": "b", "text": "Get Next Work stops working"},
+          {"id": "c", "text": "The case id changes"},
+          {"id": "d", "text": "Urgency is deleted"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "If the creator is away, the assignment sits on their worklist. The queue was the right list."
+      },
+      {
+        "id": "routing-and-queues-6",
+        "type": "scenario",
+        "scenario": "Lending intake can be done by any specialist. The underwriter who picked up the file must finish the review.",
+        "prompt": "Which pair matches those two steps?",
+        "choices": [
+          {"id": "a", "text": "Intake to the work queue. Review to the underwriter's worklist."},
+          {"id": "b", "text": "Both to the creator's worklist."},
+          {"id": "c", "text": "Both to a screen section."},
+          {"id": "d", "text": "Intake to the underwriter. Review to the product data page."}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Shared work uses a queue. Named work uses a worklist."
+      },
+      {
+        "id": "routing-and-queues-7",
+        "type": "multiple_choice",
+        "prompt": "A passed-deadline assignment had its urgency raised. What changes?",
+        "choices": [
+          {"id": "a", "text": "Get Next Work offers it sooner"},
+          {"id": "b", "text": "The route is rewritten to the creator"},
+          {"id": "c", "text": "The stage is deleted"},
+          {"id": "d", "text": "The work queue is removed"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Urgency changes pull order. It does not replace the route."
+      },
+      {
+        "id": "routing-and-queues-8",
+        "type": "short_answer",
+        "prompt": "Why should a route name a skill or a work group instead of one operator id?",
+        "rubric": "A named person leaves. The skill or the team still owns the step.",
+        "sampleAnswer": "A hardcoded operator breaks when that person changes roles. The skill or work group still matches who can do the work.",
+        "keywords": ["skill", "team"],
+        "explanation": "The owner of the step is the team or the skill, not the demo user."
+      },
+      {
+        "id": "routing-and-queues-9",
+        "type": "multiple_choice",
+        "prompt": "The assignment is on the wrong queue. What do you fix?",
+        "choices": [
+          {"id": "a", "text": "The route"},
+          {"id": "b", "text": "Get Next Work, by telling people to click until they find it"},
+          {"id": "c", "text": "The case id prefix"},
+          {"id": "d", "text": "The screen color"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Get Next Work only pulls what the route already placed. Fix the route."
+      },
+      {
+        "id": "routing-and-queues-10",
+        "type": "multiple_choice",
+        "prompt": "When does the route run?",
+        "choices": [
+          {"id": "a", "text": "When the step starts"},
+          {"id": "b", "text": "Each time the operator clicks Get Next Work"},
+          {"id": "c", "text": "When the case is resolved"},
+          {"id": "d", "text": "When a data page refreshes"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The route places the assignment as the step begins. Get Next Work later pulls from that placement."
+      }
+    ]
+  }
+}
