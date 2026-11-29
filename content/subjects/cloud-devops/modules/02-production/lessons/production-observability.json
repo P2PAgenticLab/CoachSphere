@@ -1,0 +1,248 @@
+{
+  "id": "production-observability",
+  "title": "Production observability",
+  "summary": "Request logs, a latency number, and an error rate you can page on.",
+  "durationMinutes": 35,
+  "objectives": [
+    "Say what the check is before you change the system",
+    "Keep the failure visible to the next person"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "cloud-foundations"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name the check, the owner, and what you will roll back.",
+    "client": "For your team, a reviewer should see the same stop without running the system.",
+    "student": "In an interview, give the definition first, then one small example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "obs-1",
+        "type": "multiple_choice",
+        "prompt": "Which three signals do you name for production?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A request log, latency, and error rate"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope the model is careful"
+          },
+          {
+            "id": "d",
+            "text": "Edit the running copy in place"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "You need a request, a time, and a failure rate."
+      },
+      {
+        "id": "obs-2",
+        "type": "multiple_choice",
+        "prompt": "What ties a slow query to a slow request?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "One request id on both"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope the model is careful"
+          },
+          {
+            "id": "d",
+            "text": "Edit the running copy in place"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "One id is one story."
+      },
+      {
+        "id": "obs-3",
+        "type": "multiple_choice",
+        "prompt": "What should a page measure?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "An error rate over a few minutes"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope the model is careful"
+          },
+          {
+            "id": "d",
+            "text": "Edit the running copy in place"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A noisy page gets muted."
+      },
+      {
+        "id": "obs-4",
+        "type": "multiple_choice",
+        "prompt": "When do you compare the error rate to the healthy sample?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Before you move the rest of the traffic"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope the model is careful"
+          },
+          {
+            "id": "d",
+            "text": "Edit the running copy in place"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The signal decides the traffic shift."
+      },
+      {
+        "id": "obs-5",
+        "type": "multiple_choice",
+        "prompt": "What stays off the log line?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The request body, when it can hold a secret or a learner's answer"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope the model is careful"
+          },
+          {
+            "id": "d",
+            "text": "Edit the running copy in place"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The body is not for the project-wide log."
+      },
+      {
+        "id": "obs-6",
+        "type": "multiple_choice",
+        "prompt": "What do you need on a failing request?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Its revision, status, and latency"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope the model is careful"
+          },
+          {
+            "id": "d",
+            "text": "Edit the running copy in place"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Those three locate the deploy."
+      },
+      {
+        "id": "obs-7",
+        "type": "multiple_choice",
+        "prompt": "Who should the alert name?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Who is on call"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope the model is careful"
+          },
+          {
+            "id": "d",
+            "text": "Edit the running copy in place"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A page without a person is a log."
+      },
+      {
+        "id": "obs-8",
+        "type": "multiple_choice",
+        "prompt": "What is a dashboard nobody watches?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Not a signal"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope the model is careful"
+          },
+          {
+            "id": "d",
+            "text": "Edit the running copy in place"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A signal is something you use to decide."
+      },
+      {
+        "id": "obs-9",
+        "type": "short_answer",
+        "prompt": "What fields go on one log line?",
+        "rubric": "Route, status, revision, latency, and request id.",
+        "sampleAnswer": "Expected reply: The line carries the route, the status, the revision, the latency, and the request id.",
+        "keywords": [
+          "revision",
+          "latency"
+        ],
+        "explanation": "That line is enough to find the bad revision."
+      },
+      {
+        "id": "obs-10",
+        "type": "short_answer",
+        "prompt": "What window do you page on?",
+        "rubric": "An error rate over a few minutes, with a person on call.",
+        "sampleAnswer": "Expected reply: Page on the error rate over a few minutes and name who is on call.",
+        "keywords": [
+          "rate",
+          "call"
+        ],
+        "explanation": "A single word in a log is not the page."
+      }
+    ]
+  }
+}

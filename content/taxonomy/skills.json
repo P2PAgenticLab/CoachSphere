@@ -627,6 +627,14 @@
       {
         "subjectId": "agentic-ai",
         "lessonId": "agents"
+      },
+      {
+        "subjectId": "agentic-ai",
+        "lessonId": "multi-agent-orchestration"
+      },
+      {
+        "subjectId": "agentic-ai",
+        "lessonId": "mcp-tool-design"
       }
     ],
     "resources": [
@@ -669,6 +677,14 @@
       {
         "subjectId": "agentic-ai",
         "lessonId": "evaluation"
+      },
+      {
+        "subjectId": "agentic-ai",
+        "lessonId": "guardrails"
+      },
+      {
+        "subjectId": "agentic-ai",
+        "lessonId": "evals"
       }
     ],
     "resources": [
@@ -713,6 +729,14 @@
       {
         "subjectId": "cloud-devops",
         "lessonId": "cloud-run"
+      },
+      {
+        "subjectId": "cloud-devops",
+        "lessonId": "revisions-and-traffic"
+      },
+      {
+        "subjectId": "cloud-devops",
+        "lessonId": "production-observability"
       }
     ],
     "resources": [
@@ -797,6 +821,10 @@
       {
         "subjectId": "cloud-devops",
         "lessonId": "cloud-run"
+      },
+      {
+        "subjectId": "cloud-devops",
+        "lessonId": "secrets-and-service-accounts"
       }
     ],
     "resources": [

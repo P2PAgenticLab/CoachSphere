@@ -1,0 +1,248 @@
+{
+  "id": "multi-agent-orchestration",
+  "title": "Multi-agent orchestration",
+  "summary": "Hand work between agents only when one agent has a named job and a stop condition.",
+  "durationMinutes": 35,
+  "objectives": [
+    "Say what the check is before you change the system",
+    "Keep the failure visible to the next person"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "agentic-systems"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name the check, the owner, and what you will roll back.",
+    "client": "For your team, a reviewer should see the same stop without running the system.",
+    "student": "In an interview, give the definition first, then one small example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "orch-1",
+        "type": "multiple_choice",
+        "prompt": "When is a second agent worth adding?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The jobs are different and one agent owns the last word"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope the model is careful"
+          },
+          {
+            "id": "d",
+            "text": "Edit the running copy in place"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A second agent needs a different job."
+      },
+      {
+        "id": "orch-2",
+        "type": "multiple_choice",
+        "prompt": "What should travel between agents?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A small record with the goal, the step, the tool result, and the budget"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope the model is careful"
+          },
+          {
+            "id": "d",
+            "text": "Edit the running copy in place"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The record is the contract."
+      },
+      {
+        "id": "orch-3",
+        "type": "multiple_choice",
+        "prompt": "Who chooses the next agent?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Code that reads the record and the budget"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope the model is careful"
+          },
+          {
+            "id": "d",
+            "text": "Edit the running copy in place"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The handoff is code."
+      },
+      {
+        "id": "orch-4",
+        "type": "multiple_choice",
+        "prompt": "What stops the worker?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The done check is true or the step budget is spent"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope the model is careful"
+          },
+          {
+            "id": "d",
+            "text": "Edit the running copy in place"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A stop is written down."
+      },
+      {
+        "id": "orch-5",
+        "type": "multiple_choice",
+        "prompt": "What is a race between agents?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Both agents rewrite the same answer"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope the model is careful"
+          },
+          {
+            "id": "d",
+            "text": "Edit the running copy in place"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Two writers on one answer is a race."
+      },
+      {
+        "id": "orch-6",
+        "type": "multiple_choice",
+        "prompt": "What do you keep when a handoff fails?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The record, so the next run starts at the failed step"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope the model is careful"
+          },
+          {
+            "id": "d",
+            "text": "Edit the running copy in place"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A retry that drops the record is a new task."
+      },
+      {
+        "id": "orch-7",
+        "type": "multiple_choice",
+        "prompt": "Where does the budget live?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "In the code that decides the handoff"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope the model is careful"
+          },
+          {
+            "id": "d",
+            "text": "Edit the running copy in place"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The budget has to be enforced."
+      },
+      {
+        "id": "orch-8",
+        "type": "multiple_choice",
+        "prompt": "What does the planner stop with?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A step list that names a tool and a done check"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope the model is careful"
+          },
+          {
+            "id": "d",
+            "text": "Edit the running copy in place"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The planner's output is a list you can run."
+      },
+      {
+        "id": "orch-9",
+        "type": "short_answer",
+        "prompt": "What four fields belong on the handoff record?",
+        "rubric": "Goal, step, tool result, and budget.",
+        "sampleAnswer": "Expected reply: the goal, the current step, the tool result, and the remaining budget.",
+        "keywords": [
+          "goal",
+          "budget"
+        ],
+        "explanation": "Those four fields are the contract."
+      },
+      {
+        "id": "orch-10",
+        "type": "short_answer",
+        "prompt": "What decides the next agent?",
+        "rubric": "Code, using the record and the budget.",
+        "sampleAnswer": "Expected reply: Code reads the record and the budget, then chooses the next agent or stops.",
+        "keywords": [
+          "code",
+          "budget"
+        ],
+        "explanation": "A model should not pick the next model with no budget."
+      }
+    ]
+  }
+}

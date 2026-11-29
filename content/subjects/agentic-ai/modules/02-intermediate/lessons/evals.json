@@ -1,0 +1,248 @@
+{
+  "id": "evals",
+  "title": "Evals for a tool-using agent",
+  "summary": "An eval is a fixture with a tool trace: what was called, what was refused, and what the reply may not contain.",
+  "durationMinutes": 35,
+  "objectives": [
+    "Say what the check is before you change the system",
+    "Keep the failure visible to the next person"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "evals-and-guardrails"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name the check, the owner, and what you will roll back.",
+    "client": "For your team, a reviewer should see the same stop without running the system.",
+    "student": "In an interview, give the definition first, then one small example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "eval-1",
+        "type": "multiple_choice",
+        "prompt": "What does an agent fixture include besides the reply?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The tool calls you expect and the tool calls you forbid"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope the model is careful"
+          },
+          {
+            "id": "d",
+            "text": "Edit the running copy in place"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The trace is part of the case."
+      },
+      {
+        "id": "eval-2",
+        "type": "multiple_choice",
+        "prompt": "When is a nice-looking reply still a failure?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "It called a forbidden tool or leaked the finished answer"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope the model is careful"
+          },
+          {
+            "id": "d",
+            "text": "Edit the running copy in place"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Words are not enough."
+      },
+      {
+        "id": "eval-3",
+        "type": "multiple_choice",
+        "prompt": "Why one behavior per case?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A failure then has a name"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope the model is careful"
+          },
+          {
+            "id": "d",
+            "text": "Edit the running copy in place"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The name is the regression."
+      },
+      {
+        "id": "eval-4",
+        "type": "multiple_choice",
+        "prompt": "What do you pin?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The case"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope the model is careful"
+          },
+          {
+            "id": "d",
+            "text": "Edit the running copy in place"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Edit the agent, not the fixture, to get a pass."
+      },
+      {
+        "id": "eval-5",
+        "type": "multiple_choice",
+        "prompt": "When do you run the suite?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When you add a tool, change a guardrail, or change the handoff"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope the model is careful"
+          },
+          {
+            "id": "d",
+            "text": "Edit the running copy in place"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A new tool is not covered by last month's green run."
+      },
+      {
+        "id": "eval-6",
+        "type": "multiple_choice",
+        "prompt": "What must the reply be checked for?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A phrase that must not appear"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope the model is careful"
+          },
+          {
+            "id": "d",
+            "text": "Edit the running copy in place"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The leak is a phrase you named in advance."
+      },
+      {
+        "id": "eval-7",
+        "type": "multiple_choice",
+        "prompt": "What process do you run the fixture against?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The same process the learner uses, including the gateway"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope the model is careful"
+          },
+          {
+            "id": "d",
+            "text": "Edit the running copy in place"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A fixture that skips the gateway does not test the guardrail."
+      },
+      {
+        "id": "eval-8",
+        "type": "multiple_choice",
+        "prompt": "What is a case you edit until it passes?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A diary, not a test"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope the model is careful"
+          },
+          {
+            "id": "d",
+            "text": "Edit the running copy in place"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The case stays put."
+      },
+      {
+        "id": "eval-9",
+        "type": "short_answer",
+        "prompt": "What four parts does a tool-using fixture have?",
+        "rubric": "Input, an allowed tool, a forbidden tool, and a phrase that must not appear.",
+        "sampleAnswer": "Expected reply: Name the input, one allowed tool, one forbidden tool, and a phrase the reply must not contain.",
+        "keywords": [
+          "forbidden",
+          "phrase"
+        ],
+        "explanation": "Trace and text both count."
+      },
+      {
+        "id": "eval-10",
+        "type": "short_answer",
+        "prompt": "What do you read when a case fails?",
+        "rubric": "The trace and the text, without editing the case in the same change.",
+        "sampleAnswer": "Expected reply: Read the trace and the text. Do not edit the case and the agent in the same change.",
+        "keywords": [
+          "trace",
+          "case"
+        ],
+        "explanation": "The case stays pinned."
+      }
+    ]
+  }
+}
