@@ -1,0 +1,10 @@
+{
+  "id": "cssa-depth",
+  "title": "CSSA decisions",
+  "summary": "A proposition you can test, and a connector contract.",
+  "status": "published",
+  "lessons": [
+    "cssa-proposition",
+    "cssa-connector-timeout"
+  ]
+}

@@ -1,0 +1,248 @@
+{
+  "id": "cssa-connector-timeout",
+  "title": "The contract of a connector",
+  "summary": "Write the request, the response you keep, and the timeout you were given or logged.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Name the failure before you call the work done",
+    "Leave a check someone else can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "pega-integrations"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name the check and what this week will not ship.",
+    "client": "A reviewer should rerun the check without you in the room.",
+    "student": "Define the check, then give one example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "conn-1",
+        "type": "multiple_choice",
+        "prompt": "What three facts make a connector a design?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The request, the fields you keep, and the timeout"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The request, the fields you keep, and the timeout"
+      },
+      {
+        "id": "conn-2",
+        "type": "multiple_choice",
+        "prompt": "When is thirty seconds acceptable?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When someone gave you that number, or you logged it as an assumption with an owner"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "When someone gave you that number, or you logged it as an assumption with an owner"
+      },
+      {
+        "id": "conn-3",
+        "type": "multiple_choice",
+        "prompt": "What is a failure?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A case state: retry, a queue, or a stop, plus who is told"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A case state: retry, a queue, or a stop, plus who is told"
+      },
+      {
+        "id": "conn-4",
+        "type": "multiple_choice",
+        "prompt": "Which response fields do you store?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The ones the next step uses"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The ones the next step uses"
+      },
+      {
+        "id": "conn-5",
+        "type": "multiple_choice",
+        "prompt": "What does the failure note include?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The system and the timeout"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The system and the timeout"
+      },
+      {
+        "id": "conn-6",
+        "type": "multiple_choice",
+        "prompt": "Where does the credential stay?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "In the setting, not on the case"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "In the setting, not on the case"
+      },
+      {
+        "id": "conn-7",
+        "type": "multiple_choice",
+        "prompt": "Who owns a timeout you invented?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The person named on the assumption"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The person named on the assumption"
+      },
+      {
+        "id": "conn-8",
+        "type": "multiple_choice",
+        "prompt": "What disappears if failure has no state?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The case, from the team's point of view"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The case, from the team's point of view"
+      },
+      {
+        "id": "conn-9",
+        "type": "short_answer",
+        "prompt": "What do you write if nobody gave you a timeout?",
+        "rubric": "Log the number as an assumption and name the owner.",
+        "sampleAnswer": "Expected reply: Log the number as an assumption and name the owner.",
+        "keywords": [
+          "assumption",
+          "owner"
+        ],
+        "explanation": "Log the number as an assumption and name the owner."
+      },
+      {
+        "id": "conn-10",
+        "type": "short_answer",
+        "prompt": "What stays out of the failure note?",
+        "rubric": "Name the system and the timeout, and leave the credential in the setting.",
+        "sampleAnswer": "Expected reply: Name the system and the timeout, and leave the credential in the setting.",
+        "keywords": [
+          "credential",
+          "setting"
+        ],
+        "explanation": "Name the system and the timeout, and leave the credential in the setting."
+      }
+    ]
+  }
+}
