@@ -1,0 +1,10 @@
+{
+  "id": "ship",
+  "title": "Ship a revision",
+  "summary": "Pin the digest, and keep the secret off the laptop.",
+  "status": "published",
+  "lessons": [
+    "image-digest-pin",
+    "runtime-secret"
+  ]
+}
