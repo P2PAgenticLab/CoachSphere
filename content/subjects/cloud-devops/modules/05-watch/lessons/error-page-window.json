@@ -1,0 +1,248 @@
+{
+  "id": "error-page-window",
+  "title": "The error rate you page on",
+  "summary": "Name the rate, the window, and the revision the page must mention.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Name the failure before you call the work done",
+    "Leave a check someone else can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "observability"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name the check and what this week will not ship.",
+    "client": "A reviewer should rerun the check without you in the room.",
+    "student": "Define the check, then give one example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "page-1",
+        "type": "multiple_choice",
+        "prompt": "What does an error page name besides the rate?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The window and the revision that is serving"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The window and the revision that is serving"
+      },
+      {
+        "id": "page-2",
+        "type": "multiple_choice",
+        "prompt": "Why keep slow and failed as two signals?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "An average hides failures inside slow successes"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "An average hides failures inside slow successes"
+      },
+      {
+        "id": "page-3",
+        "type": "multiple_choice",
+        "prompt": "What is the baseline?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The last healthy revision"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The last healthy revision"
+      },
+      {
+        "id": "page-4",
+        "type": "multiple_choice",
+        "prompt": "What window fails the team?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A single second, or a day-long average that fires too late"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A single second, or a day-long average that fires too late"
+      },
+      {
+        "id": "page-5",
+        "type": "multiple_choice",
+        "prompt": "Where does the threshold live?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Next to the revision note"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Next to the revision note"
+      },
+      {
+        "id": "page-6",
+        "type": "multiple_choice",
+        "prompt": "Who does the page name?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A person who can act"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A person who can act"
+      },
+      {
+        "id": "page-7",
+        "type": "multiple_choice",
+        "prompt": "What does the page say about identity?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Which revision is serving"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Which revision is serving"
+      },
+      {
+        "id": "page-8",
+        "type": "multiple_choice",
+        "prompt": "What do you refuse to average?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Failed requests and slow successful ones"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Failed requests and slow successful ones"
+      },
+      {
+        "id": "page-9",
+        "type": "short_answer",
+        "prompt": "What baseline do you compare the error rate to?",
+        "rubric": "Compare to the last healthy revision, not to zero.",
+        "sampleAnswer": "Expected reply: Compare to the last healthy revision, not to zero.",
+        "keywords": [
+          "healthy",
+          "revision"
+        ],
+        "explanation": "Compare to the last healthy revision, not to zero."
+      },
+      {
+        "id": "page-10",
+        "type": "short_answer",
+        "prompt": "What two facts sit with the threshold?",
+        "rubric": "Write the window and the revision the page names.",
+        "sampleAnswer": "Expected reply: Write the window and the revision the page names.",
+        "keywords": [
+          "window",
+          "revision"
+        ],
+        "explanation": "Write the window and the revision the page names."
+      }
+    ]
+  }
+}

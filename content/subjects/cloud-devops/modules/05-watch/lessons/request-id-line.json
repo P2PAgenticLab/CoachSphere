@@ -1,0 +1,248 @@
+{
+  "id": "request-id-line",
+  "title": "A request id on the log line",
+  "summary": "One id ties the failed request to the revision you just shipped.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Name the failure before you call the work done",
+    "Leave a check someone else can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "observability"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name the check and what this week will not ship.",
+    "client": "A reviewer should rerun the check without you in the room.",
+    "student": "Define the check, then give one example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "rid-1",
+        "type": "multiple_choice",
+        "prompt": "What three fields does a failed request log?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Request id, status, and revision"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Request id, status, and revision"
+      },
+      {
+        "id": "rid-2",
+        "type": "multiple_choice",
+        "prompt": "What does a request-id log line leave out?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The request body and any secret"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The request body and any secret"
+      },
+      {
+        "id": "rid-3",
+        "type": "multiple_choice",
+        "prompt": "How many ids does one request use?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "One, from the edge to the database call"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "One, from the edge to the database call"
+      },
+      {
+        "id": "rid-4",
+        "type": "multiple_choice",
+        "prompt": "What search proves the line works?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The last hour, by that id, showing the status"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The last hour, by that id, showing the status"
+      },
+      {
+        "id": "rid-5",
+        "type": "multiple_choice",
+        "prompt": "Which path may skip an id?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A health check that cannot fail a user request"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A health check that cannot fail a user request"
+      },
+      {
+        "id": "rid-6",
+        "type": "multiple_choice",
+        "prompt": "What does the revision field connect?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The line to the deploy"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The line to the deploy"
+      },
+      {
+        "id": "rid-7",
+        "type": "multiple_choice",
+        "prompt": "What lands in the log tool if you print the body?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A password or a payload you did not mean to keep"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A password or a payload you did not mean to keep"
+      },
+      {
+        "id": "rid-8",
+        "type": "multiple_choice",
+        "prompt": "Who should be able to run the search?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The on-call, without a private memory of server names"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The on-call, without a private memory of server names"
+      },
+      {
+        "id": "rid-9",
+        "type": "short_answer",
+        "prompt": "What joins the edge to the database call?",
+        "rubric": "Use one id from the edge to the database call.",
+        "sampleAnswer": "Expected reply: Use one id from the edge to the database call.",
+        "keywords": [
+          "id",
+          "edge"
+        ],
+        "explanation": "Use one id from the edge to the database call."
+      },
+      {
+        "id": "rid-10",
+        "type": "short_answer",
+        "prompt": "What do you leave off a failed-request line?",
+        "rubric": "Keep the body and the secret off the line.",
+        "sampleAnswer": "Expected reply: Keep the body and the secret off the line.",
+        "keywords": [
+          "body",
+          "secret"
+        ],
+        "explanation": "Keep the body and the secret off the line."
+      }
+    ]
+  }
+}
