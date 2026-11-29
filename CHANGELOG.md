@@ -122,3 +122,4 @@
 - Pega CSSA adds an access condition with a passing and a failing operator, and a goal time the business named. Each lesson has a 10-question bank and a Pega Academy link.
 - Pega CSSA adds the offer you filtered out, and a final on eligibility, timeout, and who may submit. Each lesson has a 10-question bank and a Pega Academy link.
 - Pega LSA adds the audience of a report and an honest subreport. Each lesson has a 10-question bank and a Pega Academy link.
+- Pega LSA adds an access role that is a job, and a guardrail warning you accept with a reason. Each lesson has a 10-question bank and a Pega Academy link.

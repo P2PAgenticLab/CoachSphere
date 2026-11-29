@@ -1,0 +1,10 @@
+{
+  "id": "lsa-guard",
+  "title": "LSA boundaries",
+  "summary": "An access role for a job, and a guardrail you accept on purpose.",
+  "status": "published",
+  "lessons": [
+    "lsa-role-job",
+    "lsa-guardrail-note"
+  ]
+}

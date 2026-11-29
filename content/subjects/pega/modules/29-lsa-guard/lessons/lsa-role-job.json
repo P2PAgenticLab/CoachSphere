@@ -1,0 +1,248 @@
+{
+  "id": "lsa-role-job",
+  "title": "An access role is a job",
+  "summary": "The role is the job, not a person, and you can fail a test operator who has only that role.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Name the failure before you call the work done",
+    "Leave a check someone else can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "pega-security"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name the check and what this week will not ship.",
+    "client": "A reviewer should rerun the check without you in the room.",
+    "student": "Define the check, then give one example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "role-1",
+        "type": "multiple_choice",
+        "prompt": "What is an LSA access role?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A job, not a person"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A job, not a person"
+      },
+      {
+        "id": "role-2",
+        "type": "multiple_choice",
+        "prompt": "Which privilege stays on the LSA role?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "One you can tie to a screen or an action this release"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "One you can tie to a screen or an action this release"
+      },
+      {
+        "id": "role-3",
+        "type": "multiple_choice",
+        "prompt": "When do two LSA roles stay split?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When the jobs differ, even by one privilege"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "When the jobs differ, even by one privilege"
+      },
+      {
+        "id": "role-4",
+        "type": "multiple_choice",
+        "prompt": "Who tests an LSA role?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "An operator who has only that role"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "An operator who has only that role"
+      },
+      {
+        "id": "role-5",
+        "type": "multiple_choice",
+        "prompt": "What happens when a person leaves the job?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "They leave the role, and the role stays"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "They leave the role, and the role stays"
+      },
+      {
+        "id": "role-6",
+        "type": "multiple_choice",
+        "prompt": "What dissolves the boundary?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Adding a second role because it was faster"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Adding a second role because it was faster"
+      },
+      {
+        "id": "role-7",
+        "type": "multiple_choice",
+        "prompt": "What do you remove first?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A privilege with no screen and no action"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A privilege with no screen and no action"
+      },
+      {
+        "id": "role-8",
+        "type": "multiple_choice",
+        "prompt": "What does a clean operator prove?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The pass or the fail is from this role alone"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The pass or the fail is from this role alone"
+      },
+      {
+        "id": "role-9",
+        "type": "short_answer",
+        "prompt": "What do you tie each LSA privilege to?",
+        "rubric": "Tie the privilege to a screen or an action in this release.",
+        "sampleAnswer": "Expected reply: Tie the privilege to a screen or an action in this release.",
+        "keywords": [
+          "screen",
+          "action"
+        ],
+        "explanation": "Tie the privilege to a screen or an action in this release."
+      },
+      {
+        "id": "role-10",
+        "type": "short_answer",
+        "prompt": "What stays when a person leaves?",
+        "rubric": "The person leaves the role, and the role stays.",
+        "sampleAnswer": "Expected reply: The person leaves the role, and the role stays.",
+        "keywords": [
+          "role",
+          "job"
+        ],
+        "explanation": "The person leaves the role, and the role stays."
+      }
+    ]
+  }
+}
