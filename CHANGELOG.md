@@ -79,3 +79,4 @@
 - Agentic AI adds an intermediate module on orchestration, MCP tool design, guardrails, and evals. Cloud and DevOps adds Cloud Run production lessons on revisions, secrets, and observability. Each lesson has a 10-question bank.
 - A certificate can be added to a LinkedIn profile with an Add to profile URL. The public verify page states that anyone with the link can confirm the name, title, and score. No LinkedIn API is called.
 - An admin can upload a CSV of email addresses and download one invite path per row. The count stops when the organization has no seats left.
+- The desk can switch among English, Telugu, and Hindi. Telugu and Hindi catalogs are empty, so the visible copy stays English until a translation is added.
