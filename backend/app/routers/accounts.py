@@ -136,11 +136,13 @@ async def signup(body: SignupIn, request: Request, response: Response, db: Async
     from app.routers.orgs import membership_for_signup
 
     org_id, cohort_id, invite_admin = await membership_for_signup(db, body.invite)
+    from app.bootstrap import bootstrap_makes_admin
+
     user = User(
         email=email,
         password_hash=hash_password(body.password),
         display_name=body.display_name.strip(),
-        is_admin=email in settings.admin_email_set or invite_admin,
+        is_admin=email in settings.admin_email_set or invite_admin or await bootstrap_makes_admin(db, email),
         org_id=org_id,
         cohort_id=cohort_id,
         email_verified=False,
