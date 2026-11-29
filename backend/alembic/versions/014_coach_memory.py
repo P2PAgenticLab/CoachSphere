@@ -3,8 +3,8 @@
 import sqlalchemy as sa
 from alembic import op
 
-revision = "013_coach_memory"
-down_revision = "012_notifications"
+revision = "014_coach_memory"
+down_revision = "013_branding"
 branch_labels = None
 depends_on = None
 
