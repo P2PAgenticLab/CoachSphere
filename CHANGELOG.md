@@ -75,3 +75,4 @@
 - Missed quiz questions become a review deck. A card is due the day you miss it, stays due tomorrow if you mark it again, and waits longer when you mark it good.
 - Dependabot groups minor and patch updates into one weekly pull request per ecosystem. Majors stay a deliberate upgrade.
 - Pip minor updates land together: uvicorn 0.54.0, Alembic 1.20.1, pytest 8.4.2, and pytest-asyncio 0.26.0.
+- npm minor updates land together: react-dom 19.3.1, Tailwind 4.3.5, tsx 4.23.15, and Playwright 1.65.
