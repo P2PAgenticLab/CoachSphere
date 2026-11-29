@@ -78,6 +78,7 @@ class MissedQuestion(BaseModel):
     question_id: str = Field(min_length=1, max_length=80)
     lesson_id: str = Field(min_length=1, max_length=80)
     prompt: str = Field(min_length=1, max_length=500)
+    answer: str = Field(default="", max_length=500)
 
 
 class QuizIn(BaseModel):
@@ -376,6 +377,36 @@ async def plan_calendar(user: User = Depends(current_user), db: AsyncSession = D
     )
 
 
+async def _save_review_card(
+    db: AsyncSession,
+    user_id: str,
+    *,
+    question_id: str,
+    lesson_id: str,
+    prompt: str,
+    answer: str,
+) -> bool:
+    """Insert a due card. Fill a blank answer on a card that already exists. Returns True when the card is new."""
+    text = answer.strip()[:500]
+    existing = await db.scalar(select(ReviewCard).where(ReviewCard.user_id == user_id, ReviewCard.question_id == question_id))
+    if existing is None:
+        db.add(
+            ReviewCard(
+                user_id=user_id,
+                question_id=question_id,
+                lesson_id=lesson_id,
+                prompt=prompt,
+                answer=text,
+                interval_days=1,
+                due_on=date.today(),
+            )
+        )
+        return True
+    if not existing.answer and text:
+        existing.answer = text
+    return False
+
+
 @router.post("/me/quizzes", status_code=201)
 async def save_quiz(
     body: QuizIn,
@@ -398,20 +429,14 @@ async def save_quiz(
     )
     db.add(result)
     for missed in body.missed:
-        existing = await db.scalar(
-            select(ReviewCard).where(ReviewCard.user_id == user.id, ReviewCard.question_id == missed.question_id)
+        await _save_review_card(
+            db,
+            user.id,
+            question_id=missed.question_id,
+            lesson_id=missed.lesson_id,
+            prompt=missed.prompt,
+            answer=missed.answer,
         )
-        if existing is None:
-            db.add(
-                ReviewCard(
-                    user_id=user.id,
-                    question_id=missed.question_id,
-                    lesson_id=missed.lesson_id,
-                    prompt=missed.prompt,
-                    interval_days=1,
-                    due_on=date.today(),
-                )
-            )
     await db.commit()
     return {"id": result.id, "score": result.score}
 
@@ -427,20 +452,14 @@ async def add_reviews(body: dict, user: User = Depends(current_user), db: AsyncS
         prompt = str(raw.get("prompt") or "")[:500]
         if not question_id or not lesson_id or not prompt:
             continue
-        existing = await db.scalar(
-            select(ReviewCard).where(ReviewCard.user_id == user.id, ReviewCard.question_id == question_id)
-        )
-        if existing is None:
-            db.add(
-                ReviewCard(
-                    user_id=user.id,
-                    question_id=question_id,
-                    lesson_id=lesson_id,
-                    prompt=prompt,
-                    interval_days=1,
-                    due_on=date.today(),
-                )
-            )
+        if await _save_review_card(
+            db,
+            user.id,
+            question_id=question_id,
+            lesson_id=lesson_id,
+            prompt=prompt,
+            answer=str(raw.get("answer") or ""),
+        ):
             created += 1
     await db.commit()
     return {"added": created}
@@ -455,7 +474,14 @@ async def due_reviews(user: User = Depends(current_user), db: AsyncSession = Dep
     )
     return {
         "cards": [
-            {"id": row.id, "questionId": row.question_id, "lessonId": row.lesson_id, "prompt": row.prompt, "dueOn": row.due_on.isoformat()}
+            {
+                "id": row.id,
+                "questionId": row.question_id,
+                "lessonId": row.lesson_id,
+                "prompt": row.prompt,
+                "answer": row.answer,
+                "dueOn": row.due_on.isoformat(),
+            }
             for row in rows
         ]
     }

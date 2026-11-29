@@ -9,6 +9,7 @@ export type GradeResult = {
   feedback: string;
   explanation: string;
   sampleAnswer?: string;
+  answer: string;
 };
 
 export type QuizGrade = {
@@ -51,6 +52,7 @@ export function gradeMultipleChoice(
       score: 0,
       feedback: "Choose one of the options before you submit.",
       explanation: question.explanation,
+      answer: question.choices.find((item) => item.id === question.correctChoiceId)?.text ?? "",
     };
   }
 
@@ -63,6 +65,7 @@ export function gradeMultipleChoice(
       ? "That choice matches the idea this question is checking."
       : `That choice does not hold. The stronger answer is the one described below.`,
     explanation: question.explanation,
+    answer: question.choices.find((item) => item.id === question.correctChoiceId)?.text ?? "",
   };
 }
 
@@ -79,6 +82,7 @@ export function gradeShortAnswerHeuristic(
       feedback: "This answer is blank. Put down a first attempt, even if you are unsure.",
       explanation: question.explanation,
       sampleAnswer: question.sampleAnswer,
+      answer: question.sampleAnswer,
     };
   }
 
@@ -103,6 +107,7 @@ export function gradeShortAnswerHeuristic(
     feedback,
     explanation: question.explanation,
     sampleAnswer: question.sampleAnswer,
+    answer: question.sampleAnswer,
   };
 }
 
@@ -124,6 +129,10 @@ export function gradeMultiSelect(
     score: correct ? 1 : 0,
     feedback: correct ? "Those choices match." : "The selected set does not match.",
     explanation: question.explanation,
+    answer: question.choices
+      .filter((choice) => expected.has(choice.id))
+      .map((choice) => choice.text)
+      .join("; "),
   };
 }
 
