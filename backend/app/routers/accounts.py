@@ -16,9 +16,11 @@ from app.db import get_db
 from app.export import learners_to_csv
 from app.linkedin import authorize_url, build_state, fetch_basic_profile, linkedin_configured, read_state
 from app.audit import record_audit
+from app.auth_links import issue_link
 from app.notify import notify
 from app.month2 import MONTH2_CERTIFICATES, month2_plan
 from app.models import (
+    AuthToken,
     Capstone,
     MentorGrade,
     Certificate,
@@ -141,13 +143,18 @@ async def signup(body: SignupIn, request: Request, response: Response, db: Async
         is_admin=email in settings.admin_email_set or invite_admin,
         org_id=org_id,
         cohort_id=cohort_id,
+        email_verified=False,
     )
     db.add(user)
     await db.commit()
     await db.refresh(user)
     token = create_token(user)
     _set_cookie(response, token)
-    return {"token": token, "user": _public_user(user)}
+    dev_link = await issue_link(db, user, "verify")
+    payload = {"token": token, "user": _public_user(user)}
+    if dev_link:
+        payload["devVerificationUrl"] = dev_link
+    return payload
 
 
 @router.post("/auth/login")
@@ -162,6 +169,8 @@ async def login(body: LoginIn, request: Request, response: Response, db: AsyncSe
     user = await db.scalar(select(User).where(User.email == email))
     if user is None or not verify_password(user.password_hash, body.password):
         raise HTTPException(status_code=401, detail="Email or password is wrong")
+    if settings.env.lower() == "production" and not user.email_verified:
+        raise HTTPException(status_code=403, detail="Verify your email before you sign in")
     token = create_token(user)
     _set_cookie(response, token)
     return {"token": token, "user": _public_user(user)}
@@ -813,7 +822,7 @@ async def _delete_account(db: AsyncSession, user: User) -> None:
     intake = await db.get(Intake, user.id)
     if intake is not None:
         await db.delete(intake)
-    for model in (LearningPlan, QuizResult, StudySession, LabResult, LlmUsage, Certificate, Capstone, ReviewCard):
+    for model in (LearningPlan, QuizResult, StudySession, LabResult, LlmUsage, Certificate, Capstone, ReviewCard, AuthToken):
         rows = list(await db.scalars(select(model).where(model.user_id == user.id)))
         for row in rows:
             await db.delete(row)

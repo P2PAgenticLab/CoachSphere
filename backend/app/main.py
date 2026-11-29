@@ -36,6 +36,7 @@ from app.routers.sessions import router as sessions_router
 from app.routers.digest import router as digest_router
 from app.routers.notifications import router as notifications_router
 from app.routers.profile import router as profile_router
+from app.routers.recovery import router as recovery_router
 
 configure_logging()
 settings = get_settings()
@@ -94,6 +95,7 @@ app.include_router(sessions_router)
 app.include_router(digest_router)
 app.include_router(notifications_router)
 app.include_router(profile_router)
+app.include_router(recovery_router)
 
 
 def _migration_head() -> str:
