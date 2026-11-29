@@ -208,3 +208,4 @@
 - A published Python lesson teaches list and dict comprehensions, including when a plain loop is the right tool.
 - Retro 09 records features 17 and 18. The builder skills now cover quizzing the failure a page warns about, and keeping both coding-lab keys when two lessons edit the same file.
 - Retro 10 records features 19 and 20. The builder skills now cover an exact heading name when the title is a prefix of a section, and quizzing the decision learners mix up.
+- A published Python lesson teaches generators: yield pauses, a second walk yields nothing, and a side effect that must run should not hide behind yield.
