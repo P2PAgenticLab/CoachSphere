@@ -1,0 +1,248 @@
+{
+  "id": "csa-rule-purpose",
+  "title": "Why this rule exists",
+  "summary": "Name the behavior the rule changes before you name the rule type.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Name the failure before you call the work done",
+    "Leave a check someone else can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "pega-platform"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name the check and what this week will not ship.",
+    "client": "A reviewer should rerun the check without you in the room.",
+    "student": "Define the check, then give one example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "rule-1",
+        "type": "multiple_choice",
+        "prompt": "What do you name before you choose a CSA rule type?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The one behavior the rule changes"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The one behavior the rule changes"
+      },
+      {
+        "id": "rule-2",
+        "type": "multiple_choice",
+        "prompt": "What is the class for?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The set of cases that should see that behavior"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The set of cases that should see that behavior"
+      },
+      {
+        "id": "rule-3",
+        "type": "multiple_choice",
+        "prompt": "When is a circumstance allowed to stay?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When the business named the split"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "When the business named the split"
+      },
+      {
+        "id": "rule-4",
+        "type": "multiple_choice",
+        "prompt": "What does the rule name match?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The behavior, not only the rule type"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The behavior, not only the rule type"
+      },
+      {
+        "id": "rule-5",
+        "type": "multiple_choice",
+        "prompt": "What does a review compare?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The previous behavior and the new one"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The previous behavior and the new one"
+      },
+      {
+        "id": "rule-6",
+        "type": "multiple_choice",
+        "prompt": "What do you say about a class that is too broad?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "One case it must not affect"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "One case it must not affect"
+      },
+      {
+        "id": "rule-7",
+        "type": "multiple_choice",
+        "prompt": "What do you do with a rule you cannot describe?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Do not create it yet"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Do not create it yet"
+      },
+      {
+        "id": "rule-8",
+        "type": "multiple_choice",
+        "prompt": "What stays out of the release?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A circumstance added only while debugging"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A circumstance added only while debugging"
+      },
+      {
+        "id": "rule-9",
+        "type": "short_answer",
+        "prompt": "What two names come before you save the rule?",
+        "rubric": "Name the behavior and the class that should see it.",
+        "sampleAnswer": "Expected reply: Name the behavior and the class that should see it.",
+        "keywords": [
+          "behavior",
+          "class"
+        ],
+        "explanation": "Name the behavior and the class that should see it."
+      },
+      {
+        "id": "rule-10",
+        "type": "short_answer",
+        "prompt": "What does the review write down?",
+        "rubric": "Write what the previous behavior was, so the difference is visible.",
+        "sampleAnswer": "Expected reply: Write what the previous behavior was, so the difference is visible.",
+        "keywords": [
+          "previous",
+          "behavior"
+        ],
+        "explanation": "Write what the previous behavior was, so the difference is visible."
+      }
+    ]
+  }
+}

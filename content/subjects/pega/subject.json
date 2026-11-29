@@ -26,6 +26,7 @@
     "18-bsa-checks",
     "19-bsa-final",
     "20-csa-depth",
-    "21-csa-ui"
+    "21-csa-ui",
+    "22-csa-platform"
   ]
 }

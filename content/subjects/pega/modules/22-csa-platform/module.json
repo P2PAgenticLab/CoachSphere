@@ -1,0 +1,10 @@
+{
+  "id": "csa-platform",
+  "title": "CSA rules",
+  "summary": "Why a rule exists, and which class owns it.",
+  "status": "published",
+  "lessons": [
+    "csa-rule-purpose",
+    "csa-class-owner"
+  ]
+}
