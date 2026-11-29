@@ -1,0 +1,10 @@
+{
+  "id": "bsa-outcome",
+  "title": "BSA outcome",
+  "summary": "Start from the outcome before the rule type.",
+  "status": "published",
+  "lessons": [
+    "bsa-outcome-first",
+    "bsa-happy-path"
+  ]
+}

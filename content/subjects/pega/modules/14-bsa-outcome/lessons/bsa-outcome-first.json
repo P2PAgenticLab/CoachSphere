@@ -1,0 +1,248 @@
+{
+  "id": "bsa-outcome-first",
+  "title": "Outcome before the rule type",
+  "summary": "A BSA names who the case is for and what done means before opening a flow shape.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Name the check before you draw the shape",
+    "Leave a note the next person can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "pega-case-design"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name the owner, the boundary, and what you will not start this week.",
+    "client": "For your team, a reviewer should see the same boundary without opening the studio.",
+    "student": "In an interview, give the definition first, then one small example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "out-1",
+        "type": "multiple_choice",
+        "prompt": "What does a BSA say before naming a rule type?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Who the case is for and what done means"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the decision in an activity"
+          },
+          {
+            "id": "d",
+            "text": "Wait for a studio screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The outcome comes before the shape."
+      },
+      {
+        "id": "out-2",
+        "type": "multiple_choice",
+        "prompt": "What is a stage in an outcome-first design?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A business word for a stretch of the case"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the decision in an activity"
+          },
+          {
+            "id": "d",
+            "text": "Wait for a studio screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A screen is a step inside the stage."
+      },
+      {
+        "id": "out-3",
+        "type": "multiple_choice",
+        "prompt": "What can a manager read without Dev Studio?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The stage, the assignment, and the resolve note"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the decision in an activity"
+          },
+          {
+            "id": "d",
+            "text": "Wait for a studio screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The trace is the design."
+      },
+      {
+        "id": "out-4",
+        "type": "multiple_choice",
+        "prompt": "Where does a changeable next-stage choice live?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "In a decision or a when condition"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the decision in an activity"
+          },
+          {
+            "id": "d",
+            "text": "Wait for a studio screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "An activity hides the choice."
+      },
+      {
+        "id": "out-5",
+        "type": "multiple_choice",
+        "prompt": "What do you do with a queue you were not given?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "State it as an assumption"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the decision in an activity"
+          },
+          {
+            "id": "d",
+            "text": "Wait for a studio screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Do not draw a shape you cannot defend."
+      },
+      {
+        "id": "out-6",
+        "type": "multiple_choice",
+        "prompt": "What is the primary path?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The one case id from create to resolve"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the decision in an activity"
+          },
+          {
+            "id": "d",
+            "text": "Wait for a studio screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A second path that never rejoins is another case."
+      },
+      {
+        "id": "out-7",
+        "type": "multiple_choice",
+        "prompt": "What is a step?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A screen inside a stage"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the decision in an activity"
+          },
+          {
+            "id": "d",
+            "text": "Wait for a studio screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The stage is the business word."
+      },
+      {
+        "id": "out-8",
+        "type": "multiple_choice",
+        "prompt": "What does the Academy mission check?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The vocabulary, after you can trace one case"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the decision in an activity"
+          },
+          {
+            "id": "d",
+            "text": "Wait for a studio screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The trace still has to be yours."
+      },
+      {
+        "id": "out-9",
+        "type": "short_answer",
+        "prompt": "What three facts open an outcome-first case?",
+        "rubric": "Who it is for, what done means, and the deciding field.",
+        "sampleAnswer": "Expected reply: Name who the case is for, what done means, and the field that chooses the next stage.",
+        "keywords": [
+          "done",
+          "field"
+        ],
+        "explanation": "The person comes first."
+      },
+      {
+        "id": "out-10",
+        "type": "short_answer",
+        "prompt": "What should stay out of an activity?",
+        "rubric": "A next-stage choice the business can change.",
+        "sampleAnswer": "Expected reply: Keep a changeable next-stage choice out of an activity.",
+        "keywords": [
+          "activity",
+          "change"
+        ],
+        "explanation": "Put it in a decision or a when condition."
+      }
+    ]
+  }
+}

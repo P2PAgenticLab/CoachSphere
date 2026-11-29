@@ -1,0 +1,248 @@
+{
+  "id": "bsa-happy-path",
+  "title": "The happy path a BSA can trace",
+  "summary": "The happy path is one case id, one assignment per stage, and a resolve note.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Name the check before you draw the shape",
+    "Leave a note the next person can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "pega-dco"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name the owner, the boundary, and what you will not start this week.",
+    "client": "For your team, a reviewer should see the same boundary without opening the studio.",
+    "student": "In an interview, give the definition first, then one small example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "happy-1",
+        "type": "multiple_choice",
+        "prompt": "What makes a happy path traceable?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "One case id from create to resolve"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the decision in an activity"
+          },
+          {
+            "id": "d",
+            "text": "Wait for a studio screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A slide without an assignment is not a path."
+      },
+      {
+        "id": "happy-2",
+        "type": "multiple_choice",
+        "prompt": "When do two owners mean you do not have a path yet?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When both teams think they own the same assignment"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the decision in an activity"
+          },
+          {
+            "id": "d",
+            "text": "Wait for a studio screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Name the dispute before you draw the flow."
+      },
+      {
+        "id": "happy-3",
+        "type": "multiple_choice",
+        "prompt": "What is the finish condition?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A field or a decision"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the decision in an activity"
+          },
+          {
+            "id": "d",
+            "text": "Wait for a studio screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A hope that someone clicks the right button is not a condition."
+      },
+      {
+        "id": "happy-4",
+        "type": "multiple_choice",
+        "prompt": "When should a long happy path be split?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When the assignee, the data, or the deadline changes"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the decision in an activity"
+          },
+          {
+            "id": "d",
+            "text": "Wait for a studio screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Eight stages often hide two cases."
+      },
+      {
+        "id": "happy-5",
+        "type": "multiple_choice",
+        "prompt": "Where does DCO feedback land?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "On the stage, in the same session"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the decision in an activity"
+          },
+          {
+            "id": "d",
+            "text": "Wait for a studio screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A side document the build never sees is wasted."
+      },
+      {
+        "id": "happy-6",
+        "type": "multiple_choice",
+        "prompt": "What does a trace that skips the assignment become?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A slide"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the decision in an activity"
+          },
+          {
+            "id": "d",
+            "text": "Wait for a studio screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The assignment is the accountability."
+      },
+      {
+        "id": "happy-7",
+        "type": "multiple_choice",
+        "prompt": "What do you walk the path with?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A sample case id"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the decision in an activity"
+          },
+          {
+            "id": "d",
+            "text": "Wait for a studio screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The id keeps the stages about one piece of work."
+      },
+      {
+        "id": "happy-8",
+        "type": "multiple_choice",
+        "prompt": "What does each stage name?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Who is assigned and what they must finish"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the decision in an activity"
+          },
+          {
+            "id": "d",
+            "text": "Wait for a studio screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Both are required."
+      },
+      {
+        "id": "happy-9",
+        "type": "short_answer",
+        "prompt": "What three changes tell you to split a case?",
+        "rubric": "Assignee, data, or deadline.",
+        "sampleAnswer": "Expected reply: Split when the assignee, the data, or the deadline changes.",
+        "keywords": [
+          "assignee",
+          "deadline"
+        ],
+        "explanation": "Those mark a different case."
+      },
+      {
+        "id": "happy-10",
+        "type": "short_answer",
+        "prompt": "What do you change in the same DCO session?",
+        "rubric": "The stage name the business corrected.",
+        "sampleAnswer": "Expected reply: Change the stage name in the same session when the business corrects a word.",
+        "keywords": [
+          "stage",
+          "session"
+        ],
+        "explanation": "Feedback has to reach the build."
+      }
+    ]
+  }
+}
