@@ -40,7 +40,7 @@ printf '%s' 'replace-with-a-long-random-string' | \
 
 Cloud Run's disk is ephemeral. Use Cloud SQL Postgres for `DATABASE_URL` before real learners sign up. LinkedIn client id and secret, if you use them, are additional Secret Manager values you pass with `--set-secrets` the same way. The Cloud SQL section below is the connection and the migration step. This document does not deploy anything.
 
-8. Set the repository variables listed above. The next push to `main` runs `.github/workflows/deploy-cloud-run.yml`. Until those variables exist, that workflow's deploy job stays skipped.
+8. The deploy workflow already defaults to project `coachsphere-p2p` in `us-west1`. A repository variable with the same name overrides that default. A push to `main` runs `.github/workflows/deploy-cloud-run.yml`.
 
 ## Check the service
 
@@ -49,6 +49,8 @@ gcloud run services describe coachsphere-api --region us-central1 --format 'valu
 ```
 
 `GET /healthz` returns `{"status":"ok"}` and does not touch the database. Use it as the Cloud Run liveness probe. `GET /readyz` checks a database connection and that `alembic_version` matches the migration head. Use it as the readiness probe. A database error or a migration that is behind returns 503.
+
+On a public `*.run.app` URL, Google Frontend answers `GET /healthz` itself, so that path does not show the app. Check the running service with `GET /readyz`. The startup and liveness probes call the container directly and still use `/readyz` and `/healthz`.
 
 ## Cloud SQL
 
@@ -88,7 +90,7 @@ gcloud run jobs create coachsphere-migrate \
 gcloud run jobs execute coachsphere-migrate --region REGION --wait
 ```
 
-`python -m alembic upgrade head` applies `backend/alembic/versions`. Execute the job on each schema change, then deploy the service. A failed migration should stop the rollout. The GitHub deploy workflow stays skipped until the GCP repository variables are set. When those variables are set, the workflow runs `gcloud run jobs execute` for `alembic upgrade head` and waits before `gcloud run deploy`, so traffic shifts only after the migration. The startup probe is `GET /readyz`. The liveness probe is `GET /healthz`.
+`python -m alembic upgrade head` applies `backend/alembic/versions`. Execute the job on each schema change, then deploy the service. A failed migration should stop the rollout. The GitHub workflow runs `gcloud run jobs execute` for `alembic upgrade head` and waits before `gcloud run deploy`, so traffic shifts only after the migration. The startup probe is `GET /readyz`. The liveness probe is `GET /healthz`. The same workflow builds `Dockerfile.web` with `NEXT_PUBLIC_API_URL` and deploys `coachsphere-web`. `docker build` runs in GitHub Actions, not Cloud Build. Service updates use `--update-env-vars` and `--update-secrets` so existing settings stay in place, and `--no-invoker-iam-check` because the organization policy blocks `allUsers`.
 
 ## Neon or Supabase
 

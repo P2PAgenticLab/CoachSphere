@@ -46,7 +46,7 @@ export type MultipleChoiceQuestion = {
   explanation: string;
 };
 
-export type ScenarioQuestion = MultipleChoiceQuestion & {
+export type ScenarioQuestion = Omit<MultipleChoiceQuestion, "type"> & {
   type: "scenario";
   scenario: string;
 };

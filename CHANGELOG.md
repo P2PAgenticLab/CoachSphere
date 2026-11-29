@@ -160,3 +160,5 @@
 - The content quality gate covers every month 2 lesson, and axe-core checks those lesson pages plus the interview track.
 - Postgres URLs may use sslmode=require for Neon or Supabase. The pool stays small (DB_POOL_SIZE, DB_MAX_OVERFLOW) and checks connections before use. A $0 budget alert is documented for Cloud Run with min-instances at 0.
 - The Cloud Run workflow runs alembic upgrade head and waits before traffic shifts. Startup probes /readyz and liveness probes /healthz. The job still stays skipped until the GCP variables are set.
+- Production `next build` typechecks again, and signup plus certificate verify stream their dynamic params inside Suspense. CI runs that build.
+- The deploy workflow builds the API and the Next standalone web image in GitHub Actions and updates the live Cloud Run services without replacing their other env vars or secrets. Project defaults are in the workflow so repository variables can still override them.

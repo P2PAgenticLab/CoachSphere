@@ -20,6 +20,8 @@ describe("pull request CI", () => {
     assert.match(workflow, /image: postgres:16/);
     assert.match(workflow, /postgresql\+asyncpg:\/\//);
     assert.match(workflow, /npm run test:e2e/);
+    assert.match(workflow, /name: Web build/);
+    assert.match(workflow, /npm run build/);
     assert.match(workflow, /npm audit --audit-level=high/);
     assert.match(workflow, /pip-audit/);
     assert.match(workflow, /bandit -r backend\/app/);
