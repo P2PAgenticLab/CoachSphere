@@ -4,6 +4,7 @@ from tests.conftest import signup
 
 
 async def test_admin_and_mentor_digests_stay_in_the_org_and_email_waits_for_smtp(client):
+    """Admins and mentors read the digest. Mail waits until SMTP is set."""
     admin = await signup(client, "digest-admin@p2psofttek.com", name="Digest Admin")
     mentor = await signup(client, "digest-mentor@p2psofttek.com", name="Digest Mentor")
     learner = await signup(client, "digest-learner@p2psofttek.com", name="Digest Learner")
