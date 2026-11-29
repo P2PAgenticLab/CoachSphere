@@ -77,3 +77,4 @@
 - Pip minor updates land together: uvicorn 0.54.0, Alembic 1.20.1, pytest 8.4.2, and pytest-asyncio 0.26.0.
 - npm minor updates land together: react-dom 19.3.1, Tailwind 4.3.5, tsx 4.23.15, and Playwright 1.65.
 - Agentic AI adds an intermediate module on orchestration, MCP tool design, guardrails, and evals. Cloud and DevOps adds Cloud Run production lessons on revisions, secrets, and observability. Each lesson has a 10-question bank.
+- A certificate can be added to a LinkedIn profile with an Add to profile URL. The public verify page states that anyone with the link can confirm the name, title, and score. No LinkedIn API is called.

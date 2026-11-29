@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { apiBase } from "@/lib/auth/client";
+import { linkedInAddCertificationUrl } from "@/lib/certificates/linkedin";
 
 type CertificateView = {
   id: string;
@@ -45,13 +46,38 @@ export function VerifyCertificate({ id }: { id: string }) {
           <p className="mt-1">{Math.round(record.score * 100)} percent · {record.issuedOn}</p>
           <p className="mt-1 text-sm text-muted">Issued by {record.issuer}</p>
           <p className="mt-3 text-sm">Certificate {record.id}</p>
-          <a className="mt-4 inline-block font-semibold text-copper-deep" href={`${apiBase()}/v1/certificates/${record.id}/pdf`}>
-            Download the PDF
-          </a>
+          <p className="mt-3 text-sm text-muted">This page is public. Anyone with the link can confirm the name, the title, and the score.</p>
+          <p className="mt-4 flex flex-wrap gap-4">
+            <a className="font-semibold text-copper-deep" href={`${apiBase()}/v1/certificates/${record.id}/pdf`}>
+              Download the PDF
+            </a>
+            <LinkedInShare record={record} />
+          </p>
         </section>
       ) : null}
       {missing ? <p className="mt-8 text-muted">No certificate matches that id.</p> : null}
       {!record && !missing ? <p className="mt-8 text-muted">Looking up the certificate…</p> : null}
     </main>
+  );
+}
+
+function LinkedInShare({ record }: { record: CertificateView }) {
+  return (
+    <button
+      type="button"
+      className="font-semibold text-copper-deep"
+      onClick={() => {
+        const href = linkedInAddCertificationUrl({
+          name: record.title,
+          organizationName: record.issuer,
+          issuedOn: record.issuedOn,
+          certUrl: `${window.location.origin}/verify/${record.id}`,
+          certId: record.id,
+        });
+        window.open(href, "_blank", "noopener,noreferrer");
+      }}
+    >
+      Add to LinkedIn
+    </button>
   );
 }

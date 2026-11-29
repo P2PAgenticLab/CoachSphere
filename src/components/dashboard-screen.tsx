@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { apiFetch, clearToken } from "@/lib/auth/client";
+import { linkedInAddCertificationUrl } from "@/lib/certificates/linkedin";
 
 type Dashboard = {
   learner: string;
@@ -202,7 +203,12 @@ export function DashboardScreen() {
               {board.certificate.title} · {Math.round(board.certificate.score * 100)}% · {board.certificate.issuedOn}{" "}
               <Link href={`/verify/${board.certificate.id}`} className="font-semibold text-copper-deep">
                 Verify
-              </Link>
+              </Link>{" "}
+              <AddToLinkedIn
+                name={board.certificate.title}
+                issuedOn={board.certificate.issuedOn}
+                certId={board.certificate.id}
+              />
             </>
           ) : (
             "Not issued. A final score of at least 80% issues one."
@@ -293,6 +299,27 @@ function Leaderboard() {
         </ol>
       ) : null}
     </section>
+  );
+}
+
+function AddToLinkedIn({ name, issuedOn, certId }: { name: string; issuedOn: string; certId: string }) {
+  return (
+    <button
+      type="button"
+      className="font-semibold text-copper-deep"
+      onClick={() => {
+        const href = linkedInAddCertificationUrl({
+          name,
+          organizationName: "P2P Softtek LLC",
+          issuedOn,
+          certUrl: `${window.location.origin}/verify/${certId}`,
+          certId,
+        });
+        window.open(href, "_blank", "noopener,noreferrer");
+      }}
+    >
+      Add to LinkedIn
+    </button>
   );
 }
 
