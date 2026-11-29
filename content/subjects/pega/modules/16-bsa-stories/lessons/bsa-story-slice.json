@@ -1,0 +1,248 @@
+{
+  "id": "bsa-story-slice",
+  "title": "Slice a user story to one release",
+  "summary": "A story names the assignee, the field, and what is deliberately out.",
+  "durationMinutes": 40,
+  "objectives": [
+    "State the boundary before the build",
+    "Leave one check the next person can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "pega-user-stories"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name the owner and what this release will not start.",
+    "client": "A reviewer should see the boundary without the tool.",
+    "student": "Define it, then give one example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "slice-1",
+        "type": "multiple_choice",
+        "prompt": "What is too big to be a BSA user story?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Build the whole case"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in an activity"
+          },
+          {
+            "id": "d",
+            "text": "Leave it as a screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A story is one assignee and one finish."
+      },
+      {
+        "id": "slice-2",
+        "type": "multiple_choice",
+        "prompt": "What line keeps a story from growing in the demo?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The out-of-scope line"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in an activity"
+          },
+          {
+            "id": "d",
+            "text": "Leave it as a screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Name the legal queue or the bureau you will not start."
+      },
+      {
+        "id": "slice-3",
+        "type": "multiple_choice",
+        "prompt": "What is acceptance?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The field, the value, and the stage the case moved to"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in an activity"
+          },
+          {
+            "id": "d",
+            "text": "Leave it as a screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A menu screenshot is not acceptance."
+      },
+      {
+        "id": "slice-4",
+        "type": "multiple_choice",
+        "prompt": "When do you split a story?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When it needs two assignees"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in an activity"
+          },
+          {
+            "id": "d",
+            "text": "Leave it as a screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Two people means two definitions of done."
+      },
+      {
+        "id": "slice-5",
+        "type": "multiple_choice",
+        "prompt": "What must a story point at?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A stage on the case"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in an activity"
+          },
+          {
+            "id": "d",
+            "text": "Leave it as a screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Otherwise it is floating."
+      },
+      {
+        "id": "slice-6",
+        "type": "multiple_choice",
+        "prompt": "What belongs in the out-of-scope line?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Work you will not start this release"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in an activity"
+          },
+          {
+            "id": "d",
+            "text": "Leave it as a screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Say it so it cannot sneak in."
+      },
+      {
+        "id": "slice-7",
+        "type": "multiple_choice",
+        "prompt": "Who finishes the story?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The one assignee you named"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in an activity"
+          },
+          {
+            "id": "d",
+            "text": "Leave it as a screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The story is their finish, not the program's."
+      },
+      {
+        "id": "slice-8",
+        "type": "multiple_choice",
+        "prompt": "What is a program rather than a story?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A sentence that builds the whole case"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in an activity"
+          },
+          {
+            "id": "d",
+            "text": "Leave it as a screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Shrink it to one field or one screen."
+      },
+      {
+        "id": "slice-9",
+        "type": "short_answer",
+        "prompt": "What three parts does a sliced story have?",
+        "rubric": "Assignee, field or screen, and an out-of-scope line.",
+        "sampleAnswer": "Expected reply: Name the assignee, the field or screen, and one out-of-scope line.",
+        "keywords": [
+          "assignee",
+          "scope"
+        ],
+        "explanation": "The boundary is the third part."
+      },
+      {
+        "id": "slice-10",
+        "type": "short_answer",
+        "prompt": "What does acceptance show?",
+        "rubric": "The field, the value, and the next stage.",
+        "sampleAnswer": "Expected reply: Show the field, the value, and the stage the case moved to.",
+        "keywords": [
+          "value",
+          "stage"
+        ],
+        "explanation": "A menu is not enough."
+      }
+    ]
+  }
+}

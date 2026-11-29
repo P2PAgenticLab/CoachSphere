@@ -1,0 +1,10 @@
+{
+  "id": "bsa-stories",
+  "title": "BSA stories",
+  "summary": "Slice a story so it fits one release.",
+  "status": "published",
+  "lessons": [
+    "bsa-story-slice",
+    "bsa-assumption-log"
+  ]
+}

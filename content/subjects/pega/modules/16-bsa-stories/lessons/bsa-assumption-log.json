@@ -1,0 +1,248 @@
+{
+  "id": "bsa-assumption-log",
+  "title": "An assumption log",
+  "summary": "An assumption is a sentence you can revisit, with an owner and a date.",
+  "durationMinutes": 40,
+  "objectives": [
+    "State the boundary before the build",
+    "Leave one check the next person can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "pega-requirements"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name the owner and what this release will not start.",
+    "client": "A reviewer should see the boundary without the tool.",
+    "student": "Define it, then give one example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "assume-1",
+        "type": "multiple_choice",
+        "prompt": "What is an assumption?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A sentence you can revisit, with an owner and a date"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in an activity"
+          },
+          {
+            "id": "d",
+            "text": "Leave it as a screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A silent guess is not a log."
+      },
+      {
+        "id": "assume-2",
+        "type": "multiple_choice",
+        "prompt": "Who owns an assumption?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The person who can confirm or kill it"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in an activity"
+          },
+          {
+            "id": "d",
+            "text": "Leave it as a screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The note-taker is not automatically the owner."
+      },
+      {
+        "id": "assume-3",
+        "type": "multiple_choice",
+        "prompt": "When do you reopen the log?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When the scope changes"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in an activity"
+          },
+          {
+            "id": "d",
+            "text": "Leave it as a screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A new promise cannot sit beside the old assumption."
+      },
+      {
+        "id": "assume-4",
+        "type": "multiple_choice",
+        "prompt": "What keeps an assumption from becoming folklore?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A check date"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in an activity"
+          },
+          {
+            "id": "d",
+            "text": "Leave it as a screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Even the next workshop is a date."
+      },
+      {
+        "id": "assume-5",
+        "type": "multiple_choice",
+        "prompt": "How do you close an assumption?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Write confirmed, changed, or dropped"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in an activity"
+          },
+          {
+            "id": "d",
+            "text": "Leave it as a screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The next BSA should not rediscover it in chat."
+      },
+      {
+        "id": "assume-6",
+        "type": "multiple_choice",
+        "prompt": "What do you do with an assumption nobody owns?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Delete it or turn it into a named question"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in an activity"
+          },
+          {
+            "id": "d",
+            "text": "Leave it as a screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "An ownerless line is not a log."
+      },
+      {
+        "id": "assume-7",
+        "type": "multiple_choice",
+        "prompt": "What sentence is an assumption?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Approval is one stage until legal says otherwise"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in an activity"
+          },
+          {
+            "id": "d",
+            "text": "Leave it as a screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "It names the belief and the person who could change it."
+      },
+      {
+        "id": "assume-8",
+        "type": "multiple_choice",
+        "prompt": "What is not an assumption log?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A blank slide"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in an activity"
+          },
+          {
+            "id": "d",
+            "text": "Leave it as a screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The sentence has to be written."
+      },
+      {
+        "id": "assume-9",
+        "type": "short_answer",
+        "prompt": "What three parts does an assumption sentence need?",
+        "rubric": "The belief, the person who can kill it, and the date.",
+        "sampleAnswer": "Expected reply: Write the belief, who can confirm or kill it, and the check date.",
+        "keywords": [
+          "date",
+          "kill"
+        ],
+        "explanation": "Without a date it is folklore."
+      },
+      {
+        "id": "assume-10",
+        "type": "short_answer",
+        "prompt": "What do you write when you close one?",
+        "rubric": "Confirmed, changed, or dropped.",
+        "sampleAnswer": "Expected reply: Close it as confirmed, changed, or dropped.",
+        "keywords": [
+          "confirmed",
+          "dropped"
+        ],
+        "explanation": "The next person needs the result."
+      }
+    ]
+  }
+}

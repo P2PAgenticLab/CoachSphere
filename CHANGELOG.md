@@ -98,3 +98,4 @@
 - A 4-week plan uses a different lesson on every Monday through Thursday, and a different checkpoint topic each Friday, when at least 20 lessons are available.
 - Pega BSA adds two lessons on naming the outcome before the rule type and tracing the happy path. Each has a 10-question bank and a Pega Academy link.
 - Pega BSA adds lessons on the deciding field and on rejoining an alternate path. Each has a 10-question bank and a Pega Academy link.
+- Pega BSA adds lessons on slicing a user story and keeping an assumption log. Each has a 10-question bank and a Pega Academy link.
