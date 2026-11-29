@@ -1,0 +1,248 @@
+{
+  "id": "backend-contract",
+  "title": "A response contract",
+  "summary": "The handler returns a status and a body the test can assert without reading a log.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Name the failure before you call it done",
+    "Leave a check someone else can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "apis-fastapi"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name the check and what this week will not ship.",
+    "client": "A reviewer should rerun the check without you.",
+    "student": "Define it, then one example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "contract-1",
+        "type": "multiple_choice",
+        "prompt": "What is the contract?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The status and the body"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Trust a friendly paragraph"
+          },
+          {
+            "id": "d",
+            "text": "Hide the failure"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A log line is not the contract."
+      },
+      {
+        "id": "contract-2",
+        "type": "multiple_choice",
+        "prompt": "What happens to a bad body?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The schema rejects it before a row is written"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Trust a friendly paragraph"
+          },
+          {
+            "id": "d",
+            "text": "Hide the failure"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A half-saved row is a bug."
+      },
+      {
+        "id": "contract-3",
+        "type": "multiple_choice",
+        "prompt": "What does the error body name?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The field, not a stack or a secret"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Trust a friendly paragraph"
+          },
+          {
+            "id": "d",
+            "text": "Hide the failure"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The test checks the secret string is absent."
+      },
+      {
+        "id": "contract-4",
+        "type": "multiple_choice",
+        "prompt": "How many routes in one assert?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "One"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Trust a friendly paragraph"
+          },
+          {
+            "id": "d",
+            "text": "Hide the failure"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The test name is the status you expect."
+      },
+      {
+        "id": "contract-5",
+        "type": "multiple_choice",
+        "prompt": "What status fits an unknown id?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "404"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Trust a friendly paragraph"
+          },
+          {
+            "id": "d",
+            "text": "Hide the failure"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "200 with an empty object hides the miss."
+      },
+      {
+        "id": "contract-6",
+        "type": "multiple_choice",
+        "prompt": "What status fits a schema failure?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "422"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Trust a friendly paragraph"
+          },
+          {
+            "id": "d",
+            "text": "Hide the failure"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Do not save the row first."
+      },
+      {
+        "id": "contract-7",
+        "type": "multiple_choice",
+        "prompt": "What does the contract test invoke?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The function or the client"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Trust a friendly paragraph"
+          },
+          {
+            "id": "d",
+            "text": "Hide the failure"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Not the log."
+      },
+      {
+        "id": "contract-8",
+        "type": "multiple_choice",
+        "prompt": "What do you refuse to put in the body?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A secret or a stack"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Trust a friendly paragraph"
+          },
+          {
+            "id": "d",
+            "text": "Hide the failure"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Name the field instead."
+      },
+      {
+        "id": "contract-9",
+        "type": "short_answer",
+        "prompt": "What two pieces are the contract?",
+        "rubric": "Status and body.",
+        "sampleAnswer": "Expected reply: The contract is the status and the body the test asserts.",
+        "keywords": [
+          "status",
+          "body"
+        ],
+        "explanation": "The log is not the contract."
+      },
+      {
+        "id": "contract-10",
+        "type": "short_answer",
+        "prompt": "What must a schema failure avoid?",
+        "rubric": "A half-saved row.",
+        "sampleAnswer": "Expected reply: Reject the body before you write a row.",
+        "keywords": [
+          "row",
+          "reject"
+        ],
+        "explanation": "The field is named in the error."
+      }
+    ]
+  }
+}

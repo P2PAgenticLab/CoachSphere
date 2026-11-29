@@ -1,0 +1,248 @@
+{
+  "id": "python-backend-final",
+  "title": "Python backend final",
+  "summary": "The final is one route: a known id, a missing id, and a bad body.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Name the failure before you call it done",
+    "Leave a check someone else can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "apis-fastapi"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name the check and what this week will not ship.",
+    "client": "A reviewer should rerun the check without you.",
+    "student": "Define it, then one example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "befin-1",
+        "type": "multiple_choice",
+        "prompt": "How many results does the backend final show?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Three: known id, missing id, and a bad body"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Trust a friendly paragraph"
+          },
+          {
+            "id": "d",
+            "text": "Hide the failure"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Each has a status and a body."
+      },
+      {
+        "id": "befin-2",
+        "type": "multiple_choice",
+        "prompt": "What does a missing id return?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "404, and no invented record"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Trust a friendly paragraph"
+          },
+          {
+            "id": "d",
+            "text": "Hide the failure"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "An empty 200 hides the miss."
+      },
+      {
+        "id": "befin-3",
+        "type": "multiple_choice",
+        "prompt": "What does a bad body return?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "422 that names the field"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Trust a friendly paragraph"
+          },
+          {
+            "id": "d",
+            "text": "Hide the failure"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Do not save the row."
+      },
+      {
+        "id": "befin-4",
+        "type": "multiple_choice",
+        "prompt": "What must the 422 body not do?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Echo a password string"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Trust a friendly paragraph"
+          },
+          {
+            "id": "d",
+            "text": "Hide the failure"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "That assert is part of the final."
+      },
+      {
+        "id": "befin-5",
+        "type": "multiple_choice",
+        "prompt": "What does the handler take as arguments?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The id and the body"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Trust a friendly paragraph"
+          },
+          {
+            "id": "d",
+            "text": "Hide the failure"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The test should not need a server."
+      },
+      {
+        "id": "befin-6",
+        "type": "multiple_choice",
+        "prompt": "What is a test that needs a network?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A later check, not this final"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Trust a friendly paragraph"
+          },
+          {
+            "id": "d",
+            "text": "Hide the failure"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "This final passes a fake row."
+      },
+      {
+        "id": "befin-7",
+        "type": "multiple_choice",
+        "prompt": "What does 200 mean here?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The known id returned the field you promised"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Trust a friendly paragraph"
+          },
+          {
+            "id": "d",
+            "text": "Hide the failure"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Say that in one sentence."
+      },
+      {
+        "id": "befin-8",
+        "type": "multiple_choice",
+        "prompt": "What do you refuse to save?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The body that failed the schema"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Trust a friendly paragraph"
+          },
+          {
+            "id": "d",
+            "text": "Hide the failure"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Name that input."
+      },
+      {
+        "id": "befin-9",
+        "type": "short_answer",
+        "prompt": "What three statuses do you show?",
+        "rubric": "200, 404, and 422.",
+        "sampleAnswer": "Expected reply: Show 200 for the known id, 404 for the missing id, and 422 for the bad body.",
+        "keywords": [
+          "404",
+          "422"
+        ],
+        "explanation": "Three results."
+      },
+      {
+        "id": "befin-10",
+        "type": "short_answer",
+        "prompt": "What assert guards the error body?",
+        "rubric": "A password string is not echoed.",
+        "sampleAnswer": "Expected reply: Assert that a password string in the input is absent from the 422 body.",
+        "keywords": [
+          "password",
+          "echo"
+        ],
+        "explanation": "The secret stays out of the response."
+      }
+    ]
+  }
+}

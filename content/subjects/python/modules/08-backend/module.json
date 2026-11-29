@@ -1,0 +1,10 @@
+{
+  "id": "backend-days",
+  "title": "Python backend days",
+  "summary": "A contract check and the backend final.",
+  "status": "published",
+  "lessons": [
+    "backend-contract",
+    "python-backend-final"
+  ]
+}

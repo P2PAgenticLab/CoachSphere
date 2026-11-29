@@ -859,5 +859,81 @@
         }
       ]
     }
+  ],
+  "backend-contract": [
+    {
+      "id": "status-missing",
+      "title": "Missing id",
+      "prompt": "Write status_for(found) so False returns 404 and True returns 200.",
+      "starter": "def status_for(found):\n    return 200\n",
+      "tests": [
+        {
+          "id": "miss",
+          "name": "Missing is 404",
+          "code": "assert status_for(False)==404"
+        },
+        {
+          "id": "hit",
+          "name": "Found is 200",
+          "code": "assert status_for(True)==200"
+        }
+      ]
+    },
+    {
+      "id": "no-echo",
+      "title": "Do not echo",
+      "prompt": "Write safe_error(field) so it returns 'bad '+field and never the word password.",
+      "starter": "def safe_error(field):\n    return field\n",
+      "tests": [
+        {
+          "id": "field",
+          "name": "Names the field",
+          "code": "assert safe_error('email')=='bad email'"
+        },
+        {
+          "id": "secret",
+          "name": "Does not say password",
+          "code": "assert 'password' not in safe_error('email')"
+        }
+      ]
+    }
+  ],
+  "python-backend-final": [
+    {
+      "id": "three",
+      "title": "Three statuses",
+      "prompt": "Write code_for(kind) so 'ok' is 200, 'missing' is 404, and anything else is 422.",
+      "starter": "def code_for(kind):\n    return 200\n",
+      "tests": [
+        {
+          "id": "ok",
+          "name": "Known id",
+          "code": "assert code_for('ok')==200"
+        },
+        {
+          "id": "miss",
+          "name": "Missing and bad",
+          "code": "assert code_for('missing')==404 and code_for('bad')==422"
+        }
+      ]
+    },
+    {
+      "id": "body",
+      "title": "Error names the field",
+      "prompt": "Write error_body(field) so it returns {'field': field}.",
+      "starter": "def error_body(field):\n    return {}\n",
+      "tests": [
+        {
+          "id": "email",
+          "name": "Email field",
+          "code": "assert error_body('email')=={'field':'email'}"
+        },
+        {
+          "id": "id",
+          "name": "Id field",
+          "code": "assert error_body('id')=={'field':'id'}"
+        }
+      ]
+    }
   ]
 }
