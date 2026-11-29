@@ -11,6 +11,9 @@ type CertificateView = {
   score: number;
   issuedOn: string;
   issuer: string;
+  brandName?: string;
+  logoUrl?: string;
+  brandColor?: string;
 };
 
 export function VerifyCertificate({ id }: { id: string }) {
@@ -40,7 +43,14 @@ export function VerifyCertificate({ id }: { id: string }) {
       <p className="text-xs uppercase tracking-[0.16em] text-muted">P2P Softtek LLC</p>
       <h1 className="mt-2 font-serif text-4xl tracking-tight">Certificate check</h1>
       {record ? (
-        <section className="mt-8 rounded-2xl border border-line bg-card p-6">
+        <section
+          className="mt-8 rounded-2xl border bg-card p-6"
+          style={{ borderColor: record.brandColor || undefined }}
+        >
+          {record.logoUrl ? (
+            <img src={record.logoUrl} alt="" className="mb-3 h-10 w-auto" />
+          ) : null}
+          {record.brandName ? <p className="text-sm font-semibold">{record.brandName}</p> : null}
           <h2 className="font-serif text-2xl">{record.title}</h2>
           <p className="mt-3">Awarded to {record.learner}</p>
           <p className="mt-1">{Math.round(record.score * 100)} percent · {record.issuedOn}</p>

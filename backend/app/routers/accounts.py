@@ -25,6 +25,7 @@ from app.models import (
     LlmUsage,
     MentorAssignment,
     MentorComment,
+    Organization,
     QuizResult,
     ReviewCard,
     StudySession,
@@ -552,6 +553,7 @@ async def download_certificate(certificate_id: str, db: AsyncSession = Depends(g
         score=found["score"],
         issued_on=found["issuedOn"],
         certificate_id=found["id"],
+        brand_name=str(found.get("brandName") or ""),
     )
     return Response(content=pdf, media_type="application/pdf")
 
@@ -561,6 +563,14 @@ async def _certificate_view(certificate_id: str, db: AsyncSession) -> dict | Non
     if certificate is None:
         return None
     learner = await db.get(User, certificate.user_id)
+    org = await db.get(Organization, learner.org_id) if learner and learner.org_id else None
+    brand_name = ""
+    logo_url = ""
+    brand_color = ""
+    if org is not None:
+        brand_name = (org.brand_name or org.name or "").strip()
+        logo_url = (org.logo_url or "").strip()
+        brand_color = (org.brand_color or "").strip()
     return {
         "id": certificate.id,
         "title": certificate.title,
@@ -568,6 +578,9 @@ async def _certificate_view(certificate_id: str, db: AsyncSession) -> dict | Non
         "score": certificate.score,
         "issuedOn": certificate.issued_on.isoformat(),
         "issuer": "P2P Softtek LLC",
+        "brandName": brand_name,
+        "logoUrl": logo_url,
+        "brandColor": brand_color,
     }
 
 

@@ -31,6 +31,9 @@ class Organization(Base):
     slug: Mapped[str] = mapped_column(String(80), unique=True)
     name: Mapped[str] = mapped_column(String(120))
     seat_limit: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    brand_name: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    logo_url: Mapped[str | None] = mapped_column(String(400), nullable=True)
+    brand_color: Mapped[str | None] = mapped_column(String(7), nullable=True)
 
 
 class Cohort(Base):

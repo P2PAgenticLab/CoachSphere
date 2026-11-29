@@ -84,3 +84,4 @@
 - A learner profile draws a skills radar from quiz scores and passing capstones. Skills with no attempt stay off the chart.
 - Staging and production settings are written in docs/environments.md. docs/cloud-sql-backup.md and scripts/cloud_sql_backup.sh export or import a Cloud SQL database only after BACKUP_CONFIRM=yes.
 - The API publishes docs/openapi.json, a page that lists every operation, and a typed client generated from that spec.
+- A client organization can set a name, logo URL, and color. Those show on its certificates. P2P Softtek LLC stays the issuer.
