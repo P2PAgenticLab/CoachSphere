@@ -192,3 +192,4 @@
 - The lesson coach announces when it is writing and when a signed-out learner cannot send.
 - Retro 06 records features 11 and 12. The builder skills now cover a dashboard link for today's task, a visible coach refusal, and polite versus assertive status.
 - A published Python lesson teaches exceptions, else, finally, and with, with a ten-question quiz.
+- The lesson coach quotes a Worked example section when the learner asks for one, and says when the page has none.
