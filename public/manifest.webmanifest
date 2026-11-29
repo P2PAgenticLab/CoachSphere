@@ -1,0 +1,12 @@
+{
+  "name": "CoachSphere",
+  "short_name": "CoachSphere",
+  "description": "P2P Softtek lessons, plans, and certificates.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f1ea",
+  "theme_color": "#1f4d3a",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
