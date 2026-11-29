@@ -6,7 +6,6 @@ import { useLocale } from "@/lib/i18n/use-locale";
 import { translate } from "@/lib/i18n/messages";
 import type { PublicLesson } from "@/lib/content/types";
 import type { GradeResult } from "@/lib/grading/grade";
-import { reviewAnswer } from "@/lib/reviews/answer";
 
 type GradeResponse = {
   results: GradeResult[];
@@ -65,7 +64,7 @@ export function QuizPanel({
               question_id: item.questionId,
               lesson_id: lesson.id,
               prompt: question?.prompt ?? item.questionId,
-              answer: question ? reviewAnswer(question) : "",
+              answer: item.answer || item.sampleAnswer || "",
             };
           });
         if (missed.length > 0) {

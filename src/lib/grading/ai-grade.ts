@@ -47,6 +47,7 @@ export async function gradeShortAnswer(
       feedback: output.feedback,
       explanation: question.explanation,
       sampleAnswer: question.sampleAnswer,
+      answer: question.sampleAnswer,
     };
   } catch {
     return fallback;
