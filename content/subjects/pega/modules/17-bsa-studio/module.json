@@ -1,0 +1,10 @@
+{
+  "id": "bsa-studio",
+  "title": "BSA studio",
+  "summary": "What App Studio is for, and what a BSA still refuses to draw.",
+  "status": "published",
+  "lessons": [
+    "bsa-app-studio-boundary",
+    "bsa-constellation-words"
+  ]
+}

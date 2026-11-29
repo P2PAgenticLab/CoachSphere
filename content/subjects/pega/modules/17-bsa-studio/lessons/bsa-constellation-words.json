@@ -1,0 +1,248 @@
+{
+  "id": "bsa-constellation-words",
+  "title": "Words that survive Constellation",
+  "summary": "The channel can change. The stage name and the deciding field should not.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Name the boundary before the tool",
+    "Leave a check someone else can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "pega-constellation"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name the owner and the work this release will not start.",
+    "client": "A reviewer should see the boundary without the studio open.",
+    "student": "Define it, then one example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "words-1",
+        "type": "multiple_choice",
+        "prompt": "What does Constellation change?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The channel, not the case"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in an activity"
+          },
+          {
+            "id": "d",
+            "text": "Leave it as a screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The stage and the field stay in business words."
+      },
+      {
+        "id": "words-2",
+        "type": "multiple_choice",
+        "prompt": "When is a dashboard watcher a persona?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When they have an assignment"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in an activity"
+          },
+          {
+            "id": "d",
+            "text": "Leave it as a screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A card in a template is not a role."
+      },
+      {
+        "id": "words-3",
+        "type": "multiple_choice",
+        "prompt": "Where must the deciding field appear?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "In the view the assignee opens"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in an activity"
+          },
+          {
+            "id": "d",
+            "text": "Leave it as a screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A data-model preview is not a decision."
+      },
+      {
+        "id": "words-4",
+        "type": "multiple_choice",
+        "prompt": "What do mismatched stage words mean?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Two designs"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in an activity"
+          },
+          {
+            "id": "d",
+            "text": "Leave it as a screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Use one name in the life cycle and the view."
+      },
+      {
+        "id": "words-5",
+        "type": "multiple_choice",
+        "prompt": "What is a template stage until you confirm it?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "An assumption"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in an activity"
+          },
+          {
+            "id": "d",
+            "text": "Leave it as a screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A template is not a requirement."
+      },
+      {
+        "id": "words-6",
+        "type": "multiple_choice",
+        "prompt": "What should survive the next UI?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The stage name and the deciding field"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in an activity"
+          },
+          {
+            "id": "d",
+            "text": "Leave it as a screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Widgets do not define the case."
+      },
+      {
+        "id": "words-7",
+        "type": "multiple_choice",
+        "prompt": "What do workshop notes use?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The same stage name as the life cycle"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in an activity"
+          },
+          {
+            "id": "d",
+            "text": "Leave it as a screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Different words are a second design."
+      },
+      {
+        "id": "words-8",
+        "type": "multiple_choice",
+        "prompt": "Who opens the view that holds the deciding field?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The assignee"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in an activity"
+          },
+          {
+            "id": "d",
+            "text": "Leave it as a screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "If they cannot see it, they cannot decide."
+      },
+      {
+        "id": "words-9",
+        "type": "short_answer",
+        "prompt": "What stays in business words when the channel changes?",
+        "rubric": "The stage name and the deciding field.",
+        "sampleAnswer": "Expected reply: Keep the stage name and the deciding field in business words.",
+        "keywords": [
+          "stage",
+          "field"
+        ],
+        "explanation": "The channel is the part that can change."
+      },
+      {
+        "id": "words-10",
+        "type": "short_answer",
+        "prompt": "What do you do with a stage a template suggested?",
+        "rubric": "Confirm it or drop it as an assumption.",
+        "sampleAnswer": "Expected reply: Treat a template stage as an assumption: confirm it or drop it.",
+        "keywords": [
+          "template",
+          "assumption"
+        ],
+        "explanation": "A template is not a requirement."
+      }
+    ]
+  }
+}
