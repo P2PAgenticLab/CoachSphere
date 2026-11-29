@@ -142,3 +142,4 @@
 - Pega CSA month 2 adds 16 lesson days, four Friday checkpoints, and an advanced final. Each lesson has a 10-question bank and a Pega Academy link.
 - Python backend month 2 adds 16 lesson days, four Friday checkpoints, and an advanced final. Each lesson has two browser labs and a 10-question bank.
 - AI engineer month 2 adds 16 lesson days, four Friday checkpoints, and an advanced final. Each lesson has a 10-question bank.
+- Telugu and Hindi catalogs cover intake, the dashboard, the quiz, and the certificate. A test fails if any key is missing.

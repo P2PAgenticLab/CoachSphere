@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { apiBase } from "@/lib/auth/client";
+import { translate } from "@/lib/i18n/messages";
+import { useLocale } from "@/lib/i18n/use-locale";
 import { linkedInAddCertificationUrl } from "@/lib/certificates/linkedin";
 
 type CertificateView = {
@@ -17,6 +19,7 @@ type CertificateView = {
 };
 
 export function VerifyCertificate({ id }: { id: string }) {
+  const locale = useLocale();
   const [record, setRecord] = useState<CertificateView | null>(null);
   const [missing, setMissing] = useState(false);
 
@@ -41,7 +44,7 @@ export function VerifyCertificate({ id }: { id: string }) {
   return (
     <main className="mx-auto max-w-xl px-6 py-16">
       <p className="text-xs uppercase tracking-[0.16em] text-muted">P2P Softtek LLC</p>
-      <h1 className="mt-2 font-serif text-4xl tracking-tight">Certificate check</h1>
+      <h1 className="mt-2 font-serif text-4xl tracking-tight">{translate(locale, "certificateCheck")}</h1>
       {record ? (
         <section
           className="mt-8 rounded-2xl border bg-card p-6"
@@ -65,8 +68,8 @@ export function VerifyCertificate({ id }: { id: string }) {
           </p>
         </section>
       ) : null}
-      {missing ? <p className="mt-8 text-muted">No certificate matches that id.</p> : null}
-      {!record && !missing ? <p className="mt-8 text-muted">Looking up the certificate…</p> : null}
+      {missing ? <p className="mt-8 text-muted">{translate(locale, "certificateMissing")}</p> : null}
+      {!record && !missing ? <p className="mt-8 text-muted">{translate(locale, "certificateLookup")}</p> : null}
     </main>
   );
 }
