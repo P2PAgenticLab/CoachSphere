@@ -1,0 +1,39 @@
+---
+name: agentic-learning-app-builder
+description: >-
+  use this when building an agentic training/learning app: skills taxonomy, role
+  mapping, learner intake interview, gap analysis, sprint-based plans, tutoring,
+  quizzes, progress.
+---
+<!-- Source: reconstructed on 2026-11-28 from the skill-creation conversation and the shared-library catalog description. The shared-library SKILL.md was listed in the catalog but the file was missing on the box, so this is not a byte-for-byte copy of the library file. Replace with the verbatim body if the library file is recovered. -->
+
+# Agentic learning app builder
+
+Goal: build a training and learning product that interviews the learner, maps a target role to a skills taxonomy, plans sprints, teaches, tests, and tracks progress — including a working path with no LLM key.
+
+## 1. Skills taxonomy and role maps
+- Each skill has an id, area, description, prerequisites, and proficiency levels (for example beginner, intermediate, senior, architect/principal, research) with observable criteria at each level.
+- Map roles to required skills and target levels (for example Pega BSA, Python developer, AI engineer). Keep the taxonomy in data files the backend loads, with schema validation and tests.
+- Lesson days, checkpoints, and exams should be distinct; learners should not have to pick internal content folders.
+
+## 2. Intake, gap analysis, and plans
+- Intake asks for target role, years of experience, technologies, and level in each, plus hours available and any deadline. Keep it conversational and short (about 5–8 questions), adaptive to answers.
+- Compare current skills to the role profile and show the gaps in plain language.
+- Generate a 4-week plan as 1-week sprints (with a 2-week option). Each sprint has a goal, a daily plan, linked lessons and quizzes, practice or a mini project, and a checkpoint.
+- A full month can end in a named certificate only after the stated requirements are met. Advanced months unlock after the first-month certificate.
+
+## 3. Tutoring, quizzes, and evaluation
+- A learning session plus a short quiz (for example 10 questions) is the daily loop. Grade objectively when there is an answer key; use a rubric for open work and interview answers.
+- Mentors or graders can attach feedback the learner can see on a dashboard.
+- Recalibrate the next sprint from checkpoint results rather than blindly advancing.
+
+## 4. Progress, accounts, and demo mode
+- Learners have their own login. Persist progress in a real database in production; a local file database is only for development.
+- A dashboard shows daily and sprint progress, quiz results, mentor feedback, and certificates.
+- Demo mode must complete intake, plan, quiz, and certificate-check flows with fixture content when no LLM key is configured.
+
+## Learning-science bar
+- Prefer spaced practice, retrieval practice (quizzes), worked examples, and feedback close to the attempt. Avoid content that only restates a page with no check for understanding.
+
+## Output
+Taxonomy and role maps, intake and plan contracts, quiz and grading rules, dashboard fields, and tests for plan structure and the no-key demo path.
