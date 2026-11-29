@@ -12,6 +12,11 @@ export default function ReviewsPage() {
   const [cards, setCards] = useState<Card[] | null>(null);
   const [note, setNote] = useState("");
   const [openId, setOpenId] = useState<string | null>(null);
+  const [started, setStarted] = useState(false);
+  if (!started) {
+    setStarted(true);
+    void load();
+  }
 
   async function load() {
     const response = await apiFetch("/v1/me/reviews");

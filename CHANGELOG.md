@@ -177,3 +177,4 @@
 - The feature ledger records the live return-interval sentence as feature 3.
 - A quiz with a miss links to the review deck. A perfect score does not.
 - Retro 02 records features 3 and 4. The builder skills now cover Suspense around route params and the learner path an end-to-end test must take.
+- The review page loads due cards when it opens. Show due cards still reloads the list.
