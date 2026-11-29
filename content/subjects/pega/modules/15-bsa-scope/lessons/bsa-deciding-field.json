@@ -1,0 +1,248 @@
+{
+  "id": "bsa-deciding-field",
+  "title": "The field that chooses the next stage",
+  "summary": "One field, visible to the business, chooses the next stage.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Name the check before the drawing",
+    "Leave one fact the next person can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "pega-case-design"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name the owner, the boundary, and what stays out of this release.",
+    "client": "For your team, a reviewer should see the same boundary without the tool open.",
+    "student": "In an interview, define it first, then give one example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "field-1",
+        "type": "multiple_choice",
+        "prompt": "How many fields should choose the next stage?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "One field the business would argue about"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the decision in an activity"
+          },
+          {
+            "id": "d",
+            "text": "Wait for a studio screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Two deciding fields means the design is unfinished."
+      },
+      {
+        "id": "field-2",
+        "type": "multiple_choice",
+        "prompt": "What is not a deciding field?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A free-text note"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the decision in an activity"
+          },
+          {
+            "id": "d",
+            "text": "Wait for a studio screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "You cannot test a note."
+      },
+      {
+        "id": "field-3",
+        "type": "multiple_choice",
+        "prompt": "Where does a value the business can edit live?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "In a decision table or a when condition"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the decision in an activity"
+          },
+          {
+            "id": "d",
+            "text": "Wait for a studio screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Show the row. Do not hide it in an activity."
+      },
+      {
+        "id": "field-4",
+        "type": "multiple_choice",
+        "prompt": "Where does a blank deciding field send the case?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "To a wait stage with an owner"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the decision in an activity"
+          },
+          {
+            "id": "d",
+            "text": "Wait for a studio screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A crash is not a design."
+      },
+      {
+        "id": "field-5",
+        "type": "multiple_choice",
+        "prompt": "What do two sample traces prove?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Each allowed value lands in a named stage"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the decision in an activity"
+          },
+          {
+            "id": "d",
+            "text": "Wait for a studio screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Both traces are required."
+      },
+      {
+        "id": "field-6",
+        "type": "multiple_choice",
+        "prompt": "What do you write next to the field name?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The allowed values"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the decision in an activity"
+          },
+          {
+            "id": "d",
+            "text": "Wait for a studio screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The list is the contract."
+      },
+      {
+        "id": "field-7",
+        "type": "multiple_choice",
+        "prompt": "What is the other field for, if it does not decide?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A fact the stage needs, not the branch"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the decision in an activity"
+          },
+          {
+            "id": "d",
+            "text": "Wait for a studio screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Say that out loud so it stays out of the decision."
+      },
+      {
+        "id": "field-8",
+        "type": "multiple_choice",
+        "prompt": "Who fills a blank deciding field?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The person assigned to the wait"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the decision in an activity"
+          },
+          {
+            "id": "d",
+            "text": "Wait for a studio screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The wait has an owner."
+      },
+      {
+        "id": "field-9",
+        "type": "short_answer",
+        "prompt": "What makes a deciding field testable?",
+        "rubric": "Allowed values, not free text.",
+        "sampleAnswer": "Expected reply: A deciding field has allowed values, not a free-text note.",
+        "keywords": [
+          "values",
+          "text"
+        ],
+        "explanation": "You have to be able to test the branch."
+      },
+      {
+        "id": "field-10",
+        "type": "short_answer",
+        "prompt": "What do you show the business when they can change the choice?",
+        "rubric": "The decision row they would edit.",
+        "sampleAnswer": "Expected reply: Show the decision row they would edit, not an activity.",
+        "keywords": [
+          "row",
+          "edit"
+        ],
+        "explanation": "The row is the change they own."
+      }
+    ]
+  }
+}

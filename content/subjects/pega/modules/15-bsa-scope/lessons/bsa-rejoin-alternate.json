@@ -1,0 +1,248 @@
+{
+  "id": "bsa-rejoin-alternate",
+  "title": "An alternate that rejoins",
+  "summary": "A cancel or a rework path says where it returns to the primary path.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Name the check before the drawing",
+    "Leave one fact the next person can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "pega-dco"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name the owner, the boundary, and what stays out of this release.",
+    "client": "For your team, a reviewer should see the same boundary without the tool open.",
+    "student": "In an interview, define it first, then give one example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "rejoin-1",
+        "type": "multiple_choice",
+        "prompt": "What does every alternate name?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The stage it returns to"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the decision in an activity"
+          },
+          {
+            "id": "d",
+            "text": "Wait for a studio screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A path with no return is another case."
+      },
+      {
+        "id": "rejoin-2",
+        "type": "multiple_choice",
+        "prompt": "When is a branch a separate case?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When it never rejoins the original resolve"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the decision in an activity"
+          },
+          {
+            "id": "d",
+            "text": "Wait for a studio screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A complaint with its own research is not a detour."
+      },
+      {
+        "id": "rejoin-3",
+        "type": "multiple_choice",
+        "prompt": "What does an alternate need besides a shape?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "An assignee"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the decision in an activity"
+          },
+          {
+            "id": "d",
+            "text": "Wait for a studio screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A path with no owner is a comment."
+      },
+      {
+        "id": "rejoin-4",
+        "type": "multiple_choice",
+        "prompt": "What is worth the DCO time?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A return you can click with one case id"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the decision in an activity"
+          },
+          {
+            "id": "d",
+            "text": "Wait for a studio screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A branch you only describe can wait."
+      },
+      {
+        "id": "rejoin-5",
+        "type": "multiple_choice",
+        "prompt": "What must the case still show after it rejoins?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The original decision, who rejected it, and the date"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the decision in an activity"
+          },
+          {
+            "id": "d",
+            "text": "Wait for a studio screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The review reads that history."
+      },
+      {
+        "id": "rejoin-6",
+        "type": "multiple_choice",
+        "prompt": "What is a dead end?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "An alternate with no return stage"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the decision in an activity"
+          },
+          {
+            "id": "d",
+            "text": "Wait for a studio screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Say the return in the same sentence."
+      },
+      {
+        "id": "rejoin-7",
+        "type": "multiple_choice",
+        "prompt": "What keeps the original resolve honest?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Splitting work that never comes back"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the decision in an activity"
+          },
+          {
+            "id": "d",
+            "text": "Wait for a studio screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The order case should not stay open for unrelated research."
+      },
+      {
+        "id": "rejoin-8",
+        "type": "multiple_choice",
+        "prompt": "Who owns the rework?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The person assigned on that alternate"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the decision in an activity"
+          },
+          {
+            "id": "d",
+            "text": "Wait for a studio screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The shape does not own it."
+      },
+      {
+        "id": "rejoin-9",
+        "type": "short_answer",
+        "prompt": "What three facts does the review still need after a rejoin?",
+        "rubric": "The decision, who rejected it, and the date.",
+        "sampleAnswer": "Expected reply: Keep the original decision, who rejected it, and the date.",
+        "keywords": [
+          "rejected",
+          "date"
+        ],
+        "explanation": "The history is the point of the return."
+      },
+      {
+        "id": "rejoin-10",
+        "type": "short_answer",
+        "prompt": "What sentence has to include the return stage?",
+        "rubric": "The sentence that names the alternate.",
+        "sampleAnswer": "Expected reply: Name the return stage in the same sentence as the alternate.",
+        "keywords": [
+          "return",
+          "alternate"
+        ],
+        "explanation": "Otherwise it is a dead end."
+      }
+    ]
+  }
+}
