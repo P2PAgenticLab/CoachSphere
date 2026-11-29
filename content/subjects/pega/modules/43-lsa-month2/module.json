@@ -1,0 +1,29 @@
+{
+  "id": "lsa-month2",
+  "title": "LSA month 2",
+  "summary": "Reports, splits, and a release note.",
+  "status": "published",
+  "lessons": [
+    "lsa-m2-audience",
+    "lsa-m2-column",
+    "lsa-m2-filter",
+    "lsa-m2-empty",
+    "lsa-m2-schedule",
+    "lsa-m2-sub",
+    "lsa-m2-key",
+    "lsa-m2-zero",
+    "lsa-m2-owner",
+    "lsa-m2-split",
+    "lsa-m2-share",
+    "lsa-m2-home",
+    "lsa-m2-warn",
+    "lsa-m2-list",
+    "lsa-m2-note",
+    "lsa-m2-case",
+    "lsa-m2-friday-report",
+    "lsa-m2-friday-sub",
+    "lsa-m2-friday-split",
+    "lsa-m2-friday-note",
+    "pega-lsa-advanced-final"
+  ]
+}

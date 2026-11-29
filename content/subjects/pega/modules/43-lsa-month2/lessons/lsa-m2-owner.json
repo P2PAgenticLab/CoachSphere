@@ -1,0 +1,249 @@
+{
+  "id": "lsa-m2-owner",
+  "title": "Who owns the definition",
+  "summary": "One shared subreport has an owner for the day the definition of late changes.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Name the failure before you call the day done",
+    "Leave a sentence someone else can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "planMonth": 2,
+  "skillIds": [
+    "pega-reporting"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, this month 2 day stays off month 1.",
+    "client": "A reviewer repeats the check without you.",
+    "student": "Write the four beats, then one failure."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "ls9-1",
+        "type": "multiple_choice",
+        "prompt": "What is the first check in Who owns the definition?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "the check named by Who owns the definition"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy last month's answer"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "the check named by Who owns the definition"
+      },
+      {
+        "id": "ls9-2",
+        "type": "multiple_choice",
+        "prompt": "What do you write down before you extend Who owns the definition?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The failure someone else can rerun"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy last month's answer"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The failure someone else can rerun"
+      },
+      {
+        "id": "ls9-3",
+        "type": "multiple_choice",
+        "prompt": "What makes Who owns the definition finished for the day?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "One sentence a reviewer can repeat"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy last month's answer"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "One sentence a reviewer can repeat"
+      },
+      {
+        "id": "ls9-4",
+        "type": "multiple_choice",
+        "prompt": "What do you refuse to add to Who owns the definition?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A second topic that hides the check"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy last month's answer"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A second topic that hides the check"
+      },
+      {
+        "id": "ls9-5",
+        "type": "multiple_choice",
+        "prompt": "Who is Who owns the definition for?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The next person who was not in the room"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy last month's answer"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The next person who was not in the room"
+      },
+      {
+        "id": "ls9-6",
+        "type": "multiple_choice",
+        "prompt": "When do you stop Who owns the definition?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When the check and the failure are both written"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy last month's answer"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "When the check and the failure are both written"
+      },
+      {
+        "id": "ls9-7",
+        "type": "multiple_choice",
+        "prompt": "What is not evidence for Who owns the definition?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A screenshot with no sentence"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy last month's answer"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A screenshot with no sentence"
+      },
+      {
+        "id": "ls9-8",
+        "type": "multiple_choice",
+        "prompt": "What belongs in the note for Who owns the definition?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "the check named by Who owns the definition"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy last month's answer"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "the check named by Who owns the definition"
+      },
+      {
+        "id": "ls9-9",
+        "type": "short_answer",
+        "prompt": "What check does Who owns the definition demand?",
+        "rubric": "The failure and the sentence a reviewer can repeat.",
+        "sampleAnswer": "Expected reply: The failure and the sentence a reviewer can repeat.",
+        "keywords": [
+          "failure",
+          "reviewer"
+        ],
+        "explanation": "The failure and the sentence a reviewer can repeat."
+      },
+      {
+        "id": "ls9-10",
+        "type": "short_answer",
+        "prompt": "What do you leave out of Who owns the definition?",
+        "rubric": "A second topic that the day did not name.",
+        "sampleAnswer": "Expected reply: A second topic that the day did not name.",
+        "keywords": [
+          "second",
+          "topic"
+        ],
+        "explanation": "A second topic that the day did not name."
+      }
+    ]
+  }
+}
