@@ -508,6 +508,16 @@ CERTIFICATE_TRACKS = {
     "dbt": "P2P Agentic AI — dbt Certificate",
 }
 
+# Advanced titles follow the month 1 certificate of the same track.
+ADVANCED_CERTIFICATES = {
+    "python-advanced": ("P2P Agentic AI — Python Advanced Certificate", CERTIFICATE_TRACKS["python"]),
+    "pega-bsa-advanced": ("P2P Agentic AI — Pega BSA Advanced Certificate", CERTIFICATE_TRACKS["pega-bsa"]),
+    "pega-csa-advanced": ("P2P Agentic AI — Pega CSA Advanced Certificate", CERTIFICATE_TRACKS["pega-csa"]),
+    "agentic-ai-advanced": ("P2P Agentic AI — Agentic AI Advanced Certificate", CERTIFICATE_TRACKS["agentic-ai"]),
+    "cloud-devops-advanced": ("P2P Agentic AI — Cloud and DevOps Advanced Certificate", CERTIFICATE_TRACKS["cloud-devops"]),
+    "dbt-advanced": ("P2P Agentic AI — dbt Advanced Certificate", CERTIFICATE_TRACKS["dbt"]),
+}
+
 
 @router.post("/me/certificates", status_code=201)
 async def issue_certificate(request: Request, user: User = Depends(current_user), db: AsyncSession = Depends(get_db)) -> dict:
@@ -522,7 +532,14 @@ async def issue_certificate(request: Request, user: User = Depends(current_user)
         payload = await request.json()
         if isinstance(payload, dict):
             track = payload.get("track")
-    if track:
+    advanced_base = None
+    if track in ADVANCED_CERTIFICATES:
+        title, required = ADVANCED_CERTIFICATES[str(track)]
+        owned = set(await db.scalars(select(Certificate.title).where(Certificate.user_id == user.id)))
+        if required not in owned:
+            raise HTTPException(status_code=422, detail="An advanced certificate follows the month 1 certificate")
+        advanced_base = str(track).removesuffix("-advanced")
+    elif track:
         title = CERTIFICATE_TRACKS.get(str(track))
         if title is None:
             raise HTTPException(
@@ -536,10 +553,11 @@ async def issue_certificate(request: Request, user: User = Depends(current_user)
         title = f"P2P Agentic AI — {plan.title if plan else 'Learning'} Certificate"
     score = final.score
     capstone_counted = False
-    if track:
+    capstone_track = advanced_base or (str(track) if track else None)
+    if capstone_track:
         capstone = await db.scalar(
             select(Capstone)
-            .where(Capstone.user_id == user.id, Capstone.track == str(track), Capstone.passed.is_(True))
+            .where(Capstone.user_id == user.id, Capstone.track == capstone_track, Capstone.passed.is_(True))
             .order_by(Capstone.created_at.desc())
         )
         if capstone is not None:

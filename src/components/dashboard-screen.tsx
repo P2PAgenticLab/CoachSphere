@@ -230,9 +230,17 @@ export function DashboardScreen() {
             className="mt-1 block rounded-xl border border-line bg-paper px-3 py-2"
           >
             <option value="python">Python</option>
+            <option value="python-advanced">Python advanced</option>
             <option value="pega-bsa">Pega BSA</option>
+            <option value="pega-bsa-advanced">Pega BSA advanced</option>
             <option value="pega-csa">Pega CSA</option>
+            <option value="pega-csa-advanced">Pega CSA advanced</option>
             <option value="agentic-ai">Agentic AI</option>
+            <option value="agentic-ai-advanced">Agentic AI advanced</option>
+            <option value="cloud-devops">Cloud and DevOps</option>
+            <option value="cloud-devops-advanced">Cloud and DevOps advanced</option>
+            <option value="dbt">dbt</option>
+            <option value="dbt-advanced">dbt advanced</option>
           </select>
         </label>
         <button
