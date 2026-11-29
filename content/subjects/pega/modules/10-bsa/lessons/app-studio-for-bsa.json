@@ -235,7 +235,7 @@
       {
         "id": "app-studio-for-bsa-10",
         "type": "short_answer",
-        "prompt": "When do you open Dev Studio?",
+        "prompt": "When does a business architect open Dev Studio?",
         "rubric": "When App Studio cannot express the rule you still need.",
         "sampleAnswer": "Open Dev Studio when the guided option cannot express the rule, and say why.",
         "keywords": [

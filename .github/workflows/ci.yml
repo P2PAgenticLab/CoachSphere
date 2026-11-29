@@ -17,6 +17,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      - name: Content quality gate
+        run: npx tsx --test src/lib/content/quality.test.ts
       - run: npm run lint
 
   python:

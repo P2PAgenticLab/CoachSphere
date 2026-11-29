@@ -198,7 +198,7 @@
       {
         "id": "packaging-and-tests-8",
         "type": "multiple_choice",
-        "prompt": "What is the intermediate bar?",
+        "prompt": "What is the intermediate bar for a packaged test?",
         "choices": [
           {
             "id": "a",
