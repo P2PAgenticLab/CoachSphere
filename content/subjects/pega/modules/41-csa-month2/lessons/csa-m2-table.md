@@ -1,6 +1,6 @@
 # The table source
 
-pega-data-model Month 2 keeps this day off the first month's list. The reviewer looks for the new failure, not for a cleaner copy of last month's answer.
+Name the page list or data page. Empty means no rows or a failed load, and those are different sentences. Month 2 keeps this day off the first month's list. The reviewer looks for the new failure, not for a cleaner copy of last month's answer.
 
 The day has four beats: the check named by The table source; the failure; the person who reruns it; the thing you will not add. Write the beats before you add an example. An example that does not land on a beat is a story, not a check.
 

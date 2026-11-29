@@ -1,6 +1,6 @@
 # A miss is a topic
 
-pega-certification Month 2 keeps this day off the first month's list. The reviewer looks for the new failure, not for a cleaner copy of last month's answer.
+A missed practice item names a topic. The next block traces that topic on one case, not the whole mission. Month 2 keeps this day off the first month's list. The reviewer looks for the new failure, not for a cleaner copy of last month's answer.
 
 The day has four beats: the check named by A miss is a topic; the failure; the person who reruns it; the thing you will not add. Write the beats before you add an example. An example that does not land on a beat is a story, not a check.
 
