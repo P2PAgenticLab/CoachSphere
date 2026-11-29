@@ -1,0 +1,9 @@
+{
+  "id": "analytics-final",
+  "title": "Analytics final",
+  "summary": "One model: the grain, the test, and the source.",
+  "status": "published",
+  "lessons": [
+    "analytics-engineer-final"
+  ]
+}

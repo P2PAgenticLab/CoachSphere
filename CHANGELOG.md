@@ -125,3 +125,4 @@
 - Pega LSA adds an access role that is a job, and a guardrail warning you accept with a reason. Each lesson has a 10-question bank and a Pega Academy link.
 - Pega LSA adds the release note a lead signs and the choice to split a case type. Each lesson has a 10-question bank and a Pega Academy link.
 - Pega LSA adds a final: whether to split two case types, who a report is for, and one guardrail you accept or refuse. The lesson has a 10-question bank and a Pega Academy link.
+- Analytics engineering adds a final: the grain of one model, a test that can fail, and the source you trust. The lesson has a 10-question bank.

@@ -9,6 +9,7 @@
   "modules": [
     "01-dbt-fundamentals",
     "02-snowflake-fundamentals",
-    "03-analytics-engineering"
+    "03-analytics-engineering",
+    "04-final"
   ]
 }

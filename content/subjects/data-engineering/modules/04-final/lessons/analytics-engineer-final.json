@@ -1,0 +1,248 @@
+{
+  "id": "analytics-engineer-final",
+  "title": "Analytics engineer final",
+  "summary": "The final is one model: the grain, a test that can fail, and the source you trust.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Name the failure before you call the work done",
+    "Leave a check someone else can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "dbt"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name the check and what this week will not ship.",
+    "client": "A reviewer should rerun the check without you in the room.",
+    "student": "Define the check, then give one example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "anfin-1",
+        "type": "multiple_choice",
+        "prompt": "What three facts does the analytics final ask for?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The grain, a test that can fail, and the source"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The grain, a test that can fail, and the source"
+      },
+      {
+        "id": "anfin-2",
+        "type": "multiple_choice",
+        "prompt": "What is the grain?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "What one row means, in the business's words"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "What one row means, in the business's words"
+      },
+      {
+        "id": "anfin-3",
+        "type": "multiple_choice",
+        "prompt": "What test counts?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Unique or not-null on the key you named, able to catch a bad row"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Unique or not-null on the key you named, able to catch a bad row"
+      },
+      {
+        "id": "anfin-4",
+        "type": "multiple_choice",
+        "prompt": "What is a source?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A staging model or a table a reviewer can open"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A staging model or a table a reviewer can open"
+      },
+      {
+        "id": "anfin-5",
+        "type": "multiple_choice",
+        "prompt": "What fails a sum?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A sum that hides the bad row the test should see"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A sum that hides the bad row the test should see"
+      },
+      {
+        "id": "anfin-6",
+        "type": "multiple_choice",
+        "prompt": "What do you say a duplicate would mean?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Two rows describing the thing the grain said was one"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Two rows describing the thing the grain said was one"
+      },
+      {
+        "id": "anfin-7",
+        "type": "multiple_choice",
+        "prompt": "What key does the test use?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The key you named in the grain"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The key you named in the grain"
+      },
+      {
+        "id": "anfin-8",
+        "type": "multiple_choice",
+        "prompt": "What relation do you point at?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The source a reviewer can open"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The source a reviewer can open"
+      },
+      {
+        "id": "anfin-9",
+        "type": "short_answer",
+        "prompt": "What does one row mean on the final?",
+        "rubric": "Say what one row is, such as one order or one customer on one day.",
+        "sampleAnswer": "Expected reply: Say what one row is, such as one order or one customer on one day.",
+        "keywords": [
+          "row",
+          "grain"
+        ],
+        "explanation": "Say what one row is, such as one order or one customer on one day."
+      },
+      {
+        "id": "anfin-10",
+        "type": "short_answer",
+        "prompt": "What would the test catch?",
+        "rubric": "The test catches a duplicate or a null key, and you say which bad row.",
+        "sampleAnswer": "Expected reply: The test catches a duplicate or a null key, and you say which bad row.",
+        "keywords": [
+          "duplicate",
+          "null"
+        ],
+        "explanation": "The test catches a duplicate or a null key, and you say which bad row."
+      }
+    ]
+  }
+}

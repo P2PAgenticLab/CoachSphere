@@ -33,13 +33,14 @@ describe("curriculum catalog", () => {
         ["dbt-fundamentals", "published"],
         ["snowflake-fundamentals", "published"],
         ["analytics-engineering", "published"],
+        ["analytics-final", "published"],
       ],
     );
     assert.equal(
       dataEngineering.modules
         .filter((module) => module.status === "published")
         .reduce((count, module) => count + module.lessons.length, 0),
-      16,
+      17,
     );
     assert.equal(catalog.subjects.filter((subject) => subject.status === "outlined").length, 1);
   });
@@ -48,7 +49,7 @@ describe("curriculum catalog", () => {
     const published = dataEngineering!.modules.flatMap((module) =>
       module.lessons.filter((lesson) => lesson.status === "published"),
     );
-    assert.equal(published.length, 16);
+    assert.equal(published.length, 17);
     for (const lesson of published) {
       assert.ok(lesson.body.length > 1000, lesson.id);
       const types = new Set(lesson.quiz.questions.map((question) => question.type));
