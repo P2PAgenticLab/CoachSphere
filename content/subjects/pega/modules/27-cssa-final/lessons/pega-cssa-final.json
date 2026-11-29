@@ -1,0 +1,248 @@
+{
+  "id": "pega-cssa-final",
+  "title": "Pega CSSA final",
+  "summary": "The final asks for eligibility, the connector timeout, and who may submit the step.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Name the failure before you call the work done",
+    "Leave a check someone else can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "pega-security"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name the check and what this week will not ship.",
+    "client": "A reviewer should rerun the check without you in the room.",
+    "student": "Define the check, then give one example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "cssaf-1",
+        "type": "multiple_choice",
+        "prompt": "What three answers does the CSSA final demand?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Eligibility, the timeout, and who may submit"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Eligibility, the timeout, and who may submit"
+      },
+      {
+        "id": "cssaf-2",
+        "type": "multiple_choice",
+        "prompt": "What does eligibility include on the final?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A field, a threshold, and the blank result"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A field, a threshold, and the blank result"
+      },
+      {
+        "id": "cssaf-3",
+        "type": "multiple_choice",
+        "prompt": "What do you add to a timeout the note does not give?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A mark that the number is an unconfirmed assumption"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A mark that the number is an unconfirmed assumption"
+      },
+      {
+        "id": "cssaf-4",
+        "type": "multiple_choice",
+        "prompt": "What case states can a connector failure use?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Retry, a queue, or a stop"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Retry, a queue, or a stop"
+      },
+      {
+        "id": "cssaf-5",
+        "type": "multiple_choice",
+        "prompt": "What makes the access answer complete?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "An operator who passes and an operator who is refused"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "An operator who passes and an operator who is refused"
+      },
+      {
+        "id": "cssaf-6",
+        "type": "multiple_choice",
+        "prompt": "Where does a CSSA final answer come from?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The note, after you close the senior mission"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The note, after you close the senior mission"
+      },
+      {
+        "id": "cssaf-7",
+        "type": "multiple_choice",
+        "prompt": "What fails the timeout answer?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A number with no failure state"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A number with no failure state"
+      },
+      {
+        "id": "cssaf-8",
+        "type": "multiple_choice",
+        "prompt": "What fails the eligibility answer?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "No statement of the blank field"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "No statement of the blank field"
+      },
+      {
+        "id": "cssaf-9",
+        "type": "short_answer",
+        "prompt": "What do you mark when the note has no timeout?",
+        "rubric": "Mark the number as an unconfirmed assumption instead of a requirement.",
+        "sampleAnswer": "Expected reply: Mark the number as an unconfirmed assumption instead of a requirement.",
+        "keywords": [
+          "unconfirmed",
+          "assumption"
+        ],
+        "explanation": "Mark the number as an unconfirmed assumption instead of a requirement."
+      },
+      {
+        "id": "cssaf-10",
+        "type": "short_answer",
+        "prompt": "Who do you name for the access answer?",
+        "rubric": "Name one operator who may submit and one who is refused.",
+        "sampleAnswer": "Expected reply: Name one operator who may submit and one who is refused.",
+        "keywords": [
+          "refused",
+          "passes"
+        ],
+        "explanation": "Name one operator who may submit and one who is refused."
+      }
+    ]
+  }
+}
