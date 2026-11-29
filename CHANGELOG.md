@@ -130,3 +130,4 @@
 - Each role has a two-week interview track: mock interviews, scenario drills, resume lines, and STAR answers scored on situation, task, action, and result.
 - Imported lessons start as drafts. An admin reviews them, then publishes them. A draft cannot skip the review.
 - Snowflake practice matches the dbt fundamentals depth: what a warehouse costs, and Snowpark Python on a named role. Each lesson has a 10-question bank.
+- Pega BSA month 2 adds eight advanced lesson days, from the stakeholder map through the child-case boundary. Each has a 10-question bank and a Pega Academy link.
