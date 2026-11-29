@@ -1,0 +1,248 @@
+{
+  "id": "snowpark-python",
+  "title": "Snowpark Python on a known warehouse",
+  "summary": "Snowpark runs in the warehouse you name, with a role that cannot do the next job.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Name the cost or the boundary before you run the job",
+    "Leave a check someone else can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "snowflake"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P warehouse, name the size and who can use it.",
+    "client": "A reviewer should see the role and the suspend rule.",
+    "student": "Define it, then one example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "park-1",
+        "type": "multiple_choice",
+        "prompt": "What does a Snowpark session name before it runs?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The warehouse, the database, and the role"
+          },
+          {
+            "id": "b",
+            "text": "Leave the warehouse running"
+          },
+          {
+            "id": "c",
+            "text": "Use one role for every job"
+          },
+          {
+            "id": "d",
+            "text": "Copy the whole table into the notebook"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Defaults are whoever last touched the session."
+      },
+      {
+        "id": "park-2",
+        "type": "multiple_choice",
+        "prompt": "What can the Snowpark role do?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Read the tables the function needs, and not drop the schema"
+          },
+          {
+            "id": "b",
+            "text": "Leave the warehouse running"
+          },
+          {
+            "id": "c",
+            "text": "Use one role for every job"
+          },
+          {
+            "id": "d",
+            "text": "Copy the whole table into the notebook"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Split loader, transformer, and reader."
+      },
+      {
+        "id": "park-3",
+        "type": "multiple_choice",
+        "prompt": "What does a Snowpark function return?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A value or a dataframe the next step reads"
+          },
+          {
+            "id": "b",
+            "text": "Leave the warehouse running"
+          },
+          {
+            "id": "c",
+            "text": "Use one role for every job"
+          },
+          {
+            "id": "d",
+            "text": "Copy the whole table into the notebook"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A print to the log is not the result."
+      },
+      {
+        "id": "park-4",
+        "type": "multiple_choice",
+        "prompt": "Where does a Snowpark test run?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Against a fixture schema, asserting a count or a key"
+          },
+          {
+            "id": "b",
+            "text": "Leave the warehouse running"
+          },
+          {
+            "id": "c",
+            "text": "Use one role for every job"
+          },
+          {
+            "id": "d",
+            "text": "Copy the whole table into the notebook"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Not against production."
+      },
+      {
+        "id": "park-5",
+        "type": "multiple_choice",
+        "prompt": "When does a laptop-only package fail in Snowpark?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "At the call in the warehouse, not at your local import"
+          },
+          {
+            "id": "b",
+            "text": "Leave the warehouse running"
+          },
+          {
+            "id": "c",
+            "text": "Use one role for every job"
+          },
+          {
+            "id": "d",
+            "text": "Copy the whole table into the notebook"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Name the package and the channel."
+      },
+      {
+        "id": "park-6",
+        "type": "multiple_choice",
+        "prompt": "What does Snowpark not cancel?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The warehouse bill"
+          },
+          {
+            "id": "b",
+            "text": "Leave the warehouse running"
+          },
+          {
+            "id": "c",
+            "text": "Use one role for every job"
+          },
+          {
+            "id": "d",
+            "text": "Copy the whole table into the notebook"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Suspend when the function finishes."
+      },
+      {
+        "id": "park-7",
+        "type": "multiple_choice",
+        "prompt": "What is a Snowpark session you forgot to close?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The same cost as a worksheet left running"
+          },
+          {
+            "id": "b",
+            "text": "Leave the warehouse running"
+          },
+          {
+            "id": "c",
+            "text": "Use one role for every job"
+          },
+          {
+            "id": "d",
+            "text": "Copy the whole table into the notebook"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Close it or suspend the warehouse."
+      },
+      {
+        "id": "park-8",
+        "type": "multiple_choice",
+        "prompt": "Which three Snowflake roles stay apart for Snowpark?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Loader, transformer, and reader"
+          },
+          {
+            "id": "b",
+            "text": "Leave the warehouse running"
+          },
+          {
+            "id": "c",
+            "text": "Use one role for every job"
+          },
+          {
+            "id": "d",
+            "text": "Copy the whole table into the notebook"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "This function uses one of them."
+      },
+      {
+        "id": "park-9",
+        "type": "short_answer",
+        "prompt": "What three names does the Snowpark session set?",
+        "rubric": "Name the warehouse, the database, and the role before the function runs.",
+        "sampleAnswer": "Expected reply: Name the warehouse, the database, and the role before the function runs.",
+        "keywords": [
+          "warehouse",
+          "role"
+        ],
+        "explanation": "Defaults belong to the previous person."
+      },
+      {
+        "id": "park-10",
+        "type": "short_answer",
+        "prompt": "What must the Snowpark role not do?",
+        "rubric": "The role reads what the function needs and does not drop the schema.",
+        "sampleAnswer": "Expected reply: The role reads what the function needs and does not drop the schema.",
+        "keywords": [
+          "drop",
+          "schema"
+        ],
+        "explanation": "That right belongs to a different role."
+      }
+    ]
+  }
+}

@@ -23,7 +23,7 @@ describe("skill plan builder", () => {
       createdAt: "2026-11-28T00:00:00.000Z",
     });
     const published = plan.steps.filter((step) => step.lessonStatus === "published");
-    assert.equal(published.length, 17);
+    assert.equal(published.length, 19);
     assert.deepEqual(
       published.slice(0, 3).map((step) => step.lessonId),
       ["what-is-dbt", "models", "ref-and-source"],
