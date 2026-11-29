@@ -186,3 +186,4 @@
 - The lesson navigation links to Reviews and shows how many cards are due.
 - Retro 04 records features 7 and 8. The builder skills now cover fixed routes before id routes, nav counts in the link name, and a practice link from the study screen.
 - A mentor grade waits until situation, task, action, and result are filled, and that status is announced.
+- The public certificate page announces the loaded title and names the PDF link and the LinkedIn control.
