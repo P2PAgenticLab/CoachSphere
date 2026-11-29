@@ -1543,5 +1543,195 @@
         }
       ]
     }
+  ],
+  "py-m2-friday-errors": [
+    {
+      "id": "py-m2-friday-errors-count",
+      "title": "Count the rows",
+      "prompt": "Write count_rows(rows) for py-m2-friday-errors so it returns how many rows were passed. An empty list returns 0.",
+      "starter": "def count_rows(rows):\n    return -1\n",
+      "tests": [
+        {
+          "id": "two",
+          "name": "Two rows",
+          "code": "assert count_rows([1,2])==2"
+        },
+        {
+          "id": "zero",
+          "name": "Empty",
+          "code": "assert count_rows([])==0"
+        }
+      ]
+    },
+    {
+      "id": "py-m2-friday-errors-name",
+      "title": "Name the missing field",
+      "prompt": "Write missing(name) for py-m2-friday-errors so it returns 'missing '+name.",
+      "starter": "def missing(name):\n    return ''\n",
+      "tests": [
+        {
+          "id": "id",
+          "name": "Names id",
+          "code": "assert missing('id')=='missing id'"
+        },
+        {
+          "id": "again",
+          "name": "Names email",
+          "code": "assert missing('email')=='missing email'"
+        }
+      ]
+    }
+  ],
+  "py-m2-friday-twice": [
+    {
+      "id": "py-m2-friday-twice-count",
+      "title": "Count the rows",
+      "prompt": "Write count_rows(rows) for py-m2-friday-twice so it returns how many rows were passed. An empty list returns 0.",
+      "starter": "def count_rows(rows):\n    return -1\n",
+      "tests": [
+        {
+          "id": "two",
+          "name": "Two rows",
+          "code": "assert count_rows([1,2])==2"
+        },
+        {
+          "id": "zero",
+          "name": "Empty",
+          "code": "assert count_rows([])==0"
+        }
+      ]
+    },
+    {
+      "id": "py-m2-friday-twice-name",
+      "title": "Name the missing field",
+      "prompt": "Write missing(name) for py-m2-friday-twice so it returns 'missing '+name.",
+      "starter": "def missing(name):\n    return ''\n",
+      "tests": [
+        {
+          "id": "id",
+          "name": "Names id",
+          "code": "assert missing('id')=='missing id'"
+        },
+        {
+          "id": "again",
+          "name": "Names email",
+          "code": "assert missing('email')=='missing email'"
+        }
+      ]
+    }
+  ],
+  "py-m2-friday-fixture": [
+    {
+      "id": "py-m2-friday-fixture-count",
+      "title": "Count the rows",
+      "prompt": "Write count_rows(rows) for py-m2-friday-fixture so it returns how many rows were passed. An empty list returns 0.",
+      "starter": "def count_rows(rows):\n    return -1\n",
+      "tests": [
+        {
+          "id": "two",
+          "name": "Two rows",
+          "code": "assert count_rows([1,2])==2"
+        },
+        {
+          "id": "zero",
+          "name": "Empty",
+          "code": "assert count_rows([])==0"
+        }
+      ]
+    },
+    {
+      "id": "py-m2-friday-fixture-name",
+      "title": "Name the missing field",
+      "prompt": "Write missing(name) for py-m2-friday-fixture so it returns 'missing '+name.",
+      "starter": "def missing(name):\n    return ''\n",
+      "tests": [
+        {
+          "id": "id",
+          "name": "Names id",
+          "code": "assert missing('id')=='missing id'"
+        },
+        {
+          "id": "again",
+          "name": "Names email",
+          "code": "assert missing('email')=='missing email'"
+        }
+      ]
+    }
+  ],
+  "py-m2-friday-review": [
+    {
+      "id": "py-m2-friday-review-count",
+      "title": "Count the rows",
+      "prompt": "Write count_rows(rows) for py-m2-friday-review so it returns how many rows were passed. An empty list returns 0.",
+      "starter": "def count_rows(rows):\n    return -1\n",
+      "tests": [
+        {
+          "id": "two",
+          "name": "Two rows",
+          "code": "assert count_rows([1,2])==2"
+        },
+        {
+          "id": "zero",
+          "name": "Empty",
+          "code": "assert count_rows([])==0"
+        }
+      ]
+    },
+    {
+      "id": "py-m2-friday-review-name",
+      "title": "Name the missing field",
+      "prompt": "Write missing(name) for py-m2-friday-review so it returns 'missing '+name.",
+      "starter": "def missing(name):\n    return ''\n",
+      "tests": [
+        {
+          "id": "id",
+          "name": "Names id",
+          "code": "assert missing('id')=='missing id'"
+        },
+        {
+          "id": "again",
+          "name": "Names email",
+          "code": "assert missing('email')=='missing email'"
+        }
+      ]
+    }
+  ],
+  "python-developer-advanced-final": [
+    {
+      "id": "python-developer-advanced-final-count",
+      "title": "Count the rows",
+      "prompt": "Write count_rows(rows) for python-developer-advanced-final so it returns how many rows were passed. An empty list returns 0.",
+      "starter": "def count_rows(rows):\n    return -1\n",
+      "tests": [
+        {
+          "id": "two",
+          "name": "Two rows",
+          "code": "assert count_rows([1,2])==2"
+        },
+        {
+          "id": "zero",
+          "name": "Empty",
+          "code": "assert count_rows([])==0"
+        }
+      ]
+    },
+    {
+      "id": "python-developer-advanced-final-name",
+      "title": "Name the missing field",
+      "prompt": "Write missing(name) for python-developer-advanced-final so it returns 'missing '+name.",
+      "starter": "def missing(name):\n    return ''\n",
+      "tests": [
+        {
+          "id": "id",
+          "name": "Names id",
+          "code": "assert missing('id')=='missing id'"
+        },
+        {
+          "id": "again",
+          "name": "Names email",
+          "code": "assert missing('email')=='missing email'"
+        }
+      ]
+    }
   ]
 }
