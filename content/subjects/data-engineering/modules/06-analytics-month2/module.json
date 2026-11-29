@@ -1,0 +1,29 @@
+{
+  "id": "analytics-month2",
+  "title": "Analytics month 2",
+  "summary": "Grain, warehouse cost, Snowpark, and a final.",
+  "status": "published",
+  "lessons": [
+    "an-m2-grain",
+    "an-m2-dup",
+    "an-m2-test",
+    "an-m2-source",
+    "an-m2-sum",
+    "an-m2-size",
+    "an-m2-suspend",
+    "an-m2-job",
+    "an-m2-credits",
+    "an-m2-role",
+    "an-m2-return",
+    "an-m2-channel",
+    "an-m2-fixture",
+    "an-m2-model",
+    "an-m2-contract",
+    "an-m2-owner",
+    "an-m2-friday-grain",
+    "an-m2-friday-test",
+    "an-m2-friday-cost",
+    "an-m2-friday-role",
+    "analytics-engineer-advanced-final"
+  ]
+}
