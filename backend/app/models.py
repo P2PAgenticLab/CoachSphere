@@ -17,7 +17,7 @@ class User(Base):
     password_hash: Mapped[str] = mapped_column(String(300))
     display_name: Mapped[str] = mapped_column(String(80))
     is_admin: Mapped[bool] = mapped_column(Boolean, default=False)
-    org_id: Mapped[str | None] = mapped_column(String(36), ForeignKey("organizations.id"), nullable=True)
+    org_id: Mapped[str | None] = mapped_column(String(36), ForeignKey("organizations.id"), nullable=True, index=True)
     cohort_id: Mapped[str | None] = mapped_column(String(36), ForeignKey("cohorts.id"), nullable=True)
     leaderboard_opt_in: Mapped[bool] = mapped_column(Boolean, default=False)
     is_mentor: Mapped[bool] = mapped_column(Boolean, default=False)
