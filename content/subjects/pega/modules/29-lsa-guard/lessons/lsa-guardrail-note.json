@@ -1,0 +1,248 @@
+{
+  "id": "lsa-guardrail-note",
+  "title": "A guardrail you accept on purpose",
+  "summary": "Accept a warning with a reason a later lead can read, or change the design.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Name the failure before you call the work done",
+    "Leave a check someone else can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "pega-platform"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name the check and what this week will not ship.",
+    "client": "A reviewer should rerun the check without you in the room.",
+    "student": "Define the check, then give one example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "warn-1",
+        "type": "multiple_choice",
+        "prompt": "What are the two honest responses to an LSA guardrail warning?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Accept it with a reason, or change the design"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Accept it with a reason, or change the design"
+      },
+      {
+        "id": "warn-2",
+        "type": "multiple_choice",
+        "prompt": "What does an LSA guardrail reason name?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A business constraint a later lead can check"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A business constraint a later lead can check"
+      },
+      {
+        "id": "warn-3",
+        "type": "multiple_choice",
+        "prompt": "What do you write when a standard rule already exists?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The job that standard rule cannot do, or you use the standard rule"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The job that standard rule cannot do, or you use the standard rule"
+      },
+      {
+        "id": "warn-4",
+        "type": "multiple_choice",
+        "prompt": "What does a longer accepted-warning list mean?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A design problem, not an archive"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A design problem, not an archive"
+      },
+      {
+        "id": "warn-5",
+        "type": "multiple_choice",
+        "prompt": "When does the lead read the LSA warning list?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Before the release, with a name and a date"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Before the release, with a name and a date"
+      },
+      {
+        "id": "warn-6",
+        "type": "multiple_choice",
+        "prompt": "What will the next team copy?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A warning with no note"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A warning with no note"
+      },
+      {
+        "id": "warn-7",
+        "type": "multiple_choice",
+        "prompt": "What is not a business constraint?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "We were in a hurry"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "We were in a hurry"
+      },
+      {
+        "id": "warn-8",
+        "type": "multiple_choice",
+        "prompt": "What do you compare the list to?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The previous release"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The previous release"
+      },
+      {
+        "id": "warn-9",
+        "type": "short_answer",
+        "prompt": "What do you attach to an accepted LSA warning?",
+        "rubric": "Write the constraint, not that the team was in a hurry.",
+        "sampleAnswer": "Expected reply: Write the constraint, not that the team was in a hurry.",
+        "keywords": [
+          "constraint",
+          "lead"
+        ],
+        "explanation": "Write the constraint, not that the team was in a hurry."
+      },
+      {
+        "id": "warn-10",
+        "type": "short_answer",
+        "prompt": "When is the LSA warning list read?",
+        "rubric": "The lead reads the list before the release, with a name and a date.",
+        "sampleAnswer": "Expected reply: The lead reads the list before the release, with a name and a date.",
+        "keywords": [
+          "before",
+          "date"
+        ],
+        "explanation": "The lead reads the list before the release, with a name and a date."
+      }
+    ]
+  }
+}
