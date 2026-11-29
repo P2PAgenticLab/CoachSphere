@@ -171,3 +171,4 @@
 - The supervisor DAG records six roles, the skill routing, the feature ledger, and the retro after every two live features.
 - A review card stores the correct answer and shows it only after the learner asks. Again and Good appear after that.
 - The dashboard links to Reviews with the number of cards due today.
+- The feature ledger records the live review-answer change as feature 1.
