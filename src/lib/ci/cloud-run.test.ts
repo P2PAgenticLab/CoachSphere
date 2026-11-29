@@ -18,6 +18,13 @@ describe("Cloud Run packaging", () => {
     assert.match(workflow, /artifactregistry|docker\.pkg\.dev/);
     assert.match(workflow, /gcloud run deploy/);
     assert.match(workflow, /--min-instances 0/);
+    assert.match(workflow, /alembic,upgrade,head/);
+    assert.match(workflow, /gcloud run jobs execute/);
+    assert.ok(workflow.indexOf("gcloud run jobs execute") < workflow.indexOf("gcloud run deploy"));
+    assert.match(workflow, /httpGet\.path=\/readyz/);
+    assert.match(workflow, /httpGet\.path=\/healthz/);
+    assert.match(workflow, /startup-probe/);
+    assert.match(workflow, /liveness-probe/);
     assert.match(deployDoc, /--add-cloudsql-instances/);
     assert.match(deployDoc, /cloud-sql-python-connector/);
     assert.match(deployDoc, /alembic upgrade head/);

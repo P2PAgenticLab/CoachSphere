@@ -88,7 +88,7 @@ gcloud run jobs create coachsphere-migrate \
 gcloud run jobs execute coachsphere-migrate --region REGION --wait
 ```
 
-`python -m alembic upgrade head` applies `backend/alembic/versions`. Execute the job on each schema change, then deploy the service. A failed migration should stop the rollout. The GitHub deploy workflow stays skipped until the GCP repository variables are set, and it does not run this job for you.
+`python -m alembic upgrade head` applies `backend/alembic/versions`. Execute the job on each schema change, then deploy the service. A failed migration should stop the rollout. The GitHub deploy workflow stays skipped until the GCP repository variables are set. When those variables are set, the workflow runs `gcloud run jobs execute` for `alembic upgrade head` and waits before `gcloud run deploy`, so traffic shifts only after the migration. The startup probe is `GET /readyz`. The liveness probe is `GET /healthz`.
 
 ## Neon or Supabase
 
