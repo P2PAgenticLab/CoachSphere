@@ -1,7 +1,7 @@
 {
   "id": "csa-m2-studio",
   "title": "App Studio first",
-  "summary": "pega-platform",
+  "summary": "You open App Studio before a rule form. Dev Studio is for the behavior the business already agreed.",
   "durationMinutes": 40,
   "objectives": [
     "Name the failure before you call the day done",
@@ -11,7 +11,7 @@
   "checkpoint": false,
   "planMonth": 2,
   "skillIds": [
-    "You open App Studio before a rule form. Dev Studio is for the behavior the business already agreed."
+    "pega-platform"
   ],
   "trackNotes": {
     "employee": "On a P2P delivery, this month 2 day stays off month 1.",

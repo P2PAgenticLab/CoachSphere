@@ -1,6 +1,6 @@
 # What blank means
 
-pega-certification Month 2 keeps this day off the first month's list. The reviewer looks for the new failure, not for a cleaner copy of last month's answer.
+Every field says what a blank value means. A field with no source is a label. Month 2 keeps this day off the first month's list. The reviewer looks for the new failure, not for a cleaner copy of last month's answer.
 
 The day has four beats: the check named by What blank means; the failure; the person who reruns it; the thing you will not add. Write the beats before you add an example. An example that does not land on a beat is a story, not a check.
 

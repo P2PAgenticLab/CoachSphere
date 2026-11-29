@@ -1,6 +1,6 @@
 # A circumstance that stays
 
-pega-data-model Month 2 keeps this day off the first month's list. The reviewer looks for the new failure, not for a cleaner copy of last month's answer.
+A circumstance stays only when the business named the split. A debug circumstance does not ship. Month 2 keeps this day off the first month's list. The reviewer looks for the new failure, not for a cleaner copy of last month's answer.
 
 The day has four beats: the check named by A circumstance that stays; the failure; the person who reruns it; the thing you will not add. Write the beats before you add an example. An example that does not land on a beat is a story, not a check.
 

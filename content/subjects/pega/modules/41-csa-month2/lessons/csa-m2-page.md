@@ -1,6 +1,6 @@
 # Data page scope
 
-pega-platform Month 2 keeps this day off the first month's list. The reviewer looks for the new failure, not for a cleaner copy of last month's answer.
+Choose node, requestor, or thread because of who shares the data. The wizard default is not a reason. Month 2 keeps this day off the first month's list. The reviewer looks for the new failure, not for a cleaner copy of last month's answer.
 
 The day has four beats: the check named by Data page scope; the failure; the person who reruns it; the thing you will not add. Write the beats before you add an example. An example that does not land on a beat is a story, not a check.
 

@@ -1,6 +1,6 @@
 # A goal you were given
 
-pega-data-model Month 2 keeps this day off the first month's list. The reviewer looks for the new failure, not for a cleaner copy of last month's answer.
+The goal time is a number from the business or an assumption with an owner. An invented four hours is not a design. Month 2 keeps this day off the first month's list. The reviewer looks for the new failure, not for a cleaner copy of last month's answer.
 
 The day has four beats: the check named by A goal you were given; the failure; the person who reruns it; the thing you will not add. Write the beats before you add an example. An example that does not land on a beat is a story, not a check.
 

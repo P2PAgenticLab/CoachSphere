@@ -1,7 +1,7 @@
 {
   "id": "csa-m2-version",
   "title": "The ruleset you can name",
-  "summary": "pega-certification",
+  "summary": "The change lives in the team's ruleset. Latest is not a version.",
   "durationMinutes": 40,
   "objectives": [
     "Name the failure before you call the day done",
@@ -11,7 +11,7 @@
   "checkpoint": false,
   "planMonth": 2,
   "skillIds": [
-    "The change lives in the team's ruleset. Latest is not a version."
+    "pega-certification"
   ],
   "trackNotes": {
     "employee": "On a P2P delivery, this month 2 day stays off month 1.",

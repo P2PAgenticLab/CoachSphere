@@ -1,6 +1,6 @@
 # The queue and the reason
 
-pega-ui Month 2 keeps this day off the first month's list. The reviewer looks for the new failure, not for a cleaner copy of last month's answer.
+The route names the queue and why that queue owns the step. The creator is not the reason unless the note says so. Month 2 keeps this day off the first month's list. The reviewer looks for the new failure, not for a cleaner copy of last month's answer.
 
 The day has four beats: the check named by The queue and the reason; the failure; the person who reruns it; the thing you will not add. Write the beats before you add an example. An example that does not land on a beat is a story, not a check.
 
