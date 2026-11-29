@@ -78,3 +78,4 @@
 - npm minor updates land together: react-dom 19.3.1, Tailwind 4.3.5, tsx 4.23.15, and Playwright 1.65.
 - Agentic AI adds an intermediate module on orchestration, MCP tool design, guardrails, and evals. Cloud and DevOps adds Cloud Run production lessons on revisions, secrets, and observability. Each lesson has a 10-question bank.
 - A certificate can be added to a LinkedIn profile with an Add to profile URL. The public verify page states that anyone with the link can confirm the name, title, and score. No LinkedIn API is called.
+- An admin can upload a CSV of email addresses and download one invite path per row. The count stops when the organization has no seats left.
