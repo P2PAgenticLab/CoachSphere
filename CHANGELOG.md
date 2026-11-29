@@ -116,3 +116,4 @@
 - Cloud and DevOps adds the runtime account and a log line that must not contain the secret. Each lesson has a 10-question bank.
 - Cloud and DevOps adds branch protection on main and a review that looks at the gate. Each lesson has a 10-question bank.
 - Cloud and DevOps adds a real staging boundary and a Friday checkpoint that the service started on a known digest. Each lesson has a 10-question bank.
+- Cloud and DevOps adds Friday checkpoints for the secret scan and for the page. Each lesson has a 10-question bank.

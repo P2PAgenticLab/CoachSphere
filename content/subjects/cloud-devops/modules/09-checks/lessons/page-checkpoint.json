@@ -1,0 +1,248 @@
+{
+  "id": "page-checkpoint",
+  "title": "Friday checkpoint: the page",
+  "summary": "Name the signal, the threshold, and who was told the last time it fired.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Name the failure before you call the work done",
+    "Leave a check someone else can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": true,
+  "skillIds": [
+    "observability"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name the check and what this week will not ship.",
+    "client": "A reviewer should rerun the check without you in the room.",
+    "student": "Define the check, then give one example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "pgck-1",
+        "type": "multiple_choice",
+        "prompt": "What three facts are the page checkpoint?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Signal, threshold, and who was told last time"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Signal, threshold, and who was told last time"
+      },
+      {
+        "id": "pgck-2",
+        "type": "multiple_choice",
+        "prompt": "What does the page message include?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The revision that is serving"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The revision that is serving"
+      },
+      {
+        "id": "pgck-3",
+        "type": "multiple_choice",
+        "prompt": "What do you refuse to add on Friday?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A new chart"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A new chart"
+      },
+      {
+        "id": "pgck-4",
+        "type": "multiple_choice",
+        "prompt": "When does the checkpoint fail on the threshold?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When the chart and the runbook disagree"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "When the chart and the runbook disagree"
+      },
+      {
+        "id": "pgck-5",
+        "type": "multiple_choice",
+        "prompt": "What replaces a page that has never fired?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A drill, and the person who saw it"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A drill, and the person who saw it"
+      },
+      {
+        "id": "pgck-6",
+        "type": "multiple_choice",
+        "prompt": "What is Friday for?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Confirmation"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Confirmation"
+      },
+      {
+        "id": "pgck-7",
+        "type": "multiple_choice",
+        "prompt": "What is not enough?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A signal with no threshold"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A signal with no threshold"
+      },
+      {
+        "id": "pgck-8",
+        "type": "multiple_choice",
+        "prompt": "Who must be a name?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The person who was told"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The person who was told"
+      },
+      {
+        "id": "pgck-9",
+        "type": "short_answer",
+        "prompt": "What do the chart and the runbook share?",
+        "rubric": "The same number is in the chart and the runbook.",
+        "sampleAnswer": "Expected reply: The same number is in the chart and the runbook.",
+        "keywords": [
+          "threshold",
+          "runbook"
+        ],
+        "explanation": "The same number is in the chart and the runbook."
+      },
+      {
+        "id": "pgck-10",
+        "type": "short_answer",
+        "prompt": "What does a never-fired page need instead?",
+        "rubric": "Name the drill and the person who saw it.",
+        "sampleAnswer": "Expected reply: Name the drill and the person who saw it.",
+        "keywords": [
+          "drill",
+          "person"
+        ],
+        "explanation": "Name the drill and the person who saw it."
+      }
+    ]
+  }
+}
