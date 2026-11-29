@@ -1,0 +1,16 @@
+{
+  "id": "advanced-a",
+  "title": "Python month 2, first half",
+  "summary": "Errors, paths, retries, and pages.",
+  "status": "published",
+  "lessons": [
+    "py-m2-errors",
+    "py-m2-paths",
+    "py-m2-time",
+    "py-m2-env",
+    "py-m2-logs",
+    "py-m2-retry",
+    "py-m2-idempotent",
+    "py-m2-page"
+  ]
+}
