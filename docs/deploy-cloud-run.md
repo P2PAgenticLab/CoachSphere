@@ -89,3 +89,30 @@ gcloud run jobs execute coachsphere-migrate --region REGION --wait
 ```
 
 `python -m alembic upgrade head` applies `backend/alembic/versions`. Execute the job on each schema change, then deploy the service. A failed migration should stop the rollout. The GitHub deploy workflow stays skipped until the GCP repository variables are set, and it does not run this job for you.
+
+## Neon or Supabase
+
+Cloud SQL is optional. A free Neon or Supabase database is enough when Cloud Run stays at `--min-instances 0` and a $0 budget alert is in place before the first revision. This document does not create that alert and it does not deploy.
+
+Use the pooler host. Neon hostnames that include `-pooler` speak the PgBouncer protocol. Supabase's transaction pooler is port `6543`. The API keeps a small client pool (`DB_POOL_SIZE` default 2, `DB_MAX_OVERFLOW` default 0) and turns on `pool_pre_ping`, so an idle serverless connection is replaced instead of reused after the pooler closes it. Prepared statements are turned off because those poolers do not keep them.
+
+`DATABASE_URL` may use `sslmode=require`, which is what both hosts print. The async driver rewrites that to TLS. Alembic keeps `sslmode=require` for psycopg.
+
+```text
+postgresql+asyncpg://USER:PASSWORD@ep-example-pooler.us-east-1.aws.neon.tech/neondb?sslmode=require
+```
+
+```text
+postgresql+asyncpg://USER:PASSWORD@aws-0-us-east-1.pooler.supabase.com:6543/postgres?sslmode=require
+```
+
+Set `DB_POOL_SIZE=2` and `DB_MAX_OVERFLOW=0` on the Cloud Run service. Leave `--min-instances 0` so an idle service is not billed.
+
+```bash
+gcloud billing budgets create \
+  --billing-account=BILLING_ACCOUNT_ID \
+  --display-name="CoachSphere $0" \
+  --budget-amount=0USD \
+  --threshold-rule=percent=1.0 \
+  --filter-projects=projects/PROJECT_ID
+```
