@@ -173,3 +173,4 @@
 - The dashboard links to Reviews with the number of cards due today.
 - The feature ledger records the live review-answer change as feature 1.
 - After Again or Good, the review screen says how many days until that card returns.
+- Retro 01 records features 1 and 2. The builder skills gained rules for answer keys, due counts, changelog rebases, and skipping a SQLite migrate job.

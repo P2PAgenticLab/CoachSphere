@@ -52,4 +52,5 @@ Goal: take a FastAPI LLM or agent app from a passing local test to a production 
 - [ ] Budget alert on the GCP billing account and a cap on the LLM account
 - [ ] Min instances 0, max instances capped
 - [ ] Migrations run against Postgres, not a container-local SQLite file
+- [ ] A one-shot migrate job runs only when the database is shared Postgres. Skip it when each instance has its own disk, and let the process migrate that disk on startup.
 - [ ] Deploy docs list the exact project, APIs, WIF, and secrets the owner must create

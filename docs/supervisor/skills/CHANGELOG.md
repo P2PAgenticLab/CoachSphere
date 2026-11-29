@@ -1,0 +1,9 @@
+# Skill changelog
+
+- senior-software-engineer: keep both changelog bullets on a rebase, live-check after merge, and exclude a test harness the image build omits.
+- nextjs-react-architect: do not put answer keys in the client bundle, and exclude Playwright from the app typecheck when the image omits those files.
+- python-fastapi-api-builder: dashboard counts stay owner-scoped queries, and the graded response carries answer text the client may show.
+- agentic-learning-app-builder: hide the correct answer until the learner asks, and show the due count on the screen they already open.
+- ai-research-phd-level: name the paper and say whether this change measures the effect.
+- llm-api-cloud-run-production: run a one-shot migrate job only for shared Postgres. Skip it when each instance has its own disk.
+- principal-application-architect: a readiness check may report ephemeral storage without failing, and real learners still need a shared database.

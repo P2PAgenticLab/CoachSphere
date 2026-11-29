@@ -29,6 +29,9 @@ Goal: write, review, and plan code that is clear, tested, and safe to merge. App
 - Small, focused commits and pull requests. Descriptive messages. No generated noise.
 - Review for correctness, tests, security, and readability. Request changes when a behavior is untested or a design is unclear; do not rubber-stamp.
 - Branch from the current default branch; merge only when the agreed checks are green.
+- When two changes both append the same changelog, rebase and keep both bullets. Do not drop the other author's line to make the rebase finish.
+- A green CI run is not the live check. After merge, watch the deploy and run the same user-facing test against the deployed origin.
+- The production typecheck must not import a test harness that the image build excludes. Exclude that harness from the app program.
 
 ## Output
 Working code, tests, and a short note of risks or follow-ups. In review, a clear pass/fail with evidence (commands run, cases covered).

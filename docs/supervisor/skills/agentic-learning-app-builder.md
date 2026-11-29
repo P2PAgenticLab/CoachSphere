@@ -34,6 +34,8 @@ Goal: build a training and learning product that interviews the learner, maps a 
 
 ## Learning-science bar
 - Prefer spaced practice, retrieval practice (quizzes), worked examples, and feedback close to the attempt. Avoid content that only restates a page with no check for understanding.
+- Hide the correct answer until the learner asks for it, then allow the grade. Showing the answer beside the prompt lets the learner skip the attempt.
+- Put the count of items due today on the screen the learner already opens, and link it to the practice deck.
 
 ## Output
 Taxonomy and role maps, intake and plan contracts, quiz and grading rules, dashboard fields, and tests for plan structure and the no-key demo path.
