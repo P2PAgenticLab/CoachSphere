@@ -132,3 +132,4 @@
 - Snowflake practice matches the dbt fundamentals depth: what a warehouse costs, and Snowpark Python on a named role. Each lesson has a 10-question bank.
 - Pega BSA month 2 adds eight advanced lesson days, from the stakeholder map through the child-case boundary. Each has a 10-question bank and a Pega Academy link.
 - Pega BSA month 2 adds eight more lesson days, from duplicates through what done means for a stage. Each has a 10-question bank and a Pega Academy link.
+- Pega BSA month 2 adds four Friday checkpoints and an advanced final. Each lesson has a 10-question bank and a Pega Academy link.
