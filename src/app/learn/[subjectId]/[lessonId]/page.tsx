@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { LessonStudio } from "@/components/lesson-studio";
@@ -22,7 +23,19 @@ export async function generateMetadata({
   return { title: lesson?.title ?? "Lesson" };
 }
 
-export default async function LessonPage({
+export default function LessonPage({
+  params,
+}: {
+  params: Promise<{ subjectId: string; lessonId: string }>;
+}) {
+  return (
+    <Suspense fallback={<main className="mx-auto max-w-3xl px-4 py-8">Loading the lesson…</main>}>
+      <LessonContent params={params} />
+    </Suspense>
+  );
+}
+
+async function LessonContent({
   params,
 }: {
   params: Promise<{ subjectId: string; lessonId: string }>;
