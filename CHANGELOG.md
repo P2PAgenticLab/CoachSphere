@@ -189,3 +189,4 @@
 - The public certificate page announces the loaded title and names the PDF link and the LinkedIn control.
 - Retro 05 records features 9 and 10. The builder skills now cover polite live regions, named new tabs, mentor task and result, and text queries that must stay on the visible line.
 - Today's title on the dashboard opens the plan. Nothing scheduled stays plain text.
+- The lesson coach announces when it is writing and when a signed-out learner cannot send.

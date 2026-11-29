@@ -108,8 +108,16 @@ export function LessonChat({
             ) : null}
           </article>
         ))}
-        {busy ? <p className="text-sm text-muted">The coach is writing…</p> : null}
-        {error ? <p className="text-sm text-bad">{error}</p> : null}
+        {busy ? (
+          <p className="text-sm text-muted" aria-live="polite">
+            The coach is writing…
+          </p>
+        ) : null}
+        {error ? (
+          <p className="text-sm text-bad" aria-live="assertive">
+            {error}
+          </p>
+        ) : null}
       </div>
       <form
         className="border-t border-line px-4 py-3"
