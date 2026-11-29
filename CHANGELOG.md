@@ -118,3 +118,4 @@
 - Cloud and DevOps adds a real staging boundary and a Friday checkpoint that the service started on a known digest. Each lesson has a 10-question bank.
 - Cloud and DevOps adds Friday checkpoints for the secret scan and for the page. Each lesson has a 10-question bank.
 - Cloud and DevOps adds a final: the digest, the secret name, the gate, and the revision you can return to. The lesson has a 10-question bank.
+- Pega CSSA adds a proposition you can test and a connector contract with a timeout. Each lesson has a 10-question bank and a Pega Academy link.

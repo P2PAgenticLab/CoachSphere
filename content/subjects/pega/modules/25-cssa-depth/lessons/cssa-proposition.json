@@ -1,0 +1,248 @@
+{
+  "id": "cssa-proposition",
+  "title": "A proposition you can test",
+  "summary": "Name what the customer receives, the field that makes them eligible, and a customer who should not get it.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Name the failure before you call the work done",
+    "Leave a check someone else can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "pega-decisioning"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name the check and what this week will not ship.",
+    "client": "A reviewer should rerun the check without you in the room.",
+    "student": "Define the check, then give one example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "prop-1",
+        "type": "multiple_choice",
+        "prompt": "What do you record when the customer says no?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The rejection, so the offer is not repeated blindly tomorrow"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The rejection, so the offer is not repeated blindly tomorrow"
+      },
+      {
+        "id": "prop-2",
+        "type": "multiple_choice",
+        "prompt": "What is eligibility?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A field, a threshold, and the blank result"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A field, a threshold, and the blank result"
+      },
+      {
+        "id": "prop-3",
+        "type": "multiple_choice",
+        "prompt": "What ranks two propositions?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A field you can name, not the order in the list"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A field you can name, not the order in the list"
+      },
+      {
+        "id": "prop-4",
+        "type": "multiple_choice",
+        "prompt": "What is a proposition that always wins?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A hard-coded path"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A hard-coded path"
+      },
+      {
+        "id": "prop-5",
+        "type": "multiple_choice",
+        "prompt": "How many customers does the test need?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Two, with different fields and different results"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Two, with different fields and different results"
+      },
+      {
+        "id": "prop-6",
+        "type": "multiple_choice",
+        "prompt": "What happens if blank eligibility is undefined?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The strategy guesses"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The strategy guesses"
+      },
+      {
+        "id": "prop-7",
+        "type": "multiple_choice",
+        "prompt": "What is the offer?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "What the customer actually receives"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "What the customer actually receives"
+      },
+      {
+        "id": "prop-8",
+        "type": "multiple_choice",
+        "prompt": "What do you stop calling a strategy?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A single offer with no alternative"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A single offer with no alternative"
+      },
+      {
+        "id": "prop-9",
+        "type": "short_answer",
+        "prompt": "What three parts does eligibility have?",
+        "rubric": "Write the field, the threshold, and what happens when the field is blank.",
+        "sampleAnswer": "Expected reply: Write the field, the threshold, and what happens when the field is blank.",
+        "keywords": [
+          "threshold",
+          "blank"
+        ],
+        "explanation": "Write the field, the threshold, and what happens when the field is blank."
+      },
+      {
+        "id": "prop-10",
+        "type": "short_answer",
+        "prompt": "What does the two-customer test show?",
+        "rubric": "Two customers with different fields should receive different results.",
+        "sampleAnswer": "Expected reply: Two customers with different fields should receive different results.",
+        "keywords": [
+          "customers",
+          "different"
+        ],
+        "explanation": "Two customers with different fields should receive different results."
+      }
+    ]
+  }
+}
