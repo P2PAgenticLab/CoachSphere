@@ -18,7 +18,8 @@ export default function ContentAuthorPage() {
   const [lessonId, setLessonId] = useState("");
   const [result, setResult] = useState<Preview | null>(null);
   const [message, setMessage] = useState("");
-  const [queue, setQueue] = useState<{ id: string; lessonId: string; title: string; status: string }[]>([]);
+  const [drafts, setDrafts] = useState<{ id: string; lessonId: string; title: string; status: string }[]>([]);
+  const [reviewed, setReviewed] = useState<{ id: string; lessonId: string; title: string; status: string }[]>([]);
 
   async function submit(path: string) {
     setMessage("");
@@ -42,10 +43,16 @@ export default function ContentAuthorPage() {
   }
 
   async function loadQueue() {
-    const response = await apiFetch("/v1/admin/content/queue?status=draft");
-    if (!response.ok) return;
-    const body = (await response.json()) as { lessons: { id: string; lessonId: string; title: string; status: string }[] };
-    setQueue(body.lessons);
+    const draftResponse = await apiFetch("/v1/admin/content/queue?status=draft");
+    const reviewedResponse = await apiFetch("/v1/admin/content/queue?status=reviewed");
+    if (draftResponse.ok) {
+      const body = (await draftResponse.json()) as { lessons: { id: string; lessonId: string; title: string; status: string }[] };
+      setDrafts(body.lessons);
+    }
+    if (reviewedResponse.ok) {
+      const body = (await reviewedResponse.json()) as { lessons: { id: string; lessonId: string; title: string; status: string }[] };
+      setReviewed(body.lessons);
+    }
   }
 
   async function advance(id: string, status: "reviewed" | "published") {
@@ -132,9 +139,9 @@ export default function ContentAuthorPage() {
             Refresh drafts
           </button>
         </div>
-        {queue.length === 0 ? <p className="mt-2 text-sm text-muted">No drafts loaded. Refresh to see imported lessons.</p> : null}
+        {drafts.length === 0 ? <p className="mt-2 text-sm text-muted">No drafts loaded. Refresh to see imported lessons.</p> : null}
         <ul className="mt-3 space-y-3">
-          {queue.map((row) => (
+          {drafts.map((row) => (
             <li key={row.id} className="rounded-2xl border border-line bg-card p-4 text-sm">
               <p className="font-semibold">
                 {row.title} · {row.status}
@@ -147,6 +154,19 @@ export default function ContentAuthorPage() {
                   Publish
                 </button>
               </div>
+            </li>
+          ))}
+        </ul>
+        <h3 className="mt-6 font-semibold">Reviewed</h3>
+        <ul className="mt-3 space-y-3">
+          {reviewed.map((row) => (
+            <li key={row.id} className="rounded-2xl border border-line bg-card p-4 text-sm">
+              <p className="font-semibold">
+                {row.title} · {row.status}
+              </p>
+              <button type="button" className="mt-2 rounded-full border border-line px-3 py-1" onClick={() => void advance(row.id, "published")}>
+                Publish
+              </button>
             </li>
           ))}
         </ul>
