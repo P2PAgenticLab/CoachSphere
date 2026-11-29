@@ -54,7 +54,7 @@ test("month 2 stays locked until the certificate", async ({ page, request }) => 
   expect(issued.ok()).toBeTruthy();
 
   await page.getByRole("button", { name: "Start month 2" }).click();
-  await expect(page.getByText("Month 2 — Pega BSA")).toBeVisible();
+  await expect(page.getByText("Month 2 — Pega BSA").first()).toBeVisible();
 });
 
 test("the interview track scores a STAR answer", async ({ page }) => {
