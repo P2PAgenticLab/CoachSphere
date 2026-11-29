@@ -26,6 +26,7 @@ from app.routers.interview import router as interview_router
 from app.routers.orgs import router as orgs_router
 from app.routers.coach import router as coach_router
 from app.routers.notifications import router as notifications_router
+from app.routers.profile import router as profile_router
 
 configure_logging()
 settings = get_settings()
@@ -77,6 +78,7 @@ app.include_router(interview_router)
 app.include_router(orgs_router)
 app.include_router(coach_router)
 app.include_router(notifications_router)
+app.include_router(profile_router)
 
 
 @app.get("/healthz")

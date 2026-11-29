@@ -62,6 +62,9 @@ export function TopBar({
           <Link href="/notifications" className="hover:text-copper-deep">
             Notifications
           </Link>
+          <Link href="/profile" className="hover:text-copper-deep">
+            Profile
+          </Link>
           <Link href="/progress" className="hover:text-copper-deep">
             Progress
           </Link>
