@@ -138,3 +138,4 @@
 - Python developer month 2 adds four Friday checkpoints and an advanced final. Each lesson has two browser labs and a 10-question bank.
 - The month 2 coverage table includes Pega CSA, Python backend, and AI engineer. Each opens after that role's month 1 certificate.
 - Playwright covers month 2 unlock, interview-track scoring, and the draft, reviewed, published queue. A draft cannot skip review.
+- Pega CSA month 2 adds 16 lesson days, four Friday checkpoints, and an advanced final. Each lesson has a 10-question bank and a Pega Academy link.
