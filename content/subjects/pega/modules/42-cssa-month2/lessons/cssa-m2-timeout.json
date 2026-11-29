@@ -1,0 +1,249 @@
+{
+  "id": "cssa-m2-timeout",
+  "title": "A timeout you were given",
+  "summary": "The timeout is a number or a logged assumption. Thirty seconds because the field was empty is not a design.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Name the failure before you call the day done",
+    "Leave a sentence someone else can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "planMonth": 2,
+  "skillIds": [
+    "pega-integrations"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, this month 2 day stays off month 1.",
+    "client": "A reviewer repeats the check without you.",
+    "student": "Write the four beats, then one failure."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "ss6-1",
+        "type": "multiple_choice",
+        "prompt": "What is the first check in A timeout you were given?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "the check named by A timeout you were given"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy last month's answer"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "the check named by A timeout you were given"
+      },
+      {
+        "id": "ss6-2",
+        "type": "multiple_choice",
+        "prompt": "What do you write down before you extend A timeout you were given?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The failure someone else can rerun"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy last month's answer"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The failure someone else can rerun"
+      },
+      {
+        "id": "ss6-3",
+        "type": "multiple_choice",
+        "prompt": "What makes A timeout you were given finished for the day?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "One sentence a reviewer can repeat"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy last month's answer"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "One sentence a reviewer can repeat"
+      },
+      {
+        "id": "ss6-4",
+        "type": "multiple_choice",
+        "prompt": "What do you refuse to add to A timeout you were given?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A second topic that hides the check"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy last month's answer"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A second topic that hides the check"
+      },
+      {
+        "id": "ss6-5",
+        "type": "multiple_choice",
+        "prompt": "Who is A timeout you were given for?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The next person who was not in the room"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy last month's answer"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The next person who was not in the room"
+      },
+      {
+        "id": "ss6-6",
+        "type": "multiple_choice",
+        "prompt": "When do you stop A timeout you were given?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When the check and the failure are both written"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy last month's answer"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "When the check and the failure are both written"
+      },
+      {
+        "id": "ss6-7",
+        "type": "multiple_choice",
+        "prompt": "What is not evidence for A timeout you were given?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A screenshot with no sentence"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy last month's answer"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A screenshot with no sentence"
+      },
+      {
+        "id": "ss6-8",
+        "type": "multiple_choice",
+        "prompt": "What belongs in the note for A timeout you were given?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "the check named by A timeout you were given"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy last month's answer"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "the check named by A timeout you were given"
+      },
+      {
+        "id": "ss6-9",
+        "type": "short_answer",
+        "prompt": "What check does A timeout you were given demand?",
+        "rubric": "The failure and the sentence a reviewer can repeat.",
+        "sampleAnswer": "Expected reply: The failure and the sentence a reviewer can repeat.",
+        "keywords": [
+          "failure",
+          "reviewer"
+        ],
+        "explanation": "The failure and the sentence a reviewer can repeat."
+      },
+      {
+        "id": "ss6-10",
+        "type": "short_answer",
+        "prompt": "What do you leave out of A timeout you were given?",
+        "rubric": "A second topic that the day did not name.",
+        "sampleAnswer": "Expected reply: A second topic that the day did not name.",
+        "keywords": [
+          "second",
+          "topic"
+        ],
+        "explanation": "A second topic that the day did not name."
+      }
+    ]
+  }
+}

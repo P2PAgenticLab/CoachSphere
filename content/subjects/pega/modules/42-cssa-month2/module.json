@@ -1,0 +1,29 @@
+{
+  "id": "cssa-month2",
+  "title": "CSSA month 2",
+  "summary": "Advanced decisioning and integration days.",
+  "status": "published",
+  "lessons": [
+    "cssa-m2-offer",
+    "cssa-m2-eligible",
+    "cssa-m2-rank",
+    "cssa-m2-filter",
+    "cssa-m2-two",
+    "cssa-m2-timeout",
+    "cssa-m2-state",
+    "cssa-m2-payload",
+    "cssa-m2-secret",
+    "cssa-m2-access",
+    "cssa-m2-field",
+    "cssa-m2-action",
+    "cssa-m2-goal",
+    "cssa-m2-pause",
+    "cssa-m2-deadline",
+    "cssa-m2-owner",
+    "cssa-m2-friday-offer",
+    "cssa-m2-friday-timeout",
+    "cssa-m2-friday-access",
+    "cssa-m2-friday-goal",
+    "pega-cssa-advanced-final"
+  ]
+}
