@@ -34,6 +34,7 @@
     "26-cssa-guard",
     "27-cssa-final",
     "28-lsa-report",
-    "29-lsa-guard"
+    "29-lsa-guard",
+    "30-lsa-lead"
   ]
 }

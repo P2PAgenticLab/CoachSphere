@@ -1,0 +1,248 @@
+{
+  "id": "lsa-release-sign",
+  "title": "The release note a lead signs",
+  "summary": "The note says what changed for a case worker, the ruleset, and the case id used to verify.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Name the failure before you call the work done",
+    "Leave a check someone else can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "pega-certification"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name the check and what this week will not ship.",
+    "client": "A reviewer should rerun the check without you in the room.",
+    "student": "Define the check, then give one example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "sign-1",
+        "type": "multiple_choice",
+        "prompt": "What three sentences does an LSA release note have?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "What changed for a worker, what did not, and any warning you accepted"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "What changed for a worker, what did not, and any warning you accepted"
+      },
+      {
+        "id": "sign-2",
+        "type": "multiple_choice",
+        "prompt": "What version goes in the LSA release note?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The ruleset you shipped"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The ruleset you shipped"
+      },
+      {
+        "id": "sign-3",
+        "type": "multiple_choice",
+        "prompt": "What makes an LSA release note a claim?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "No case id for the verification"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "No case id for the verification"
+      },
+      {
+        "id": "sign-4",
+        "type": "multiple_choice",
+        "prompt": "What must still be importable?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The previous ruleset"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The previous ruleset"
+      },
+      {
+        "id": "sign-5",
+        "type": "multiple_choice",
+        "prompt": "When do you stop the LSA release note?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When those facts are written"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "When those facts are written"
+      },
+      {
+        "id": "sign-6",
+        "type": "multiple_choice",
+        "prompt": "Who is the reader?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The next lead"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The next lead"
+      },
+      {
+        "id": "sign-7",
+        "type": "multiple_choice",
+        "prompt": "What did the verifier use?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A case id you can open again"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A case id you can open again"
+      },
+      {
+        "id": "sign-8",
+        "type": "multiple_choice",
+        "prompt": "What is missing if you only say latest?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The ruleset"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The ruleset"
+      },
+      {
+        "id": "sign-9",
+        "type": "short_answer",
+        "prompt": "What do you refuse to delete before the next peak?",
+        "rubric": "Keep the previous ruleset importable so you can roll back.",
+        "sampleAnswer": "Expected reply: Keep the previous ruleset importable so you can roll back.",
+        "keywords": [
+          "ruleset",
+          "importable"
+        ],
+        "explanation": "Keep the previous ruleset importable so you can roll back."
+      },
+      {
+        "id": "sign-10",
+        "type": "short_answer",
+        "prompt": "What id proves the release was tried?",
+        "rubric": "Write the case id, not only that someone looked.",
+        "sampleAnswer": "Expected reply: Write the case id, not only that someone looked.",
+        "keywords": [
+          "case",
+          "verifier"
+        ],
+        "explanation": "Write the case id, not only that someone looked."
+      }
+    ]
+  }
+}
