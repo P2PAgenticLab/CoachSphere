@@ -17,7 +17,7 @@ async def test_sso_is_off_until_configured_and_then_joins_the_mapped_org(client)
     os.environ["SSO_DOMAIN_ORGS"] = "client.example=harbor-sso"
     get_settings.cache_clear()
     try:
-        owner = await signup(client, "org-admin@p2psofttek.com", name="Org Admin")
+        owner = await signup(client, "sso-owner@p2psofttek.com", name="SSO Owner")
         headers = {"Authorization": f"Bearer {owner['token']}"}
         created = await client.post("/v1/orgs", headers=headers, json={"name": "Harbor", "slug": "harbor-sso", "seat_limit": 10})
         assert created.status_code == 201, created.text
