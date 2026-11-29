@@ -41,10 +41,19 @@ export function VerifyCertificate({ id }: { id: string }) {
     };
   }, [id]);
 
+  const status = record
+    ? `${record.title}. Awarded to ${record.learner}. ${Math.round(record.score * 100)} percent.`
+    : missing
+      ? translate(locale, "certificateMissing")
+      : translate(locale, "certificateLookup");
+
   return (
     <main className="mx-auto max-w-xl px-6 py-16">
       <p className="text-xs uppercase tracking-[0.16em] text-muted">P2P Softtek LLC</p>
       <h1 className="mt-2 font-serif text-4xl tracking-tight">{translate(locale, "certificateCheck")}</h1>
+      <p className="sr-only" aria-live="polite">
+        {status}
+      </p>
       {record ? (
         <section
           className="mt-8 rounded-2xl border bg-card p-6"
@@ -61,8 +70,12 @@ export function VerifyCertificate({ id }: { id: string }) {
           <p className="mt-3 text-sm">Certificate {record.id}</p>
           <p className="mt-3 text-sm text-muted">This page is public. Anyone with the link can confirm the name, the title, and the score.</p>
           <p className="mt-4 flex flex-wrap gap-4">
-            <a className="font-semibold text-copper-deep" href={`${apiBase()}/v1/certificates/${record.id}/pdf`}>
-              Download the PDF
+            <a
+              className="font-semibold text-copper-deep"
+              href={`${apiBase()}/v1/certificates/${record.id}/pdf`}
+              aria-label={`${translate(locale, "certificatePdf")} ${record.title}`}
+            >
+              {translate(locale, "certificatePdf")}
             </a>
             <LinkedInShare record={record} />
           </p>
@@ -75,6 +88,7 @@ export function VerifyCertificate({ id }: { id: string }) {
 }
 
 function LinkedInShare({ record }: { record: CertificateView }) {
+  const locale = useLocale();
   return (
     <button
       type="button"
@@ -90,7 +104,7 @@ function LinkedInShare({ record }: { record: CertificateView }) {
         window.open(href, "_blank", "noopener,noreferrer");
       }}
     >
-      Add to LinkedIn
+      {translate(locale, "certificateLinkedIn")}
     </button>
   );
 }
