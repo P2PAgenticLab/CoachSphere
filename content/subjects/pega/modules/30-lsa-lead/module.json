@@ -1,0 +1,10 @@
+{
+  "id": "lsa-lead",
+  "title": "LSA release choices",
+  "summary": "The note a lead signs, and when two case types should split.",
+  "status": "published",
+  "lessons": [
+    "lsa-release-sign",
+    "lsa-split-types"
+  ]
+}

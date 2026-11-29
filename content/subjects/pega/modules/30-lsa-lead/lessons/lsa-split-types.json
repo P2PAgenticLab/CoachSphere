@@ -1,0 +1,248 @@
+{
+  "id": "lsa-split-types",
+  "title": "When to split a case type",
+  "summary": "Split when stages, owners, or reporting no longer match, and write the cost of the second type.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Name the failure before you call the work done",
+    "Leave a check someone else can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "pega-platform"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name the check and what this week will not ship.",
+    "client": "A reviewer should rerun the check without you in the room.",
+    "student": "Define the check, then give one example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "split-1",
+        "type": "multiple_choice",
+        "prompt": "When is an LSA case-type split justified?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When stages, owners, or reporting no longer match"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "When stages, owners, or reporting no longer match"
+      },
+      {
+        "id": "split-2",
+        "type": "multiple_choice",
+        "prompt": "What cost do you write beside an LSA split?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A second type to secure, report, and teach"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A second type to secure, report, and teach"
+      },
+      {
+        "id": "split-3",
+        "type": "multiple_choice",
+        "prompt": "Where does a shared start live?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "In a parent or a flow you can name"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "In a parent or a flow you can name"
+      },
+      {
+        "id": "split-4",
+        "type": "multiple_choice",
+        "prompt": "Where does data both types need live?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "In one home"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "In one home"
+      },
+      {
+        "id": "split-5",
+        "type": "multiple_choice",
+        "prompt": "What lets you defer the split?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Admitting it is only for cleanliness, with no report that would be wrong"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Admitting it is only for cleanliness, with no report that would be wrong"
+      },
+      {
+        "id": "split-6",
+        "type": "multiple_choice",
+        "prompt": "What is not a split reason?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A single optional stage"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A single optional stage"
+      },
+      {
+        "id": "split-7",
+        "type": "multiple_choice",
+        "prompt": "What report would force the split?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "One that becomes wrong if the paths stay together"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "One that becomes wrong if the paths stay together"
+      },
+      {
+        "id": "split-8",
+        "type": "multiple_choice",
+        "prompt": "What happens to a copied create stage?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The next change is done twice, and one copy is missed"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The next change is done twice, and one copy is missed"
+      },
+      {
+        "id": "split-9",
+        "type": "short_answer",
+        "prompt": "What three things diverging justify an LSA split?",
+        "rubric": "Split when stages, owners, or reporting no longer match.",
+        "sampleAnswer": "Expected reply: Split when stages, owners, or reporting no longer match.",
+        "keywords": [
+          "owners",
+          "reporting"
+        ],
+        "explanation": "Split when stages, owners, or reporting no longer match."
+      },
+      {
+        "id": "split-10",
+        "type": "short_answer",
+        "prompt": "What do you write next to the proposal?",
+        "rubric": "Write the cost to secure, report, and teach the second type.",
+        "sampleAnswer": "Expected reply: Write the cost to secure, report, and teach the second type.",
+        "keywords": [
+          "cost",
+          "teach"
+        ],
+        "explanation": "Write the cost to secure, report, and teach the second type."
+      }
+    ]
+  }
+}
