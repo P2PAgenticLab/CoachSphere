@@ -20,6 +20,7 @@ Goal: design an agentic system that is tool-using, observable, evaluable, and sa
 - If the agent must ground answers in a corpus (lessons, docs, prior progress), use embeddings plus a vector store (for example pgvector) with citations. Retrieval quality is part of the design, not an afterthought.
 - Demo mode must work without keys: canned or fixture answers that still exercise the same API shape.
 - A signed-out learner does not start a model call. Say that refusal in the same status line the learner can see. Progress ("writing") is polite. A blocked send is assertive. Do not add a second hidden copy of those words.
+- A request for a worked example is its own intent, ahead of a generic explanation. The reply is text already on the open page. It does not include the answer key. Demo mode still needs no model key.
 
 ## 3. Evals, guardrails, and cost
 - Keep a golden set of conversations and tasks; re-run them when prompts, tools, or models change.
