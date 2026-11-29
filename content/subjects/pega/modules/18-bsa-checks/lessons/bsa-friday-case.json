@@ -1,0 +1,248 @@
+{
+  "id": "bsa-friday-case",
+  "title": "Friday checkpoint: one case trace",
+  "summary": "A checkpoint traces one case id across the stages you promised.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Say what passed before you add scope",
+    "Leave a note someone else can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": true,
+  "skillIds": [
+    "pega-case-design"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name what passed and what is still out.",
+    "client": "A reviewer should rerun the check without you in the room.",
+    "student": "Define it, then one example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "fcase-1",
+        "type": "multiple_choice",
+        "prompt": "What is a Friday case checkpoint?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A trace of one case id, not a studio tour"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it where nobody can test it"
+          },
+          {
+            "id": "d",
+            "text": "Copy a template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Name the assignee at each stage."
+      },
+      {
+        "id": "fcase-2",
+        "type": "multiple_choice",
+        "prompt": "What must the trace mention?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The deciding field and the value you used"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it where nobody can test it"
+          },
+          {
+            "id": "d",
+            "text": "Copy a template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Otherwise you did not test the branch."
+      },
+      {
+        "id": "fcase-3",
+        "type": "multiple_choice",
+        "prompt": "How long should three stages take?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "About ten minutes"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it where nobody can test it"
+          },
+          {
+            "id": "d",
+            "text": "Copy a template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Longer means the path is too big or you are in the rules."
+      },
+      {
+        "id": "fcase-4",
+        "type": "multiple_choice",
+        "prompt": "What do you do with a miss?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Write it as next week's first item"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it where nobody can test it"
+          },
+          {
+            "id": "d",
+            "text": "Copy a template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Hiding it is not a checkpoint."
+      },
+      {
+        "id": "fcase-5",
+        "type": "multiple_choice",
+        "prompt": "What do you refuse to open to rescue the trace?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Dev Studio"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it where nobody can test it"
+          },
+          {
+            "id": "d",
+            "text": "Copy a template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Business words have to be enough."
+      },
+      {
+        "id": "fcase-6",
+        "type": "multiple_choice",
+        "prompt": "What makes a stage not done?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "You cannot name its assignee"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it where nobody can test it"
+          },
+          {
+            "id": "d",
+            "text": "Copy a template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The assignment is the accountability."
+      },
+      {
+        "id": "fcase-7",
+        "type": "multiple_choice",
+        "prompt": "What does the checkpoint use as its id?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "One case id"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it where nobody can test it"
+          },
+          {
+            "id": "d",
+            "text": "Copy a template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Many examples hide a missing stage."
+      },
+      {
+        "id": "fcase-8",
+        "type": "multiple_choice",
+        "prompt": "What is the checkpoint not?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A tour of every rule"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it where nobody can test it"
+          },
+          {
+            "id": "d",
+            "text": "Copy a template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Stay on the path."
+      },
+      {
+        "id": "fcase-9",
+        "type": "short_answer",
+        "prompt": "What four beats does the trace hit?",
+        "rubric": "Create, each assignment, and resolve.",
+        "sampleAnswer": "Expected reply: Walk create, each assignment, and resolve for one case id.",
+        "keywords": [
+          "assignment",
+          "resolve"
+        ],
+        "explanation": "Those beats are the path."
+      },
+      {
+        "id": "fcase-10",
+        "type": "short_answer",
+        "prompt": "What do you record when the trace fails?",
+        "rubric": "The miss, as next week's first item.",
+        "sampleAnswer": "Expected reply: Write the miss and make it the first item next week.",
+        "keywords": [
+          "miss",
+          "week"
+        ],
+        "explanation": "A hidden miss is not a checkpoint."
+      }
+    ]
+  }
+}
