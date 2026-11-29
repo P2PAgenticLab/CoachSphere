@@ -10,7 +10,7 @@ describe("case lifecycle quiz bank", () => {
     assert.ok(cases);
     assert.deepEqual(
       cases.lessons.map((lesson) => lesson.id),
-      ["case-lifecycle", "service-levels", "routing-and-queues", "checkpoint-cases"],
+      ["case-lifecycle", "service-levels", "routing-and-queues", "case-locking", "checkpoint-cases"],
     );
     for (const lesson of cases.lessons) {
       assert.equal(lesson.status, "published");
