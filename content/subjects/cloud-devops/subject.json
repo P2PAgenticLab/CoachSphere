@@ -15,6 +15,7 @@
     "06-identity",
     "07-branch",
     "08-env",
-    "09-checks"
+    "09-checks",
+    "10-final"
   ]
 }

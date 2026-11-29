@@ -1,0 +1,248 @@
+{
+  "id": "cloud-devops-final",
+  "title": "Cloud and DevOps final",
+  "summary": "The final is one release: the digest, the secret name, the gate, and the revision you can return to.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Name the failure before you call the work done",
+    "Leave a check someone else can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "cicd"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name the check and what this week will not ship.",
+    "client": "A reviewer should rerun the check without you in the room.",
+    "student": "Define the check, then give one example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "cldf-1",
+        "type": "multiple_choice",
+        "prompt": "What four facts does the Cloud and DevOps final ask for?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Digest, secret name, gate command, and rollback revision"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Digest, secret name, gate command, and rollback revision"
+      },
+      {
+        "id": "cldf-2",
+        "type": "multiple_choice",
+        "prompt": "What identity fails the final?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A moving tag"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A moving tag"
+      },
+      {
+        "id": "cldf-3",
+        "type": "multiple_choice",
+        "prompt": "What secret fact fails the final?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The value, written in the note"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The value, written in the note"
+      },
+      {
+        "id": "cldf-4",
+        "type": "multiple_choice",
+        "prompt": "What is the gate?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A command whose non-zero exit stops the deploy, and it runs first"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A command whose non-zero exit stops the deploy, and it runs first"
+      },
+      {
+        "id": "cldf-5",
+        "type": "multiple_choice",
+        "prompt": "When is a healthy new revision still incomplete?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When you deleted the revision you would return to"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "When you deleted the revision you would return to"
+      },
+      {
+        "id": "cldf-6",
+        "type": "multiple_choice",
+        "prompt": "Where does the secret value stay?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "In the secret store"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "In the secret store"
+      },
+      {
+        "id": "cldf-7",
+        "type": "multiple_choice",
+        "prompt": "What do you read the digest from?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The revision that is serving"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The revision that is serving"
+      },
+      {
+        "id": "cldf-8",
+        "type": "multiple_choice",
+        "prompt": "What order fails the final?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Deploy before the gate"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Deploy before the gate"
+      },
+      {
+        "id": "cldf-9",
+        "type": "short_answer",
+        "prompt": "What do you write instead of the secret value?",
+        "rubric": "Write the name and the runtime account, and leave the value in the store.",
+        "sampleAnswer": "Expected reply: Write the name and the runtime account, and leave the value in the store.",
+        "keywords": [
+          "name",
+          "account"
+        ],
+        "explanation": "Write the name and the runtime account, and leave the value in the store."
+      },
+      {
+        "id": "cldf-10",
+        "type": "short_answer",
+        "prompt": "What command belongs in the gate answer?",
+        "rubric": "Name the command that runs before deploy and can fail the job.",
+        "sampleAnswer": "Expected reply: Name the command that runs before deploy and can fail the job.",
+        "keywords": [
+          "exit",
+          "deploy"
+        ],
+        "explanation": "Name the command that runs before deploy and can fail the job."
+      }
+    ]
+  }
+}
