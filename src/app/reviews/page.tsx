@@ -5,12 +5,13 @@ import { apiFetch } from "@/lib/auth/client";
 import { translate } from "@/lib/i18n/messages";
 import { useLocale } from "@/lib/i18n/use-locale";
 
-type Card = { id: string; prompt: string; lessonId: string; dueOn: string };
+type Card = { id: string; prompt: string; lessonId: string; dueOn: string; answer: string };
 
 export default function ReviewsPage() {
   const locale = useLocale();
   const [cards, setCards] = useState<Card[] | null>(null);
   const [note, setNote] = useState("");
+  const [openId, setOpenId] = useState<string | null>(null);
 
   async function load() {
     const response = await apiFetch("/v1/me/reviews");
@@ -43,14 +44,23 @@ export default function ReviewsPage() {
           <li key={card.id} className="rounded-2xl border border-line bg-card p-4">
             <p className="text-sm text-muted">{card.lessonId}</p>
             <p className="mt-1 font-semibold">{card.prompt}</p>
-            <div className="mt-3 flex gap-2">
-              <button type="button" className="rounded-full border border-line px-3 py-1 text-sm" onClick={() => void grade(card, "again")}>
-                Again
+            {openId === card.id ? (
+              <>
+                <p className="mt-3 text-sm">{card.answer || translate(locale, "reviewNoAnswer")}</p>
+                <div className="mt-3 flex gap-2">
+                  <button type="button" className="rounded-full border border-line px-3 py-1 text-sm" onClick={() => void grade(card, "again")}>
+                    Again
+                  </button>
+                  <button type="button" className="rounded-full bg-spruce px-3 py-1 text-sm font-semibold text-paper" onClick={() => void grade(card, "good")}>
+                    Good
+                  </button>
+                </div>
+              </>
+            ) : (
+              <button type="button" className="mt-3 rounded-full border border-line px-3 py-1 text-sm" onClick={() => setOpenId(card.id)}>
+                {translate(locale, "reviewReveal")}
               </button>
-              <button type="button" className="rounded-full bg-spruce px-3 py-1 text-sm font-semibold text-paper" onClick={() => void grade(card, "good")}>
-                Good
-              </button>
-            </div>
+            )}
           </li>
         ))}
       </ul>

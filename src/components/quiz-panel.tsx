@@ -6,6 +6,7 @@ import { useLocale } from "@/lib/i18n/use-locale";
 import { translate } from "@/lib/i18n/messages";
 import type { PublicLesson } from "@/lib/content/types";
 import type { GradeResult } from "@/lib/grading/grade";
+import { reviewAnswer } from "@/lib/reviews/answer";
 
 type GradeResponse = {
   results: GradeResult[];
@@ -58,11 +59,15 @@ export function QuizPanel({
       if (readToken()) {
         const missed = body.results
           .filter((item) => !item.correct)
-          .map((item) => ({
-            question_id: item.questionId,
-            lesson_id: lesson.id,
-            prompt: lesson.quiz.find((question) => question.id === item.questionId)?.prompt ?? item.questionId,
-          }));
+          .map((item) => {
+            const question = lesson.quiz.find((candidate) => candidate.id === item.questionId);
+            return {
+              question_id: item.questionId,
+              lesson_id: lesson.id,
+              prompt: question?.prompt ?? item.questionId,
+              answer: question ? reviewAnswer(question) : "",
+            };
+          });
         if (missed.length > 0) {
           await apiFetch("/v1/me/reviews", {
             method: "POST",

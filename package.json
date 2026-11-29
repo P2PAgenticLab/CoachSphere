@@ -10,7 +10,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "tsx --test src/lib/content/*.test.ts src/lib/grading/*.test.ts src/lib/tutor/*.test.ts src/lib/plan/*.test.ts src/lib/taxonomy/*.test.ts src/lib/ci/*.test.ts",
+    "test": "tsx --test src/lib/content/*.test.ts src/lib/grading/*.test.ts src/lib/tutor/*.test.ts src/lib/plan/*.test.ts src/lib/taxonomy/*.test.ts src/lib/reviews/*.test.ts src/lib/ci/*.test.ts",
     "test:e2e": "playwright test"
   },
   "dependencies": {

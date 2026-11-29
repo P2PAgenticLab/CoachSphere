@@ -201,6 +201,7 @@ class ReviewCard(Base):
     question_id: Mapped[str] = mapped_column(String(80))
     lesson_id: Mapped[str] = mapped_column(String(80))
     prompt: Mapped[str] = mapped_column(Text)
+    answer: Mapped[str] = mapped_column(Text, default="")
     interval_days: Mapped[int] = mapped_column(Integer, default=1)
     due_on: Mapped[date] = mapped_column(Date)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())

@@ -169,3 +169,4 @@
 - ADR 0001 records the current architecture and the top five risks. Pull requests use a four-level review checklist.
 - The plan Goal list is the nine role plans, grouped by subject. Month 2 is listed only after that role's month 1 certificate, and the default is the intake target role.
 - The supervisor DAG records six roles, the skill routing, the feature ledger, and the retro after every two live features.
+- A review card stores the correct answer and shows it only after the learner asks. Again and Good appear after that.
