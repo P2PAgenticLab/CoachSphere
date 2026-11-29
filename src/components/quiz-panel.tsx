@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { apiFetch, readToken } from "@/lib/auth/client";
 import type { PublicLesson } from "@/lib/content/types";
 import type { GradeResult } from "@/lib/grading/grade";
 
@@ -51,6 +52,21 @@ export function QuizPanel({
       }
       setResult(body);
       onPassed({ correct: body.correct, total: body.total, passed: body.passed });
+      if (readToken()) {
+        const missed = body.results
+          .filter((item) => !item.correct)
+          .map((item) => ({
+            question_id: item.questionId,
+            lesson_id: lesson.id,
+            prompt: lesson.quiz.find((question) => question.id === item.questionId)?.prompt ?? item.questionId,
+          }));
+        if (missed.length > 0) {
+          await apiFetch("/v1/me/reviews", {
+            method: "POST",
+            body: JSON.stringify({ missed }),
+          });
+        }
+      }
     } catch {
       setError("The quiz could not be graded. Check that the app is still running.");
     } finally {
