@@ -15,7 +15,19 @@ from app.dashboard import build_dashboard
 from app.db import get_db
 from app.export import learners_to_csv
 from app.linkedin import authorize_url, build_state, fetch_basic_profile, linkedin_configured, read_state
-from app.models import Capstone, Certificate, Intake, LabResult, LearningPlan, LlmUsage, QuizResult, StudySession, User
+from app.models import (
+    Capstone,
+    Certificate,
+    Intake,
+    LabResult,
+    LearningPlan,
+    LlmUsage,
+    MentorAssignment,
+    MentorComment,
+    QuizResult,
+    StudySession,
+    User,
+)
 from app.reminders import deliver_reminder
 from app.rate_limit import allow
 from app.seed import DEMO_PASSWORD
@@ -590,6 +602,14 @@ async def _delete_account(db: AsyncSession, user: User) -> None:
         await db.delete(intake)
     for model in (LearningPlan, QuizResult, StudySession, LabResult, LlmUsage, Certificate, Capstone):
         rows = list(await db.scalars(select(model).where(model.user_id == user.id)))
+        for row in rows:
+            await db.delete(row)
+    for model in (MentorAssignment, MentorComment):
+        rows = list(
+            await db.scalars(
+                select(model).where((model.mentor_id == user.id) | (model.learner_id == user.id))
+            )
+        )
         for row in rows:
             await db.delete(row)
     await db.delete(user)
