@@ -176,3 +176,4 @@
 - Retro 01 records features 1 and 2. The builder skills gained rules for answer keys, due counts, changelog rebases, and skipping a SQLite migrate job.
 - The feature ledger records the live return-interval sentence as feature 3.
 - A quiz with a miss links to the review deck. A perfect score does not.
+- Retro 02 records features 3 and 4. The builder skills now cover Suspense around route params and the learner path an end-to-end test must take.

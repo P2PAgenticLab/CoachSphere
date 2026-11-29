@@ -7,3 +7,6 @@
 - ai-research-phd-level: name the paper and say whether this change measures the effect.
 - llm-api-cloud-run-production: run a one-shot migrate job only for shared Postgres. Skip it when each instance has its own disk.
 - principal-application-architect: a readiness check may report ephemeral storage without failing, and real learners still need a shared database.
+- nextjs-react-architect: read route params inside Suspense so a navigation can finish.
+- agentic-learning-app-builder: after a miss, link to the practice deck; after a review grade, say when the item returns.
+- senior-software-engineer: an end-to-end test must create the profile a screen requires before it looks for that screen's controls.
