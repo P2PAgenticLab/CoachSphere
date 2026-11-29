@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import type { PublicCatalog } from "@/lib/content/types";
 import type { LearnerProfile } from "@/lib/progress/profile";
-import { isLocale, LOCALE_KEY, translate, type Locale } from "@/lib/i18n/messages";
+import { isLocale, translate } from "@/lib/i18n/messages";
+import { setStoredLocale, useLocale } from "@/lib/i18n/use-locale";
 
 export function TopBar({
   catalog,
@@ -18,11 +19,7 @@ export function TopBar({
   const continueHref = profile.lastSubjectId && profile.lastLessonId
     ? `/learn/${profile.lastSubjectId}/${profile.lastLessonId}`
     : firstLessonHref(catalog);
-  const [locale, setLocale] = useState<Locale>(() => {
-    if (typeof window === "undefined") return "en";
-    const saved = window.localStorage.getItem(LOCALE_KEY) ?? "";
-    return isLocale(saved) ? saved : "en";
-  });
+  const locale = useLocale();
   useEffect(() => {
     document.documentElement.lang = locale;
   }, [locale]);
@@ -93,8 +90,7 @@ export function TopBar({
               onChange={(event) => {
                 const next = event.target.value;
                 if (!isLocale(next)) return;
-                window.localStorage.setItem(LOCALE_KEY, next);
-                setLocale(next);
+                setStoredLocale(next);
               }}
               className="rounded-full border border-line bg-card px-3 py-1.5"
             >
