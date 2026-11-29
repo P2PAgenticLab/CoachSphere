@@ -33,6 +33,7 @@ Goal: design and build a Next.js/React front end that is fast, accessible, and s
 - Do not put answer keys in the client bundle. A public quiz type stops at the prompt and the choices. The graded response is what may carry the correct text back to the learner.
 - If the container build omits end-to-end tests, exclude the Playwright config and the test directory from the app TypeScript program. Otherwise the production build fails on a missing import.
 - A page that reads route params must do that read inside `<Suspense>`. Otherwise a client navigation can sit on an empty shell and the controls never appear.
+- When a nav link shows a count, put the number in the accessible name (`Reviews (3)`), not only in a colored badge.
 
 ## Output
 A screen and data-fetching plan, the server/client split, test coverage for the critical paths, and deploy notes for the chosen host.

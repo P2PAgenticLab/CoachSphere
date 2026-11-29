@@ -34,6 +34,7 @@ Goal: design and ship a Python API that can serve a product UI and agent backend
 - pytest for routes and domain logic; mock LLM calls; never pay for real model calls in CI.
 - A count on a dashboard is an owner-scoped query. Do not add a second table to store a number the rows already imply.
 - If the client must show a correct answer, return that text on the graded response. Do not expect the public payload to still contain the key.
+- Declare a fixed path such as `/read-all` before a path that contains `{id}`. Otherwise the fixed word is captured as the id and the bulk action 404s. A bulk update still filters by the signed-in owner.
 - Include a health endpoint, Docker packaging, and a simple way to run the API plus any web client locally (compose or scripts).
 - Before merge: OpenAPI is current, tests pass, and demo mode still works without an API key.
 
