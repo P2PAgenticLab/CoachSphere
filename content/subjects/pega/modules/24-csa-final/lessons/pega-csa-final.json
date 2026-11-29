@@ -1,0 +1,248 @@
+{
+  "id": "pega-csa-final",
+  "title": "Pega CSA final",
+  "summary": "The final asks for the class, the view that finishes the step, and the route.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Name the failure before you call the work done",
+    "Leave a check someone else can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "pega-certification"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name the check and what this week will not ship.",
+    "client": "A reviewer should rerun the check without you in the room.",
+    "student": "Define the check, then give one example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "csaf-1",
+        "type": "multiple_choice",
+        "prompt": "What three products does the CSA final ask for?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The class, the view, and the route"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The class, the view, and the route"
+      },
+      {
+        "id": "csaf-2",
+        "type": "multiple_choice",
+        "prompt": "On the CSA final, what sits beside the class you chose?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "One class you rejected as too wide"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "One class you rejected as too wide"
+      },
+      {
+        "id": "csaf-3",
+        "type": "multiple_choice",
+        "prompt": "What is the view on the final?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "One job and the field that completes it"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "One job and the field that completes it"
+      },
+      {
+        "id": "csaf-4",
+        "type": "multiple_choice",
+        "prompt": "What does the route name?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The queue and why that queue owns the step"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The queue and why that queue owns the step"
+      },
+      {
+        "id": "csaf-5",
+        "type": "multiple_choice",
+        "prompt": "Where do the answers come from?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The note, after you close the mission"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The note, after you close the mission"
+      },
+      {
+        "id": "csaf-6",
+        "type": "multiple_choice",
+        "prompt": "When is the creator the right queue?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Only when the note says the creator owns the step"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Only when the note says the creator owns the step"
+      },
+      {
+        "id": "csaf-7",
+        "type": "multiple_choice",
+        "prompt": "What fails a view answer?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A second job, or no field that completes the step"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A second job, or no field that completes the step"
+      },
+      {
+        "id": "csaf-8",
+        "type": "multiple_choice",
+        "prompt": "What fails a class answer?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A class so wide you cannot name a case it must not affect"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A class so wide you cannot name a case it must not affect"
+      },
+      {
+        "id": "csaf-9",
+        "type": "short_answer",
+        "prompt": "What do you reject out loud on the class answer?",
+        "rubric": "Name a class you rejected and a case it would have changed by mistake.",
+        "sampleAnswer": "Expected reply: Name a class you rejected and a case it would have changed by mistake.",
+        "keywords": [
+          "rejected",
+          "wide"
+        ],
+        "explanation": "Name a class you rejected and a case it would have changed by mistake."
+      },
+      {
+        "id": "csaf-10",
+        "type": "short_answer",
+        "prompt": "What two facts does the route include?",
+        "rubric": "Name the queue and why that queue owns the step.",
+        "sampleAnswer": "Expected reply: Name the queue and why that queue owns the step.",
+        "keywords": [
+          "queue",
+          "owns"
+        ],
+        "explanation": "Name the queue and why that queue owns the step."
+      }
+    ]
+  }
+}
