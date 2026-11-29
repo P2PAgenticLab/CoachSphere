@@ -9,6 +9,7 @@ import { TopBar } from "./top-bar";
 import { LessonChat } from "./lesson-chat";
 import { PythonLab } from "./python-lab";
 import { useLearner } from "./use-learner";
+import { OFFLINE_KEY, readOfflineLessons, saveOfflineLesson } from "@/lib/pwa/offline";
 
 export function LessonStudio({
   catalog,
@@ -21,6 +22,7 @@ export function LessonStudio({
   const { profile, ready, update } = learner;
   const [tab, setTab] = useState<"lesson" | "quiz">("lesson");
   const subject = catalog.subjects.find((item) => item.id === lesson.subjectId);
+  const [savedNote, setSavedNote] = useState("");
 
   useEffect(() => {
     if (!profile) return;
@@ -83,6 +85,23 @@ export function LessonStudio({
             {lesson.exercise ? <span className="rounded-full bg-paper-deep px-2 py-0.5 text-copper-deep">Exercise</span> : null}
             {lesson.lab ? <span className="rounded-full bg-mist px-2 py-0.5 text-spruce">Lab in Phase 2</span> : null}
             {complete ? <span className="rounded-full bg-mist px-2 py-0.5 text-good">Complete</span> : null}
+            <button
+              type="button"
+              className="rounded-full border border-line px-2 py-0.5 normal-case tracking-normal"
+              onClick={() => {
+                const next = saveOfflineLesson(readOfflineLessons(window.localStorage.getItem(OFFLINE_KEY)), {
+                  subjectId: lesson.subjectId,
+                  lessonId: lesson.id,
+                  title: lesson.title,
+                  body: lesson.body,
+                });
+                window.localStorage.setItem(OFFLINE_KEY, JSON.stringify(next));
+                setSavedNote("Saved for offline");
+              }}
+            >
+              Save for offline
+            </button>
+            {savedNote ? <span className="normal-case tracking-normal">{savedNote}</span> : null}
           </div>
           <div role="tablist" aria-label="Lesson sections" className="mt-4 flex gap-2">
             {(["lesson", "quiz"] as const).map((value) => (
