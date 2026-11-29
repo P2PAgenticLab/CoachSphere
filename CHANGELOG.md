@@ -64,3 +64,4 @@
 - Intake, the lesson, the quiz, and the dashboard wrap on a phone-width screen. A Playwright check uses a mobile viewport.
 - A cohort leaderboard shows streak and completion only for learners who opt in, and only inside their own organization.
 - CI runs npm audit, pip-audit, and bandit, and scans the tree for credential shapes. Dependabot opens weekly update checks. PyJWT is bumped to 2.15.0. Pytest and Starlette stay pinned, with those advisories listed in backend/security-ignore.txt.
+- The active sprint plan can be downloaded as an iCalendar file with one all-day event per study day.
