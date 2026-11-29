@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { apiFetch, readToken } from "@/lib/auth/client";
 import { useLocale } from "@/lib/i18n/use-locale";
@@ -171,6 +172,13 @@ export function QuizPanel({
           {result.correct} of {result.total} held.
           {result.passed ? " Lesson marked complete." : " Two of three is the bar. Adjust the weak answers and submit again."}{" "}
           Graded with the {result.grader === "model" ? "live coach" : "lesson rubric"}.
+        </p>
+      ) : null}
+      {result && result.results.some((item) => !item.correct) ? (
+        <p className="text-sm">
+          <Link href="/reviews" className="font-semibold text-copper-deep">
+            {translate(locale, "quizReviewMissed")}
+          </Link>
         </p>
       ) : null}
       <button
