@@ -82,3 +82,4 @@
 - The desk can switch among English, Telugu, and Hindi. Telugu and Hindi catalogs are empty, so the visible copy stays English until a translation is added.
 - A notifications center lists a plan day that is ready today, a mentor comment, and a certificate that was issued. Marking one read stays on that learner.
 - A learner profile draws a skills radar from quiz scores and passing capstones. Skills with no attempt stay off the chart.
+- Staging and production settings are written in docs/environments.md. docs/cloud-sql-backup.md and scripts/cloud_sql_backup.sh export or import a Cloud SQL database only after BACKUP_CONFIRM=yes.
