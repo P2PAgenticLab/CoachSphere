@@ -1,0 +1,10 @@
+{
+  "id": "watch",
+  "title": "Watch a revision",
+  "summary": "An error budget you can page on, and a request id on the log line.",
+  "status": "published",
+  "lessons": [
+    "error-page-window",
+    "request-id-line"
+  ]
+}

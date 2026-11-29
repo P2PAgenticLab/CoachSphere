@@ -112,3 +112,4 @@
 - Python backend adds a response contract and a Python backend final. Each lesson has two browser coding labs and a 10-question bank.
 - Cloud and DevOps adds a pipeline gate and a Friday rollout checkpoint. Each lesson has a 10-question bank.
 - Cloud and DevOps adds a digest pin and a runtime secret the laptop does not hold. Each lesson has a 10-question bank.
+- Cloud and DevOps adds an error page with a window and a revision, and a request id on the log line. Each lesson has a 10-question bank.
