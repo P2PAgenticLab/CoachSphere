@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useState } from "react";
 import type { PublicCatalog, PublicQuestion } from "@/lib/content/types";
 import type { AcademyCourse } from "@/lib/plan/academy";
 import {
@@ -13,32 +13,12 @@ import {
   PLAN_EVENT,
   type SkillPlan,
 } from "@/lib/plan/build";
-import { apiFetch } from "@/lib/auth/client";
-import {
-  defaultLearnerGoalId,
-  orderedGroups,
-  rolesUnlockedByCertificate,
-  type RoleGoalSource,
-} from "@/lib/plan/role-goals";
+import { isRolePlanGoal, orderedGroups, type RoleGoalSource } from "@/lib/plan/role-goals";
 import { createBrowserPlanStore } from "@/lib/plan/storage";
 import { PersonalPlanStudio } from "./personal-plan";
 import { TopBar } from "./top-bar";
 import { useLearner } from "./use-learner";
-
-const INTAKE_KEY = "coachsphere.intake.v1";
-
-function readIntakeRole(): { roleId?: string; roleTitle?: string } {
-  if (typeof window === "undefined") return {};
-  try {
-    const data = JSON.parse(window.localStorage.getItem(INTAKE_KEY) ?? "null") as {
-      roleId?: string;
-      roleTitle?: string;
-    } | null;
-    return { roleId: data?.roleId, roleTitle: data?.roleTitle };
-  } catch {
-    return {};
-  }
-}
+import { useIntakeGoalId, useUnlockedRoleIds } from "./use-role-curriculum";
 
 export function PlanScreen({
   catalog,
@@ -53,29 +33,11 @@ export function PlanScreen({
 }) {
   const learner = useLearner();
   const [plan, setPlan] = useState<SkillPlan | null | undefined>(undefined);
-  const [unlockedRoleIds, setUnlockedRoleIds] = useState<string[]>([]);
-  const intakeGoal = useSyncExternalStore(
-    () => () => undefined,
-    () => defaultLearnerGoalId(readIntakeRole()),
-    () => "pega-bsa",
-  );
+  const unlockedRoleIds = useUnlockedRoleIds();
+  const intakeGoal = useIntakeGoalId();
   const goals = listLearnerGoals(roleSources, unlockedRoleIds);
   const [chosenGoalId, setChosenGoalId] = useState<string | null>(null);
   const goalId = chosenGoalId ?? intakeGoal;
-
-  useEffect(() => {
-    let cancelled = false;
-    apiFetch("/v1/me/dashboard")
-      .then(async (response) => {
-        if (!response.ok || cancelled) return;
-        const body = (await response.json()) as { certificate?: { title?: string } | null };
-        if (!cancelled) setUnlockedRoleIds(rolesUnlockedByCertificate(body.certificate?.title));
-      })
-      .catch(() => undefined);
-    return () => {
-      cancelled = true;
-    };
-  }, []);
 
   useEffect(() => {
     const store = createBrowserPlanStore();
@@ -104,7 +66,9 @@ export function PlanScreen({
   }
 
   const profile = learner.profile;
-  const active = plan ? withProgress(plan, profile.completedLessonIds) : null;
+  // A plan saved before role plans existed may be built on an internal content module. Do not show it.
+  const staleModulePlan = Boolean(plan) && !isRolePlanGoal(plan!.goalId, roleSources);
+  const active = plan && !staleModulePlan ? withProgress(plan, profile.completedLessonIds) : null;
   const focus = active ? currentStep(active) : undefined;
   const stats = active ? planStats(active) : null;
 
@@ -159,6 +123,12 @@ export function PlanScreen({
             {active ? "Replace my plan" : "Build my plan"}
           </button>
         </form>
+
+        {staleModulePlan ? (
+          <p role="status" className="mt-4 rounded-2xl bg-mist px-4 py-3 text-sm">
+            Your earlier plan used an old lesson grouping. Pick your role above and build the plan again. Finished lessons stay done.
+          </p>
+        ) : null}
 
         {active && stats ? (
           <section className="mt-8">

@@ -65,3 +65,11 @@ export function orderedGroups(goals: { group?: string }[]): string[] {
   const present = new Set(goals.map((goal) => goal.group).filter((group): group is string => Boolean(group)));
   return GROUP_ORDER.filter((group) => present.has(group));
 }
+
+/** True when a saved plan goal is a learner role plan (or its unlocked month 2), not an internal module goal. */
+export function isRolePlanGoal(goalId: string, sources: readonly { id: string }[]): boolean {
+  const [roleId, suffix, ...rest] = goalId.split(":");
+  if (rest.length > 0) return false;
+  if (suffix !== undefined && suffix !== "advanced") return false;
+  return sources.some((source) => source.id === roleId);
+}

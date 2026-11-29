@@ -5,6 +5,7 @@ import { LessonStudio } from "@/components/lesson-studio";
 import { getCatalog, getLesson } from "@/lib/content/cached";
 import { listPublishedLessons, loadCatalog } from "@/lib/content/load";
 import { toPublicCatalog, toPublicLesson } from "@/lib/content/public";
+import { loadRoleSources } from "@/lib/plan/role-sources";
 
 export function generateStaticParams() {
   return listPublishedLessons(loadCatalog()).map((lesson) => ({
@@ -43,5 +44,5 @@ async function LessonContent({
   const { subjectId, lessonId } = await params;
   const [catalog, lesson] = await Promise.all([getCatalog(), getLesson(subjectId, lessonId)]);
   if (!lesson) notFound();
-  return <LessonStudio catalog={toPublicCatalog(catalog)} lesson={toPublicLesson(lesson)} />;
+  return <LessonStudio catalog={toPublicCatalog(catalog)} lesson={toPublicLesson(lesson)} roleSources={loadRoleSources()} />;
 }

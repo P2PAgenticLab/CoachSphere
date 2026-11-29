@@ -9,6 +9,9 @@ import { TopBar } from "./top-bar";
 import { LessonChat } from "./lesson-chat";
 import { PythonLab } from "./python-lab";
 import { useLearner } from "./use-learner";
+import { RoleCurriculumNav } from "./role-curriculum-nav";
+import { useRoleCurriculum } from "./use-role-curriculum";
+import type { RoleGoalSource } from "@/lib/plan/role-goals";
 import { translate } from "@/lib/i18n/messages";
 import { useLocale } from "@/lib/i18n/use-locale";
 import { OFFLINE_KEY, readOfflineLessons, saveOfflineLesson } from "@/lib/pwa/offline";
@@ -16,15 +19,17 @@ import { OFFLINE_KEY, readOfflineLessons, saveOfflineLesson } from "@/lib/pwa/of
 export function LessonStudio({
   catalog,
   lesson,
+  roleSources,
 }: {
   catalog: PublicCatalog;
   lesson: PublicLesson;
+  roleSources: RoleGoalSource[];
 }) {
   const locale = useLocale();
   const learner = useLearner();
   const { profile, ready, update } = learner;
   const [tab, setTab] = useState<"lesson" | "quiz">("lesson");
-  const subject = catalog.subjects.find((item) => item.id === lesson.subjectId);
+  const { curriculum } = useRoleCurriculum(catalog, roleSources);
   const [savedNote, setSavedNote] = useState("");
 
   useEffect(() => {
@@ -53,34 +58,12 @@ export function LessonStudio({
     <>
       <TopBar catalog={catalog} profile={profile} onTrackChange={learner.setTrack} />
       <div className="mx-auto grid max-w-[90rem] gap-4 px-4 py-4 lg:grid-cols-[16.5rem_minmax(0,1fr)_22rem] lg:px-6">
-        <nav aria-label={translate(locale, "curriculum")} className="space-y-3 lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto">
-          {subject?.modules.map((module) => (
-            <details key={module.id} open={module.id === lesson.moduleId} className="rounded-2xl border border-line bg-card px-3 py-2">
-              <summary className="cursor-pointer font-semibold">{module.title}</summary>
-              <ol className="mt-2 space-y-1 pb-2 text-sm">
-                {module.lessons.map((item) =>
-                  item.status === "published" ? (
-                    <li key={item.id}>
-                      <Link
-                        href={`/learn/${item.subjectId}/${item.id}`}
-                        aria-current={item.id === lesson.id ? "page" : undefined}
-                        className={`block rounded-lg px-2 py-1 ${item.id === lesson.id ? "bg-mist font-semibold text-spruce" : "hover:bg-paper"}`}
-                      >
-                        {profile.completedLessonIds.includes(item.id) ? "Done · " : ""}
-                        {item.title}
-                      </Link>
-                    </li>
-                  ) : (
-                    <li key={item.id} className="px-2 py-1 text-muted">
-                      {item.title}
-                      <span className="block text-xs">Outlined</span>
-                    </li>
-                  ),
-                )}
-              </ol>
-            </details>
-          ))}
-        </nav>
+        <RoleCurriculumNav
+          curriculum={curriculum}
+          label={translate(locale, "curriculum")}
+          currentLesson={{ subjectId: lesson.subjectId, lessonId: lesson.id }}
+          completedLessonIds={profile.completedLessonIds}
+        />
 
         <main id="main" className="min-w-0 max-w-full rounded-[1.4rem] border border-line bg-card px-4 py-6 sm:px-8">
           <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted">
