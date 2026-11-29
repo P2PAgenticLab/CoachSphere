@@ -28,6 +28,12 @@ class Settings(BaseSettings):
     linkedin_client_id: str = ""
     linkedin_client_secret: str = ""
     linkedin_redirect_uri: str = "http://127.0.0.1:3000/login"
+    google_oidc_client_id: str = ""
+    google_oidc_client_secret: str = ""
+    microsoft_oidc_client_id: str = ""
+    microsoft_oidc_client_secret: str = ""
+    microsoft_oidc_tenant: str = "common"
+    sso_domain_orgs: str = ""
     smtp_host: str = ""
     smtp_port: int = 587
     smtp_username: str = ""

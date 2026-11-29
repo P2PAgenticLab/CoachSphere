@@ -92,3 +92,4 @@
 - Playwright runs axe-core on the desk, login, and sign-up pages and fails on serious or critical violations.
 - An admin can read an audit log for their organization: invites, mentor role changes, lesson imports, and certificate issuance. The same rows download as CSV.
 - CoachSphere can be installed as an app. A lesson can be saved on the device and read from Offline lessons when the network is down.
+- Google Workspace and Microsoft Entra sign-in stay off until their client ids are set. A listed email domain joins that organization's cohort. Other domains are refused.

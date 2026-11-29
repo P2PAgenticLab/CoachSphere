@@ -26,6 +26,7 @@ from app.routers.interview import router as interview_router
 from app.routers.orgs import router as orgs_router
 from app.routers.coach import router as coach_router
 from app.routers.audit import router as audit_router
+from app.routers.sso import router as sso_router
 from app.routers.memory import router as memory_router
 from app.routers.sessions import router as sessions_router
 from app.routers.digest import router as digest_router
@@ -82,6 +83,7 @@ app.include_router(interview_router)
 app.include_router(orgs_router)
 app.include_router(coach_router)
 app.include_router(audit_router)
+app.include_router(sso_router)
 app.include_router(memory_router)
 app.include_router(sessions_router)
 app.include_router(digest_router)
