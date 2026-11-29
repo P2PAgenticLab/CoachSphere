@@ -61,15 +61,9 @@ export function QuizPanel({
             prompt: lesson.quiz.find((question) => question.id === item.questionId)?.prompt ?? item.questionId,
           }));
         if (missed.length > 0) {
-          await apiFetch("/v1/me/quizzes", {
+          await apiFetch("/v1/me/reviews", {
             method: "POST",
-            body: JSON.stringify({
-              topic: lesson.title,
-              correct: body.correct,
-              total: body.total,
-              day_label: lesson.title,
-              missed,
-            }),
+            body: JSON.stringify({ missed }),
           });
         }
       }

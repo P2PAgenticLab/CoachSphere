@@ -367,6 +367,36 @@ async def save_quiz(body: QuizIn, user: User = Depends(current_user), db: AsyncS
     return {"id": result.id, "score": result.score}
 
 
+@router.post("/me/reviews", status_code=201)
+async def add_reviews(body: dict, user: User = Depends(current_user), db: AsyncSession = Depends(get_db)) -> dict:
+    created = 0
+    for raw in body.get("missed") or []:
+        if not isinstance(raw, dict):
+            continue
+        question_id = str(raw.get("question_id") or "")[:80]
+        lesson_id = str(raw.get("lesson_id") or "")[:80]
+        prompt = str(raw.get("prompt") or "")[:500]
+        if not question_id or not lesson_id or not prompt:
+            continue
+        existing = await db.scalar(
+            select(ReviewCard).where(ReviewCard.user_id == user.id, ReviewCard.question_id == question_id)
+        )
+        if existing is None:
+            db.add(
+                ReviewCard(
+                    user_id=user.id,
+                    question_id=question_id,
+                    lesson_id=lesson_id,
+                    prompt=prompt,
+                    interval_days=1,
+                    due_on=date.today(),
+                )
+            )
+            created += 1
+    await db.commit()
+    return {"added": created}
+
+
 @router.get("/me/reviews")
 async def due_reviews(user: User = Depends(current_user), db: AsyncSession = Depends(get_db)) -> dict:
     rows = list(
