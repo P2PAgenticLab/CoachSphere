@@ -1,7 +1,7 @@
 from datetime import date
 
 from fastapi import APIRouter, Depends, HTTPException
-from sqlalchemy import select
+from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.db import get_db
@@ -32,6 +32,17 @@ async def list_notifications(user: User = Depends(current_user), db: AsyncSessio
             for row in rows
         ]
     }
+
+
+@router.post("/me/notifications/read-all")
+async def mark_all_read(user: User = Depends(current_user), db: AsyncSession = Depends(get_db)) -> dict:
+    result = await db.execute(
+        update(Notification)
+        .where(Notification.user_id == user.id, Notification.read.is_(False))
+        .values(read=True)
+    )
+    await db.commit()
+    return {"updated": int(result.rowcount or 0)}
 
 
 @router.post("/me/notifications/{notification_id}/read")
