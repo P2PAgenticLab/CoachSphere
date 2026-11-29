@@ -1,0 +1,248 @@
+{
+  "id": "cssa-filter-reason",
+  "title": "The proposition you filtered out",
+  "summary": "Write the winner and the offer you removed, with the field that removed it.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Name the failure before you call the work done",
+    "Leave a check someone else can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "pega-decisioning"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name the check and what this week will not ship.",
+    "client": "A reviewer should rerun the check without you in the room.",
+    "student": "Define the check, then give one example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "filter-1",
+        "type": "multiple_choice",
+        "prompt": "What do you write besides the winning proposition?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The offer you filtered out, and why"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The offer you filtered out, and why"
+      },
+      {
+        "id": "filter-2",
+        "type": "multiple_choice",
+        "prompt": "What is a filter reason?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A field and the value that removed the offer"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A field and the value that removed the offer"
+      },
+      {
+        "id": "filter-3",
+        "type": "multiple_choice",
+        "prompt": "When are the shape names good enough?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When you can explain the result without opening the canvas"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "When you can explain the result without opening the canvas"
+      },
+      {
+        "id": "filter-4",
+        "type": "multiple_choice",
+        "prompt": "What do two inputs that should differ prove?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The results differ, or you admit the strategy ignores the input"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The results differ, or you admit the strategy ignores the input"
+      },
+      {
+        "id": "filter-5",
+        "type": "multiple_choice",
+        "prompt": "When do you store the result on the case?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When a later step reads it"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "When a later step reads it"
+      },
+      {
+        "id": "filter-6",
+        "type": "multiple_choice",
+        "prompt": "What is a bad filter?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "One that removes the offer the customer should have seen, with no value you can point to"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "One that removes the offer the customer should have seen, with no value you can point to"
+      },
+      {
+        "id": "filter-7",
+        "type": "multiple_choice",
+        "prompt": "What do you refuse to treat as an explanation?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The picture of the canvas"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The picture of the canvas"
+      },
+      {
+        "id": "filter-8",
+        "type": "multiple_choice",
+        "prompt": "What is the unused property test?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Would a later step break if you deleted it"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Would a later step break if you deleted it"
+      },
+      {
+        "id": "filter-9",
+        "type": "short_answer",
+        "prompt": "What pair does the result include?",
+        "rubric": "Write the proposition you chose and the one you filtered out.",
+        "sampleAnswer": "Expected reply: Write the proposition you chose and the one you filtered out.",
+        "keywords": [
+          "winner",
+          "removed"
+        ],
+        "explanation": "Write the proposition you chose and the one you filtered out."
+      },
+      {
+        "id": "filter-10",
+        "type": "short_answer",
+        "prompt": "What makes two inputs a real test?",
+        "rubric": "If the business expects different results, the strategy returns different propositions.",
+        "sampleAnswer": "Expected reply: If the business expects different results, the strategy returns different propositions.",
+        "keywords": [
+          "differ",
+          "results"
+        ],
+        "explanation": "If the business expects different results, the strategy returns different propositions."
+      }
+    ]
+  }
+}

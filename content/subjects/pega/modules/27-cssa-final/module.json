@@ -1,0 +1,10 @@
+{
+  "id": "cssa-final",
+  "title": "CSSA final",
+  "summary": "Eligibility, a timeout, and who may submit.",
+  "status": "published",
+  "lessons": [
+    "cssa-filter-reason",
+    "pega-cssa-final"
+  ]
+}
