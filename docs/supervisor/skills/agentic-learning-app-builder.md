@@ -39,6 +39,7 @@ Goal: build a training and learning product that interviews the learner, maps a 
 - After a graded miss, link to the practice deck from the score. After a review grade, say when that item returns. Do not claim either sentence is a measured gain.
 - Open the practice list on the due items. Do not hide them behind an extra click. Show the explanation only after the learner has tried to recall the answer.
 - From the screen where the learner is studying, link to the practice deck and show how many items are due.
+- A mentor note needs the task and the result before it is saved. An empty form is not feedback.
 
 ## Output
 Taxonomy and role maps, intake and plan contracts, quiz and grading rules, dashboard fields, and tests for plan structure and the no-key demo path.

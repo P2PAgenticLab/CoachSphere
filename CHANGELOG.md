@@ -187,3 +187,4 @@
 - Retro 04 records features 7 and 8. The builder skills now cover fixed routes before id routes, nav counts in the link name, and a practice link from the study screen.
 - A mentor grade waits until situation, task, action, and result are filled, and that status is announced.
 - The public certificate page announces the loaded title and names the PDF link and the LinkedIn control.
+- Retro 05 records features 9 and 10. The builder skills now cover polite live regions, named new tabs, mentor task and result, and text queries that must stay on the visible line.

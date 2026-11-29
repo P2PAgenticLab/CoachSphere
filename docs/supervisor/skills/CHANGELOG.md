@@ -15,3 +15,7 @@
 - nextjs-react-architect: put a nav count in the link's accessible name.
 - principal-web-compliance-accessibility: a count beside a link is part of the link name.
 - agentic-learning-app-builder: from the study screen, link to the practice deck and show how many items are due.
+- principal-web-compliance-accessibility: fetched content uses a polite live region, and a new tab is named in the control.
+- senior-software-engineer: a hidden duplicate of visible text must not make a loose text query match twice.
+- agentic-learning-app-builder: a mentor note needs the task and the result before it is saved.
+- nextjs-react-architect: a fetched public result is announced with aria-live polite.
