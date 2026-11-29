@@ -1,0 +1,11 @@
+# Held on purpose. Remove a line when the package can move.
+# pytest-asyncio 0.25 requires pytest<9, so pytest stays on 8.3.4.
+PYSEC-2026-1845
+# fastapi 0.115.6 pins starlette 0.41.x.
+PYSEC-2026-161
+PYSEC-2026-1941
+PYSEC-2026-1942
+PYSEC-2026-2280
+PYSEC-2026-2281
+PYSEC-2026-248
+PYSEC-2026-249
