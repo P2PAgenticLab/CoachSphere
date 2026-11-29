@@ -1,0 +1,248 @@
+{
+  "id": "bsa-friday-scope",
+  "title": "Friday checkpoint: the scope line",
+  "summary": "Read the in-scope stage and the non-goal out loud.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Say what passed before you add scope",
+    "Leave a note someone else can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": true,
+  "skillIds": [
+    "pega-requirements"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name what passed and what is still out.",
+    "client": "A reviewer should rerun the check without you in the room.",
+    "student": "Define it, then one example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "fscope-1",
+        "type": "multiple_choice",
+        "prompt": "What two sentences are the scope checkpoint?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "What this release finishes, and what it will not start"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it where nobody can test it"
+          },
+          {
+            "id": "d",
+            "text": "Copy a template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "One sentence is how surprises happen."
+      },
+      {
+        "id": "fscope-2",
+        "type": "multiple_choice",
+        "prompt": "What kind of non-goal do you read?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A tempting one, with who asked and why it stays out"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it where nobody can test it"
+          },
+          {
+            "id": "d",
+            "text": "Copy a template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "An unnamed non-goal comes back as a story."
+      },
+      {
+        "id": "fscope-3",
+        "type": "multiple_choice",
+        "prompt": "What do you do with an assumption past its date?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Confirm it or name the owner of the open risk"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it where nobody can test it"
+          },
+          {
+            "id": "d",
+            "text": "Copy a template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A date with no result is not a log."
+      },
+      {
+        "id": "fscope-4",
+        "type": "multiple_choice",
+        "prompt": "When must the estimate change?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When the non-goal list changed"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it where nobody can test it"
+          },
+          {
+            "id": "d",
+            "text": "Copy a template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Do not keep last week's number beside a new promise."
+      },
+      {
+        "id": "fscope-5",
+        "type": "multiple_choice",
+        "prompt": "When do you stop the checkpoint?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When both sentences are written"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it where nobody can test it"
+          },
+          {
+            "id": "d",
+            "text": "Copy a template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Adding a stage turns it into a workshop."
+      },
+      {
+        "id": "fscope-6",
+        "type": "multiple_choice",
+        "prompt": "What is a surprise in the demo?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Work that was never written as out of scope"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it where nobody can test it"
+          },
+          {
+            "id": "d",
+            "text": "Copy a template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Say the non-goal out loud."
+      },
+      {
+        "id": "fscope-7",
+        "type": "multiple_choice",
+        "prompt": "Who is named on a tempting non-goal?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The person who asked for it"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it where nobody can test it"
+          },
+          {
+            "id": "d",
+            "text": "Copy a template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Otherwise it has no defender and no boundary."
+      },
+      {
+        "id": "fscope-8",
+        "type": "multiple_choice",
+        "prompt": "What is not the point of this Friday?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Designing a new stage"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it where nobody can test it"
+          },
+          {
+            "id": "d",
+            "text": "Copy a template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The checkpoint checks the boundary you already set."
+      },
+      {
+        "id": "fscope-9",
+        "type": "short_answer",
+        "prompt": "What does the second sentence prevent?",
+        "rubric": "A surprise in the demo.",
+        "sampleAnswer": "Expected reply: The sentence about what you will not start prevents a demo surprise.",
+        "keywords": [
+          "surprise",
+          "start"
+        ],
+        "explanation": "Write the non-goal."
+      },
+      {
+        "id": "fscope-10",
+        "type": "short_answer",
+        "prompt": "What two outcomes can an assumption past its date have?",
+        "rubric": "Confirmed, or still open with an owner.",
+        "sampleAnswer": "Expected reply: Confirm it, or name the owner if it is still open.",
+        "keywords": [
+          "confirmed",
+          "owner"
+        ],
+        "explanation": "A passed date needs a result."
+      }
+    ]
+  }
+}

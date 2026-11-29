@@ -1,0 +1,10 @@
+{
+  "id": "bsa-checks",
+  "title": "BSA checkpoints",
+  "summary": "Friday checks for a case path and a scope boundary.",
+  "status": "published",
+  "lessons": [
+    "bsa-friday-case",
+    "bsa-friday-scope"
+  ]
+}
