@@ -32,10 +32,24 @@ export function buildMonthlyPlan(topics: string[]): MonthlyPlan {
     throw new Error("A monthly plan needs at least one topic");
   }
   const sessions: MonthSession[] = [];
+  const learnDays = 16;
+  const enoughLessons = focus.length >= learnDays;
+  const enoughForCheckpoints = focus.length >= learnDays + 4;
+  let learnIndex = 0;
+  let checkpointIndex = 0;
   for (let week = 1; week <= 4; week += 1) {
     for (const weekday of WEEKDAYS) {
-      const topic = focus[(sessions.length + week) % focus.length];
       const checkpoint = weekday === "Fri";
+      let topic: string;
+      if (!checkpoint && enoughLessons) {
+        topic = focus[learnIndex];
+        learnIndex += 1;
+      } else if (checkpoint && enoughForCheckpoints) {
+        topic = focus[learnDays + checkpointIndex];
+        checkpointIndex += 1;
+      } else {
+        topic = focus[(sessions.length + week) % focus.length];
+      }
       sessions.push({
         id: `w${week}-${weekday.toLowerCase()}`,
         week,
