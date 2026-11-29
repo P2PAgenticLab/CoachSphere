@@ -41,9 +41,13 @@ init_db(os.environ["DATABASE_URL"])
 
 @pytest.fixture(autouse=True)
 async def _engine_per_test():
+    from app.rate_limit import reset
+
+    reset()
     await dispose_db()
     init_db(os.environ["DATABASE_URL"])
     yield
+    reset()
     await dispose_db()
 
 
