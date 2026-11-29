@@ -2,6 +2,11 @@ import { expect, test } from "@playwright/test";
 
 test("a missed quiz question links to the review deck", async ({ page }) => {
   const email = `e2e-miss-${Date.now()}@p2psofttek.com`;
+  await page.goto("/");
+  await page.getByLabel("Name").fill("Miss Learner");
+  await page.getByRole("button", { name: "Enter the desk" }).click();
+  await expect(page.getByRole("link", { name: "Conversation" })).toBeVisible();
+
   await page.goto("/signup");
   await page.getByLabel("Name").fill("Miss Learner");
   await page.getByLabel("Email").fill(email);
