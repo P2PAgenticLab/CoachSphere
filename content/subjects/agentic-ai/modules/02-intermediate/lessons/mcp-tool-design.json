@@ -1,0 +1,248 @@
+{
+  "id": "mcp-tool-design",
+  "title": "MCP and tool design",
+  "summary": "A tool is a named function with a schema, a permission, and a result the model cannot widen.",
+  "durationMinutes": 35,
+  "objectives": [
+    "Say what the check is before you change the system",
+    "Keep the failure visible to the next person"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "agentic-systems"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name the check, the owner, and what you will roll back.",
+    "client": "For your team, a reviewer should see the same stop without running the system.",
+    "student": "In an interview, give the definition first, then one small example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "mcp-1",
+        "type": "multiple_choice",
+        "prompt": "Who runs the tool?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Your process, after it checks the schema, the permission, and the budget"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope the model is careful"
+          },
+          {
+            "id": "d",
+            "text": "Edit the running copy in place"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The model proposes. The process runs."
+      },
+      {
+        "id": "mcp-2",
+        "type": "multiple_choice",
+        "prompt": "What does a schema do before the tool runs?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "It rejects arguments that are the wrong shape"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope the model is careful"
+          },
+          {
+            "id": "d",
+            "text": "Edit the running copy in place"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Bad arguments stop at the schema."
+      },
+      {
+        "id": "mcp-3",
+        "type": "multiple_choice",
+        "prompt": "What should a tool result omit?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Secrets, stack traces, and rows the caller cannot read"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope the model is careful"
+          },
+          {
+            "id": "d",
+            "text": "Edit the running copy in place"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A wide result teaches a wider call."
+      },
+      {
+        "id": "mcp-4",
+        "type": "multiple_choice",
+        "prompt": "What is Model Context Protocol here?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A way to list tools, call one, and return data"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope the model is careful"
+          },
+          {
+            "id": "d",
+            "text": "Edit the running copy in place"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The protocol is the boundary, not the permission."
+      },
+      {
+        "id": "mcp-5",
+        "type": "multiple_choice",
+        "prompt": "Why keep the tool list short?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A long menu is easy to misread"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope the model is careful"
+          },
+          {
+            "id": "d",
+            "text": "Edit the running copy in place"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Start with the first-day calls."
+      },
+      {
+        "id": "mcp-6",
+        "type": "multiple_choice",
+        "prompt": "How should a timeout look to the model?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "As a result that says timeout, not as an empty object"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope the model is careful"
+          },
+          {
+            "id": "d",
+            "text": "Edit the running copy in place"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Different failures need different results."
+      },
+      {
+        "id": "mcp-7",
+        "type": "multiple_choice",
+        "prompt": "When do you add a tool?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When a fixture shows the model needed it and was refused"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope the model is careful"
+          },
+          {
+            "id": "d",
+            "text": "Edit the running copy in place"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A fixture is the reason."
+      },
+      {
+        "id": "mcp-8",
+        "type": "multiple_choice",
+        "prompt": "What does the model do with a tool?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "It proposes a call"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope the model is careful"
+          },
+          {
+            "id": "d",
+            "text": "Edit the running copy in place"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The proposal is not the run."
+      },
+      {
+        "id": "mcp-9",
+        "type": "short_answer",
+        "prompt": "What three checks happen before a tool runs?",
+        "rubric": "Schema, permission, and budget.",
+        "sampleAnswer": "Expected reply: Check the schema, the permission, and the budget before the tool runs.",
+        "keywords": [
+          "schema",
+          "permission"
+        ],
+        "explanation": "All three sit in your process."
+      },
+      {
+        "id": "mcp-10",
+        "type": "short_answer",
+        "prompt": "What do you return when permission is denied?",
+        "rubric": "A result the model can read, not a secret or a stack.",
+        "sampleAnswer": "Expected reply: Return a denied status the model can read, and do not include a secret or a stack trace.",
+        "keywords": [
+          "denied",
+          "secret"
+        ],
+        "explanation": "The denial is data."
+      }
+    ]
+  }
+}

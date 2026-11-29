@@ -1,0 +1,12 @@
+{
+  "id": "intermediate",
+  "title": "Agentic AI intermediate",
+  "summary": "Several agents, a tool boundary, a stop rule, and a fixture that can fail.",
+  "status": "published",
+  "lessons": [
+    "multi-agent-orchestration",
+    "mcp-tool-design",
+    "guardrails",
+    "evals"
+  ]
+}

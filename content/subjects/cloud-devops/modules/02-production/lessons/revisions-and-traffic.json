@@ -1,0 +1,248 @@
+{
+  "id": "revisions-and-traffic",
+  "title": "Revisions and traffic",
+  "summary": "A Cloud Run revision is immutable. Traffic moves on purpose, and a bad revision can take zero percent.",
+  "durationMinutes": 35,
+  "objectives": [
+    "Say what the check is before you change the system",
+    "Keep the failure visible to the next person"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "cloud-foundations"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name the check, the owner, and what you will roll back.",
+    "client": "For your team, a reviewer should see the same stop without running the system.",
+    "student": "In an interview, give the definition first, then one small example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "rev-1",
+        "type": "multiple_choice",
+        "prompt": "How do you change what Cloud Run is running?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Deploy a new revision"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope the model is careful"
+          },
+          {
+            "id": "d",
+            "text": "Edit the running copy in place"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Revisions are immutable."
+      },
+      {
+        "id": "rev-2",
+        "type": "multiple_choice",
+        "prompt": "How should production traffic move?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A small share first, then the rest after you watch errors"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope the model is careful"
+          },
+          {
+            "id": "d",
+            "text": "Edit the running copy in place"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Look before you move the rest."
+      },
+      {
+        "id": "rev-3",
+        "type": "multiple_choice",
+        "prompt": "What identifies the image you shipped?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The digest"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope the model is careful"
+          },
+          {
+            "id": "d",
+            "text": "Edit the running copy in place"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A moving tag is not an identity."
+      },
+      {
+        "id": "rev-4",
+        "type": "multiple_choice",
+        "prompt": "When do you delete the previous revision?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "After the new one has served a full peak"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope the model is careful"
+          },
+          {
+            "id": "d",
+            "text": "Edit the running copy in place"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The previous revision is the rollback."
+      },
+      {
+        "id": "rev-5",
+        "type": "multiple_choice",
+        "prompt": "What does a finished deploy command mean?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The API accepted the revision"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope the model is careful"
+          },
+          {
+            "id": "d",
+            "text": "Edit the running copy in place"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Acceptance is not health."
+      },
+      {
+        "id": "rev-6",
+        "type": "multiple_choice",
+        "prompt": "What should a revision that fails startup receive?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "No traffic"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope the model is careful"
+          },
+          {
+            "id": "d",
+            "text": "Edit the running copy in place"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Do not point users at a crash loop."
+      },
+      {
+        "id": "rev-7",
+        "type": "multiple_choice",
+        "prompt": "What belongs in the release note?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The digest, the percent you moved, and who can roll back"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope the model is careful"
+          },
+          {
+            "id": "d",
+            "text": "Edit the running copy in place"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The note has to be enough to undo the change."
+      },
+      {
+        "id": "rev-8",
+        "type": "multiple_choice",
+        "prompt": "What is a rollback?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Sending traffic back to the previous revision"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope the model is careful"
+          },
+          {
+            "id": "d",
+            "text": "Edit the running copy in place"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Traffic is the switch."
+      },
+      {
+        "id": "rev-9",
+        "type": "short_answer",
+        "prompt": "What do you write down before you move the rest of the traffic?",
+        "rubric": "The digest, the first percent, and the revision you can return to.",
+        "sampleAnswer": "Expected reply: Write the image digest, the first traffic percent, and the revision you would send traffic back to.",
+        "keywords": [
+          "digest",
+          "percent"
+        ],
+        "explanation": "Those three make the change reversible."
+      },
+      {
+        "id": "rev-10",
+        "type": "short_answer",
+        "prompt": "Why keep the previous revision?",
+        "rubric": "It is the rollback until the new revision has served a peak.",
+        "sampleAnswer": "Expected reply: Keep it so you can send traffic back until the new revision has served a full peak.",
+        "keywords": [
+          "rollback",
+          "peak"
+        ],
+        "explanation": "Tidying early removes the way back."
+      }
+    ]
+  }
+}

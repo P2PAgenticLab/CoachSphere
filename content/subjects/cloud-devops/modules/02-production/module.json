@@ -1,0 +1,11 @@
+{
+  "id": "production",
+  "title": "Cloud Run production",
+  "summary": "Revisions, traffic, secrets, and a signal you can page on.",
+  "status": "published",
+  "lessons": [
+    "revisions-and-traffic",
+    "secrets-and-service-accounts",
+    "production-observability"
+  ]
+}

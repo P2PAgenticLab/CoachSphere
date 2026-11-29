@@ -1,0 +1,248 @@
+{
+  "id": "guardrails",
+  "title": "Guardrails",
+  "summary": "A guardrail is a check outside the model: what it may see, what it may do, and when to stop.",
+  "durationMinutes": 35,
+  "objectives": [
+    "Say what the check is before you change the system",
+    "Keep the failure visible to the next person"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "evals-and-guardrails"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name the check, the owner, and what you will roll back.",
+    "client": "For your team, a reviewer should see the same stop without running the system.",
+    "student": "In an interview, give the definition first, then one small example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "guard-1",
+        "type": "multiple_choice",
+        "prompt": "What is a guardrail?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A check your process runs on the way in and on the way out"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope the model is careful"
+          },
+          {
+            "id": "d",
+            "text": "Edit the running copy in place"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Advice in a prompt is not a check."
+      },
+      {
+        "id": "guard-2",
+        "type": "multiple_choice",
+        "prompt": "Where should the tool check live?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "On the gateway, by tool id"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope the model is careful"
+          },
+          {
+            "id": "d",
+            "text": "Edit the running copy in place"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The model cannot skip the gateway."
+      },
+      {
+        "id": "guard-3",
+        "type": "multiple_choice",
+        "prompt": "What should the learner see when you stop?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A short reason"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope the model is careful"
+          },
+          {
+            "id": "d",
+            "text": "Edit the running copy in place"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A silent stop looks broken."
+      },
+      {
+        "id": "guard-4",
+        "type": "multiple_choice",
+        "prompt": "What belongs in code rather than in a second model?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The rule that returns the same result for the same input"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope the model is careful"
+          },
+          {
+            "id": "d",
+            "text": "Edit the running copy in place"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A model can be talked out of a rule."
+      },
+      {
+        "id": "guard-5",
+        "type": "multiple_choice",
+        "prompt": "What do you drop on the way in?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Secrets and text this user may not see"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope the model is careful"
+          },
+          {
+            "id": "d",
+            "text": "Edit the running copy in place"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The model should not see what the user cannot."
+      },
+      {
+        "id": "guard-6",
+        "type": "multiple_choice",
+        "prompt": "When do you widen the tool list?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When the task is wrong, not because the stop is annoying"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope the model is careful"
+          },
+          {
+            "id": "d",
+            "text": "Edit the running copy in place"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "An annoying stop is a signal, not a reason to delete the rule."
+      },
+      {
+        "id": "guard-7",
+        "type": "multiple_choice",
+        "prompt": "What request should the inbound check refuse?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A request for the finished exercise"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope the model is careful"
+          },
+          {
+            "id": "d",
+            "text": "Edit the running copy in place"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The finished answer is the leak."
+      },
+      {
+        "id": "guard-8",
+        "type": "multiple_choice",
+        "prompt": "When does the outbound check stop the loop?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When the budget is spent or the tool is not allowed"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope the model is careful"
+          },
+          {
+            "id": "d",
+            "text": "Edit the running copy in place"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Budget and permission are stops."
+      },
+      {
+        "id": "guard-9",
+        "type": "short_answer",
+        "prompt": "What is the difference between a prompt reminder and a gateway filter?",
+        "rubric": "A reminder is advice. A filter is a rule the model cannot skip.",
+        "sampleAnswer": "Expected reply: A prompt reminder is advice. A filter on the tool gateway is a rule the model cannot skip.",
+        "keywords": [
+          "advice",
+          "gateway"
+        ],
+        "explanation": "The rule has to run outside the model."
+      },
+      {
+        "id": "guard-10",
+        "type": "short_answer",
+        "prompt": "What three reasons can you show when you stop?",
+        "rubric": "Budget spent, tool not allowed, or a request for the answer key.",
+        "sampleAnswer": "Expected reply: Show that the budget was spent, the tool is not allowed, or the request asked for the answer key.",
+        "keywords": [
+          "budget",
+          "allowed"
+        ],
+        "explanation": "The reason belongs in the fixture."
+      }
+    ]
+  }
+}
