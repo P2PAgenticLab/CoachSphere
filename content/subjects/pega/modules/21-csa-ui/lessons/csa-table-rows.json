@@ -1,0 +1,248 @@
+{
+  "id": "csa-table-rows",
+  "title": "Where a table gets its rows",
+  "summary": "A table names its source, the column that identifies a row, and what empty means.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Name the failure before you call the work done",
+    "Leave a check someone else can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "pega-ui"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name the check and what this week will not ship.",
+    "client": "A reviewer should rerun the check without you in the room.",
+    "student": "Define the check, then give one example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "rows-1",
+        "type": "multiple_choice",
+        "prompt": "What counts as a table source?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A page list, a data page, or a report you can name"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A page list, a data page, or a report you can name"
+      },
+      {
+        "id": "rows-2",
+        "type": "multiple_choice",
+        "prompt": "Which columns stay?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The identity column and the status the user uses to choose"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The identity column and the status the user uses to choose"
+      },
+      {
+        "id": "rows-3",
+        "type": "multiple_choice",
+        "prompt": "What must an empty table tell apart?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "No matches for the filter, and a list that never loaded"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "No matches for the filter, and a list that never loaded"
+      },
+      {
+        "id": "rows-4",
+        "type": "multiple_choice",
+        "prompt": "How many actions does selecting a row have?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "One: open it, or add it to the case"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "One: open it, or add it to the case"
+      },
+      {
+        "id": "rows-5",
+        "type": "multiple_choice",
+        "prompt": "When does the table refresh?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When the source or the filter changes"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "When the source or the filter changes"
+      },
+      {
+        "id": "rows-6",
+        "type": "multiple_choice",
+        "prompt": "What do you write beside the table first?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The source"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The source"
+      },
+      {
+        "id": "rows-7",
+        "type": "multiple_choice",
+        "prompt": "What is noise on a table?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A column nobody filters on and nobody uses to choose"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A column nobody filters on and nobody uses to choose"
+      },
+      {
+        "id": "rows-8",
+        "type": "multiple_choice",
+        "prompt": "What is the identity column for?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "So the user can tell one row from the next"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "So the user can tell one row from the next"
+      },
+      {
+        "id": "rows-9",
+        "type": "short_answer",
+        "prompt": "What two facts do you name before the columns?",
+        "rubric": "Name the source and what an empty table means.",
+        "sampleAnswer": "Expected reply: Name the source and what an empty table means.",
+        "keywords": [
+          "source",
+          "empty"
+        ],
+        "explanation": "Name the source and what an empty table means."
+      },
+      {
+        "id": "rows-10",
+        "type": "short_answer",
+        "prompt": "What is the one result of selecting a row?",
+        "rubric": "Pick one: open the row, or add it to the case.",
+        "sampleAnswer": "Expected reply: Pick one: open the row, or add it to the case.",
+        "keywords": [
+          "open",
+          "add"
+        ],
+        "explanation": "Pick one: open the row, or add it to the case."
+      }
+    ]
+  }
+}
