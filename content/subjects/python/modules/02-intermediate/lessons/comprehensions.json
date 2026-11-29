@@ -1,0 +1,149 @@
+{
+  "id": "comprehensions",
+  "title": "Comprehensions",
+  "summary": "Build a new list or dict in one expression, and keep side effects in a plain loop.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Build a filtered list without changing the input",
+    "Use a for loop when the point is a side effect"
+  ],
+  "exercise": false,
+  "checkpoint": false,
+  "skillIds": ["python"],
+  "trackNotes": {
+    "employee": "On a P2P service, a comprehension that appends to a shared list is a loop. Write the loop so the next reader can see the effect.",
+    "client": "For your team, a filtered list of valid rows should not print and should not mutate the source.",
+    "student": "A hiring loop will ask when a comprehension is the wrong tool. The answer is a side effect or a loop that needs the index."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "comprehensions-1",
+        "type": "multiple_choice",
+        "prompt": "What does [n * n for n in nums] build?",
+        "choices": [
+          {"id": "a", "text": "A new list of squares"},
+          {"id": "b", "text": "The same list, with each item replaced"},
+          {"id": "c", "text": "A dict of squares"},
+          {"id": "d", "text": "A printed line per number"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A list comprehension returns a new list. The input is unchanged."
+      },
+      {
+        "id": "comprehensions-2",
+        "type": "multiple_choice",
+        "prompt": "What does a list comprehension return for an empty input?",
+        "choices": [
+          {"id": "a", "text": "An empty list"},
+          {"id": "b", "text": "None"},
+          {"id": "c", "text": "0"},
+          {"id": "d", "text": "The original input"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "There are no items to keep, so the new list is empty."
+      },
+      {
+        "id": "comprehensions-3",
+        "type": "multiple_choice",
+        "prompt": "What does the if clause in [s for s in scores if s >= 80] do?",
+        "choices": [
+          {"id": "a", "text": "Keeps only the scores that clear the bar"},
+          {"id": "b", "text": "Stops the whole function"},
+          {"id": "c", "text": "Prints the failing scores"},
+          {"id": "d", "text": "Sorts the scores"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The if is a filter. Items that fail it are left out of the new list."
+      },
+      {
+        "id": "comprehensions-4",
+        "type": "multiple_choice",
+        "prompt": "When is a comprehension the wrong tool?",
+        "choices": [
+          {"id": "a", "text": "When the point is a side effect, such as printing or writing a file"},
+          {"id": "b", "text": "When you need a new list"},
+          {"id": "c", "text": "When the input might be empty"},
+          {"id": "d", "text": "When the values are integers"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A comprehension is for the collection it returns. A side effect belongs in a for loop."
+      },
+      {
+        "id": "comprehensions-5",
+        "type": "multiple_choice",
+        "prompt": "Two rows share a name in {row['name']: row['id'] for row in rows}. What happens?",
+        "choices": [
+          {"id": "a", "text": "The later id overwrites the earlier one"},
+          {"id": "b", "text": "Python raises KeyError"},
+          {"id": "c", "text": "Both ids are kept in a list"},
+          {"id": "d", "text": "The dict is empty"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A dict key is unique. Assigning it again replaces the value."
+      },
+      {
+        "id": "comprehensions-6",
+        "type": "scenario",
+        "scenario": "You need the ports that are digits, and you must not print.",
+        "prompt": "Which expression matches that job?",
+        "choices": [
+          {"id": "a", "text": "[int(row['port']) for row in rows if row['port'].isdigit()]"},
+          {"id": "b", "text": "print(row['port']) for row in rows"},
+          {"id": "c", "text": "rows.append(row) for row in rows"},
+          {"id": "d", "text": "rows.clear()"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The comprehension builds a new list and drops rows that are not digits."
+      },
+      {
+        "id": "comprehensions-7",
+        "type": "multiple_choice",
+        "prompt": "What happens to the input list when you build a comprehension from it?",
+        "choices": [
+          {"id": "a", "text": "It stays as it was"},
+          {"id": "b", "text": "It is sorted in place"},
+          {"id": "c", "text": "It is cleared"},
+          {"id": "d", "text": "It becomes a dict"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The comprehension allocates a new collection. It does not rewrite the source."
+      },
+      {
+        "id": "comprehensions-8",
+        "type": "short_answer",
+        "prompt": "Why is a comprehension a poor way to print every score?",
+        "rubric": "Printing is a side effect. The comprehension's result would be unused.",
+        "sampleAnswer": "The point is the print, not a new list. A for loop shows that effect. A comprehension would build a list nobody uses.",
+        "keywords": ["side", "loop"],
+        "explanation": "Use a comprehension when you need the collection it returns."
+      },
+      {
+        "id": "comprehensions-9",
+        "type": "multiple_choice",
+        "prompt": "When would you prefer a plain for loop over a comprehension?",
+        "choices": [
+          {"id": "a", "text": "When you need the index, or you are changing other state"},
+          {"id": "b", "text": "When the result is a short list of squares"},
+          {"id": "c", "text": "When the input is empty"},
+          {"id": "d", "text": "When every item is a string"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Index-heavy loops and side effects stay clearer as statements."
+      },
+      {
+        "id": "comprehensions-10",
+        "type": "multiple_choice",
+        "prompt": "What does {row['name']: row['id'] for row in rows} return?",
+        "choices": [
+          {"id": "a", "text": "A new dict from name to id"},
+          {"id": "b", "text": "A list of names"},
+          {"id": "c", "text": "The same list of rows"},
+          {"id": "d", "text": "None"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A dict comprehension returns a dict. The rows list is left alone."
+      }
+    ]
+  }
+}

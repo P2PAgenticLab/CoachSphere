@@ -5,6 +5,7 @@
   "status": "published",
   "lessons": [
     "objects-files-tests",
+    "comprehensions",
     "checkpoint-intermediate",
     "packaging-and-tests",
     "pytest-deep-dive",
