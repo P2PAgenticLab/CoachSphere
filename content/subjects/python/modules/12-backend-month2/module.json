@@ -1,0 +1,29 @@
+{
+  "id": "backend-month2",
+  "title": "Python backend month 2",
+  "summary": "Contracts, access, and signals, plus checkpoints and a final.",
+  "status": "published",
+  "lessons": [
+    "be-m2-contract",
+    "be-m2-schema",
+    "be-m2-404",
+    "be-m2-422",
+    "be-m2-authn",
+    "be-m2-authz",
+    "be-m2-secret",
+    "be-m2-log",
+    "be-m2-page",
+    "be-m2-trace",
+    "be-m2-limit",
+    "be-m2-idem",
+    "be-m2-timeout",
+    "be-m2-health",
+    "be-m2-owner",
+    "be-m2-review",
+    "be-m2-friday-status",
+    "be-m2-friday-secret",
+    "be-m2-friday-id",
+    "be-m2-friday-page",
+    "python-backend-advanced-final"
+  ]
+}
