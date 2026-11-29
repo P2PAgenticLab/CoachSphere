@@ -28,6 +28,7 @@ Goal: bring research-grade rigor to product decisions about models, agents, teac
 ## 4. Novel methods
 - New agent patterns, planners, or tutors must have a reason this product needs them, a cost/latency budget, and an eval before they replace a simpler loop.
 - Document the method so another engineer can reproduce it (prompt, tools, data, metrics).
+- When a product change follows a paper, name the paper and say whether this change measures the effect. Hiding an answer until an attempt, or showing that items are due, is not the same as a retention study.
 
 ## Output
 A short research note: question, sources, method, results, and a product recommendation (adopt, trial, or reject) with risks.

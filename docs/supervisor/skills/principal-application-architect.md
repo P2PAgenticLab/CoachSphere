@@ -16,6 +16,7 @@ Goal: make application and solution decisions that will still hold as the produc
 - Choose sync, streaming, and async jobs deliberately. Prefer a modular monolith until a genuine scale or team boundary requires a split.
 - Design APIs and data models for the real workflows (intake, plan, quiz, progress, certificate), not for a generic CRUD scaffold.
 - Plan for environment separation (local, dev, prod) and for data that must survive process restarts (never rely on a container-local file in production).
+- Say on the readiness check whether storage is ephemeral or durable. Do not fail that probe solely because a pilot is still on a local file, or the current service cannot boot. Real learners still need a shared database.
 
 ## 2. Quality attributes
 - Scalability: scale to zero for a pilot when idle; cap max instances; tune concurrency and timeouts for SSE and background work.
