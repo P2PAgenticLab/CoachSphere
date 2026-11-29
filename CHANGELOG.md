@@ -149,3 +149,4 @@
 - Pega CSSA month 2 adds 16 lesson days, four Friday checkpoints, and an advanced final. Each lesson has a 10-question bank and a Pega Academy link.
 - Pega LSA month 2 adds 16 lesson days, four Friday checkpoints, and an advanced final. Each lesson has a 10-question bank and a Pega Academy link.
 - Cloud and DevOps month 2 adds 16 lesson days, four Friday checkpoints, and an advanced final. Each lesson has a 10-question bank.
+- Analytics engineer month 2 adds 16 lesson days, four Friday checkpoints, and an advanced final. Each lesson has a 10-question bank.

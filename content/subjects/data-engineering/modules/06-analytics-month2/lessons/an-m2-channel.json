@@ -1,0 +1,249 @@
+{
+  "id": "an-m2-channel",
+  "title": "A package the warehouse has",
+  "summary": "A laptop-only package fails at the call. Name the channel or do not import it.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Name the failure before you call the day done",
+    "Leave a sentence someone else can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "planMonth": 2,
+  "skillIds": [
+    "snowflake"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, this month 2 day stays off month 1.",
+    "client": "A reviewer repeats the check without you.",
+    "student": "Write the four beats, then one failure."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "az12-1",
+        "type": "multiple_choice",
+        "prompt": "What is the first check in A package the warehouse has?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "the check named by A package the warehouse has"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy last month's answer"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "the check named by A package the warehouse has"
+      },
+      {
+        "id": "az12-2",
+        "type": "multiple_choice",
+        "prompt": "What do you write down before you extend A package the warehouse has?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The failure someone else can rerun"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy last month's answer"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The failure someone else can rerun"
+      },
+      {
+        "id": "az12-3",
+        "type": "multiple_choice",
+        "prompt": "What makes A package the warehouse has finished for the day?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "One sentence a reviewer can repeat"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy last month's answer"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "One sentence a reviewer can repeat"
+      },
+      {
+        "id": "az12-4",
+        "type": "multiple_choice",
+        "prompt": "What do you refuse to add to A package the warehouse has?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A second topic that hides the check"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy last month's answer"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A second topic that hides the check"
+      },
+      {
+        "id": "az12-5",
+        "type": "multiple_choice",
+        "prompt": "Who is A package the warehouse has for?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The next person who was not in the room"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy last month's answer"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The next person who was not in the room"
+      },
+      {
+        "id": "az12-6",
+        "type": "multiple_choice",
+        "prompt": "When do you stop A package the warehouse has?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When the check and the failure are both written"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy last month's answer"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "When the check and the failure are both written"
+      },
+      {
+        "id": "az12-7",
+        "type": "multiple_choice",
+        "prompt": "What is not evidence for A package the warehouse has?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A screenshot with no sentence"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy last month's answer"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A screenshot with no sentence"
+      },
+      {
+        "id": "az12-8",
+        "type": "multiple_choice",
+        "prompt": "What belongs in the note for A package the warehouse has?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "the check named by A package the warehouse has"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy last month's answer"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "the check named by A package the warehouse has"
+      },
+      {
+        "id": "az12-9",
+        "type": "short_answer",
+        "prompt": "What check does A package the warehouse has demand?",
+        "rubric": "The failure and the sentence a reviewer can repeat.",
+        "sampleAnswer": "Expected reply: The failure and the sentence a reviewer can repeat.",
+        "keywords": [
+          "failure",
+          "reviewer"
+        ],
+        "explanation": "The failure and the sentence a reviewer can repeat."
+      },
+      {
+        "id": "az12-10",
+        "type": "short_answer",
+        "prompt": "What do you leave out of A package the warehouse has?",
+        "rubric": "A second topic that the day did not name.",
+        "sampleAnswer": "Expected reply: A second topic that the day did not name.",
+        "keywords": [
+          "second",
+          "topic"
+        ],
+        "explanation": "A second topic that the day did not name."
+      }
+    ]
+  }
+}
