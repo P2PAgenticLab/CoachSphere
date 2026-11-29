@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import type { PublicCatalog } from "@/lib/content/types";
 import type { LearnerProfile } from "@/lib/progress/profile";
+import { isLocale, LOCALE_KEY, translate, type Locale } from "@/lib/i18n/messages";
 
 export function TopBar({
   catalog,
@@ -16,6 +18,14 @@ export function TopBar({
   const continueHref = profile.lastSubjectId && profile.lastLessonId
     ? `/learn/${profile.lastSubjectId}/${profile.lastLessonId}`
     : firstLessonHref(catalog);
+  const [locale, setLocale] = useState<Locale>(() => {
+    if (typeof window === "undefined") return "en";
+    const saved = window.localStorage.getItem(LOCALE_KEY) ?? "";
+    return isLocale(saved) ? saved : "en";
+  });
+  useEffect(() => {
+    document.documentElement.lang = locale;
+  }, [locale]);
 
   return (
     <header className="sticky top-0 z-20 border-b border-line/80 bg-paper/90 backdrop-blur">
@@ -67,6 +77,24 @@ export function TopBar({
                   {track.name}
                 </option>
               ))}
+            </select>
+          </label>
+          <label className="flex items-center gap-2 text-sm">
+            <span className="sr-only">{translate(locale, "language")}</span>
+            <select
+              aria-label={translate(locale, "language")}
+              value={locale}
+              onChange={(event) => {
+                const next = event.target.value;
+                if (!isLocale(next)) return;
+                window.localStorage.setItem(LOCALE_KEY, next);
+                setLocale(next);
+              }}
+              className="rounded-full border border-line bg-card px-3 py-1.5"
+            >
+              <option value="en">{translate(locale, "english")}</option>
+              <option value="te">{translate(locale, "telugu")}</option>
+              <option value="hi">{translate(locale, "hindi")}</option>
             </select>
           </label>
           <span className="rounded-full bg-spruce px-3 py-1 text-sm text-paper">{profile.displayName}</span>
