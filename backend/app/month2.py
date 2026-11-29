@@ -13,6 +13,10 @@ MONTH2_CERTIFICATES = {
     "pega-csa": "P2P Agentic AI — Pega CSA Certificate",
     "backend-api-engineer": "P2P Agentic AI — Python Certificate",
     "ai-engineer": "P2P Agentic AI — Agentic AI Certificate",
+    "pega-cssa": "P2P Agentic AI — Pega CSSA Certificate",
+    "pega-lsa": "P2P Agentic AI — Pega LSA Certificate",
+    "cloud-devops-engineer": "P2P Agentic AI — Cloud and DevOps Certificate",
+    "data-engineer": "P2P Agentic AI — dbt Certificate",
 }
 
 WEEKDAYS = ("Mon", "Tue", "Wed", "Thu", "Fri")
@@ -25,6 +29,10 @@ def month2_title(role: str) -> str:
         "pega-csa": "Month 2 — Pega CSA",
         "backend-api-engineer": "Month 2 — Python backend",
         "ai-engineer": "Month 2 — AI engineer",
+        "pega-cssa": "Month 2 — Pega CSSA",
+        "pega-lsa": "Month 2 — Pega LSA",
+        "cloud-devops-engineer": "Month 2 — Cloud/DevOps",
+        "data-engineer": "Month 2 — Analytics engineer",
     }
     if role not in titles:
         raise KeyError(role)

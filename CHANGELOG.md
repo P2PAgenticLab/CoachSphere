@@ -145,3 +145,4 @@
 - Telugu and Hindi catalogs cover intake, the dashboard, the quiz, and the certificate. A test fails if any key is missing.
 - A mentor grades an assigned learner's capstone or interview answer with situation, task, action, and result. The learner reads that feedback on the dashboard.
 - Pega CSA month 2 lesson days now use CSA skills, so they count toward the month 2 coverage table.
+- The month 2 coverage table adds Pega CSSA, Pega LSA, Cloud/DevOps, and Analytics engineer. CSSA and LSA can issue a month 1 certificate.

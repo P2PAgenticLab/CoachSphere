@@ -325,7 +325,7 @@ async def save_plan(body: PlanIn, user: User = Depends(current_user), db: AsyncS
 
 
 class Month2In(BaseModel):
-    role: str = Field(pattern="^(pega-bsa|python-developer|pega-csa|backend-api-engineer|ai-engineer)$")
+    role: str = Field(pattern="^(pega-bsa|python-developer|pega-csa|backend-api-engineer|ai-engineer|pega-cssa|pega-lsa|cloud-devops-engineer|data-engineer)$")
 
 
 @router.post("/me/plan/month2", status_code=201)
@@ -501,6 +501,8 @@ CERTIFICATE_TRACKS = {
     "python": "P2P Agentic AI — Python Certificate",
     "pega-bsa": "P2P Agentic AI — Pega BSA Certificate",
     "pega-csa": "P2P Agentic AI — Pega CSA Certificate",
+    "pega-cssa": "P2P Agentic AI — Pega CSSA Certificate",
+    "pega-lsa": "P2P Agentic AI — Pega LSA Certificate",
     "agentic-ai": "P2P Agentic AI — Agentic AI Certificate",
     "cloud-devops": "P2P Agentic AI — Cloud and DevOps Certificate",
     "dbt": "P2P Agentic AI — dbt Certificate",
