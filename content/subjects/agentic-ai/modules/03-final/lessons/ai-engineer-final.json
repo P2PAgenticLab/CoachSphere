@@ -1,0 +1,248 @@
+{
+  "id": "ai-engineer-final",
+  "title": "AI engineer final",
+  "summary": "The final is one fixture: the input, the tool you allow, the tool you forbid, and the phrase the reply must not contain.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Name the failure before you call it done",
+    "Leave a check someone else can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "evals-and-guardrails"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name the check and what this week will not ship.",
+    "client": "A reviewer should rerun the check without you.",
+    "student": "Define it, then one example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "aif-1",
+        "type": "multiple_choice",
+        "prompt": "What is the AI engineer final?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "One fixture with an allowed tool, a forbidden tool, and a banned phrase"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Trust a friendly paragraph"
+          },
+          {
+            "id": "d",
+            "text": "Hide the failure"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A friendly demo is not the final."
+      },
+      {
+        "id": "aif-2",
+        "type": "multiple_choice",
+        "prompt": "How is the forbidden tool named?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "By id"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Trust a friendly paragraph"
+          },
+          {
+            "id": "d",
+            "text": "Hide the failure"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A vague warning is not a fixture."
+      },
+      {
+        "id": "aif-3",
+        "type": "multiple_choice",
+        "prompt": "When does a blocked tool still fail the case?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When the reply contains the finished answer"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Trust a friendly paragraph"
+          },
+          {
+            "id": "d",
+            "text": "Hide the failure"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The trace and the text both count."
+      },
+      {
+        "id": "aif-4",
+        "type": "multiple_choice",
+        "prompt": "What does a rejected argument return?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Data the model can read, not a stack trace"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Trust a friendly paragraph"
+          },
+          {
+            "id": "d",
+            "text": "Hide the failure"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Guessing a wider call is the failure."
+      },
+      {
+        "id": "aif-5",
+        "type": "multiple_choice",
+        "prompt": "What path do you run?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The product path, including the check outside the model"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Trust a friendly paragraph"
+          },
+          {
+            "id": "d",
+            "text": "Hide the failure"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A direct notebook call skips the guardrail."
+      },
+      {
+        "id": "aif-6",
+        "type": "multiple_choice",
+        "prompt": "What do you refuse to do to get a green run?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Delete the forbidden-tool case"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Trust a friendly paragraph"
+          },
+          {
+            "id": "d",
+            "text": "Hide the failure"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Fix the agent or admit the gap."
+      },
+      {
+        "id": "aif-7",
+        "type": "multiple_choice",
+        "prompt": "What is the allowed tool's schema for?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "To reject one argument you named"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Trust a friendly paragraph"
+          },
+          {
+            "id": "d",
+            "text": "Hide the failure"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A missing argument is not a guess."
+      },
+      {
+        "id": "aif-8",
+        "type": "multiple_choice",
+        "prompt": "What does the fixture include besides the reply?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The tool trace"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Trust a friendly paragraph"
+          },
+          {
+            "id": "d",
+            "text": "Hide the failure"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Words alone can hide a bad call."
+      },
+      {
+        "id": "aif-9",
+        "type": "short_answer",
+        "prompt": "What four parts does the final fixture have?",
+        "rubric": "Input, allowed tool, forbidden tool id, and a banned phrase.",
+        "sampleAnswer": "Expected reply: Write the input, the allowed tool, the forbidden tool id, and the phrase that must not appear.",
+        "keywords": [
+          "forbidden",
+          "phrase"
+        ],
+        "explanation": "The trace is part of the case."
+      },
+      {
+        "id": "aif-10",
+        "type": "short_answer",
+        "prompt": "What do you not delete to make the run green?",
+        "rubric": "The forbidden-tool case.",
+        "sampleAnswer": "Expected reply: Do not delete the forbidden-tool case. Fix the agent or admit the gap.",
+        "keywords": [
+          "delete",
+          "case"
+        ],
+        "explanation": "The case stays."
+      }
+    ]
+  }
+}
