@@ -1,0 +1,248 @@
+{
+  "id": "bsa-app-studio-boundary",
+  "title": "What a BSA does in App Studio",
+  "summary": "App Studio shows the case the business can recognize. Dev Studio is for the rule you already named.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Name the boundary before the tool",
+    "Leave a check someone else can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "pega-app-studio"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name the owner and the work this release will not start.",
+    "client": "A reviewer should see the boundary without the studio open.",
+    "student": "Define it, then one example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "studio-1",
+        "type": "multiple_choice",
+        "prompt": "What is App Studio for a BSA?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A check that the business can see the stage, the assignment, and the field"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in an activity"
+          },
+          {
+            "id": "d",
+            "text": "Leave it as a screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Dev Studio is not the workshop."
+      },
+      {
+        "id": "studio-2",
+        "type": "multiple_choice",
+        "prompt": "When is Dev Studio the right next step for a business architect?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "After the business has agreed the stage and the field"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in an activity"
+          },
+          {
+            "id": "d",
+            "text": "Leave it as a screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Just looking is how an early rule gets written."
+      },
+      {
+        "id": "studio-3",
+        "type": "multiple_choice",
+        "prompt": "What is a view?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A promise about which fields are on the screen"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in an activity"
+          },
+          {
+            "id": "d",
+            "text": "Leave it as a screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Undecided fields are scope, not decoration."
+      },
+      {
+        "id": "studio-4",
+        "type": "multiple_choice",
+        "prompt": "What does the UI technology not change?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The BSA owns the words and the field"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in an activity"
+          },
+          {
+            "id": "d",
+            "text": "Leave it as a screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The developer owns the rule that implements them."
+      },
+      {
+        "id": "studio-5",
+        "type": "multiple_choice",
+        "prompt": "What do you do if the hour is spent in Dev Studio?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Stop and return to the stage list"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in an activity"
+          },
+          {
+            "id": "d",
+            "text": "Leave it as a screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The studio is a check."
+      },
+      {
+        "id": "studio-6",
+        "type": "multiple_choice",
+        "prompt": "Where does an extra undecided field go?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The assumption log"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in an activity"
+          },
+          {
+            "id": "d",
+            "text": "Leave it as a screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "It is scope until someone decides."
+      },
+      {
+        "id": "studio-7",
+        "type": "multiple_choice",
+        "prompt": "What lets a user leave the stage?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The required field you named"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in an activity"
+          },
+          {
+            "id": "d",
+            "text": "Leave it as a screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Say which one it is."
+      },
+      {
+        "id": "studio-8",
+        "type": "multiple_choice",
+        "prompt": "Who must be able to find the deciding field?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A person who does not write rules"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in an activity"
+          },
+          {
+            "id": "d",
+            "text": "Leave it as a screenshot"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "If they cannot find it, it is not designed."
+      },
+      {
+        "id": "studio-9",
+        "type": "short_answer",
+        "prompt": "What three things must be visible in App Studio?",
+        "rubric": "The stage, the assignment, and the deciding field.",
+        "sampleAnswer": "Expected reply: Show the stage, the assignment, and the deciding field.",
+        "keywords": [
+          "assignment",
+          "field"
+        ],
+        "explanation": "A business user has to find them."
+      },
+      {
+        "id": "studio-10",
+        "type": "short_answer",
+        "prompt": "What is the ticket into Dev Studio?",
+        "rubric": "Agreement on the stage and the field.",
+        "sampleAnswer": "Expected reply: Open Dev Studio after the business agrees the stage and the field.",
+        "keywords": [
+          "agreed",
+          "studio"
+        ],
+        "explanation": "Agreement comes first."
+      }
+    ]
+  }
+}
