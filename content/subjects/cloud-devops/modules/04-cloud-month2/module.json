@@ -1,0 +1,29 @@
+{
+  "id": "cloud-month2",
+  "title": "Cloud month 2",
+  "summary": "Digests, secrets, gates, and a final.",
+  "status": "published",
+  "lessons": [
+    "cloud-m2-digest",
+    "cloud-m2-commit",
+    "cloud-m2-note",
+    "cloud-m2-keep",
+    "cloud-m2-name",
+    "cloud-m2-miss",
+    "cloud-m2-rotate",
+    "cloud-m2-search",
+    "cloud-m2-split",
+    "cloud-m2-project",
+    "cloud-m2-fixture",
+    "cloud-m2-job",
+    "cloud-m2-config",
+    "cloud-m2-page",
+    "cloud-m2-gate",
+    "cloud-m2-branch",
+    "cloud-m2-friday-digest",
+    "cloud-m2-friday-secret",
+    "cloud-m2-friday-gate",
+    "cloud-m2-friday-back",
+    "cloud-devops-advanced-final"
+  ]
+}

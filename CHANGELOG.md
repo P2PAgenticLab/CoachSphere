@@ -148,3 +148,4 @@
 - The month 2 coverage table adds Pega CSSA, Pega LSA, Cloud/DevOps, and Analytics engineer. CSSA and LSA can issue a month 1 certificate.
 - Pega CSSA month 2 adds 16 lesson days, four Friday checkpoints, and an advanced final. Each lesson has a 10-question bank and a Pega Academy link.
 - Pega LSA month 2 adds 16 lesson days, four Friday checkpoints, and an advanced final. Each lesson has a 10-question bank and a Pega Academy link.
+- Cloud and DevOps month 2 adds 16 lesson days, four Friday checkpoints, and an advanced final. Each lesson has a 10-question bank.
