@@ -37,6 +37,20 @@ def deliver_reminder(
     return {"sent": True, "reason": None, "subject": subject, "body": body}
 
 
+def deliver_digest(settings: Settings, *, to: str, body: str, sender=None) -> dict:
+    subject = "CoachSphere weekly progress"
+    if not reminders_enabled(settings):
+        return {"sent": False, "reason": "SMTP is not configured", "subject": subject, "body": body}
+    message = EmailMessage()
+    message["From"] = settings.smtp_from or settings.smtp_username or "coachsphere@localhost"
+    message["To"] = to
+    message["Subject"] = subject
+    message.set_content(body)
+    send = sender or _smtp_send
+    send(settings, message)
+    return {"sent": True, "reason": None, "subject": subject, "body": body}
+
+
 def _smtp_send(settings: Settings, message: EmailMessage) -> None:
     with smtplib.SMTP(settings.smtp_host, settings.smtp_port, timeout=10) as client:
         if settings.smtp_username:
