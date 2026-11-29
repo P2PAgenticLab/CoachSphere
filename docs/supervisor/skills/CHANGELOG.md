@@ -29,3 +29,5 @@
 - agentic-learning-app-builder: the plan says to read the worked example before the quiz, and that sentence stays visible.
 - nextjs-react-architect: show a task instruction and its lesson link together.
 - senior-software-engineer: when a screen can hide a plan sentence, test the screen.
+- agentic-learning-app-builder: quiz the failure the page warns about, not only the happy definition.
+- senior-software-engineer: when two lessons add coding labs in one file, keep both keys on rebase.
