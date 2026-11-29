@@ -1,0 +1,149 @@
+{
+  "id": "service-levels",
+  "title": "Service levels",
+  "summary": "Goal, deadline, and passed deadline, and the assignment that owns the clock.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Place a service level on an assignment or a case, not on a screen",
+    "Give goal, deadline, and passed deadline different actions"
+  ],
+  "exercise": false,
+  "checkpoint": false,
+  "skillIds": ["pega-case-management"],
+  "trackNotes": {
+    "employee": "On a P2P delivery, an SLA with no named escalation is a defect in design review. Name the queue before you add the rule.",
+    "client": "For your team, the deadline should match the promise a customer already hears, and the passed-deadline action should reach a person who can act.",
+    "student": "A hiring loop will ask the difference between goal and deadline, and why urgency is not itself a clock."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "service-levels-1",
+        "type": "multiple_choice",
+        "prompt": "What is the goal on a Pega service level?",
+        "choices": [
+          {"id": "a", "text": "The soft time, when the work should already be done"},
+          {"id": "b", "text": "The moment the case type is created"},
+          {"id": "c", "text": "A screen that shows the clock"},
+          {"id": "d", "text": "The operator's access role"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Goal is the soft time. Deadline is the hard time. They are not the same clock."
+      },
+      {
+        "id": "service-levels-2",
+        "type": "multiple_choice",
+        "prompt": "What is the deadline on a Pega service level?",
+        "choices": [
+          {"id": "a", "text": "The hard time for the promise"},
+          {"id": "b", "text": "A second copy of the goal"},
+          {"id": "c", "text": "The stage name"},
+          {"id": "d", "text": "The case id prefix"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Deadline is the hard time. Passed deadline is what happens after that time is missed."
+      },
+      {
+        "id": "service-levels-3",
+        "type": "multiple_choice",
+        "prompt": "Where should a service level sit?",
+        "choices": [
+          {"id": "a", "text": "On an assignment or on the case"},
+          {"id": "b", "text": "On a screen section"},
+          {"id": "c", "text": "On a property alias"},
+          {"id": "d", "text": "On the access group"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "An assignment or the case has an owner. A screen does not."
+      },
+      {
+        "id": "service-levels-4",
+        "type": "multiple_choice",
+        "prompt": "What is a useful passed-deadline action?",
+        "choices": [
+          {"id": "a", "text": "Route the assignment to a queue a lead watches"},
+          {"id": "b", "text": "Leave the escalation blank"},
+          {"id": "c", "text": "Delete the case"},
+          {"id": "d", "text": "Hide the stage"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Passed deadline should reach someone who can act. An empty action is only a timer."
+      },
+      {
+        "id": "service-levels-5",
+        "type": "multiple_choice",
+        "prompt": "How is urgency different from a service level clock?",
+        "choices": [
+          {"id": "a", "text": "Urgency is a number that can change who gets the work next"},
+          {"id": "b", "text": "Urgency is another name for the deadline"},
+          {"id": "c", "text": "Urgency closes the case"},
+          {"id": "d", "text": "Urgency replaces the goal"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Urgency orders Get Next Work. The clock decides when the promise is late."
+      },
+      {
+        "id": "service-levels-6",
+        "type": "scenario",
+        "scenario": "A loan must be decided in two business days. The underwriter holds the assignment.",
+        "prompt": "Which clock matches that customer promise?",
+        "choices": [
+          {"id": "a", "text": "The underwriter assignment's deadline"},
+          {"id": "b", "text": "A service level on the confirmation screen"},
+          {"id": "c", "text": "The case id"},
+          {"id": "d", "text": "The stage color"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The person who holds the work holds the clock. The screen is not an owner."
+      },
+      {
+        "id": "service-levels-7",
+        "type": "multiple_choice",
+        "prompt": "Why give goal and deadline different actions?",
+        "choices": [
+          {"id": "a", "text": "The soft time and the hard time should reach different people"},
+          {"id": "b", "text": "Pega forbids a goal without a second action"},
+          {"id": "c", "text": "They share one clock"},
+          {"id": "d", "text": "The goal always resolves the case"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Goal can notify the owner. Deadline can also notify a manager. Same action on both wastes the difference."
+      },
+      {
+        "id": "service-levels-8",
+        "type": "short_answer",
+        "prompt": "Why is an empty passed-deadline action not a service level yet?",
+        "rubric": "A timer with nobody to act is not a promise someone can keep.",
+        "sampleAnswer": "The clock fires and nothing is routed or notified, so no one owns the late work.",
+        "keywords": ["owner", "route"],
+        "explanation": "Name the person or the queue before you call it a service level."
+      },
+      {
+        "id": "service-levels-9",
+        "type": "multiple_choice",
+        "prompt": "A child fraud review is owned by another team. Where does its clock go?",
+        "choices": [
+          {"id": "a", "text": "On that child case or its assignment, not on the parent screen"},
+          {"id": "b", "text": "Only on the parent confirmation screen"},
+          {"id": "c", "text": "On the parent's case id"},
+          {"id": "d", "text": "Nowhere, because the parent already has a deadline"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A different owner needs a different clock. The parent's deadline does not cover the child's work."
+      },
+      {
+        "id": "service-levels-10",
+        "type": "multiple_choice",
+        "prompt": "What does raising urgency at passed deadline do?",
+        "choices": [
+          {"id": "a", "text": "It makes Get Next Work offer the late assignment sooner"},
+          {"id": "b", "text": "It deletes the goal"},
+          {"id": "c", "text": "It changes the stage name"},
+          {"id": "d", "text": "It removes the lock"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Urgency changes order in the queue. It does not replace the deadline."
+      }
+    ]
+  }
+}
