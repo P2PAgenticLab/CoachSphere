@@ -1,0 +1,29 @@
+{
+  "id": "csa-month2",
+  "title": "CSA month 2",
+  "summary": "Advanced system architect days, checkpoints, and a final.",
+  "status": "published",
+  "lessons": [
+    "csa-m2-view",
+    "csa-m2-table",
+    "csa-m2-class",
+    "csa-m2-rule",
+    "csa-m2-route",
+    "csa-m2-goal",
+    "csa-m2-page",
+    "csa-m2-miss",
+    "csa-m2-note",
+    "csa-m2-circumstance",
+    "csa-m2-refresh",
+    "csa-m2-blank",
+    "csa-m2-action",
+    "csa-m2-two",
+    "csa-m2-studio",
+    "csa-m2-version",
+    "csa-m2-friday-view",
+    "csa-m2-friday-class",
+    "csa-m2-friday-route",
+    "csa-m2-friday-page",
+    "pega-csa-advanced-final"
+  ]
+}
