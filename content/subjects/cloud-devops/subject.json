@@ -13,6 +13,7 @@
     "04-ship",
     "05-watch",
     "06-identity",
-    "07-branch"
+    "07-branch",
+    "08-env"
   ]
 }

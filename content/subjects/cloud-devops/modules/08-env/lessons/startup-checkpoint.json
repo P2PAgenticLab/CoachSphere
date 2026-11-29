@@ -1,0 +1,248 @@
+{
+  "id": "startup-checkpoint",
+  "title": "Friday checkpoint: the service started",
+  "summary": "Write the revision, the digest, and the first health check that can fail.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Name the failure before you call the work done",
+    "Leave a check someone else can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": true,
+  "skillIds": [
+    "cloud-foundations"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name the check and what this week will not ship.",
+    "client": "A reviewer should rerun the check without you in the room.",
+    "student": "Define the check, then give one example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "start-1",
+        "type": "multiple_choice",
+        "prompt": "What three facts are the startup checkpoint?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Revision, digest, and a health check you know can fail"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Revision, digest, and a health check you know can fail"
+      },
+      {
+        "id": "start-2",
+        "type": "multiple_choice",
+        "prompt": "What has the health check shown at least once?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A failure when the secret is missing or the port is closed"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A failure when the secret is missing or the port is closed"
+      },
+      {
+        "id": "start-3",
+        "type": "multiple_choice",
+        "prompt": "What is still listed?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The previous revision"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The previous revision"
+      },
+      {
+        "id": "start-4",
+        "type": "multiple_choice",
+        "prompt": "On the startup checkpoint, where is the digest read from?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "From the revision that is serving"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "From the revision that is serving"
+      },
+      {
+        "id": "start-5",
+        "type": "multiple_choice",
+        "prompt": "When do you stop the checkpoint?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When the three facts are written"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "When the three facts are written"
+      },
+      {
+        "id": "start-6",
+        "type": "multiple_choice",
+        "prompt": "What does a deleted previous revision mean?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The checkpoint failed, even if the new one looks healthy"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The checkpoint failed, even if the new one looks healthy"
+      },
+      {
+        "id": "start-7",
+        "type": "multiple_choice",
+        "prompt": "What is not the identity?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The tag"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The tag"
+      },
+      {
+        "id": "start-8",
+        "type": "multiple_choice",
+        "prompt": "What do you refuse to treat as a health check?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A path that cannot fail"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A path that cannot fail"
+      },
+      {
+        "id": "start-9",
+        "type": "short_answer",
+        "prompt": "What identity do you write for the running image?",
+        "rubric": "Write the digest you read from the revision, not the tag.",
+        "sampleAnswer": "Expected reply: Write the digest you read from the revision, not the tag.",
+        "keywords": [
+          "digest",
+          "revision"
+        ],
+        "explanation": "Write the digest you read from the revision, not the tag."
+      },
+      {
+        "id": "start-10",
+        "type": "short_answer",
+        "prompt": "What must the health check be able to do?",
+        "rubric": "It fails closed when the secret is missing or nothing is listening.",
+        "sampleAnswer": "Expected reply: It fails closed when the secret is missing or nothing is listening.",
+        "keywords": [
+          "fail",
+          "secret"
+        ],
+        "explanation": "It fails closed when the secret is missing or nothing is listening."
+      }
+    ]
+  }
+}

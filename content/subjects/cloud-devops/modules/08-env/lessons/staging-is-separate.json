@@ -1,0 +1,248 @@
+{
+  "id": "staging-is-separate",
+  "title": "Staging is not production",
+  "summary": "Staging and production differ by project or service, and staging does not hold the production secret.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Name the failure before you call the work done",
+    "Leave a check someone else can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "environments-and-secrets"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name the check and what this week will not ship.",
+    "client": "A reviewer should rerun the check without you in the room.",
+    "student": "Define the check, then give one example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "env-1",
+        "type": "multiple_choice",
+        "prompt": "What is a real environment split?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A different project or service you can point at"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A different project or service you can point at"
+      },
+      {
+        "id": "env-2",
+        "type": "multiple_choice",
+        "prompt": "What does staging not hold?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The production secret"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The production secret"
+      },
+      {
+        "id": "env-3",
+        "type": "multiple_choice",
+        "prompt": "What is true of the production deploy?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "It is a separate job from staging"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "It is a separate job from staging"
+      },
+      {
+        "id": "env-4",
+        "type": "multiple_choice",
+        "prompt": "What config do you list as different?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The database, the secret name, and who reads the logs"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The database, the secret name, and who reads the logs"
+      },
+      {
+        "id": "env-5",
+        "type": "multiple_choice",
+        "prompt": "What is staging not allowed to do?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Page the production on-call"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Page the production on-call"
+      },
+      {
+        "id": "env-6",
+        "type": "multiple_choice",
+        "prompt": "What do you write before copying rows?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "What you removed, including tokens and personal data"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "What you removed, including tokens and personal data"
+      },
+      {
+        "id": "env-7",
+        "type": "multiple_choice",
+        "prompt": "Why should the rest of the config match?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "So a staging boot tells you production will boot"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "So a staging boot tells you production will boot"
+      },
+      {
+        "id": "env-8",
+        "type": "multiple_choice",
+        "prompt": "What boundary do you point at?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The project or the service"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The project or the service"
+      },
+      {
+        "id": "env-9",
+        "type": "short_answer",
+        "prompt": "What three config values do you expect to differ?",
+        "rubric": "List the database, the secret name, and who can read the logs.",
+        "sampleAnswer": "Expected reply: List the database, the secret name, and who can read the logs.",
+        "keywords": [
+          "database",
+          "secret"
+        ],
+        "explanation": "List the database, the secret name, and who can read the logs."
+      },
+      {
+        "id": "env-10",
+        "type": "short_answer",
+        "prompt": "What does a data copy remove first?",
+        "rubric": "Remove tokens and personal data before the copy is used.",
+        "sampleAnswer": "Expected reply: Remove tokens and personal data before the copy is used.",
+        "keywords": [
+          "tokens",
+          "personal"
+        ],
+        "explanation": "Remove tokens and personal data before the copy is used."
+      }
+    ]
+  }
+}
