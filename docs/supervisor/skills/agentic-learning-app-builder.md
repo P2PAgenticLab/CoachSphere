@@ -43,6 +43,7 @@ Goal: build a training and learning product that interviews the learner, maps a 
 - Today's planned task should be a link from the dashboard, not only a label.
 - A new lesson has one worked example and then a ten-question quiz. When the learner asks for the example, quote that section from the open page and say it is not the quiz key. If the page has no such section, say so. Do not claim a measured gain unless you measured one.
 - When a lesson has a worked example, the plan says to read it before the quiz. That sentence is on the screen, next to the lesson link. Do not hide the instruction behind the link.
+- Quiz the failure the page warns about, not only the happy definition. A functions page asks what a shared default list does. A data-model page asks why a comma-separated field fails a report.
 
 ## Output
 Taxonomy and role maps, intake and plan contracts, quiz and grading rules, dashboard fields, and tests for plan structure and the no-key demo path.
