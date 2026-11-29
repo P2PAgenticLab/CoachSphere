@@ -34,6 +34,7 @@ async def test_security_headers_and_login_rate_limit(client, monkeypatch):
         json={"email": "nobody@p2psofttek.com", "password": "not-the-one"},
     )
     assert blocked.status_code == 429
+    assert blocked.headers["retry-after"] == "60"
 
 
 async def test_production_refuses_demo_seed_and_demo_password(client, monkeypatch):
