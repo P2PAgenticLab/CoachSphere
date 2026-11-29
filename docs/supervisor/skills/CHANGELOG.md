@@ -11,3 +11,7 @@
 - agentic-learning-app-builder: after a miss, link to the practice deck; after a review grade, say when the item returns.
 - senior-software-engineer: an end-to-end test must create the profile a screen requires before it looks for that screen's controls.
 - agentic-learning-app-builder: open the practice list on the due items, and show the explanation only after the recall attempt.
+- python-fastapi-api-builder: declare a fixed path such as read-all before a `{id}` path, and keep bulk updates owner-scoped.
+- nextjs-react-architect: put a nav count in the link's accessible name.
+- principal-web-compliance-accessibility: a count beside a link is part of the link name.
+- agentic-learning-app-builder: from the study screen, link to the practice deck and show how many items are due.
