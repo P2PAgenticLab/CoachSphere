@@ -15,7 +15,7 @@ from app.dashboard import build_dashboard
 from app.db import get_db
 from app.export import learners_to_csv
 from app.linkedin import authorize_url, build_state, fetch_basic_profile, linkedin_configured, read_state
-from app.models import Certificate, Intake, LabResult, LearningPlan, LlmUsage, QuizResult, StudySession, User
+from app.models import Capstone, Certificate, Intake, LabResult, LearningPlan, LlmUsage, QuizResult, StudySession, User
 from app.reminders import deliver_reminder
 from app.rate_limit import allow
 from app.seed import DEMO_PASSWORD
@@ -370,6 +370,8 @@ CERTIFICATE_TRACKS = {
     "pega-bsa": "P2P Agentic AI — Pega BSA Certificate",
     "pega-csa": "P2P Agentic AI — Pega CSA Certificate",
     "agentic-ai": "P2P Agentic AI — Agentic AI Certificate",
+    "cloud-devops": "P2P Agentic AI — Cloud and DevOps Certificate",
+    "dbt": "P2P Agentic AI — dbt Certificate",
 }
 
 
@@ -389,16 +391,35 @@ async def issue_certificate(request: Request, user: User = Depends(current_user)
     if track:
         title = CERTIFICATE_TRACKS.get(str(track))
         if title is None:
-            raise HTTPException(status_code=422, detail="Choose a Python, Pega BSA, Pega CSA, or Agentic AI certificate")
+            raise HTTPException(
+                status_code=422,
+                detail="Choose a Python, Pega BSA, Pega CSA, Agentic AI, Cloud/DevOps, or dbt certificate",
+            )
     else:
         plan = await db.scalar(
             select(LearningPlan).where(LearningPlan.user_id == user.id, LearningPlan.active.is_(True))
         )
         title = f"P2P Agentic AI — {plan.title if plan else 'Learning'} Certificate"
-    certificate = Certificate(user_id=user.id, title=title, score=final.score, issued_on=date.today())
+    score = final.score
+    capstone_counted = False
+    if track:
+        capstone = await db.scalar(
+            select(Capstone)
+            .where(Capstone.user_id == user.id, Capstone.track == str(track), Capstone.passed.is_(True))
+            .order_by(Capstone.created_at.desc())
+        )
+        if capstone is not None:
+            score = round((final.score + capstone.score) / 2, 4)
+            capstone_counted = True
+    certificate = Certificate(user_id=user.id, title=title, score=score, issued_on=date.today())
     db.add(certificate)
     await db.commit()
-    return {"id": certificate.id, "title": certificate.title, "score": certificate.score}
+    return {
+        "id": certificate.id,
+        "title": certificate.title,
+        "score": certificate.score,
+        "capstoneCounted": capstone_counted,
+    }
 
 
 @router.get("/certificates/{certificate_id}")
@@ -567,7 +588,7 @@ async def _delete_account(db: AsyncSession, user: User) -> None:
     intake = await db.get(Intake, user.id)
     if intake is not None:
         await db.delete(intake)
-    for model in (LearningPlan, QuizResult, StudySession, LabResult, LlmUsage, Certificate):
+    for model in (LearningPlan, QuizResult, StudySession, LabResult, LlmUsage, Certificate, Capstone):
         rows = list(await db.scalars(select(model).where(model.user_id == user.id)))
         for row in rows:
             await db.delete(row)
