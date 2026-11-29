@@ -1,0 +1,10 @@
+.git
+.next
+node_modules
+backend/data
+data
+e2e
+test-results
+playwright-report
+**/__pycache__
+**/.pytest_cache

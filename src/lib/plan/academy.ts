@@ -15,7 +15,9 @@ export function coursesForRole(courses: AcademyCourse[], roleId: string): Academ
   return courses.filter((course) => course.roles.includes(roleId));
 }
 
-export function assignAcademyCourses(plan: MonthlyPlan, courses: AcademyCourse[], roleId: string): MonthlyPlan & { sessions: PlannedSession[] } {
+export type AcademyMonthPlan = Omit<MonthlyPlan, "sessions"> & { sessions: PlannedSession[] };
+
+export function assignAcademyCourses(plan: MonthlyPlan, courses: AcademyCourse[], roleId: string): AcademyMonthPlan {
   const matches = coursesForRole(courses, roleId);
   return {
     ...plan,

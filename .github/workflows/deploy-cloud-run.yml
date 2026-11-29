@@ -8,17 +8,23 @@ on:
 jobs:
   deploy:
     name: Artifact Registry and Cloud Run
-    if: vars.GCP_PROJECT_ID != '' && vars.GCP_WIF_PROVIDER != '' && vars.GCP_SERVICE_ACCOUNT != '' && vars.GCP_REGION != ''
     runs-on: ubuntu-latest
     permissions:
       contents: read
       id-token: write
+    env:
+      GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID || 'coachsphere-p2p' }}
+      GCP_REGION: ${{ vars.GCP_REGION || 'us-west1' }}
+      GCP_WIF_PROVIDER: ${{ vars.GCP_WIF_PROVIDER || 'projects/1000591324586/locations/global/workloadIdentityPools/github/providers/github' }}
+      GCP_SERVICE_ACCOUNT: ${{ vars.GCP_SERVICE_ACCOUNT || 'coachsphere-deployer@coachsphere-p2p.iam.gserviceaccount.com' }}
+      GCP_RUNTIME_SERVICE_ACCOUNT: ${{ vars.GCP_RUNTIME_SERVICE_ACCOUNT || 'coachsphere-runtime@coachsphere-p2p.iam.gserviceaccount.com' }}
+      NEXT_PUBLIC_API_URL: https://coachsphere-api-1000591324586.us-west1.run.app
     steps:
       - uses: actions/checkout@v4
       - uses: google-github-actions/auth@v2
         with:
-          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
-          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+          workload_identity_provider: ${{ env.GCP_WIF_PROVIDER }}
+          service_account: ${{ env.GCP_SERVICE_ACCOUNT }}
       - uses: google-github-actions/setup-gcloud@v2
       - name: Build and push the API image
         run: |
@@ -27,9 +33,6 @@ jobs:
           docker build -f Dockerfile -t "$IMAGE" .
           docker push "$IMAGE"
           echo "IMAGE=$IMAGE" >> "$GITHUB_ENV"
-        env:
-          GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
-          GCP_REGION: ${{ vars.GCP_REGION }}
       - name: Migrate before traffic shift
         run: |
           gcloud run jobs deploy coachsphere-migrate \
@@ -43,17 +46,13 @@ jobs:
             --max-retries 0 \
             --tasks 1 \
             --task-timeout 300 \
+            --memory 512Mi \
             --quiet
           gcloud run jobs execute coachsphere-migrate \
             --region "$GCP_REGION" \
             --project "$GCP_PROJECT_ID" \
             --wait
-        env:
-          GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
-          GCP_REGION: ${{ vars.GCP_REGION }}
-          GCP_RUNTIME_SERVICE_ACCOUNT: ${{ vars.GCP_RUNTIME_SERVICE_ACCOUNT }}
-          IMAGE: ${{ env.IMAGE }}
-      - name: Deploy to Cloud Run
+      - name: Deploy the API
         run: |
           gcloud run deploy coachsphere-api \
             --image "$IMAGE" \
@@ -62,15 +61,30 @@ jobs:
             --service-account "$GCP_RUNTIME_SERVICE_ACCOUNT" \
             --min-instances 0 \
             --max-instances 2 \
+            --memory 512Mi \
             --concurrency 20 \
             --timeout 300 \
             --port 8080 \
-            --no-allow-unauthenticated \
+            --no-invoker-iam-check \
             --startup-probe=httpGet.path=/readyz,httpGet.port=8080,timeoutSeconds=4,periodSeconds=5,failureThreshold=12 \
             --liveness-probe=httpGet.path=/healthz,httpGet.port=8080,timeoutSeconds=4,periodSeconds=10,failureThreshold=3 \
-            --set-secrets DATABASE_URL=DATABASE_URL:latest,JWT_SECRET=JWT_SECRET:latest
-        env:
-          GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
-          GCP_REGION: ${{ vars.GCP_REGION }}
-          GCP_RUNTIME_SERVICE_ACCOUNT: ${{ vars.GCP_RUNTIME_SERVICE_ACCOUNT }}
-          IMAGE: ${{ env.IMAGE }}
+            --update-env-vars "^@^ENV=staging@CORS_ORIGINS=https://coachsphere-web-1000591324586.us-west1.run.app,https://coachsphere-web-vhp5dfxu5q-uw.a.run.app,http://localhost:3012,http://127.0.0.1:3012" \
+            --update-secrets JWT_SECRET=JWT_SECRET:latest
+      - name: Build and push the web image
+        run: |
+          WEB_IMAGE="${GCP_REGION}-docker.pkg.dev/${GCP_PROJECT_ID}/coachsphere/web:${GITHUB_SHA}"
+          docker build -f Dockerfile.web --build-arg NEXT_PUBLIC_API_URL="$NEXT_PUBLIC_API_URL" -t "$WEB_IMAGE" .
+          docker push "$WEB_IMAGE"
+          echo "WEB_IMAGE=$WEB_IMAGE" >> "$GITHUB_ENV"
+      - name: Deploy the web app
+        run: |
+          gcloud run deploy coachsphere-web \
+            --image "$WEB_IMAGE" \
+            --region "$GCP_REGION" \
+            --project "$GCP_PROJECT_ID" \
+            --service-account "$GCP_RUNTIME_SERVICE_ACCOUNT" \
+            --min-instances 0 \
+            --max-instances 2 \
+            --memory 512Mi \
+            --port 8080 \
+            --no-invoker-iam-check

@@ -8,19 +8,51 @@ const workflow = fs.readFileSync(path.join(process.cwd(), ".github", "workflows"
 const deployDoc = fs.readFileSync(path.join(process.cwd(), "docs", "deploy-cloud-run.md"), "utf8");
 
 describe("Cloud Run packaging", () => {
-  it("builds a non-root image and skips deploy until GCP variables exist", () => {
+  it("builds non-root images and deploys api and web with project defaults", () => {
+    const webDockerfile = fs.readFileSync(path.join(process.cwd(), "Dockerfile.web"), "utf8");
     assert.match(dockerfile, /FROM python:3\.12-slim AS build/);
     assert.match(dockerfile, /USER appuser/);
     assert.equal(dockerfile.includes("USER root"), false);
     assert.match(dockerfile, /\$\{PORT:-8080\}/);
-    assert.match(workflow, /vars\.GCP_PROJECT_ID != ''/);
-    assert.match(workflow, /vars\.GCP_WIF_PROVIDER/);
-    assert.match(workflow, /artifactregistry|docker\.pkg\.dev/);
-    assert.match(workflow, /gcloud run deploy/);
+    assert.match(webDockerfile, /FROM node:22-slim AS build/);
+    assert.match(webDockerfile, /USER appuser/);
+    assert.match(webDockerfile, /NEXT_PUBLIC_API_URL/);
+    assert.match(webDockerfile, /ENV PORT=8080/);
+    assert.match(webDockerfile, /node", "server.js/);
+    assert.match(workflow, /workflow_dispatch:/);
+    assert.match(workflow, /id-token: write/);
+    assert.match(workflow, /contents: read/);
+    assert.match(workflow, /vars\.GCP_PROJECT_ID \|\| 'coachsphere-p2p'/);
+    assert.match(workflow, /vars\.GCP_REGION \|\| 'us-west1'/);
+    assert.match(workflow, /vars\.GCP_WIF_PROVIDER \|\| 'projects\/1000591324586\/locations\/global\/workloadIdentityPools\/github\/providers\/github'/);
+    assert.match(workflow, /vars\.GCP_SERVICE_ACCOUNT \|\| 'coachsphere-deployer@coachsphere-p2p\.iam\.gserviceaccount\.com'/);
+    assert.match(workflow, /vars\.GCP_RUNTIME_SERVICE_ACCOUNT \|\| 'coachsphere-runtime@coachsphere-p2p\.iam\.gserviceaccount\.com'/);
+    assert.match(workflow, /us-west1-docker\.pkg\.dev|docker\.pkg\.dev/);
+    assert.match(workflow, /coachsphere\/api/);
+    assert.match(workflow, /coachsphere\/web/);
+    assert.match(workflow, /docker build -f Dockerfile /);
+    assert.match(workflow, /docker build -f Dockerfile\.web/);
+    assert.equal(workflow.includes("gcloud builds submit"), false);
+    assert.match(workflow, /gcloud run deploy coachsphere-api/);
+    assert.match(workflow, /gcloud run deploy coachsphere-web/);
     assert.match(workflow, /--min-instances 0/);
+    assert.match(workflow, /--max-instances 2/);
+    assert.match(workflow, /--memory 512Mi/);
+    assert.match(workflow, /--no-invoker-iam-check/);
+    assert.match(workflow, /--update-env-vars/);
+    assert.match(workflow, /--update-secrets JWT_SECRET=JWT_SECRET:latest/);
+    assert.match(workflow, /ENV=staging/);
+    assert.match(workflow, /https:\/\/coachsphere-web-1000591324586\.us-west1\.run\.app/);
+    assert.match(workflow, /https:\/\/coachsphere-web-vhp5dfxu5q-uw\.a\.run\.app/);
+    assert.match(workflow, /http:\/\/localhost:3012/);
+    assert.match(workflow, /http:\/\/127\.0\.0\.1:3012/);
+    assert.match(workflow, /https:\/\/coachsphere-api-1000591324586\.us-west1\.run\.app/);
+    assert.match(workflow, /--build-arg NEXT_PUBLIC_API_URL=/);
+    assert.equal(workflow.includes("SEED_DEMO"), false);
+    assert.equal(workflow.includes("--set-secrets DATABASE_URL=DATABASE_URL:latest,JWT_SECRET"), false);
     assert.match(workflow, /alembic,upgrade,head/);
     assert.match(workflow, /gcloud run jobs execute/);
-    assert.ok(workflow.indexOf("gcloud run jobs execute") < workflow.indexOf("gcloud run deploy"));
+    assert.ok(workflow.indexOf("gcloud run jobs execute") < workflow.indexOf("gcloud run deploy coachsphere-api"));
     assert.match(workflow, /httpGet\.path=\/readyz/);
     assert.match(workflow, /httpGet\.path=\/healthz/);
     assert.match(workflow, /startup-probe/);
