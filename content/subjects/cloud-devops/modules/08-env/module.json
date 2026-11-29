@@ -1,0 +1,10 @@
+{
+  "id": "env",
+  "title": "Environments",
+  "summary": "Staging is not production, and Friday checks that the service started.",
+  "status": "published",
+  "lessons": [
+    "staging-is-separate",
+    "startup-checkpoint"
+  ]
+}
