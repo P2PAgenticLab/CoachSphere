@@ -267,6 +267,10 @@ export function DashboardScreen() {
             <option value="python-developer">Python developer</option>
             <option value="backend-api-engineer">Python backend</option>
             <option value="ai-engineer">AI engineer</option>
+            <option value="pega-cssa">Pega CSSA</option>
+            <option value="pega-lsa">Pega LSA</option>
+            <option value="cloud-devops-engineer">Cloud/DevOps</option>
+            <option value="data-engineer">Analytics engineer</option>
           </select>
         </label>
         <button
