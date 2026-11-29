@@ -1,0 +1,149 @@
+{
+  "id": "generators",
+  "title": "Generators",
+  "summary": "yield pauses a function and produces one value at a time. The caller decides whether to build a list.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Use yield when the caller may not need every value",
+    "Build a list when the caller needs a second pass"
+  ],
+  "exercise": false,
+  "checkpoint": false,
+  "skillIds": ["python"],
+  "trackNotes": {
+    "employee": "On a P2P service, a generator that is never iterated does not run. If the work must happen, do not hide it behind yield.",
+    "client": "For your team, a log reader should yield matching lines. It should not load the whole file to return a list of every line.",
+    "student": "A hiring loop will ask what yield returns, and why walking a generator twice gives nothing the second time."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "generators-1",
+        "type": "multiple_choice",
+        "prompt": "What does a function with yield return when you call it?",
+        "choices": [
+          {"id": "a", "text": "A generator, not the list of values"},
+          {"id": "b", "text": "The full list immediately"},
+          {"id": "c", "text": "None"},
+          {"id": "d", "text": "The first value only, as an int"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The call builds a generator. Values appear when the caller iterates."
+      },
+      {
+        "id": "generators-2",
+        "type": "multiple_choice",
+        "prompt": "When does the body after the first yield run?",
+        "choices": [
+          {"id": "a", "text": "When the caller asks for the next value"},
+          {"id": "b", "text": "As soon as the function is called"},
+          {"id": "c", "text": "When the module is imported"},
+          {"id": "d", "text": "Never"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "yield pauses. The next request from the caller resumes there."
+      },
+      {
+        "id": "generators-3",
+        "type": "multiple_choice",
+        "prompt": "Why can a generator be a poor way to write a file?",
+        "choices": [
+          {"id": "a", "text": "If nobody iterates, the body never runs and the file is not written"},
+          {"id": "b", "text": "yield cannot appear in a function"},
+          {"id": "c", "text": "A generator always loads the whole file"},
+          {"id": "d", "text": "list() deletes the file"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Work that must happen should not wait for a caller who might never iterate."
+      },
+      {
+        "id": "generators-4",
+        "type": "multiple_choice",
+        "prompt": "What happens if you iterate a finished generator a second time?",
+        "choices": [
+          {"id": "a", "text": "It yields nothing"},
+          {"id": "b", "text": "It starts over from the first yield"},
+          {"id": "c", "text": "It raises ValueError"},
+          {"id": "d", "text": "It returns the original list"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A generator is spent after one walk. Build a list if you need a second pass."
+      },
+      {
+        "id": "generators-5",
+        "type": "multiple_choice",
+        "prompt": "When should you build a list instead of a generator?",
+        "choices": [
+          {"id": "a", "text": "When the caller needs the length, a sort, or a second pass"},
+          {"id": "b", "text": "When the sequence might be long"},
+          {"id": "c", "text": "When each step waits on I/O"},
+          {"id": "d", "text": "When the function uses yield"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Those operations need the whole collection. A one-pass generator cannot answer them."
+      },
+      {
+        "id": "generators-6",
+        "type": "scenario",
+        "scenario": "A multi-gigabyte log should produce only the ERROR lines, and not all at once.",
+        "prompt": "Which shape matches that job?",
+        "choices": [
+          {"id": "a", "text": "yield each matching line as the caller asks"},
+          {"id": "b", "text": "Read the whole file into a list, then filter"},
+          {"id": "c", "text": "Print every line and return None"},
+          {"id": "d", "text": "Return the file object"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The caller pulls errors one at a time. The rest of the file stays unread until needed."
+      },
+      {
+        "id": "generators-7",
+        "type": "multiple_choice",
+        "prompt": "What does list(squares(3)) do to a generator of squares?",
+        "choices": [
+          {"id": "a", "text": "Walks it and builds [1, 4, 9]"},
+          {"id": "b", "text": "Returns the generator unchanged"},
+          {"id": "c", "text": "Raises StopIteration to the caller of list"},
+          {"id": "d", "text": "Sorts the squares"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "list() is the caller asking for every value. That is when the list exists."
+      },
+      {
+        "id": "generators-8",
+        "type": "short_answer",
+        "prompt": "Why does a for loop not show StopIteration to your code?",
+        "rubric": "The loop catches that signal and treats it as the end.",
+        "sampleAnswer": "StopIteration means the generator is finished. The for loop catches it and stops.",
+        "keywords": ["stopiteration", "end"],
+        "explanation": "The exception is the end signal. The loop turns it into a normal stop."
+      },
+      {
+        "id": "generators-9",
+        "type": "multiple_choice",
+        "prompt": "A function yields values and the caller never loops. What ran?",
+        "choices": [
+          {"id": "a", "text": "Only the call that created the generator, not the body past the first yield"},
+          {"id": "b", "text": "Every yield, immediately"},
+          {"id": "c", "text": "The body twice"},
+          {"id": "d", "text": "A full list comprehension"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Creating the generator does not run it. Iteration does."
+      },
+      {
+        "id": "generators-10",
+        "type": "multiple_choice",
+        "prompt": "What should upto(n) avoid if it is a generator of 0 through n-1?",
+        "choices": [
+          {"id": "a", "text": "Building the full list inside the function"},
+          {"id": "b", "text": "Using yield"},
+          {"id": "c", "text": "Accepting an integer"},
+          {"id": "d", "text": "Returning a generator"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The point of yield is to not allocate the whole sequence up front."
+      }
+    ]
+  }
+}

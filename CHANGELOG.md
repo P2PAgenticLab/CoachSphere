@@ -202,3 +202,4 @@
 - A published Pega lesson teaches routing: a work queue for a team step, a worklist for a named owner, and Get Next Work for the pull.
 - A published Python lesson teaches list and dict comprehensions, including when a plain loop is the right tool.
 - Retro 09 records features 17 and 18. The builder skills now cover quizzing the failure a page warns about, and keeping both coding-lab keys when two lessons edit the same file.
+- A published Python lesson teaches generators: yield pauses, a second walk yields nothing, and a side effect that must run should not hide behind yield.
