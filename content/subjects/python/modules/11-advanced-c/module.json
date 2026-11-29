@@ -1,0 +1,13 @@
+{
+  "id": "advanced-c",
+  "title": "Python month 2 checkpoints",
+  "summary": "Friday checks and the advanced final.",
+  "status": "published",
+  "lessons": [
+    "py-m2-friday-errors",
+    "py-m2-friday-twice",
+    "py-m2-friday-fixture",
+    "py-m2-friday-review",
+    "python-developer-advanced-final"
+  ]
+}
