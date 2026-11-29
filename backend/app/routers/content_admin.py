@@ -70,11 +70,12 @@ async def import_content(
         summary=lesson["summary"],
         body=lesson["body"],
         quiz=lesson["quiz"],
+        review_status="draft",
     )
     db.add(record)
     await record_audit(db, org_id=org_id, actor_email=admin.email, action="import", detail=record.lesson_id)
     await db.commit()
-    return {"id": record.id, "lessonId": record.lesson_id, "title": record.title}
+    return {"id": record.id, "lessonId": record.lesson_id, "title": record.title, "status": record.review_status}
 
 
 @router.get("/admin/content")
@@ -100,6 +101,7 @@ async def list_content(
                 "title": row.title,
                 "summary": row.summary,
                 "questionCount": len((row.quiz or {}).get("questions") or []),
+                "status": row.review_status,
             }
             for row in rows
         ],
@@ -107,3 +109,52 @@ async def list_content(
         "limit": limit,
         "offset": offset,
     }
+
+
+_NEXT_STATUS = {"draft": "reviewed", "reviewed": "published"}
+
+
+class ReviewIn(BaseModel):
+    status: str = Field(pattern="^(reviewed|published)$")
+
+
+@router.get("/admin/content/queue")
+async def content_queue(
+    admin: User = Depends(current_admin),
+    db: AsyncSession = Depends(get_db),
+    status: str = Query(default="draft", pattern="^(draft|reviewed|published)$"),
+) -> dict:
+    org_id = _require_org(admin)
+    rows = list(
+        await db.scalars(
+            select(OrgLesson)
+            .where(OrgLesson.org_id == org_id, OrgLesson.review_status == status)
+            .order_by(OrgLesson.lesson_id)
+        )
+    )
+    return {
+        "status": status,
+        "lessons": [
+            {"id": row.id, "lessonId": row.lesson_id, "title": row.title, "status": row.review_status}
+            for row in rows
+        ],
+    }
+
+
+@router.post("/admin/content/{record_id}/review")
+async def review_content(
+    record_id: str,
+    body: ReviewIn,
+    admin: User = Depends(current_admin),
+    db: AsyncSession = Depends(get_db),
+) -> dict:
+    org_id = _require_org(admin)
+    row = await db.scalar(select(OrgLesson).where(OrgLesson.org_id == org_id, OrgLesson.id == record_id))
+    if row is None:
+        raise HTTPException(status_code=404, detail="That lesson is not in this organization")
+    if _NEXT_STATUS.get(row.review_status) != body.status:
+        raise HTTPException(status_code=422, detail="A draft is reviewed before it is published")
+    row.review_status = body.status
+    await record_audit(db, org_id=org_id, actor_email=admin.email, action="review", detail=f"{row.lesson_id}:{body.status}")
+    await db.commit()
+    return {"id": row.id, "lessonId": row.lesson_id, "status": row.review_status}

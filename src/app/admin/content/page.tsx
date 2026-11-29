@@ -18,6 +18,7 @@ export default function ContentAuthorPage() {
   const [lessonId, setLessonId] = useState("");
   const [result, setResult] = useState<Preview | null>(null);
   const [message, setMessage] = useState("");
+  const [queue, setQueue] = useState<{ id: string; lessonId: string; title: string; status: string }[]>([]);
 
   async function submit(path: string) {
     setMessage("");
@@ -33,10 +34,27 @@ export default function ContentAuthorPage() {
       }),
     });
     if (path.endsWith("/import")) {
-      setMessage(response.ok ? "Imported for your organization." : "Import was rejected.");
+      setMessage(response.ok ? "Saved as a draft for review." : "Import was rejected.");
+      if (response.ok) await loadQueue();
       return;
     }
     setResult((await response.json()) as Preview);
+  }
+
+  async function loadQueue() {
+    const response = await apiFetch("/v1/admin/content/queue?status=draft");
+    if (!response.ok) return;
+    const body = (await response.json()) as { lessons: { id: string; lessonId: string; title: string; status: string }[] };
+    setQueue(body.lessons);
+  }
+
+  async function advance(id: string, status: "reviewed" | "published") {
+    const response = await apiFetch(`/v1/admin/content/${id}/review`, {
+      method: "POST",
+      body: JSON.stringify({ status }),
+    });
+    setMessage(response.ok ? `Marked ${status}.` : "That review step was rejected.");
+    await loadQueue();
   }
 
   return (
@@ -107,6 +125,32 @@ export default function ContentAuthorPage() {
         </section>
       ) : null}
       {message ? <p className="mt-4 text-sm">{message}</p> : null}
+      <section className="mt-8">
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="font-serif text-2xl">Review queue</h2>
+          <button type="button" className="text-sm font-semibold text-copper-deep" onClick={() => void loadQueue()}>
+            Refresh drafts
+          </button>
+        </div>
+        {queue.length === 0 ? <p className="mt-2 text-sm text-muted">No drafts loaded. Refresh to see imported lessons.</p> : null}
+        <ul className="mt-3 space-y-3">
+          {queue.map((row) => (
+            <li key={row.id} className="rounded-2xl border border-line bg-card p-4 text-sm">
+              <p className="font-semibold">
+                {row.title} · {row.status}
+              </p>
+              <div className="mt-2 flex gap-2">
+                <button type="button" className="rounded-full border border-line px-3 py-1" onClick={() => void advance(row.id, "reviewed")}>
+                  Mark reviewed
+                </button>
+                <button type="button" className="rounded-full border border-line px-3 py-1" onClick={() => void advance(row.id, "published")}>
+                  Publish
+                </button>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
     </main>
   );
 }

@@ -128,3 +128,4 @@
 - Analytics engineering adds a final: the grain of one model, a test that can fail, and the source you trust. The lesson has a 10-question bank.
 - Month 2 advanced plans for Pega BSA and Python developer open after the month 1 certificate. The coverage table reports those lesson days separately.
 - Each role has a two-week interview track: mock interviews, scenario drills, resume lines, and STAR answers scored on situation, task, action, and result.
+- Imported lessons start as drafts. An admin reviews them, then publishes them. A draft cannot skip the review.
