@@ -47,6 +47,44 @@
       ]
     }
   ],
+  "exceptions-and-with": [
+    {
+      "id": "parse-port",
+      "title": "Parse a port",
+      "prompt": "Write parse_port(text) so a numeric string returns int(text) and any other text returns None. Catch only ValueError.",
+      "starter": "def parse_port(text):\n    return int(text)\n",
+      "tests": [
+        {
+          "id": "number",
+          "name": "A numeric string becomes an int",
+          "code": "assert parse_port('8080') == 8080"
+        },
+        {
+          "id": "word",
+          "name": "A word becomes None",
+          "code": "assert parse_port('north') is None"
+        }
+      ]
+    },
+    {
+      "id": "safe-divide",
+      "title": "Safe divide",
+      "prompt": "Write safe_divide(left, right) so it returns left / right, and returns None when right is 0. Catch only ZeroDivisionError.",
+      "starter": "def safe_divide(left, right):\n    return left / right\n",
+      "tests": [
+        {
+          "id": "ok",
+          "name": "Ordinary division",
+          "code": "assert safe_divide(8, 2) == 4"
+        },
+        {
+          "id": "zero",
+          "name": "Zero returns None",
+          "code": "assert safe_divide(8, 0) is None"
+        }
+      ]
+    }
+  ],
   "lists-dicts-sets": [
     {
       "id": "unique-sorted",
