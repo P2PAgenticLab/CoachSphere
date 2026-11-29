@@ -1,6 +1,10 @@
+import csv
+import io
+import re
 import secrets
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi.responses import Response
 from pydantic import BaseModel, Field
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -85,6 +89,60 @@ async def create_invite(
     db.add(invite)
     await db.commit()
     return {"token": invite.token, "path": f"/signup?invite={invite.token}"}
+
+
+_EMAIL = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+
+
+@router.post("/admin/invites.csv")
+async def bulk_invites(
+    request: Request,
+    admin: User = Depends(current_admin),
+    db: AsyncSession = Depends(get_db),
+) -> Response:
+    if admin.org_id is None:
+        raise HTTPException(status_code=404, detail="This admin is not in an organization")
+    emails = _invite_emails((await request.body()).decode("utf-8"))
+    if not emails:
+        raise HTTPException(status_code=422, detail="The CSV needs an email on each row")
+    cohort = await db.scalar(select(Cohort).where(Cohort.org_id == admin.org_id).order_by(Cohort.name))
+    if cohort is None:
+        raise HTTPException(status_code=404, detail="This organization has no cohort")
+    org = await db.get(Organization, admin.org_id)
+    if org is not None and org.seat_limit is not None:
+        used = await _used_seats(db, admin.org_id)
+        if used + len(emails) > org.seat_limit:
+            raise HTTPException(status_code=409, detail="This organization has no seats left")
+    lines = ["email,path"]
+    for email in emails:
+        invite = Invite(token=secrets.token_urlsafe(18), org_id=admin.org_id, cohort_id=cohort.id, make_admin=False)
+        db.add(invite)
+        lines.append(f"{email},/signup?invite={invite.token}")
+    await db.commit()
+    return Response(
+        content="\n".join(lines) + "\n",
+        media_type="text/csv",
+        headers={"Content-Disposition": "attachment; filename=invites.csv"},
+    )
+
+
+def _invite_emails(raw: str) -> list[str]:
+    emails: list[str] = []
+    seen: set[str] = set()
+    for index, row in enumerate(csv.reader(io.StringIO(raw))):
+        if not row or not row[0].strip():
+            continue
+        value = row[0].strip()
+        if index == 0 and value.casefold() == "email":
+            continue
+        if not _EMAIL.match(value):
+            raise HTTPException(status_code=422, detail="Each row needs one email address")
+        key = value.casefold()
+        if key in seen:
+            raise HTTPException(status_code=422, detail="Each email can appear once")
+        seen.add(key)
+        emails.append(value)
+    return emails
 
 
 @router.get("/orgs/{org_id}/seats")

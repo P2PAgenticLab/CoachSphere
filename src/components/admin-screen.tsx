@@ -27,6 +27,8 @@ export function AdminScreen() {
   const [rows, setRows] = useState<Row[] | null>(null);
   const [usage, setUsage] = useState<Usage[] | null>(null);
   const [error, setError] = useState("");
+  const [inviteCsv, setInviteCsv] = useState("email\n");
+  const [inviteResult, setInviteResult] = useState("");
 
   useEffect(() => {
     apiFetch("/v1/admin/learners")
@@ -75,6 +77,39 @@ export function AdminScreen() {
       >
         Download CSV
       </button>
+      <form
+        className="mt-6 max-w-xl"
+        onSubmit={async (event) => {
+          event.preventDefault();
+          const response = await apiFetch("/v1/admin/invites.csv", {
+            method: "POST",
+            headers: { "Content-Type": "text/csv" },
+            body: inviteCsv,
+          });
+          if (!response.ok) {
+            setError("Those invites could not be created.");
+            setInviteResult("");
+            return;
+          }
+          setError("");
+          setInviteResult(await response.text());
+        }}
+      >
+        <label className="block text-sm font-semibold" htmlFor="invite-csv">
+          Invite CSV
+          <textarea
+            id="invite-csv"
+            value={inviteCsv}
+            onChange={(event) => setInviteCsv(event.target.value)}
+            rows={5}
+            className="mt-1 w-full rounded-xl border border-line bg-paper px-3 py-2 font-mono text-sm"
+          />
+        </label>
+        <button type="submit" className="mt-3 rounded-full border border-line px-4 py-2 text-sm font-semibold">
+          Create invites
+        </button>
+        {inviteResult ? <pre className="mt-3 overflow-x-auto text-sm">{inviteResult}</pre> : null}
+      </form>
       {error ? <p className="mt-6 text-bad">{error}</p> : null}
       {rows ? (
         <table className="mt-6 w-full border-collapse text-sm">
