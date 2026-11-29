@@ -66,6 +66,7 @@ export function QuizPanel({
               lesson_id: lesson.id,
               prompt: question?.prompt ?? item.questionId,
               answer: item.answer || item.sampleAnswer || "",
+              explanation: item.explanation,
             };
           });
         if (missed.length > 0) {

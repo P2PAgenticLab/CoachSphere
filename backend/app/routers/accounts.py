@@ -79,6 +79,7 @@ class MissedQuestion(BaseModel):
     lesson_id: str = Field(min_length=1, max_length=80)
     prompt: str = Field(min_length=1, max_length=500)
     answer: str = Field(default="", max_length=500)
+    explanation: str = Field(default="", max_length=500)
 
 
 class QuizIn(BaseModel):
@@ -385,9 +386,11 @@ async def _save_review_card(
     lesson_id: str,
     prompt: str,
     answer: str,
+    explanation: str = "",
 ) -> bool:
-    """Insert a due card. Fill a blank answer on a card that already exists. Returns True when the card is new."""
+    """Insert a due card. Fill a blank answer or explanation on a card that already exists."""
     text = answer.strip()[:500]
+    why = explanation.strip()[:500]
     existing = await db.scalar(select(ReviewCard).where(ReviewCard.user_id == user_id, ReviewCard.question_id == question_id))
     if existing is None:
         db.add(
@@ -397,6 +400,7 @@ async def _save_review_card(
                 lesson_id=lesson_id,
                 prompt=prompt,
                 answer=text,
+                explanation=why,
                 interval_days=1,
                 due_on=date.today(),
             )
@@ -404,6 +408,8 @@ async def _save_review_card(
         return True
     if not existing.answer and text:
         existing.answer = text
+    if not existing.explanation and why:
+        existing.explanation = why
     return False
 
 
@@ -436,6 +442,7 @@ async def save_quiz(
             lesson_id=missed.lesson_id,
             prompt=missed.prompt,
             answer=missed.answer,
+            explanation=missed.explanation,
         )
     await db.commit()
     return {"id": result.id, "score": result.score}
@@ -459,6 +466,7 @@ async def add_reviews(body: dict, user: User = Depends(current_user), db: AsyncS
             lesson_id=lesson_id,
             prompt=prompt,
             answer=str(raw.get("answer") or ""),
+            explanation=str(raw.get("explanation") or ""),
         ):
             created += 1
     await db.commit()
@@ -480,6 +488,7 @@ async def due_reviews(user: User = Depends(current_user), db: AsyncSession = Dep
                 "lessonId": row.lesson_id,
                 "prompt": row.prompt,
                 "answer": row.answer,
+                "explanation": row.explanation,
                 "dueOn": row.due_on.isoformat(),
             }
             for row in rows

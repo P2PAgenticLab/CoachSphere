@@ -20,6 +20,7 @@ async def test_missed_questions_become_due_cards(client):
                     "lesson_id": "first-programs",
                     "prompt": "What should a function return?",
                     "answer": "A value the caller can use.",
+                    "explanation": "The caller can use the returned value.",
                 }
             ],
         },
@@ -31,6 +32,7 @@ async def test_missed_questions_become_due_cards(client):
     assert len(cards) == 1
     assert cards[0]["prompt"] == "What should a function return?"
     assert cards[0]["answer"] == "A value the caller can use."
+    assert cards[0]["explanation"] == "The caller can use the returned value."
     again = await client.post(f"/v1/me/reviews/{cards[0]['id']}", headers=headers, json={"grade": "again"})
     assert again.json()["intervalDays"] == 1
     assert again.json()["dueOn"] == (date.today() + timedelta(days=1)).isoformat()
