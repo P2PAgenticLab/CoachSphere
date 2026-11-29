@@ -4,6 +4,7 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.content_import import parse_import, preview_of
+from app.audit import record_audit
 from app.db import get_db
 from app.models import OrgLesson, User
 from app.security import current_admin
@@ -71,6 +72,7 @@ async def import_content(
         quiz=lesson["quiz"],
     )
     db.add(record)
+    await record_audit(db, org_id=org_id, actor_email=admin.email, action="import", detail=record.lesson_id)
     await db.commit()
     return {"id": record.id, "lessonId": record.lesson_id, "title": record.title}
 

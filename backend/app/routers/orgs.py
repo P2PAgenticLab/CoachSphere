@@ -9,6 +9,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.audit import record_audit
 from app.db import get_db
 from app.models import Cohort, Invite, Organization, User
 from app.security import current_admin
@@ -96,6 +97,7 @@ async def create_invite(
     await _require_seat(db, org_id)
     invite = Invite(token=secrets.token_urlsafe(18), org_id=org_id, cohort_id=cohort.id, make_admin=body.make_admin)
     db.add(invite)
+    await record_audit(db, org_id=org_id, actor_email=_.email, detail=f"cohort {cohort.id}", action="invite")
     await db.commit()
     return {"token": invite.token, "path": f"/signup?invite={invite.token}"}
 
@@ -127,6 +129,7 @@ async def bulk_invites(
         invite = Invite(token=secrets.token_urlsafe(18), org_id=admin.org_id, cohort_id=cohort.id, make_admin=False)
         db.add(invite)
         lines.append(f"{email},/signup?invite={invite.token}")
+    await record_audit(db, org_id=admin.org_id, actor_email=admin.email, action="invite", detail=f"{len(emails)} invites")
     await db.commit()
     return Response(
         content="\n".join(lines) + "\n",
