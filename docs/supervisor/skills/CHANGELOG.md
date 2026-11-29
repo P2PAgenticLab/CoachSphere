@@ -10,3 +10,4 @@
 - nextjs-react-architect: read route params inside Suspense so a navigation can finish.
 - agentic-learning-app-builder: after a miss, link to the practice deck; after a review grade, say when the item returns.
 - senior-software-engineer: an end-to-end test must create the profile a screen requires before it looks for that screen's controls.
+- agentic-learning-app-builder: open the practice list on the due items, and show the explanation only after the recall attempt.
