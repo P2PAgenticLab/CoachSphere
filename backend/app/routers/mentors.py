@@ -3,6 +3,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.audit import record_audit
 from app.db import get_db
 from app.models import MentorAssignment, MentorComment, User
 from app.notify import notify
@@ -40,6 +41,7 @@ async def grant_mentor(body: MentorIn, admin: User = Depends(current_admin), db:
     if person is None or not _same_org(admin, person):
         raise HTTPException(status_code=404, detail="That person is not in your organization")
     person.is_mentor = True
+    await record_audit(db, org_id=admin.org_id, actor_email=admin.email, action="role", detail=f"mentor {person.email}")
     await db.commit()
     return {"email": person.email, "isMentor": True}
 

@@ -15,6 +15,7 @@ from app.dashboard import build_dashboard
 from app.db import get_db
 from app.export import learners_to_csv
 from app.linkedin import authorize_url, build_state, fetch_basic_profile, linkedin_configured, read_state
+from app.audit import record_audit
 from app.notify import notify
 from app.models import (
     Capstone,
@@ -517,6 +518,14 @@ async def issue_certificate(request: Request, user: User = Depends(current_user)
             capstone_counted = True
     certificate = Certificate(user_id=user.id, title=title, score=score, issued_on=date.today())
     db.add(certificate)
+    await db.flush()
+    await record_audit(
+        db,
+        org_id=user.org_id,
+        actor_email=user.email,
+        action="certificate",
+        detail=certificate.id or title,
+    )
     await notify(
         db,
         user_id=user.id,
