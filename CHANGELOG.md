@@ -89,3 +89,4 @@
 - A mentor can schedule a live cohort session. Learners in that cohort can read the list and download it as an iCalendar file.
 - Admins and mentors can read a weekly progress digest. Email goes out only when SMTP is configured. Otherwise the same text stays in the app.
 - CI checks every published quiz bank: exactly 10 questions, one valid answer key or valid multi-select keys, an explanation, no repeated prompt inside a subject, and well-formed Pega Academy URLs.
+- Playwright runs axe-core on the desk, login, and sign-up pages and fails on serious or critical violations.
