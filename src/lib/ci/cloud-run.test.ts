@@ -56,6 +56,11 @@ describe("Cloud Run packaging", () => {
     assert.match(workflow, /alembic,upgrade,head/);
     assert.match(workflow, /gcloud run jobs execute/);
     assert.match(dockerfile, /mkdir -p \/app\/data/);
+    const dockerignore = fs.readFileSync(path.join(process.cwd(), ".dockerignore"), "utf8");
+    assert.match(dockerignore, /^playwright\.config\.ts$/m);
+    const tsconfig = JSON.parse(fs.readFileSync(path.join(process.cwd(), "tsconfig.json"), "utf8")) as { exclude: string[] };
+    assert.ok(tsconfig.exclude.includes("playwright.config.ts"));
+    assert.ok(tsconfig.exclude.includes("e2e"));
     assert.ok(workflow.indexOf("gcloud run jobs execute") < workflow.indexOf("gcloud run deploy coachsphere-api"));
     assert.match(workflow, /httpGet\.path=\/readyz/);
     assert.match(workflow, /httpGet\.path=\/healthz/);

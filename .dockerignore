@@ -4,6 +4,7 @@ node_modules
 backend/data
 data
 e2e
+playwright.config.ts
 test-results
 playwright-report
 **/__pycache__
