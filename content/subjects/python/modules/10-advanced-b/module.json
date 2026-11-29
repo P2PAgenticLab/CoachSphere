@@ -1,0 +1,16 @@
+{
+  "id": "advanced-b",
+  "title": "Python month 2, second half",
+  "summary": "Schemas, fixtures, and the review.",
+  "status": "published",
+  "lessons": [
+    "py-m2-schema",
+    "py-m2-fixture",
+    "py-m2-types",
+    "py-m2-cli",
+    "py-m2-csv",
+    "py-m2-concurrency",
+    "py-m2-package",
+    "py-m2-review"
+  ]
+}

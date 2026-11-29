@@ -1,0 +1,249 @@
+{
+  "id": "py-m2-concurrency",
+  "title": "Waiting is not parallelism",
+  "summary": "Async waits. It does not make a CPU-bound loop faster. Name which one this function is.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Name the failure before you call the day done",
+    "Leave a sentence someone else can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "planMonth": 2,
+  "skillIds": [
+    "python"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, this month 2 day stays off the month 1 script.",
+    "client": "A reviewer repeats the check without you.",
+    "student": "Write the four beats, then one failure."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "pb6-1",
+        "type": "multiple_choice",
+        "prompt": "What is the first check in Waiting is not parallelism?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "the check named by Waiting is not parallelism"
+          },
+          {
+            "id": "b",
+            "text": "Print it and move on"
+          },
+          {
+            "id": "c",
+            "text": "Catch every exception and return zero"
+          },
+          {
+            "id": "d",
+            "text": "Edit the path inside the file"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "the check named by Waiting is not parallelism"
+      },
+      {
+        "id": "pb6-2",
+        "type": "multiple_choice",
+        "prompt": "What do you write down before you extend Waiting is not parallelism?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The failure someone else can rerun"
+          },
+          {
+            "id": "b",
+            "text": "Print it and move on"
+          },
+          {
+            "id": "c",
+            "text": "Catch every exception and return zero"
+          },
+          {
+            "id": "d",
+            "text": "Edit the path inside the file"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The failure someone else can rerun"
+      },
+      {
+        "id": "pb6-3",
+        "type": "multiple_choice",
+        "prompt": "What makes Waiting is not parallelism finished for the day?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "One sentence a reviewer can repeat"
+          },
+          {
+            "id": "b",
+            "text": "Print it and move on"
+          },
+          {
+            "id": "c",
+            "text": "Catch every exception and return zero"
+          },
+          {
+            "id": "d",
+            "text": "Edit the path inside the file"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "One sentence a reviewer can repeat"
+      },
+      {
+        "id": "pb6-4",
+        "type": "multiple_choice",
+        "prompt": "What do you refuse to add to Waiting is not parallelism?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A second topic that hides the check"
+          },
+          {
+            "id": "b",
+            "text": "Print it and move on"
+          },
+          {
+            "id": "c",
+            "text": "Catch every exception and return zero"
+          },
+          {
+            "id": "d",
+            "text": "Edit the path inside the file"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A second topic that hides the check"
+      },
+      {
+        "id": "pb6-5",
+        "type": "multiple_choice",
+        "prompt": "Who is Waiting is not parallelism for?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The next person who was not in the room"
+          },
+          {
+            "id": "b",
+            "text": "Print it and move on"
+          },
+          {
+            "id": "c",
+            "text": "Catch every exception and return zero"
+          },
+          {
+            "id": "d",
+            "text": "Edit the path inside the file"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The next person who was not in the room"
+      },
+      {
+        "id": "pb6-6",
+        "type": "multiple_choice",
+        "prompt": "When do you stop Waiting is not parallelism?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When the check and the failure are both written"
+          },
+          {
+            "id": "b",
+            "text": "Print it and move on"
+          },
+          {
+            "id": "c",
+            "text": "Catch every exception and return zero"
+          },
+          {
+            "id": "d",
+            "text": "Edit the path inside the file"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "When the check and the failure are both written"
+      },
+      {
+        "id": "pb6-7",
+        "type": "multiple_choice",
+        "prompt": "What is not evidence for Waiting is not parallelism?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A screenshot with no sentence"
+          },
+          {
+            "id": "b",
+            "text": "Print it and move on"
+          },
+          {
+            "id": "c",
+            "text": "Catch every exception and return zero"
+          },
+          {
+            "id": "d",
+            "text": "Edit the path inside the file"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A screenshot with no sentence"
+      },
+      {
+        "id": "pb6-8",
+        "type": "multiple_choice",
+        "prompt": "What belongs in the note for Waiting is not parallelism?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "the check named by Waiting is not parallelism"
+          },
+          {
+            "id": "b",
+            "text": "Print it and move on"
+          },
+          {
+            "id": "c",
+            "text": "Catch every exception and return zero"
+          },
+          {
+            "id": "d",
+            "text": "Edit the path inside the file"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "the check named by Waiting is not parallelism"
+      },
+      {
+        "id": "pb6-9",
+        "type": "short_answer",
+        "prompt": "What check does Waiting is not parallelism demand?",
+        "rubric": "The failure and the sentence a reviewer can repeat.",
+        "sampleAnswer": "Expected reply: The failure and the sentence a reviewer can repeat.",
+        "keywords": [
+          "failure",
+          "reviewer"
+        ],
+        "explanation": "The failure and the sentence a reviewer can repeat."
+      },
+      {
+        "id": "pb6-10",
+        "type": "short_answer",
+        "prompt": "What do you leave out of Waiting is not parallelism?",
+        "rubric": "A second topic that the day did not name.",
+        "sampleAnswer": "Expected reply: A second topic that the day did not name.",
+        "keywords": [
+          "second",
+          "topic"
+        ],
+        "explanation": "A second topic that the day did not name."
+      }
+    ]
+  }
+}
