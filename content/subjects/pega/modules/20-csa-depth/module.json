@@ -1,0 +1,10 @@
+{
+  "id": "csa-depth",
+  "title": "CSA depth",
+  "summary": "Routing an assignment and scoping a data page.",
+  "status": "published",
+  "lessons": [
+    "csa-assignment-route",
+    "csa-data-page-scope"
+  ]
+}
