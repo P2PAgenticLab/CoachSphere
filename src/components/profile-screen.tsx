@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { apiFetch } from "@/lib/auth/client";
+import { translate } from "@/lib/i18n/messages";
+import { useLocale } from "@/lib/i18n/use-locale";
 
 type SkillScore = {
   id: string;
@@ -11,6 +13,7 @@ type SkillScore = {
 };
 
 export function ProfileScreen() {
+  const locale = useLocale();
   const [learner, setLearner] = useState("");
   const [skills, setSkills] = useState<SkillScore[] | null>(null);
   const [error, setError] = useState("");
@@ -18,7 +21,7 @@ export function ProfileScreen() {
   useEffect(() => {
     apiFetch("/v1/me/profile")
       .then(async (response) => {
-        if (!response.ok) throw new Error("Sign in to see your profile.");
+        if (!response.ok) throw new Error(translate(locale, "settingsSignIn"));
         return (await response.json()) as { learner: string; skills: SkillScore[] };
       })
       .then((body) => {
@@ -26,16 +29,16 @@ export function ProfileScreen() {
         setSkills(body.skills);
       })
       .catch((reason: Error) => setError(reason.message));
-  }, []);
+  }, [locale]);
 
   return (
     <main className="mx-auto max-w-3xl px-4 py-8">
-      <p className="text-xs uppercase tracking-[0.16em] text-muted">Learner profile</p>
-      <h1 className="mt-2 font-serif text-4xl tracking-tight">{learner || "Profile"}</h1>
+      <p className="text-xs uppercase tracking-[0.16em] text-muted">{translate(locale, "profileEyebrow")}</p>
+      <h1 className="mt-2 font-serif text-4xl tracking-tight">{learner || translate(locale, "profile")}</h1>
       <p className="mt-2 text-muted">Scores come from quizzes and passing capstones. A skill with no attempt stays off the radar.</p>
       {error ? <p className="mt-6">{error}</p> : null}
       {skills && skills.length >= 3 ? <SkillsRadar skills={skills} /> : null}
-      {skills && skills.length === 0 ? <p className="mt-6 text-muted">Take a quiz to draw the radar.</p> : null}
+      {skills && skills.length === 0 ? <p className="mt-6 text-muted">{translate(locale, "profileEmpty")}</p> : null}
       {skills && skills.length > 0 ? (
         <table className="mt-6 w-full border-collapse text-sm">
           <caption className="sr-only">Skills radar</caption>

@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { apiFetch } from "@/lib/auth/client";
+import { translate } from "@/lib/i18n/messages";
+import { useLocale } from "@/lib/i18n/use-locale";
 
 type Preview = {
   ok: boolean;
@@ -10,6 +12,7 @@ type Preview = {
 };
 
 export default function ContentAuthorPage() {
+  const locale = useLocale();
   const [format, setFormat] = useState<"yaml" | "csv">("yaml");
   const [documentText, setDocumentText] = useState("");
   const [title, setTitle] = useState("");
@@ -66,7 +69,7 @@ export default function ContentAuthorPage() {
 
   return (
     <main className="mx-auto max-w-3xl px-4 py-8">
-      <h1 className="font-serif text-4xl">Import a lesson</h1>
+      <h1 className="font-serif text-4xl">{translate(locale, "adminImport")}</h1>
       <p className="mt-2 text-sm text-muted">
         YAML or CSV is checked before it is saved. A saved lesson stays in your organization.
       </p>
@@ -134,7 +137,7 @@ export default function ContentAuthorPage() {
       {message ? <p className="mt-4 text-sm">{message}</p> : null}
       <section className="mt-8">
         <div className="flex items-center justify-between gap-3">
-          <h2 className="font-serif text-2xl">Review queue</h2>
+          <h2 className="font-serif text-2xl">{translate(locale, "adminQueue")}</h2>
           <button type="button" className="text-sm font-semibold text-copper-deep" onClick={() => void loadQueue()}>
             Refresh drafts
           </button>
