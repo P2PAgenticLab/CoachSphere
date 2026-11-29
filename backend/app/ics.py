@@ -34,5 +34,11 @@ def render_ics(title: str, days: list[dict]) -> str:
     return "\r\n".join(lines) + "\r\n"
 
 
+def render_session_ics(sessions: list[dict]) -> str:
+    days = [{"date": item.get("startsOn"), "title": item.get("title")} for item in sessions]
+    text = render_ics("CoachSphere live session", days)
+    return text.replace("UID:coachsphere-", "UID:coachsphere-session-")
+
+
 def _escape(value: str) -> str:
     return value.replace("\\", "\\\\").replace("\n", " ").replace(",", "\\,").replace(";", "\\;")
