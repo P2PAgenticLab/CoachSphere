@@ -20,7 +20,7 @@ def _prepare_database() -> None:
         DB_FILE.parent.mkdir(parents=True, exist_ok=True)
         os.environ["DATABASE_URL"] = f"sqlite+aiosqlite:///{DB_FILE}"
     os.environ["JWT_SECRET"] = "test-secret"
-    os.environ["ADMIN_EMAILS"] = "admin@p2psofttek.com,csv-admin@p2psofttek.com,metrics-admin@p2psofttek.com,org-admin@p2psofttek.com,content-admin@p2psofttek.com,seats-admin@p2psofttek.com,board-admin@p2psofttek.com,mentor-admin@p2psofttek.com,funnel-admin@p2psofttek.com,page-admin@p2psofttek.com,bulk-admin@p2psofttek.com,note-admin@p2psofttek.com,brand-admin@p2psofttek.com,session-admin@p2psofttek.com,digest-admin@p2psofttek.com,audit-admin@p2psofttek.com,sso-owner@p2psofttek.com,review-admin@p2psofttek.com"
+    os.environ["ADMIN_EMAILS"] = "admin@p2psofttek.com,csv-admin@p2psofttek.com,metrics-admin@p2psofttek.com,org-admin@p2psofttek.com,content-admin@p2psofttek.com,seats-admin@p2psofttek.com,board-admin@p2psofttek.com,mentor-admin@p2psofttek.com,funnel-admin@p2psofttek.com,page-admin@p2psofttek.com,bulk-admin@p2psofttek.com,note-admin@p2psofttek.com,brand-admin@p2psofttek.com,session-admin@p2psofttek.com,digest-admin@p2psofttek.com,audit-admin@p2psofttek.com,sso-owner@p2psofttek.com,review-admin@p2psofttek.com,grade-admin@p2psofttek.com"
     subprocess.run(
         [sys.executable, "-m", "alembic", "upgrade", "head"],
         cwd=BACKEND,

@@ -22,6 +22,7 @@ type Dashboard = {
   checkpoints: { title: string; completed: boolean }[];
   finalStatus: { title: string; completed: boolean } | null;
   certificate: { id: string; title: string; score: number; issuedOn: string } | null;
+  mentorFeedback?: { target: string; targetId: string; situation: string; task: string; action: string; result: string; comment: string }[];
   labs?: { lessonId: string; labId: string; passed: number; total: number; score: number }[];
 };
 
@@ -290,6 +291,24 @@ export function DashboardScreen() {
           {translate(locale, "dashboardMonth2")}
         </button>
         {month2Note ? <p className="mt-2">{month2Note}</p> : null}
+        {(board.mentorFeedback ?? []).length ? (
+          <div className="mt-4">
+            <h3 className="font-semibold">Mentor feedback</h3>
+            <ul className="mt-2 space-y-2">
+              {(board.mentorFeedback ?? []).map((item) => (
+                <li key={`${item.target}-${item.targetId}`} className="rounded-xl border border-line px-3 py-2">
+                  <p className="font-semibold">
+                    {item.target} · {item.comment}
+                  </p>
+                  <p>Situation: {item.situation}</p>
+                  <p>Task: {item.task}</p>
+                  <p>Action: {item.action}</p>
+                  <p>Result: {item.result}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
         <Link href="/plan" className="mt-3 inline-block font-semibold text-copper-deep">
           Open the plan builder
         </Link>

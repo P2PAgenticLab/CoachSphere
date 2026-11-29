@@ -10,6 +10,7 @@ def build_dashboard(
     sessions: list[dict],
     certificate: dict | None,
     today: date,
+    feedback: list[dict] | None = None,
 ) -> dict:
     ordered = sorted(quizzes, key=lambda item: (item["taken_on"], item.get("created_at") or ""))
     trend = [
@@ -58,6 +59,7 @@ def build_dashboard(
         if final_day is None
         else {"title": final_day.get("title"), "completed": bool(final_day.get("completed"))},
         "certificate": certificate,
+        "mentorFeedback": feedback or [],
     }
 
 

@@ -20,6 +20,7 @@ from app.notify import notify
 from app.month2 import MONTH2_CERTIFICATES, month2_plan
 from app.models import (
     Capstone,
+    MentorGrade,
     Certificate,
     Intake,
     LabResult,
@@ -691,6 +692,9 @@ async def _dashboard_for(user: User, db: AsyncSession) -> dict:
         select(Certificate).where(Certificate.user_id == user.id).order_by(Certificate.created_at.desc())
     )
     labs = list(await db.scalars(select(LabResult).where(LabResult.user_id == user.id)))
+    grades = list(
+        await db.scalars(select(MentorGrade).where(MentorGrade.learner_id == user.id).order_by(MentorGrade.created_at.desc()))
+    )
     board = build_dashboard(
         display_name=user.display_name,
         plan=None if plan_row is None else plan_row.body,
@@ -709,6 +713,18 @@ async def _dashboard_for(user: User, db: AsyncSession) -> dict:
         if certificate is None
         else {"id": certificate.id, "title": certificate.title, "score": certificate.score, "issuedOn": certificate.issued_on.isoformat()},
         today=date.today(),
+        feedback=[
+            {
+                "target": item.target,
+                "targetId": item.target_id,
+                "situation": item.situation,
+                "task": item.task,
+                "action": item.action,
+                "result": item.result,
+                "comment": item.comment,
+            }
+            for item in grades
+        ],
     )
     board["labs"] = _latest_labs(labs)
     return board
@@ -771,7 +787,7 @@ async def _delete_account(db: AsyncSession, user: User) -> None:
         rows = list(await db.scalars(select(model).where(model.user_id == user.id)))
         for row in rows:
             await db.delete(row)
-    for model in (MentorAssignment, MentorComment):
+    for model in (MentorAssignment, MentorComment, MentorGrade):
         rows = list(
             await db.scalars(
                 select(model).where((model.mentor_id == user.id) | (model.learner_id == user.id))

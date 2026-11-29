@@ -76,6 +76,23 @@ class MentorAssignment(Base):
     learner_id: Mapped[str] = mapped_column(String(36), ForeignKey("users.id"), index=True)
 
 
+class MentorGrade(Base):
+    __tablename__ = "mentor_grades"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
+    org_id: Mapped[str] = mapped_column(String(36), index=True)
+    mentor_id: Mapped[str] = mapped_column(String(36), index=True)
+    learner_id: Mapped[str] = mapped_column(String(36), index=True)
+    target: Mapped[str] = mapped_column(String(20))
+    target_id: Mapped[str] = mapped_column(String(80))
+    situation: Mapped[str] = mapped_column(Text)
+    task: Mapped[str] = mapped_column(Text)
+    action: Mapped[str] = mapped_column(Text)
+    result: Mapped[str] = mapped_column(Text)
+    comment: Mapped[str] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
 class MentorComment(Base):
     __tablename__ = "mentor_comments"
 
