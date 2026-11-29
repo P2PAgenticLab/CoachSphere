@@ -5,6 +5,8 @@ import { useState } from "react";
 import { apiFetch, readToken } from "@/lib/auth/client";
 import type { PublicCatalog } from "@/lib/content/types";
 import { answerConversation, planGoal, promptFor, startConversation, type Conversation } from "@/lib/plan/conversation";
+import { translate } from "@/lib/i18n/messages";
+import { useLocale } from "@/lib/i18n/use-locale";
 import { TopBar } from "./top-bar";
 import { useLearner } from "./use-learner";
 
@@ -13,6 +15,7 @@ type CoachPlan = { title: string; weeks: PlanWeek[] };
 
 export function ConversationIntake({ catalog }: { catalog: PublicCatalog }) {
   const learner = useLearner();
+  const locale = useLocale();
   const started = startConversation();
   const [conversation, setConversation] = useState<Conversation>(started.conversation);
   const [prompt, setPrompt] = useState(started.prompt);
@@ -23,11 +26,11 @@ export function ConversationIntake({ catalog }: { catalog: PublicCatalog }) {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
-  if (!learner.ready) return <p className="px-6 py-16 text-muted">Opening intake…</p>;
+  if (!learner.ready) return <p className="px-6 py-16 text-muted">{translate(locale, "intakeOpening")}</p>;
   if (!learner.profile) {
     return (
       <main className="mx-auto max-w-xl px-6 py-16">
-        <h1 className="font-serif text-4xl">Choose a track first</h1>
+        <h1 className="font-serif text-4xl">{translate(locale, "intakeSetup")}</h1>
         <Link href="/" className="mt-6 inline-block font-semibold text-copper-deep">
           Set up a learner
         </Link>
@@ -73,8 +76,8 @@ export function ConversationIntake({ catalog }: { catalog: PublicCatalog }) {
     <>
       <TopBar catalog={catalog} profile={learner.profile} onTrackChange={learner.setTrack} />
       <main id="main" className="mx-auto max-w-3xl px-4 py-8">
-        <p className="text-xs uppercase tracking-[0.16em] text-muted">Conversational intake</p>
-        <h1 className="mt-2 font-serif text-3xl tracking-tight sm:text-4xl">Tell the coach the role, then the technologies.</h1>
+        <p className="text-xs uppercase tracking-[0.16em] text-muted">{translate(locale, "intakeEyebrow")}</p>
+        <h1 className="mt-2 font-serif text-3xl tracking-tight sm:text-4xl">{translate(locale, "intakeHeading")}</h1>
         <p className="mt-3 text-muted">
           One question at a time: the target role, the technologies and years, then a level for each technology. The last answer calls the coach for a four-week plan.
         </p>
@@ -120,7 +123,7 @@ export function ConversationIntake({ catalog }: { catalog: PublicCatalog }) {
               </div>
             ) : null}
             <button type="submit" disabled={busy} className="mt-4 rounded-full bg-spruce px-5 py-2.5 font-semibold text-paper">
-              Continue
+              {translate(locale, "intakeContinue")}
             </button>
           </form>
         ) : null}

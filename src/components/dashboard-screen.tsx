@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { apiFetch, clearToken } from "@/lib/auth/client";
+import { translate } from "@/lib/i18n/messages";
+import { useLocale } from "@/lib/i18n/use-locale";
 import { linkedInAddCertificationUrl } from "@/lib/certificates/linkedin";
 
 type Dashboard = {
@@ -25,6 +27,7 @@ type Dashboard = {
 
 export function DashboardScreen() {
   const router = useRouter();
+  const locale = useLocale();
   const [board, setBoard] = useState<Dashboard | null>(null);
   const [error, setError] = useState("");
   const [track, setTrack] = useState("pega-bsa");
@@ -199,7 +202,7 @@ export function DashboardScreen() {
           Final: {board.finalStatus ? `${board.finalStatus.title} (${board.finalStatus.completed ? "done" : "open"})` : "Not scheduled"}
         </p>
         <p className="mt-1">
-          Certificate:{" "}
+          {translate(locale, "dashboardCertificate")}:{" "}
           {board.certificate ? (
             <>
               {board.certificate.title} · {Math.round(board.certificate.score * 100)}% · {board.certificate.issuedOn}{" "}
@@ -217,10 +220,10 @@ export function DashboardScreen() {
           )}
         </p>
         <label className="mt-3 block text-sm font-semibold" htmlFor="certificate-track">
-          Certificate track
+          {translate(locale, "dashboardTrack")}
           <select
             id="certificate-track"
-            aria-label="Certificate track"
+            aria-label={translate(locale, "dashboardTrack")}
             value={track}
             onChange={(event) => setTrack(event.target.value)}
             className="mt-1 block rounded-xl border border-line bg-paper px-3 py-2"
@@ -247,13 +250,13 @@ export function DashboardScreen() {
             router.push(`/verify/${body.id}`);
           }}
         >
-          Issue certificate
+          {translate(locale, "dashboardIssue")}
         </button>
         <label className="mt-4 block text-sm font-semibold" htmlFor="month2-role">
-          Month 2
+          {translate(locale, "dashboardMonth2Role")}
           <select
             id="month2-role"
-            aria-label="Month 2 role"
+            aria-label={translate(locale, "dashboardMonth2Role")}
             value={month2Role}
             onChange={(event) => setMonth2Role(event.target.value)}
             className="mt-1 block rounded-xl border border-line bg-paper px-3 py-2"
@@ -284,7 +287,7 @@ export function DashboardScreen() {
             if (refreshed.ok) setBoard((await refreshed.json()) as Dashboard);
           }}
         >
-          Start month 2
+          {translate(locale, "dashboardMonth2")}
         </button>
         {month2Note ? <p className="mt-2">{month2Note}</p> : null}
         <Link href="/plan" className="mt-3 inline-block font-semibold text-copper-deep">

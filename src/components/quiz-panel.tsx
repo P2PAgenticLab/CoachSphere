@@ -2,6 +2,8 @@
 
 import { useState, type FormEvent } from "react";
 import { apiFetch, readToken } from "@/lib/auth/client";
+import { useLocale } from "@/lib/i18n/use-locale";
+import { translate } from "@/lib/i18n/messages";
 import type { PublicLesson } from "@/lib/content/types";
 import type { GradeResult } from "@/lib/grading/grade";
 
@@ -21,6 +23,7 @@ export function QuizPanel({
   lesson: PublicLesson;
   onPassed: (result: { correct: number; total: number; passed: boolean }) => void;
 }) {
+  const locale = useLocale();
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [result, setResult] = useState<GradeResponse | null>(null);
   const [error, setError] = useState("");
@@ -171,7 +174,7 @@ export function QuizPanel({
         disabled={pending}
         className="rounded-full bg-copper px-5 py-2.5 font-semibold text-paper disabled:opacity-60"
       >
-        {pending ? "Grading…" : result ? "Grade again" : "Grade quiz"}
+        {pending ? translate(locale, "quizGrading") : result ? translate(locale, "quizAgain") : translate(locale, "quizGrade")}
       </button>
     </form>
   );
