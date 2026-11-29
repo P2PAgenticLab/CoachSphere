@@ -24,5 +24,6 @@ describe("pull request CI", () => {
     assert.match(dependabot, /package-ecosystem: npm/);
     assert.match(dependabot, /package-ecosystem: pip/);
     assert.match(dependabot, /package-ecosystem: github-actions/);
+    assert.match(dependabot, /version-update:semver-major/);
   });
 });
