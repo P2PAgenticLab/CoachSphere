@@ -1,6 +1,5 @@
 import { expect, test } from "@playwright/test";
-
-const api = "http://127.0.0.1:8092";
+import { apiBase as api } from "./targets";
 
 async function signUp(page: import("@playwright/test").Page, email: string, name: string) {
   await page.goto("/signup");
