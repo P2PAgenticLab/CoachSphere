@@ -1,0 +1,10 @@
+{
+  "id": "developer",
+  "title": "Python developer days",
+  "summary": "A readable script and the final a developer can defend.",
+  "status": "published",
+  "lessons": [
+    "python-script-shape",
+    "python-developer-final"
+  ]
+}

@@ -1,0 +1,248 @@
+{
+  "id": "python-developer-final",
+  "title": "Python developer final",
+  "summary": "The final is a function, a fixture, and the failure you show for bad input.",
+  "durationMinutes": 40,
+  "objectives": [
+    "State the check before you add code",
+    "Leave a failure someone else can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "python"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name the check and what you will not ship this week.",
+    "client": "A reviewer should rerun the check without you.",
+    "student": "Define it, then one example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "pyfin-1",
+        "type": "multiple_choice",
+        "prompt": "What does the Python developer final include?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A function, two asserts, and a failure message"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Print it and trust the log"
+          },
+          {
+            "id": "d",
+            "text": "Copy the first example"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A print of the happy path is not the final."
+      },
+      {
+        "id": "pyfin-2",
+        "type": "multiple_choice",
+        "prompt": "What does the function not do?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Read a file or print the answer"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Print it and trust the log"
+          },
+          {
+            "id": "d",
+            "text": "Copy the first example"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The test calls it and checks the return."
+      },
+      {
+        "id": "pyfin-3",
+        "type": "multiple_choice",
+        "prompt": "Which case is required besides the happy list?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Empty input or a missing field"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Print it and trust the log"
+          },
+          {
+            "id": "d",
+            "text": "Copy the first example"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "One happy assert is incomplete."
+      },
+      {
+        "id": "pyfin-4",
+        "type": "multiple_choice",
+        "prompt": "What does the failure message include?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The field name that was required"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Print it and trust the log"
+          },
+          {
+            "id": "d",
+            "text": "Copy the first example"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "'invalid' alone does not say what to fix."
+      },
+      {
+        "id": "pyfin-5",
+        "type": "multiple_choice",
+        "prompt": "What can you skip?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A framework you do not need"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Print it and trust the log"
+          },
+          {
+            "id": "d",
+            "text": "Copy the first example"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The final is the function and the asserts."
+      },
+      {
+        "id": "pyfin-6",
+        "type": "multiple_choice",
+        "prompt": "What is not a pass?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A run that skips the empty case"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Print it and trust the log"
+          },
+          {
+            "id": "d",
+            "text": "Copy the first example"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Both cases have to run."
+      },
+      {
+        "id": "pyfin-7",
+        "type": "multiple_choice",
+        "prompt": "What do you explain in two sentences?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "What one output means, and what you refuse to return"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Print it and trust the log"
+          },
+          {
+            "id": "d",
+            "text": "Copy the first example"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "That is the design."
+      },
+      {
+        "id": "pyfin-8",
+        "type": "multiple_choice",
+        "prompt": "Who calls the function?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The test, with a fixture"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Print it and trust the log"
+          },
+          {
+            "id": "d",
+            "text": "Copy the first example"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Not a path inside the function."
+      },
+      {
+        "id": "pyfin-9",
+        "type": "short_answer",
+        "prompt": "What two cases does the final test?",
+        "rubric": "The happy list, and empty or missing.",
+        "sampleAnswer": "Expected reply: Assert the happy list and the empty list or the missing field.",
+        "keywords": [
+          "empty",
+          "missing"
+        ],
+        "explanation": "Both cases are required."
+      },
+      {
+        "id": "pyfin-10",
+        "type": "short_answer",
+        "prompt": "What does the failure message have to name?",
+        "rubric": "The required field.",
+        "sampleAnswer": "Expected reply: Include the field name so the reader knows what to fix.",
+        "keywords": [
+          "field",
+          "name"
+        ],
+        "explanation": "'invalid' is not enough."
+      }
+    ]
+  }
+}

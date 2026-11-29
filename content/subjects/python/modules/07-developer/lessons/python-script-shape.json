@@ -1,0 +1,248 @@
+{
+  "id": "python-script-shape",
+  "title": "A script another developer can run",
+  "summary": "A script names its inputs, fails on bad input, and does not hide the result in a print.",
+  "durationMinutes": 40,
+  "objectives": [
+    "State the check before you add code",
+    "Leave a failure someone else can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "python"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name the check and what you will not ship this week.",
+    "client": "A reviewer should rerun the check without you.",
+    "student": "Define it, then one example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "shape-1",
+        "type": "multiple_choice",
+        "prompt": "What can another developer call?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A function that takes the input as an argument"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Print it and trust the log"
+          },
+          {
+            "id": "d",
+            "text": "Copy the first example"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A script you must edit is not ready."
+      },
+      {
+        "id": "shape-2",
+        "type": "multiple_choice",
+        "prompt": "What should bad input do?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Fail with a message that names the problem"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Print it and trust the log"
+          },
+          {
+            "id": "d",
+            "text": "Copy the first example"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A silent zero hides the bug."
+      },
+      {
+        "id": "shape-3",
+        "type": "multiple_choice",
+        "prompt": "What does the function return?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The value the test asserts"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Print it and trust the log"
+          },
+          {
+            "id": "d",
+            "text": "Copy the first example"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Print is for the operator, not the test."
+      },
+      {
+        "id": "shape-4",
+        "type": "multiple_choice",
+        "prompt": "Where do file reads live?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "At the edge, not inside the decision"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Print it and trust the log"
+          },
+          {
+            "id": "d",
+            "text": "Copy the first example"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The test passes a list or a string."
+      },
+      {
+        "id": "shape-5",
+        "type": "multiple_choice",
+        "prompt": "What is the one-line contract?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "What you pass, what you get, and the bad-input exit"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Print it and trust the log"
+          },
+          {
+            "id": "d",
+            "text": "Copy the first example"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Put it where the next person looks."
+      },
+      {
+        "id": "shape-6",
+        "type": "multiple_choice",
+        "prompt": "What is a silent zero?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A wrong answer dressed as success"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Print it and trust the log"
+          },
+          {
+            "id": "d",
+            "text": "Copy the first example"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Name the problem instead."
+      },
+      {
+        "id": "shape-7",
+        "type": "multiple_choice",
+        "prompt": "What does scraping stdout mean?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The shape of the script is wrong"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Print it and trust the log"
+          },
+          {
+            "id": "d",
+            "text": "Copy the first example"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Return the value."
+      },
+      {
+        "id": "shape-8",
+        "type": "multiple_choice",
+        "prompt": "What does the test call?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The function, with a fixture"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Print it and trust the log"
+          },
+          {
+            "id": "d",
+            "text": "Copy the first example"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Not a path baked into the file."
+      },
+      {
+        "id": "shape-9",
+        "type": "short_answer",
+        "prompt": "What three things does the one-line contract say?",
+        "rubric": "The input, the result, and the bad-input exit.",
+        "sampleAnswer": "Expected reply: Say what you pass, what you get back, and the exit you use when the input is bad.",
+        "keywords": [
+          "exit",
+          "pass"
+        ],
+        "explanation": "That line is the contract."
+      },
+      {
+        "id": "shape-10",
+        "type": "short_answer",
+        "prompt": "Why does the decision function not open the file?",
+        "rubric": "So a test can pass a list or a string.",
+        "sampleAnswer": "Expected reply: Keep file reads at the edge so the test can pass a list or a string.",
+        "keywords": [
+          "edge",
+          "list"
+        ],
+        "explanation": "Side effects stay at the edge."
+      }
+    ]
+  }
+}
