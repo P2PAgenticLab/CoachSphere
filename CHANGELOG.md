@@ -153,3 +153,4 @@
 - Playwright checks that a mentor grade shows the rubric on the learner dashboard, and that Telugu and Hindi render on intake and the dashboard.
 - Telugu and Hindi catalogs now cover the lesson, coach chat, review deck, profile, and admin screens. A missing key still fails the test.
 - An advanced certificate is issued only after the month 1 certificate for that track. The verify page and the PDF show the advanced title.
+- A SQLite-to-Postgres copy prints row counts in a dry run, writes only when MIGRATE_CONFIRM=yes, and verifies the counts.
