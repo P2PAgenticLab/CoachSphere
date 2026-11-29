@@ -1,0 +1,248 @@
+{
+  "id": "main-needs-gate",
+  "title": "Main requires the gate",
+  "summary": "A direct push to main is not how a feature lands. The gate runs on the commit you merge.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Name the failure before you call the work done",
+    "Leave a check someone else can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "git"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name the check and what this week will not ship.",
+    "client": "A reviewer should rerun the check without you in the room.",
+    "student": "Define the check, then give one example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "main-1",
+        "type": "multiple_choice",
+        "prompt": "What does main require before a merge?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The gate, on the commit you are merging"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The gate, on the commit you are merging"
+      },
+      {
+        "id": "main-2",
+        "type": "multiple_choice",
+        "prompt": "What is wrong with a commit after a green check?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "It is untested if no new check ran"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "It is untested if no new check ran"
+      },
+      {
+        "id": "main-3",
+        "type": "multiple_choice",
+        "prompt": "What do you read in the protection rule?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The branch name"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The branch name"
+      },
+      {
+        "id": "main-4",
+        "type": "multiple_choice",
+        "prompt": "What does a commit message say?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The behavior a reviewer can check"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The behavior a reviewer can check"
+      },
+      {
+        "id": "main-5",
+        "type": "multiple_choice",
+        "prompt": "Which branch deploys to production?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Main"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Main"
+      },
+      {
+        "id": "main-6",
+        "type": "multiple_choice",
+        "prompt": "When is the protection decorative?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When every branch can deploy to production"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "When every branch can deploy to production"
+      },
+      {
+        "id": "main-7",
+        "type": "multiple_choice",
+        "prompt": "What skips the gate if you allow it?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A direct push"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A direct push"
+      },
+      {
+        "id": "main-8",
+        "type": "multiple_choice",
+        "prompt": "What must a follow-up commit do?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Run the gate again"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Run the gate again"
+      },
+      {
+        "id": "main-9",
+        "type": "short_answer",
+        "prompt": "Which commit is allowed to merge?",
+        "rubric": "Merge the commit the gate ran on, not a later untested commit.",
+        "sampleAnswer": "Expected reply: Merge the commit the gate ran on, not a later untested commit.",
+        "keywords": [
+          "commit",
+          "gate"
+        ],
+        "explanation": "Merge the commit the gate ran on, not a later untested commit."
+      },
+      {
+        "id": "main-10",
+        "type": "short_answer",
+        "prompt": "What branch name do you read back?",
+        "rubric": "Read the branch name in the rule so a rename does not open a hole.",
+        "sampleAnswer": "Expected reply: Read the branch name in the rule so a rename does not open a hole.",
+        "keywords": [
+          "branch",
+          "rule"
+        ],
+        "explanation": "Read the branch name in the rule so a rename does not open a hole."
+      }
+    ]
+  }
+}
