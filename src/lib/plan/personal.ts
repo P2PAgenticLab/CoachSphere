@@ -208,7 +208,9 @@ export function buildPersonalPlan(input: {
       tasks.push({
         id: `w${week}-lesson-${lesson.lessonId}`,
         title: lesson.title,
-        detail: `Study the CoachSphere lesson and take its quiz.`,
+        detail: lesson.hasWorkedExample
+          ? "Read the worked example on this page, then take its quiz."
+          : "Study the CoachSphere lesson and take its quiz.",
         kind: "lesson",
         subjectId: lesson.subjectId,
         lessonId: lesson.lessonId,
@@ -217,7 +219,9 @@ export function buildPersonalPlan(input: {
       tasks.push({
         id: `w${week}-quiz-${lesson.lessonId}`,
         title: `Quiz: ${lesson.title}`,
-        detail: "Complete the lesson quiz before the sprint review.",
+        detail: lesson.hasWorkedExample
+          ? "Take the quiz after you have read the worked example."
+          : "Complete the lesson quiz before the sprint review.",
         kind: "quiz",
         subjectId: lesson.subjectId,
         lessonId: lesson.lessonId,
@@ -374,7 +378,12 @@ function lessonsForGaps(catalog: PublicCatalog, gaps: SkillGap[]) {
     for (const courseModule of subject.modules) {
       for (const lesson of courseModule.lessons) {
         if (lesson.status !== "published") continue;
-        lessons.push({ subjectId: subject.id, lessonId: lesson.id, title: lesson.title });
+        lessons.push({
+          subjectId: subject.id,
+          lessonId: lesson.id,
+          title: lesson.title,
+          hasWorkedExample: lesson.hasWorkedExample === true,
+        });
       }
     }
   }

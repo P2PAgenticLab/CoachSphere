@@ -19,3 +19,18 @@ Three commands cover almost every day. `dbt run` builds models. `dbt test` runs 
 The rest of this module is the small set of ideas behind those commands. A model is a select. `ref` and `source` declare the edges of the graph. A materialization decides which kind of object Snowflake creates. A test defines "wrong." Docs say what one row means.
 
 You do not need to memorize the adapter source to use this well. You do need to stop writing `create table` by hand in a worksheet and then losing the statement in someone's history.
+
+## Worked example
+
+A teammate asks where a trusted `orders` table comes from. The answer is a model, not a worksheet.
+
+```sql
+-- models/marts/orders.sql
+select
+    order_id,
+    customer_id,
+    ordered_at
+from {{ ref('stg_orders') }}
+```
+
+`dbt build` compiles that select and asks the warehouse to create the object. The raw load stays outside dbt. The next page is the quiz on this idea.

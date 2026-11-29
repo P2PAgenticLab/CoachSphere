@@ -260,13 +260,12 @@ export function PersonalPlanStudio({
                       />
                       <span>
                         <span className="font-semibold">{task.title}. </span>
+                        {task.detail}{" "}
                         {task.lessonId ? (
                           <Link href={`/learn/${task.subjectId}/${task.lessonId}`} className="text-copper-deep">
                             Open the lesson
                           </Link>
-                        ) : (
-                          task.detail
-                        )}
+                        ) : null}
                       </span>
                     </li>
                   ))}
