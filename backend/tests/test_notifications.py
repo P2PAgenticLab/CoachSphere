@@ -64,3 +64,8 @@ async def test_plan_day_mentor_comment_and_certificate_show_in_the_center(client
         headers={"Authorization": f"Bearer {stranger['token']}"},
     )
     assert hidden.status_code == 404
+    cleared = await client.post("/v1/me/notifications/read-all", headers=headers)
+    assert cleared.status_code == 200
+    assert cleared.json()["updated"] >= 1
+    after = await client.get("/v1/me/notifications", headers=headers)
+    assert all(item["read"] for item in after.json()["notifications"])

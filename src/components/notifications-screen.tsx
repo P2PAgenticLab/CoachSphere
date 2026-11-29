@@ -33,8 +33,25 @@ export function NotificationsScreen() {
 
   return (
     <main className="mx-auto max-w-3xl px-4 py-8">
-      <h1 className="font-serif text-4xl tracking-tight">Notifications</h1>
-      <p className="mt-2 text-muted">A plan day that is ready today, a mentor comment, and a certificate that was issued.</p>
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 className="font-serif text-4xl tracking-tight">Notifications</h1>
+          <p className="mt-2 text-muted">A plan day that is ready today, a mentor comment, and a certificate that was issued.</p>
+        </div>
+        {rows?.some((item) => !item.read) ? (
+          <button
+            type="button"
+            className="rounded-full bg-spruce px-4 py-2 text-sm font-semibold text-paper"
+            onClick={async () => {
+              const response = await apiFetch("/v1/me/notifications/read-all", { method: "POST" });
+              if (!response.ok) return;
+              setRows((current) => (current ?? []).map((row) => ({ ...row, read: true })));
+            }}
+          >
+            Mark all read
+          </button>
+        ) : null}
+      </div>
       {error ? <p className="mt-6">{error}</p> : null}
       {rows && rows.length === 0 ? <p className="mt-6 text-muted">Nothing new.</p> : null}
       <ul className="mt-6 space-y-3">
