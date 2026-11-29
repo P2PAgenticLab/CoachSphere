@@ -30,6 +30,7 @@
     "22-csa-platform",
     "23-csa-exam",
     "24-csa-final",
-    "25-cssa-depth"
+    "25-cssa-depth",
+    "26-cssa-guard"
   ]
 }

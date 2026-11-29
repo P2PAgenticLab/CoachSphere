@@ -1,0 +1,10 @@
+{
+  "id": "cssa-guard",
+  "title": "CSSA guards",
+  "summary": "An access condition you can fail, and a goal time you were given.",
+  "status": "published",
+  "lessons": [
+    "cssa-access-pair",
+    "cssa-goal-given"
+  ]
+}
