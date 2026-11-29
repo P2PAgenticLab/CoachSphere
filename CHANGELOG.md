@@ -179,3 +179,4 @@
 - Retro 02 records features 3 and 4. The builder skills now cover Suspense around route params and the learner path an end-to-end test must take.
 - The review page loads due cards when it opens. Show due cards still reloads the list.
 - A review card stores the lesson explanation and shows it after the learner asks for the answer.
+- ADR 0003 records the coach filter as lexical. A unit test locks each current injection pattern.
