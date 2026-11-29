@@ -7,9 +7,13 @@ import { GuidedTour } from "./guided-tour";
 import { TopBar, firstLessonHref, publishedLessons } from "./top-bar";
 import { Mark } from "./top-bar";
 import { useLearner } from "./use-learner";
+import { useRoleCurriculum } from "./use-role-curriculum";
+import { firstRoleLesson } from "@/lib/plan/role-curriculum";
+import type { RoleGoalSource } from "@/lib/plan/role-goals";
 
-export function HomeScreen({ catalog }: { catalog: PublicCatalog }) {
+export function HomeScreen({ catalog, roleSources }: { catalog: PublicCatalog; roleSources: RoleGoalSource[] }) {
   const learner = useLearner();
+  const { curriculum } = useRoleCurriculum(catalog, roleSources);
 
   if (!learner.ready || !learner.profile) {
     return (
@@ -98,65 +102,40 @@ export function HomeScreen({ catalog }: { catalog: PublicCatalog }) {
         </section>
 
         <section className="mt-10">
-          <h2 className="font-serif text-3xl tracking-tight">Featured paths</h2>
-          <div className="mt-4 grid gap-4 lg:grid-cols-2">
-            {catalog.subjects
-              .filter((subject) => subject.featured)
-              .map((subject) => (
-                <article key={subject.id} className="rounded-2xl border border-line bg-card p-5">
-                  <p className="text-xs uppercase tracking-[0.14em] text-muted">Phase 1</p>
-                  <h3 className="mt-2 font-serif text-2xl leading-tight">{subject.title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-muted">{subject.summary}</p>
-                  <ol className="mt-4 space-y-2 text-sm">
-                    {subject.modules.map((module) => (
-                      <li key={module.id}>
-                        <Link
-                          href={`/learn/${subject.id}/${module.lessons.find((lesson) => lesson.status === "published")?.id ?? ""}`}
-                          className="font-semibold text-spruce hover:text-copper-deep"
-                        >
-                          {module.title}
-                        </Link>
-                      </li>
-                    ))}
-                  </ol>
-                </article>
-              ))}
-          </div>
-        </section>
-        <section className="mt-10">
-          <h2 className="font-serif text-3xl tracking-tight">Later track: data engineering</h2>
-          <p className="mt-2 max-w-2xl text-sm text-muted">dbt and Snowflake stay in the catalog. They are no longer the default path.</p>
-          <div className="mt-4 grid gap-4 lg:grid-cols-3">
-            {catalog.subjects
-              .find((subject) => subject.id === "data-engineering")
-              ?.modules.map((module) => (
-                <article key={module.id} className="rounded-2xl border border-line bg-card p-5">
-                  <p className="text-xs uppercase tracking-[0.14em] text-muted">
-                    {module.status === "published" ? "Written" : "Outline"}
-                  </p>
-                  <h3 className="mt-2 font-serif text-2xl leading-tight">{module.title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-muted">{module.summary}</p>
-                  <ol className="mt-4 space-y-2 text-sm">
-                    {module.lessons.map((lesson) =>
-                      lesson.status === "published" ? (
-                        <li key={lesson.id}>
-                          <Link
-                            href={`/learn/${lesson.subjectId}/${lesson.id}`}
-                            className="font-semibold text-spruce hover:text-copper-deep"
-                          >
-                            {profile.completedLessonIds.includes(lesson.id) ? "Done · " : ""}
-                            {lesson.title}
+          <h2 className="font-serif text-3xl tracking-tight">Role plans</h2>
+          <p className="mt-2 max-w-2xl text-sm text-muted">
+            Lessons are organized by the role you are studying. Your intake role is marked.
+          </p>
+          <div className="mt-4 grid gap-4 lg:grid-cols-2" data-testid="home-role-plans">
+            {curriculum.map((group) => (
+              <article key={group.group} className="rounded-2xl border border-line bg-card p-5">
+                <h3 className="font-serif text-2xl leading-tight">{group.group}</h3>
+                <ul className="mt-4 space-y-2 text-sm">
+                  {group.roles.map((role) => {
+                    const first = firstRoleLesson(role);
+                    const published = role.lessons.filter((lesson) => lesson.status === "published").length;
+                    const done = role.lessons.filter((lesson) => profile.completedLessonIds.includes(lesson.lessonId)).length;
+                    return (
+                      <li key={role.id} className="flex flex-wrap items-baseline justify-between gap-2">
+                        {first ? (
+                          <Link href={`/learn/${first.subjectId}/${first.lessonId}`} className="font-semibold text-spruce hover:text-copper-deep">
+                            {role.title}
                           </Link>
-                        </li>
-                      ) : (
-                        <li key={lesson.id} className="text-muted">
-                          {lesson.title}
-                        </li>
-                      ),
-                    )}
-                  </ol>
-                </article>
-              ))}
+                        ) : (
+                          <span className="font-semibold text-muted">{role.title}</span>
+                        )}
+                        {role.isLearnerRole ? (
+                          <span className="rounded-full bg-spruce px-2 py-0.5 text-xs font-semibold text-paper">Your role</span>
+                        ) : null}
+                        <span className="text-muted">
+                          {done} of {published} lessons
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </article>
+            ))}
           </div>
         </section>
       </main>
