@@ -94,3 +94,4 @@
 - CoachSphere can be installed as an app. A lesson can be saved on the device and read from Offline lessons when the network is down.
 - Google Workspace and Microsoft Entra sign-in stay off until their client ids are set. A listed email domain joins that organization's cohort. Other domains are refused.
 - Python adds ETL with pandas and SQL, and testing data pipelines. Pega BSA adds interview scenarios for a case and for scope. Each lesson has a 10-question bank.
+- CI prints a coverage table for each role: distinct lesson days, checkpoints, and a final, against the 16 lesson days, 4 checkpoints, and final in a 4-week plan.
