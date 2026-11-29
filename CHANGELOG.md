@@ -63,3 +63,4 @@
 - Pega LSA adds lessons on reuse, enterprise reporting, and guardrails, each with a 10-question bank. A behavioral interview has its own 10-question rubric and stays in demo mode.
 - Intake, the lesson, the quiz, and the dashboard wrap on a phone-width screen. A Playwright check uses a mobile viewport.
 - A cohort leaderboard shows streak and completion only for learners who opt in, and only inside their own organization.
+- CI runs npm audit, pip-audit, and bandit, and scans the tree for credential shapes. Dependabot opens weekly update checks. PyJWT is bumped to 2.15.0. Pytest and Starlette stay pinned, with those advisories listed in backend/security-ignore.txt.

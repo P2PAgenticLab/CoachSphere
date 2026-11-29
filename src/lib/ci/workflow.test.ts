@@ -16,5 +16,13 @@ describe("pull request CI", () => {
     assert.match(workflow, /image: postgres:16/);
     assert.match(workflow, /postgresql\+asyncpg:\/\//);
     assert.match(workflow, /npm run test:e2e/);
+    assert.match(workflow, /npm audit --audit-level=high/);
+    assert.match(workflow, /pip-audit/);
+    assert.match(workflow, /bandit -r backend\/app/);
+    assert.match(workflow, /python -m app.secret_scan/);
+    const dependabot = fs.readFileSync(path.join(process.cwd(), ".github", "dependabot.yml"), "utf8");
+    assert.match(dependabot, /package-ecosystem: npm/);
+    assert.match(dependabot, /package-ecosystem: pip/);
+    assert.match(dependabot, /package-ecosystem: github-actions/);
   });
 });
