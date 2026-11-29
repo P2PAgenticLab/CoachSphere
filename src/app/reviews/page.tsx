@@ -5,7 +5,7 @@ import { apiFetch } from "@/lib/auth/client";
 import { translate } from "@/lib/i18n/messages";
 import { useLocale } from "@/lib/i18n/use-locale";
 
-type Card = { id: string; prompt: string; lessonId: string; dueOn: string; answer: string };
+type Card = { id: string; prompt: string; lessonId: string; dueOn: string; answer: string; explanation?: string };
 
 export default function ReviewsPage() {
   const locale = useLocale();
@@ -60,6 +60,12 @@ export default function ReviewsPage() {
             {openId === card.id ? (
               <>
                 <p className="mt-3 text-sm">{card.answer || translate(locale, "reviewNoAnswer")}</p>
+                {card.explanation ? (
+                  <p className="mt-2 text-sm text-muted">
+                    <span className="font-semibold">{translate(locale, "reviewWhy")}: </span>
+                    {card.explanation}
+                  </p>
+                ) : null}
                 <div className="mt-3 flex gap-2">
                   <button type="button" className="rounded-full border border-line px-3 py-1 text-sm" onClick={() => void grade(card, "again")}>
                     Again
