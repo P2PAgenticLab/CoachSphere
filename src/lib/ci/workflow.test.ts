@@ -25,5 +25,9 @@ describe("pull request CI", () => {
     assert.match(dependabot, /package-ecosystem: pip/);
     assert.match(dependabot, /package-ecosystem: github-actions/);
     assert.match(dependabot, /version-update:semver-major/);
+    assert.match(dependabot, /npm-minor-patch/);
+    assert.match(dependabot, /pip-minor-patch/);
+    assert.match(dependabot, /github-actions-minor-patch/);
+    assert.match(dependabot, /update-types:\n          - "minor"\n          - "patch"/);
   });
 });
