@@ -1,0 +1,9 @@
+{
+  "id": "cloud-final",
+  "title": "Cloud final",
+  "summary": "One release: digest, secret name, gate, and the way back.",
+  "status": "published",
+  "lessons": [
+    "cloud-devops-final"
+  ]
+}
