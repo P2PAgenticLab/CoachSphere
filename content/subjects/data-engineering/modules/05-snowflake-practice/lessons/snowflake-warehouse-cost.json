@@ -1,0 +1,248 @@
+{
+  "id": "snowflake-warehouse-cost",
+  "title": "What a Snowflake warehouse costs",
+  "summary": "A warehouse has a size, a suspend, and a job that is allowed to wake it.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Name the cost or the boundary before you run the job",
+    "Leave a check someone else can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "snowflake"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P warehouse, name the size and who can use it.",
+    "client": "A reviewer should see the role and the suspend rule.",
+    "student": "Define it, then one example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "cost-1",
+        "type": "multiple_choice",
+        "prompt": "What two facts make a Snowflake warehouse a bill?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The size and how long it stays on"
+          },
+          {
+            "id": "b",
+            "text": "Leave the warehouse running"
+          },
+          {
+            "id": "c",
+            "text": "Use one role for every job"
+          },
+          {
+            "id": "d",
+            "text": "Copy the whole table into the notebook"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A fast query on a warehouse that never suspends is still expensive."
+      },
+      {
+        "id": "cost-2",
+        "type": "multiple_choice",
+        "prompt": "What is auto-suspend on a Snowflake warehouse?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A number of seconds you can say"
+          },
+          {
+            "id": "b",
+            "text": "Leave the warehouse running"
+          },
+          {
+            "id": "c",
+            "text": "Use one role for every job"
+          },
+          {
+            "id": "d",
+            "text": "Copy the whole table into the notebook"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "If you cannot say the number, it is not a design."
+      },
+      {
+        "id": "cost-3",
+        "type": "multiple_choice",
+        "prompt": "Who may resume a Snowflake warehouse?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The job you named, not every notebook"
+          },
+          {
+            "id": "b",
+            "text": "Leave the warehouse running"
+          },
+          {
+            "id": "c",
+            "text": "Use one role for every job"
+          },
+          {
+            "id": "d",
+            "text": "Copy the whole table into the notebook"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A dashboard and a one-off query are different jobs."
+      },
+      {
+        "id": "cost-4",
+        "type": "multiple_choice",
+        "prompt": "What do you write in a Snowflake cost note?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Size, suspend, and the job"
+          },
+          {
+            "id": "b",
+            "text": "Leave the warehouse running"
+          },
+          {
+            "id": "c",
+            "text": "Use one role for every job"
+          },
+          {
+            "id": "d",
+            "text": "Copy the whole table into the notebook"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "'It was fast' is not a cost."
+      },
+      {
+        "id": "cost-5",
+        "type": "multiple_choice",
+        "prompt": "When do you resize a Snowflake warehouse?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "After the statement finishes"
+          },
+          {
+            "id": "b",
+            "text": "Leave the warehouse running"
+          },
+          {
+            "id": "c",
+            "text": "Use one role for every job"
+          },
+          {
+            "id": "d",
+            "text": "Copy the whole table into the notebook"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A resize does not refund the credits already spent."
+      },
+      {
+        "id": "cost-6",
+        "type": "multiple_choice",
+        "prompt": "What unit do you report for Snowflake cost?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Credits"
+          },
+          {
+            "id": "b",
+            "text": "Leave the warehouse running"
+          },
+          {
+            "id": "c",
+            "text": "Use one role for every job"
+          },
+          {
+            "id": "d",
+            "text": "Copy the whole table into the notebook"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Not a feeling about speed."
+      },
+      {
+        "id": "cost-7",
+        "type": "multiple_choice",
+        "prompt": "What is a one-minute Snowflake job on an X-Large that stays up all night?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "An unpaid night shift"
+          },
+          {
+            "id": "b",
+            "text": "Leave the warehouse running"
+          },
+          {
+            "id": "c",
+            "text": "Use one role for every job"
+          },
+          {
+            "id": "d",
+            "text": "Copy the whole table into the notebook"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Suspend is part of the job."
+      },
+      {
+        "id": "cost-8",
+        "type": "multiple_choice",
+        "prompt": "What should a Snowflake notebook use?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A smaller warehouse that suspends immediately, or a wait"
+          },
+          {
+            "id": "b",
+            "text": "Leave the warehouse running"
+          },
+          {
+            "id": "c",
+            "text": "Use one role for every job"
+          },
+          {
+            "id": "d",
+            "text": "Copy the whole table into the notebook"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Not the production warehouse by default."
+      },
+      {
+        "id": "cost-9",
+        "type": "short_answer",
+        "prompt": "What three facts belong in a Snowflake cost note?",
+        "rubric": "Write the size, how many seconds until suspend, and which job may wake the warehouse.",
+        "sampleAnswer": "Expected reply: Write the size, how many seconds until suspend, and which job may wake the warehouse.",
+        "keywords": [
+          "size",
+          "suspend"
+        ],
+        "explanation": "Speed alone is not the note."
+      },
+      {
+        "id": "cost-10",
+        "type": "short_answer",
+        "prompt": "What does a Snowflake resize during a statement fail to do?",
+        "rubric": "Finish the statement before you resize. The credits already spent stay spent.",
+        "sampleAnswer": "Expected reply: Finish the statement before you resize. The credits already spent stay spent.",
+        "keywords": [
+          "credits",
+          "statement"
+        ],
+        "explanation": "Change the next run, not the one in flight."
+      }
+    ]
+  }
+}

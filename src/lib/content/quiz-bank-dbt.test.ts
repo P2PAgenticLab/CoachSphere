@@ -8,7 +8,7 @@ describe("dbt and Snowflake track", () => {
     const subject = catalog.subjects.find((item) => item.id === "data-engineering");
     assert.ok(subject);
     const lessons = subject.modules.flatMap((module) => module.lessons);
-    assert.equal(lessons.length, 17);
+    assert.equal(lessons.length, 19);
     for (const lesson of lessons) {
       assert.equal(lesson.status, "published", lesson.id);
       if (lesson.status !== "published") continue;

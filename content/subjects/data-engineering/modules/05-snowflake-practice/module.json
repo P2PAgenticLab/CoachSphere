@@ -1,0 +1,10 @@
+{
+  "id": "snowflake-practice",
+  "title": "Snowflake practice",
+  "summary": "Warehouse cost and Snowpark Python, at the same depth as the dbt fundamentals.",
+  "status": "published",
+  "lessons": [
+    "snowflake-warehouse-cost",
+    "snowpark-python"
+  ]
+}
