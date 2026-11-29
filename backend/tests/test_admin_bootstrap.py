@@ -1,9 +1,9 @@
 import pytest
 from sqlalchemy import select
 
+from app import db as database
 from app.bootstrap import apply_bootstrap
 from app.config import get_settings
-from app.db import _sessionmaker
 from app.models import User
 from tests.conftest import signup
 
@@ -16,8 +16,8 @@ def _clear_settings():
 
 
 async def _demote_admins() -> list[str]:
-    assert _sessionmaker is not None
-    async with _sessionmaker() as session:
+    assert database._sessionmaker is not None
+    async with database._sessionmaker() as session:
         users = list(await session.scalars(select(User).where(User.is_admin.is_(True))))
         previous = [user.id for user in users]
         for user in users:
@@ -27,8 +27,8 @@ async def _demote_admins() -> list[str]:
 
 
 async def _restore_admins(previous: list[str]) -> None:
-    assert _sessionmaker is not None
-    async with _sessionmaker() as session:
+    assert database._sessionmaker is not None
+    async with database._sessionmaker() as session:
         for user_id in previous:
             user = await session.get(User, user_id)
             if user is not None:
@@ -57,9 +57,9 @@ async def test_production_refuses_bootstrap_after_an_admin_exists(client, monkey
         await signup(client, "boot-prod@p2psofttek.com", name="First")
         monkeypatch.setenv("ENV", "production")
         get_settings.cache_clear()
-        assert _sessionmaker is not None
+        assert database._sessionmaker is not None
         with pytest.raises(RuntimeError, match="ADMIN_BOOTSTRAP_EMAIL is refused"):
-            async with _sessionmaker() as session:
+            async with database._sessionmaker() as session:
                 await apply_bootstrap(session)
     finally:
         await _restore_admins(previous)
@@ -72,8 +72,8 @@ async def test_development_bootstrap_promotes_an_existing_user(client, monkeypat
         assert created["user"]["isAdmin"] is False
         monkeypatch.setenv("ADMIN_BOOTSTRAP_EMAIL", "boot-later@p2psofttek.com")
         get_settings.cache_clear()
-        assert _sessionmaker is not None
-        async with _sessionmaker() as session:
+        assert database._sessionmaker is not None
+        async with database._sessionmaker() as session:
             await apply_bootstrap(session)
         me = await client.get("/v1/me", headers={"Authorization": f"Bearer {created['token']}"})
         assert me.status_code == 200, me.text
