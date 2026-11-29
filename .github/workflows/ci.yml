@@ -19,6 +19,8 @@ jobs:
       - run: npm test
       - name: Content quality gate
         run: npx tsx --test src/lib/content/quality.test.ts
+      - name: Role coverage
+        run: npx tsx scripts/coverage-report.ts
       - run: npm run lint
 
   python:

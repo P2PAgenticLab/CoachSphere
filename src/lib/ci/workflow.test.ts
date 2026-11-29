@@ -10,6 +10,8 @@ describe("pull request CI", () => {
     assert.match(workflow, /pull_request:/);
     assert.match(workflow, /npm test/);
     assert.match(workflow, /Content quality gate/);
+    assert.match(workflow, /Role coverage/);
+    assert.match(workflow, /scripts\/coverage-report\.ts/);
     assert.match(workflow, /src\/lib\/content\/quality\.test\.ts/);
     assert.match(workflow, /npm run lint/);
     assert.match(workflow, /python -m pytest/);
