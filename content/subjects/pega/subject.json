@@ -32,6 +32,7 @@
     "24-csa-final",
     "25-cssa-depth",
     "26-cssa-guard",
-    "27-cssa-final"
+    "27-cssa-final",
+    "28-lsa-report"
   ]
 }

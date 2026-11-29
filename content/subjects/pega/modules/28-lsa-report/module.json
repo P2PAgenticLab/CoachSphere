@@ -1,0 +1,10 @@
+{
+  "id": "lsa-report",
+  "title": "LSA reports",
+  "summary": "The audience of a report, and when a subreport is honest.",
+  "status": "published",
+  "lessons": [
+    "lsa-report-audience",
+    "lsa-subreport-key"
+  ]
+}
