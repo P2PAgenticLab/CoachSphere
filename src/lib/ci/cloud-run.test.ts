@@ -50,8 +50,12 @@ describe("Cloud Run packaging", () => {
     assert.match(workflow, /--build-arg NEXT_PUBLIC_API_URL=/);
     assert.equal(workflow.includes("SEED_DEMO"), false);
     assert.equal(workflow.includes("--set-secrets DATABASE_URL=DATABASE_URL:latest,JWT_SECRET"), false);
+    assert.match(workflow, /vars\.DEPLOY_DB \|\| 'sqlite'/);
+    assert.match(workflow, /\[ "\$\{DEPLOY_DB\}" = "postgres" \]/);
+    assert.match(workflow, /SQLite: skip the migrate job/);
     assert.match(workflow, /alembic,upgrade,head/);
     assert.match(workflow, /gcloud run jobs execute/);
+    assert.match(dockerfile, /mkdir -p \/app\/data/);
     assert.ok(workflow.indexOf("gcloud run jobs execute") < workflow.indexOf("gcloud run deploy coachsphere-api"));
     assert.match(workflow, /httpGet\.path=\/readyz/);
     assert.match(workflow, /httpGet\.path=\/healthz/);

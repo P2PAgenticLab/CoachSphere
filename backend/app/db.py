@@ -1,5 +1,6 @@
 import ssl
 from collections.abc import AsyncIterator
+from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, async_sessionmaker, create_async_engine
@@ -21,6 +22,25 @@ def _query(url: str) -> tuple[object, list[tuple[str, str]]]:
 
 def _rebuild(parts, query: list[tuple[str, str]]) -> str:
     return urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(query), parts.fragment))
+
+
+def ensure_sqlite_parent(url: str) -> None:
+    """Create the directory for a SQLite file so Alembic can open it."""
+    if not url.startswith("sqlite") or ":memory:" in url:
+        return
+    raw = url
+    for prefix in ("sqlite+aiosqlite:///", "sqlite:///"):
+        if raw.startswith(prefix):
+            raw = raw[len(prefix) :]
+            break
+    else:
+        return
+    if not raw or raw.startswith(":memory:"):
+        return
+    path = Path(raw)
+    if not path.is_absolute():
+        path = Path.cwd() / path
+    path.parent.mkdir(parents=True, exist_ok=True)
 
 
 def sync_database_url(url: str) -> str:

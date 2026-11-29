@@ -14,7 +14,7 @@ from starlette.responses import Response
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import get_settings
-from app.db import get_db, init_db
+from app.db import ensure_sqlite_parent, get_db, init_db, sync_database_url
 from app.llm import usage_summary
 from app.logging_config import RequestIdMiddleware, configure_logging
 from app.models import User
@@ -40,12 +40,27 @@ from app.routers.recovery import router as recovery_router
 
 configure_logging()
 settings = get_settings()
-if settings.database_url.startswith("sqlite"):
-    Path("data").mkdir(parents=True, exist_ok=True)
+ensure_sqlite_parent(sync_database_url(settings.database_url))
 init_db()
+
+
+def _migrate_sqlite() -> None:
+    """SQLite lives on this instance's disk, so Alembic runs here rather than in a separate job."""
+    url = sync_database_url(get_settings().database_url)
+    if not url.startswith("sqlite"):
+        return
+    from alembic import command
+
+    ensure_sqlite_parent(url)
+    backend = Path(__file__).resolve().parents[1]
+    cfg = Config(str(backend / "alembic.ini"))
+    cfg.set_main_option("script_location", str(backend / "alembic"))
+    cfg.set_main_option("sqlalchemy.url", url.replace("%", "%%"))
+    command.upgrade(cfg, "head")
 
 @asynccontextmanager
 async def _lifespan(_app: FastAPI) -> AsyncIterator[None]:
+    _migrate_sqlite()
     if os.environ.get("SEED_DEMO") == "1":
         from app.db import _sessionmaker
         from app.seed import demo_seed_allowed, seed_demo

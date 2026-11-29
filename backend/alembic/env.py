@@ -8,7 +8,7 @@ from sqlalchemy import engine_from_config, pool
 
 sys.path.append(str(Path(__file__).resolve().parents[1]))
 
-from app.db import sync_database_url
+from app.db import ensure_sqlite_parent, sync_database_url
 from app.models import Base
 
 config = context.config
@@ -17,6 +17,7 @@ if config.config_file_name is not None:
 
 target_metadata = Base.metadata
 database_url = sync_database_url(os.environ.get("DATABASE_URL", config.get_main_option("sqlalchemy.url")))
+ensure_sqlite_parent(database_url)
 config.set_main_option("sqlalchemy.url", database_url.replace("%", "%%"))
 
 
