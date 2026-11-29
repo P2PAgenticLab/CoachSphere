@@ -1,0 +1,248 @@
+{
+  "id": "csa-class-owner",
+  "title": "Which class owns the rule",
+  "summary": "Put the rule on the narrowest class that is still true, and name the class you rejected.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Name the failure before you call the work done",
+    "Leave a check someone else can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "pega-platform"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name the check and what this week will not ship.",
+    "client": "A reviewer should rerun the check without you in the room.",
+    "student": "Define the check, then give one example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "owner-1",
+        "type": "multiple_choice",
+        "prompt": "Which class do you pick?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The narrowest class that is still true"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The narrowest class that is still true"
+      },
+      {
+        "id": "owner-2",
+        "type": "multiple_choice",
+        "prompt": "What happens if a one-case rule sits on a framework class?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The next application inherits a behavior you will not remember"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The next application inherits a behavior you will not remember"
+      },
+      {
+        "id": "owner-3",
+        "type": "multiple_choice",
+        "prompt": "What owns a data rule?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A data class"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A data class"
+      },
+      {
+        "id": "owner-4",
+        "type": "multiple_choice",
+        "prompt": "How should two case types share behavior?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "By a class or a parent you chose on purpose"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "By a class or a parent you chose on purpose"
+      },
+      {
+        "id": "owner-5",
+        "type": "multiple_choice",
+        "prompt": "What is the other half of the class answer?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The class you rejected, and why"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The class you rejected, and why"
+      },
+      {
+        "id": "owner-6",
+        "type": "multiple_choice",
+        "prompt": "What is too narrow?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A class that hides the behavior from a case that should share it"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A class that hides the behavior from a case that should share it"
+      },
+      {
+        "id": "owner-7",
+        "type": "multiple_choice",
+        "prompt": "What is too wide?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A class that changes a case you can name as out of scope"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A class that changes a case you can name as out of scope"
+      },
+      {
+        "id": "owner-8",
+        "type": "multiple_choice",
+        "prompt": "Where do you move a case rule you found on a data class?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Back to the case that behaves that way"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Back to the case that behaves that way"
+      },
+      {
+        "id": "owner-9",
+        "type": "short_answer",
+        "prompt": "What do you record besides the class you picked?",
+        "rubric": "Name the rejected class and whether it was too wide or too narrow.",
+        "sampleAnswer": "Expected reply: Name the rejected class and whether it was too wide or too narrow.",
+        "keywords": [
+          "rejected",
+          "wide"
+        ],
+        "explanation": "Name the rejected class and whether it was too wide or too narrow."
+      },
+      {
+        "id": "owner-10",
+        "type": "short_answer",
+        "prompt": "What inherits a rule you put on a framework class?",
+        "rubric": "The next application inherits it, and a stranger case can change.",
+        "sampleAnswer": "Expected reply: The next application inherits it, and a stranger case can change.",
+        "keywords": [
+          "inherits",
+          "application"
+        ],
+        "explanation": "The next application inherits it, and a stranger case can change."
+      }
+    ]
+  }
+}

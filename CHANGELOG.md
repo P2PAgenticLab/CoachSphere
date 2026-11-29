@@ -105,3 +105,4 @@
 - Python developer adds a script another developer can run and a Python developer final. Each lesson has two browser coding labs and a 10-question bank.
 - Pega CSA adds lessons on routing an assignment and scoping a data page. Each has a 10-question bank and a Pega Academy link.
 - Pega CSA adds a view with one job and a table that names its source. Each lesson has a 10-question bank and a Pega Academy link.
+- Pega CSA adds lessons on why a rule exists and which class owns it. Each has a 10-question bank and a Pega Academy link.
