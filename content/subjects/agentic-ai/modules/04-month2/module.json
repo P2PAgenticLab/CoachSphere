@@ -1,0 +1,29 @@
+{
+  "id": "ai-month2",
+  "title": "AI engineer month 2",
+  "summary": "Fixtures, guardrails, and a final.",
+  "status": "published",
+  "lessons": [
+    "ai-m2-fixture",
+    "ai-m2-phrase",
+    "ai-m2-schema",
+    "ai-m2-trace",
+    "ai-m2-path",
+    "ai-m2-keep",
+    "ai-m2-result",
+    "ai-m2-allow",
+    "ai-m2-memory",
+    "ai-m2-prompt",
+    "ai-m2-eval",
+    "ai-m2-source",
+    "ai-m2-limit",
+    "ai-m2-user",
+    "ai-m2-toolid",
+    "ai-m2-review",
+    "ai-m2-friday-fixture",
+    "ai-m2-friday-phrase",
+    "ai-m2-friday-path",
+    "ai-m2-friday-keep",
+    "ai-engineer-advanced-final"
+  ]
+}

@@ -9,6 +9,7 @@
   "modules": [
     "01-starter",
     "02-intermediate",
-    "03-final"
+    "03-final",
+    "04-month2"
   ]
 }
