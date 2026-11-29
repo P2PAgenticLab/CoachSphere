@@ -1,3 +1,4 @@
+import logging
 import os
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
@@ -39,6 +40,7 @@ from app.routers.profile import router as profile_router
 from app.routers.recovery import router as recovery_router
 
 configure_logging()
+logger = logging.getLogger("coachsphere.storage")
 settings = get_settings()
 ensure_sqlite_parent(sync_database_url(settings.database_url))
 init_db()
@@ -61,6 +63,13 @@ def _migrate_sqlite() -> None:
 @asynccontextmanager
 async def _lifespan(_app: FastAPI) -> AsyncIterator[None]:
     _migrate_sqlite()
+    if sync_database_url(get_settings().database_url).startswith("sqlite") and get_settings().env.lower() in {
+        "staging",
+        "production",
+    }:
+        logger.warning(
+            "SQLite on this instance is ephemeral. Set DEPLOY_DB=postgres and a Postgres DATABASE_URL before real learners use this service."
+        )
     if os.environ.get("SEED_DEMO") == "1":
         from app.db import _sessionmaker
         from app.seed import demo_seed_allowed, seed_demo
@@ -141,7 +150,8 @@ async def readyz(db: AsyncSession = Depends(get_db)) -> dict:
             status_code=503,
             detail={"status": "not_ready", "database": True, "migrations": "behind"},
         )
-    return {"status": "ready", "database": True, "migrations": str(current)}
+    storage = "ephemeral" if sync_database_url(get_settings().database_url).startswith("sqlite") else "durable"
+    return {"status": "ready", "database": True, "migrations": str(current), "storage": storage}
 
 
 @app.get("/metrics")

@@ -23,3 +23,4 @@ async def test_healthz_is_liveness_and_readyz_checks_the_database(client):
     assert body["status"] == "ready"
     assert body["database"] is True
     assert body["migrations"] == _head()
+    assert body["storage"] == "ephemeral"
