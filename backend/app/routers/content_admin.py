@@ -1,6 +1,6 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, Field
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.content_import import parse_import, preview_of
@@ -76,9 +76,20 @@ async def import_content(
 
 
 @router.get("/admin/content")
-async def list_content(admin: User = Depends(current_admin), db: AsyncSession = Depends(get_db)) -> dict:
+async def list_content(
+    admin: User = Depends(current_admin),
+    db: AsyncSession = Depends(get_db),
+    limit: int = Query(default=50, ge=1, le=100),
+    offset: int = Query(default=0, ge=0),
+) -> dict:
     org_id = _require_org(admin)
-    rows = list(await db.scalars(select(OrgLesson).where(OrgLesson.org_id == org_id).order_by(OrgLesson.lesson_id)))
+    where = OrgLesson.org_id == org_id
+    total = int(await db.scalar(select(func.count()).select_from(OrgLesson).where(where)) or 0)
+    rows = list(
+        await db.scalars(
+            select(OrgLesson).where(where).order_by(OrgLesson.lesson_id).limit(limit).offset(offset)
+        )
+    )
     return {
         "lessons": [
             {
@@ -89,5 +100,8 @@ async def list_content(admin: User = Depends(current_admin), db: AsyncSession = 
                 "questionCount": len((row.quiz or {}).get("questions") or []),
             }
             for row in rows
-        ]
+        ],
+        "total": total,
+        "limit": limit,
+        "offset": offset,
     }

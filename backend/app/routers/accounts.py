@@ -3,9 +3,9 @@ from datetime import date, datetime, timedelta, timezone
 
 import httpx
 import jwt
-from fastapi import APIRouter, Depends, HTTPException, Request, Response
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
 from pydantic import BaseModel, Field
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.certificate_pdf import render_certificate_pdf
@@ -568,10 +568,24 @@ async def my_dashboard(user: User = Depends(current_user), db: AsyncSession = De
 
 
 async def _learner_rows(db: AsyncSession, org_id: str | None = None) -> list[dict]:
-    query = select(User).order_by(User.email)
-    if org_id:
-        query = query.where(User.org_id == org_id)
-    users = list(await db.scalars(query))
+    rows, _total = await _learner_page(db, org_id, limit=10_000, offset=0)
+    return rows
+
+
+async def _learner_page(
+    db: AsyncSession,
+    org_id: str | None,
+    limit: int,
+    offset: int,
+) -> tuple[list[dict], int]:
+    filters = [User.org_id == org_id] if org_id else []
+    count_query = select(func.count()).select_from(User)
+    list_query = select(User).order_by(User.email)
+    if filters:
+        count_query = count_query.where(*filters)
+        list_query = list_query.where(*filters)
+    total = int(await db.scalar(count_query) or 0)
+    users = list(await db.scalars(list_query.limit(limit).offset(offset)))
     rows = []
     for user in users:
         dashboard = await _dashboard_for(user, db)
@@ -586,12 +600,18 @@ async def _learner_rows(db: AsyncSession, org_id: str | None = None) -> list[dic
                 "certificate": None if dashboard["certificate"] is None else dashboard["certificate"]["title"],
             }
         )
-    return rows
+    return rows, total
 
 
 @router.get("/admin/learners")
-async def admin_learners(admin: User = Depends(current_admin), db: AsyncSession = Depends(get_db)) -> dict:
-    return {"learners": await _learner_rows(db, admin.org_id)}
+async def admin_learners(
+    admin: User = Depends(current_admin),
+    db: AsyncSession = Depends(get_db),
+    limit: int = Query(default=50, ge=1, le=100),
+    offset: int = Query(default=0, ge=0),
+) -> dict:
+    rows, total = await _learner_page(db, admin.org_id, limit, offset)
+    return {"learners": rows, "total": total, "limit": limit, "offset": offset}
 
 
 @router.get("/admin/learners.csv")
