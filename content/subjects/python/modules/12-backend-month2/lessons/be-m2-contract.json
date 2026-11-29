@@ -1,0 +1,249 @@
+{
+  "id": "be-m2-contract",
+  "title": "The status and the body",
+  "summary": "The contract is the status and the body. A log line is not the contract.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Name the failure before you call the day done",
+    "Leave a sentence someone else can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "planMonth": 2,
+  "skillIds": [
+    "api-design"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, this month 2 day stays off month 1.",
+    "client": "A reviewer repeats the check without you.",
+    "student": "Write the four beats, then one failure."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "bm1-1",
+        "type": "multiple_choice",
+        "prompt": "What is the first check in The status and the body?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "the check named by The status and the body"
+          },
+          {
+            "id": "b",
+            "text": "Print it and move on"
+          },
+          {
+            "id": "c",
+            "text": "Catch every exception and return zero"
+          },
+          {
+            "id": "d",
+            "text": "Edit the path inside the file"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "the check named by The status and the body"
+      },
+      {
+        "id": "bm1-2",
+        "type": "multiple_choice",
+        "prompt": "What do you write down before you extend The status and the body?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The failure someone else can rerun"
+          },
+          {
+            "id": "b",
+            "text": "Print it and move on"
+          },
+          {
+            "id": "c",
+            "text": "Catch every exception and return zero"
+          },
+          {
+            "id": "d",
+            "text": "Edit the path inside the file"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The failure someone else can rerun"
+      },
+      {
+        "id": "bm1-3",
+        "type": "multiple_choice",
+        "prompt": "What makes The status and the body finished for the day?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "One sentence a reviewer can repeat"
+          },
+          {
+            "id": "b",
+            "text": "Print it and move on"
+          },
+          {
+            "id": "c",
+            "text": "Catch every exception and return zero"
+          },
+          {
+            "id": "d",
+            "text": "Edit the path inside the file"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "One sentence a reviewer can repeat"
+      },
+      {
+        "id": "bm1-4",
+        "type": "multiple_choice",
+        "prompt": "What do you refuse to add to The status and the body?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A second topic that hides the check"
+          },
+          {
+            "id": "b",
+            "text": "Print it and move on"
+          },
+          {
+            "id": "c",
+            "text": "Catch every exception and return zero"
+          },
+          {
+            "id": "d",
+            "text": "Edit the path inside the file"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A second topic that hides the check"
+      },
+      {
+        "id": "bm1-5",
+        "type": "multiple_choice",
+        "prompt": "Who is The status and the body for?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The next person who was not in the room"
+          },
+          {
+            "id": "b",
+            "text": "Print it and move on"
+          },
+          {
+            "id": "c",
+            "text": "Catch every exception and return zero"
+          },
+          {
+            "id": "d",
+            "text": "Edit the path inside the file"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The next person who was not in the room"
+      },
+      {
+        "id": "bm1-6",
+        "type": "multiple_choice",
+        "prompt": "When do you stop The status and the body?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When the check and the failure are both written"
+          },
+          {
+            "id": "b",
+            "text": "Print it and move on"
+          },
+          {
+            "id": "c",
+            "text": "Catch every exception and return zero"
+          },
+          {
+            "id": "d",
+            "text": "Edit the path inside the file"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "When the check and the failure are both written"
+      },
+      {
+        "id": "bm1-7",
+        "type": "multiple_choice",
+        "prompt": "What is not evidence for The status and the body?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A screenshot with no sentence"
+          },
+          {
+            "id": "b",
+            "text": "Print it and move on"
+          },
+          {
+            "id": "c",
+            "text": "Catch every exception and return zero"
+          },
+          {
+            "id": "d",
+            "text": "Edit the path inside the file"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A screenshot with no sentence"
+      },
+      {
+        "id": "bm1-8",
+        "type": "multiple_choice",
+        "prompt": "What belongs in the note for The status and the body?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "the check named by The status and the body"
+          },
+          {
+            "id": "b",
+            "text": "Print it and move on"
+          },
+          {
+            "id": "c",
+            "text": "Catch every exception and return zero"
+          },
+          {
+            "id": "d",
+            "text": "Edit the path inside the file"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "the check named by The status and the body"
+      },
+      {
+        "id": "bm1-9",
+        "type": "short_answer",
+        "prompt": "What check does The status and the body demand?",
+        "rubric": "The failure and the sentence a reviewer can repeat.",
+        "sampleAnswer": "Expected reply: The failure and the sentence a reviewer can repeat.",
+        "keywords": [
+          "failure",
+          "reviewer"
+        ],
+        "explanation": "The failure and the sentence a reviewer can repeat."
+      },
+      {
+        "id": "bm1-10",
+        "type": "short_answer",
+        "prompt": "What do you leave out of The status and the body?",
+        "rubric": "A second topic that the day did not name.",
+        "sampleAnswer": "Expected reply: A second topic that the day did not name.",
+        "keywords": [
+          "second",
+          "topic"
+        ],
+        "explanation": "A second topic that the day did not name."
+      }
+    ]
+  }
+}

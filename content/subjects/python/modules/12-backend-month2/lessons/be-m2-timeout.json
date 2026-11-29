@@ -1,0 +1,249 @@
+{
+  "id": "be-m2-timeout",
+  "title": "A dependency that is slow",
+  "summary": "A slow dependency is a timeout you can name, not a hung request.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Name the failure before you call the day done",
+    "Leave a sentence someone else can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "planMonth": 2,
+  "skillIds": [
+    "observability"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, this month 2 day stays off month 1.",
+    "client": "A reviewer repeats the check without you.",
+    "student": "Write the four beats, then one failure."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "bm13-1",
+        "type": "multiple_choice",
+        "prompt": "What is the first check in A dependency that is slow?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "the check named by A dependency that is slow"
+          },
+          {
+            "id": "b",
+            "text": "Print it and move on"
+          },
+          {
+            "id": "c",
+            "text": "Catch every exception and return zero"
+          },
+          {
+            "id": "d",
+            "text": "Edit the path inside the file"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "the check named by A dependency that is slow"
+      },
+      {
+        "id": "bm13-2",
+        "type": "multiple_choice",
+        "prompt": "What do you write down before you extend A dependency that is slow?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The failure someone else can rerun"
+          },
+          {
+            "id": "b",
+            "text": "Print it and move on"
+          },
+          {
+            "id": "c",
+            "text": "Catch every exception and return zero"
+          },
+          {
+            "id": "d",
+            "text": "Edit the path inside the file"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The failure someone else can rerun"
+      },
+      {
+        "id": "bm13-3",
+        "type": "multiple_choice",
+        "prompt": "What makes A dependency that is slow finished for the day?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "One sentence a reviewer can repeat"
+          },
+          {
+            "id": "b",
+            "text": "Print it and move on"
+          },
+          {
+            "id": "c",
+            "text": "Catch every exception and return zero"
+          },
+          {
+            "id": "d",
+            "text": "Edit the path inside the file"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "One sentence a reviewer can repeat"
+      },
+      {
+        "id": "bm13-4",
+        "type": "multiple_choice",
+        "prompt": "What do you refuse to add to A dependency that is slow?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A second topic that hides the check"
+          },
+          {
+            "id": "b",
+            "text": "Print it and move on"
+          },
+          {
+            "id": "c",
+            "text": "Catch every exception and return zero"
+          },
+          {
+            "id": "d",
+            "text": "Edit the path inside the file"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A second topic that hides the check"
+      },
+      {
+        "id": "bm13-5",
+        "type": "multiple_choice",
+        "prompt": "Who is A dependency that is slow for?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The next person who was not in the room"
+          },
+          {
+            "id": "b",
+            "text": "Print it and move on"
+          },
+          {
+            "id": "c",
+            "text": "Catch every exception and return zero"
+          },
+          {
+            "id": "d",
+            "text": "Edit the path inside the file"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The next person who was not in the room"
+      },
+      {
+        "id": "bm13-6",
+        "type": "multiple_choice",
+        "prompt": "When do you stop A dependency that is slow?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When the check and the failure are both written"
+          },
+          {
+            "id": "b",
+            "text": "Print it and move on"
+          },
+          {
+            "id": "c",
+            "text": "Catch every exception and return zero"
+          },
+          {
+            "id": "d",
+            "text": "Edit the path inside the file"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "When the check and the failure are both written"
+      },
+      {
+        "id": "bm13-7",
+        "type": "multiple_choice",
+        "prompt": "What is not evidence for A dependency that is slow?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A screenshot with no sentence"
+          },
+          {
+            "id": "b",
+            "text": "Print it and move on"
+          },
+          {
+            "id": "c",
+            "text": "Catch every exception and return zero"
+          },
+          {
+            "id": "d",
+            "text": "Edit the path inside the file"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A screenshot with no sentence"
+      },
+      {
+        "id": "bm13-8",
+        "type": "multiple_choice",
+        "prompt": "What belongs in the note for A dependency that is slow?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "the check named by A dependency that is slow"
+          },
+          {
+            "id": "b",
+            "text": "Print it and move on"
+          },
+          {
+            "id": "c",
+            "text": "Catch every exception and return zero"
+          },
+          {
+            "id": "d",
+            "text": "Edit the path inside the file"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "the check named by A dependency that is slow"
+      },
+      {
+        "id": "bm13-9",
+        "type": "short_answer",
+        "prompt": "What check does A dependency that is slow demand?",
+        "rubric": "The failure and the sentence a reviewer can repeat.",
+        "sampleAnswer": "Expected reply: The failure and the sentence a reviewer can repeat.",
+        "keywords": [
+          "failure",
+          "reviewer"
+        ],
+        "explanation": "The failure and the sentence a reviewer can repeat."
+      },
+      {
+        "id": "bm13-10",
+        "type": "short_answer",
+        "prompt": "What do you leave out of A dependency that is slow?",
+        "rubric": "A second topic that the day did not name.",
+        "sampleAnswer": "Expected reply: A second topic that the day did not name.",
+        "keywords": [
+          "second",
+          "topic"
+        ],
+        "explanation": "A second topic that the day did not name."
+      }
+    ]
+  }
+}
