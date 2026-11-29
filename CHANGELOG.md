@@ -166,3 +166,4 @@
 - Playwright opens Forgot password from the sign-in page, follows the dev reset link, and signs in with the new password after email verification.
 - The Cloud Run migrate job runs only when DEPLOY_DB=postgres. SQLite migrations run in the API process, and Alembic creates the database directory when it is missing.
 - The web image build leaves Playwright out of the Next.js typecheck. `.dockerignore` already omits the `e2e` directory.
+- ADR 0001 records the current architecture and the top five risks. Pull requests use a four-level review checklist.
