@@ -1,0 +1,248 @@
+{
+  "id": "bsa-interview-scope",
+  "title": "A BSA scope interview",
+  "summary": "A scope interview separates the case you will build from the report, the integration, and the work you will not start.",
+  "durationMinutes": 35,
+  "objectives": [
+    "State the boundary before the build",
+    "Keep one check the next person can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "pega-requirements"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name the grain or the stage, the owner, and what you will not build yet.",
+    "client": "For your team, a reviewer should see the same boundary without opening the tool.",
+    "student": "In an interview, give the definition first, then one small example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "bscope-1",
+        "type": "multiple_choice",
+        "prompt": "What do you say after the outcome?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "What is in the first release and what is not"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope it is fine"
+          },
+          {
+            "id": "d",
+            "text": "Hide the grain"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The boundary is the scope."
+      },
+      {
+        "id": "bscope-2",
+        "type": "multiple_choice",
+        "prompt": "When is a report out of scope?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Until the case can create the rows it needs"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope it is fine"
+          },
+          {
+            "id": "d",
+            "text": "Hide the grain"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A spreadsheet the business already has is not the first build."
+      },
+      {
+        "id": "bscope-3",
+        "type": "multiple_choice",
+        "prompt": "When is an integration out of scope?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Until you name the system, the timeout, and who owns the secret"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope it is fine"
+          },
+          {
+            "id": "d",
+            "text": "Hide the grain"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "An unnamed system is not a requirement."
+      },
+      {
+        "id": "bscope-4",
+        "type": "multiple_choice",
+        "prompt": "What is a non-goal?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Work you say you will not start in this release"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope it is fine"
+          },
+          {
+            "id": "d",
+            "text": "Hide the grain"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Silence turns a demo into a promise."
+      },
+      {
+        "id": "bscope-5",
+        "type": "multiple_choice",
+        "prompt": "Who is a persona?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A person who has an assignment"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope it is fine"
+          },
+          {
+            "id": "d",
+            "text": "Hide the grain"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A report reader is not a persona yet."
+      },
+      {
+        "id": "bscope-6",
+        "type": "multiple_choice",
+        "prompt": "What is an estimate tied to?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The scope you just stated"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope it is fine"
+          },
+          {
+            "id": "d",
+            "text": "Hide the grain"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A number before the boundary is a different project."
+      },
+      {
+        "id": "bscope-7",
+        "type": "multiple_choice",
+        "prompt": "What do you leave the interview with?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A question that forces a choice"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope it is fine"
+          },
+          {
+            "id": "d",
+            "text": "Hide the grain"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A transcript is not a scope."
+      },
+      {
+        "id": "bscope-8",
+        "type": "multiple_choice",
+        "prompt": "What happens when the interviewer adds the legal queue?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "You change the scope and say what moves"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope it is fine"
+          },
+          {
+            "id": "d",
+            "text": "Hide the grain"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "You do not nod and keep the old estimate."
+      },
+      {
+        "id": "bscope-9",
+        "type": "short_answer",
+        "prompt": "What three facts does an integration need before it is in scope?",
+        "rubric": "The system, the timeout, and who owns the secret.",
+        "sampleAnswer": "Expected reply: Name the system, the timeout, and who owns the secret.",
+        "keywords": [
+          "timeout",
+          "secret"
+        ],
+        "explanation": "Without those it stays out."
+      },
+      {
+        "id": "bscope-10",
+        "type": "short_answer",
+        "prompt": "What should the closing question force?",
+        "rubric": "A choice about the first stage or the approval field.",
+        "sampleAnswer": "Expected reply: Force a choice: which stage is first, or which field decides approval.",
+        "keywords": [
+          "choice",
+          "stage"
+        ],
+        "explanation": "The question is the scope."
+      }
+    ]
+  }
+}

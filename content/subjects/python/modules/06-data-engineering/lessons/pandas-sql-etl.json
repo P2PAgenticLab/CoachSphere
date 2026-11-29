@@ -1,0 +1,248 @@
+{
+  "id": "pandas-sql-etl",
+  "title": "ETL with pandas and SQL",
+  "summary": "A pipeline states the grain, lands rows in SQL, and uses pandas only for the reshape you can test.",
+  "durationMinutes": 35,
+  "objectives": [
+    "State the boundary before the build",
+    "Keep one check the next person can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "sql"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name the grain or the stage, the owner, and what you will not build yet.",
+    "client": "For your team, a reviewer should see the same boundary without opening the tool.",
+    "student": "In an interview, give the definition first, then one small example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "etl-1",
+        "type": "multiple_choice",
+        "prompt": "Where should the join that defines the grain live?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "In SQL"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope it is fine"
+          },
+          {
+            "id": "d",
+            "text": "Hide the grain"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The grain is the query, not a later reshape."
+      },
+      {
+        "id": "etl-2",
+        "type": "multiple_choice",
+        "prompt": "What is pandas for in this pipeline?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A reshape or a sample check you can test"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope it is fine"
+          },
+          {
+            "id": "d",
+            "text": "Hide the grain"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Do not keep a second copy of the warehouse logic."
+      },
+      {
+        "id": "etl-3",
+        "type": "multiple_choice",
+        "prompt": "What does the extract table keep?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The source column names"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope it is fine"
+          },
+          {
+            "id": "d",
+            "text": "Hide the grain"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Staging is where you rename."
+      },
+      {
+        "id": "etl-4",
+        "type": "multiple_choice",
+        "prompt": "What does a full reload fit?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A small table"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope it is fine"
+          },
+          {
+            "id": "d",
+            "text": "Hide the grain"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A large table needs a watermark."
+      },
+      {
+        "id": "etl-5",
+        "type": "multiple_choice",
+        "prompt": "What makes an incremental load safe?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A key that a replay will not insert twice"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope it is fine"
+          },
+          {
+            "id": "d",
+            "text": "Hide the grain"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "drop_duplicates is not a key unless you name the columns."
+      },
+      {
+        "id": "etl-6",
+        "type": "multiple_choice",
+        "prompt": "What should the test assert?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The row count of a fixture"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope it is fine"
+          },
+          {
+            "id": "d",
+            "text": "Hide the grain"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A printed count is not a test."
+      },
+      {
+        "id": "etl-7",
+        "type": "multiple_choice",
+        "prompt": "What is a notebook you re-run by hand?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Not a pipeline"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope it is fine"
+          },
+          {
+            "id": "d",
+            "text": "Hide the grain"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The SQL belongs in a file."
+      },
+      {
+        "id": "etl-8",
+        "type": "multiple_choice",
+        "prompt": "What do you write before the query?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The grain, as one sentence"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hope it is fine"
+          },
+          {
+            "id": "d",
+            "text": "Hide the grain"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The sentence says what one output row is."
+      },
+      {
+        "id": "etl-9",
+        "type": "short_answer",
+        "prompt": "What belongs in SQL rather than pandas?",
+        "rubric": "The join and the filter that define the grain.",
+        "sampleAnswer": "Expected reply: Put the join and the filter that define the grain in SQL.",
+        "keywords": [
+          "join",
+          "grain"
+        ],
+        "explanation": "Pandas should not be a second aggregation."
+      },
+      {
+        "id": "etl-10",
+        "type": "short_answer",
+        "prompt": "What does a replay of an incremental load have to avoid?",
+        "rubric": "Inserting the same key twice.",
+        "sampleAnswer": "Expected reply: A replay must not insert the same key twice.",
+        "keywords": [
+          "replay",
+          "key"
+        ],
+        "explanation": "Name the key."
+      }
+    ]
+  }
+}

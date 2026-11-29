@@ -707,5 +707,81 @@
         }
       ]
     }
+  ],
+  "pandas-sql-etl": [
+    {
+      "id": "grain-count",
+      "title": "Count a grain",
+      "prompt": "Write row_count(rows) so it returns how many rows the fixture has. An empty list is 0.",
+      "starter": "def row_count(rows):\n    return -1\n",
+      "tests": [
+        {
+          "id": "three",
+          "name": "Three rows",
+          "code": "assert row_count([1,2,3]) == 3"
+        },
+        {
+          "id": "empty",
+          "name": "No rows",
+          "code": "assert row_count([]) == 0"
+        }
+      ]
+    },
+    {
+      "id": "one-key",
+      "title": "One key once",
+      "prompt": "Write unique_keys(pairs) so it returns the sorted unique first item of each pair.",
+      "starter": "def unique_keys(pairs):\n    return []\n",
+      "tests": [
+        {
+          "id": "dup",
+          "name": "Drops a repeated key",
+          "code": "assert unique_keys([('a',1),('a',2),('b',3)]) == ['a','b']"
+        },
+        {
+          "id": "none",
+          "name": "Empty pairs",
+          "code": "assert unique_keys([]) == []"
+        }
+      ]
+    }
+  ],
+  "testing-pipelines": [
+    {
+      "id": "replay",
+      "title": "Replay stays put",
+      "prompt": "Write replay_count(first, second) so it returns the first count when the second run grew, otherwise the second count. Growth means you keep the first.",
+      "starter": "def replay_count(first, second):\n    return second\n",
+      "tests": [
+        {
+          "id": "grew",
+          "name": "Growth keeps the first",
+          "code": "assert replay_count(2, 3) == 2"
+        },
+        {
+          "id": "same",
+          "name": "A stable count stays",
+          "code": "assert replay_count(2, 2) == 2"
+        }
+      ]
+    },
+    {
+      "id": "message",
+      "title": "Name the key",
+      "prompt": "Write failure_message(key) so it returns 'duplicate ' plus the key.",
+      "starter": "def failure_message(key):\n    return key\n",
+      "tests": [
+        {
+          "id": "named",
+          "name": "Includes the key",
+          "code": "assert failure_message('c-1') == 'duplicate c-1'"
+        },
+        {
+          "id": "other",
+          "name": "Another key",
+          "code": "assert failure_message('c-2') == 'duplicate c-2'"
+        }
+      ]
+    }
   ]
 }

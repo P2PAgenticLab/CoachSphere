@@ -16,6 +16,10 @@
       {
         "subjectId": "python",
         "lessonId": "sql-from-python"
+      },
+      {
+        "subjectId": "python",
+        "lessonId": "pandas-sql-etl"
       }
     ],
     "resources": [
@@ -432,6 +436,10 @@
       {
         "subjectId": "python",
         "lessonId": "fastapi-service"
+      },
+      {
+        "subjectId": "python",
+        "lessonId": "testing-pipelines"
       }
     ],
     "resources": [
@@ -2339,6 +2347,14 @@
       {
         "subjectId": "pega",
         "lessonId": "user-stories-for-bsa"
+      },
+      {
+        "subjectId": "pega",
+        "lessonId": "bsa-interview-case"
+      },
+      {
+        "subjectId": "pega",
+        "lessonId": "bsa-interview-scope"
       }
     ],
     "resources": [

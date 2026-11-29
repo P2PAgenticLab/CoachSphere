@@ -1,0 +1,10 @@
+{
+  "id": "data-engineering",
+  "title": "Python data engineering",
+  "summary": "Move rows with pandas and SQL, then prove the pipeline with a test.",
+  "status": "published",
+  "lessons": [
+    "pandas-sql-etl",
+    "testing-pipelines"
+  ]
+}

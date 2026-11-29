@@ -11,6 +11,7 @@
     "02-intermediate",
     "03-advanced",
     "04-applied",
-    "05-backend"
+    "05-backend",
+    "06-data-engineering"
   ]
 }
