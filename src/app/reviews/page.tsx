@@ -26,8 +26,16 @@ export default function ReviewsPage() {
   }
 
   async function grade(card: Card, gradeName: "again" | "good") {
-    await apiFetch(`/v1/me/reviews/${card.id}`, { method: "POST", body: JSON.stringify({ grade: gradeName }) });
+    const response = await apiFetch(`/v1/me/reviews/${card.id}`, {
+      method: "POST",
+      body: JSON.stringify({ grade: gradeName }),
+    });
+    const body = (await response.json()) as { intervalDays?: number };
     await load();
+    if (!response.ok || typeof body.intervalDays !== "number") return;
+    const days = body.intervalDays;
+    const key = days === 1 ? "reviewReturnsOne" : "reviewReturns";
+    setNote(translate(locale, key).replace("{days}", String(days)));
   }
 
   return (

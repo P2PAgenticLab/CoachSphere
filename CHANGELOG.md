@@ -172,3 +172,4 @@
 - A review card stores the correct answer and shows it only after the learner asks. Again and Good appear after that.
 - The dashboard links to Reviews with the number of cards due today.
 - The feature ledger records the live review-answer change as feature 1.
+- After Again or Good, the review screen says how many days until that card returns.
