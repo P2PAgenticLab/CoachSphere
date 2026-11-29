@@ -5,6 +5,7 @@
   "status": "published",
   "lessons": [
     "case-lifecycle",
+    "service-levels",
     "checkpoint-cases"
   ]
 }

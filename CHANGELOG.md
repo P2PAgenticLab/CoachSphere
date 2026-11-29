@@ -193,3 +193,4 @@
 - Retro 06 records features 11 and 12. The builder skills now cover a dashboard link for today's task, a visible coach refusal, and polite versus assertive status.
 - A published Python lesson teaches exceptions, else, finally, and with, with a ten-question quiz.
 - The lesson coach quotes a Worked example section when the learner asks for one, and says when the page has none.
+- A published Pega lesson teaches service levels: goal, deadline, passed deadline, and where the clock sits.
