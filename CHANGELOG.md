@@ -190,3 +190,4 @@
 - Retro 05 records features 9 and 10. The builder skills now cover polite live regions, named new tabs, mentor task and result, and text queries that must stay on the visible line.
 - Today's title on the dashboard opens the plan. Nothing scheduled stays plain text.
 - The lesson coach announces when it is writing and when a signed-out learner cannot send.
+- Retro 06 records features 11 and 12. The builder skills now cover a dashboard link for today's task, a visible coach refusal, and polite versus assertive status.
