@@ -80,3 +80,4 @@
 - A certificate can be added to a LinkedIn profile with an Add to profile URL. The public verify page states that anyone with the link can confirm the name, title, and score. No LinkedIn API is called.
 - An admin can upload a CSV of email addresses and download one invite path per row. The count stops when the organization has no seats left.
 - The desk can switch among English, Telugu, and Hindi. Telugu and Hindi catalogs are empty, so the visible copy stays English until a translation is added.
+- A notifications center lists a plan day that is ready today, a mentor comment, and a certificate that was issued. Marking one read stays on that learner.

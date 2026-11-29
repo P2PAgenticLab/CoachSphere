@@ -5,6 +5,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.db import get_db
 from app.models import MentorAssignment, MentorComment, User
+from app.notify import notify
 from app.security import current_admin, current_user
 
 router = APIRouter(prefix="/v1")
@@ -112,5 +113,13 @@ async def comment(body: CommentIn, user: User = Depends(current_user), db: Async
         body=body.body.strip(),
     )
     db.add(note)
+    await notify(
+        db,
+        user_id=learner.id,
+        kind="mentor_comment",
+        dedupe_key=f"mentor-comment:{note.id}",
+        title="Mentor comment",
+        body=note.body[:500],
+    )
     await db.commit()
     return {"id": note.id, "target": note.target}
