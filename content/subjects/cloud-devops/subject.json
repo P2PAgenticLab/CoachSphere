@@ -8,6 +8,7 @@
   "featured": false,
   "modules": [
     "01-starter",
-    "02-production"
+    "02-production",
+    "03-gates"
   ]
 }

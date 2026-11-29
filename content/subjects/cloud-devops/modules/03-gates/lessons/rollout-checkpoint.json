@@ -1,0 +1,248 @@
+{
+  "id": "rollout-checkpoint",
+  "title": "Friday checkpoint: the rollout",
+  "summary": "The checkpoint names the digest, the first percent, and the revision you can return to.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Name the failure before you call it done",
+    "Leave a check someone else can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": true,
+  "skillIds": [
+    "cloud-foundations"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name the check and what this week will not ship.",
+    "client": "A reviewer should rerun the check without you.",
+    "student": "Define it, then one example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "roll-1",
+        "type": "multiple_choice",
+        "prompt": "What three facts are the rollout checkpoint?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Digest, percent of traffic, and the rollback revision"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Trust a friendly paragraph"
+          },
+          {
+            "id": "d",
+            "text": "Hide the failure"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A tag is not one of them."
+      },
+      {
+        "id": "roll-2",
+        "type": "multiple_choice",
+        "prompt": "What is not an identity?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A tag that can move"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Trust a friendly paragraph"
+          },
+          {
+            "id": "d",
+            "text": "Hide the failure"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Read the digest from the revision."
+      },
+      {
+        "id": "roll-3",
+        "type": "multiple_choice",
+        "prompt": "What percent fails the checkpoint?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "One hundred, if you have not looked at errors"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Trust a friendly paragraph"
+          },
+          {
+            "id": "d",
+            "text": "Hide the failure"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The first share is small."
+      },
+      {
+        "id": "roll-4",
+        "type": "multiple_choice",
+        "prompt": "When is a healthy new revision still a failed checkpoint?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When you deleted the revision you would roll back to"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Trust a friendly paragraph"
+          },
+          {
+            "id": "d",
+            "text": "Hide the failure"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Tidying waits until after a peak."
+      },
+      {
+        "id": "roll-5",
+        "type": "multiple_choice",
+        "prompt": "When do you stop?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When the three facts are written"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Trust a friendly paragraph"
+          },
+          {
+            "id": "d",
+            "text": "Hide the failure"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The checkpoint is not a design session."
+      },
+      {
+        "id": "roll-6",
+        "type": "multiple_choice",
+        "prompt": "Where do you read the digest?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "From the revision that is serving"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Trust a friendly paragraph"
+          },
+          {
+            "id": "d",
+            "text": "Hide the failure"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Not from a label someone hopes is current."
+      },
+      {
+        "id": "roll-7",
+        "type": "multiple_choice",
+        "prompt": "What does a small first percent buy you?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A look at errors before the rest of the traffic"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Trust a friendly paragraph"
+          },
+          {
+            "id": "d",
+            "text": "Hide the failure"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "That look is the checkpoint."
+      },
+      {
+        "id": "roll-8",
+        "type": "multiple_choice",
+        "prompt": "What waits until after a peak?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Deleting the previous revision"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Trust a friendly paragraph"
+          },
+          {
+            "id": "d",
+            "text": "Hide the failure"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "It is the way back."
+      },
+      {
+        "id": "roll-9",
+        "type": "short_answer",
+        "prompt": "What do you write instead of a moving tag?",
+        "rubric": "The image digest.",
+        "sampleAnswer": "Expected reply: Write the image digest of the revision that is serving.",
+        "keywords": [
+          "digest",
+          "revision"
+        ],
+        "explanation": "The tag is not the identity."
+      },
+      {
+        "id": "roll-10",
+        "type": "short_answer",
+        "prompt": "What must still exist for the checkpoint to pass?",
+        "rubric": "The revision you can send traffic back to.",
+        "sampleAnswer": "Expected reply: Keep the previous revision so you can send traffic back.",
+        "keywords": [
+          "traffic",
+          "previous"
+        ],
+        "explanation": "Deleting it fails the checkpoint."
+      }
+    ]
+  }
+}

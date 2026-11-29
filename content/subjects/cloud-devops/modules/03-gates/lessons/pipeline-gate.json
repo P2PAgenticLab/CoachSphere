@@ -1,0 +1,248 @@
+{
+  "id": "pipeline-gate",
+  "title": "A gate before you ship",
+  "summary": "The pipeline fails the build when the test or the secret scan fails. A green button is not a gate.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Name the failure before you call it done",
+    "Leave a check someone else can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "cicd"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name the check and what this week will not ship.",
+    "client": "A reviewer should rerun the check without you.",
+    "student": "Define it, then one example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "gate-1",
+        "type": "multiple_choice",
+        "prompt": "What is a pipeline gate?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A command whose non-zero exit stops the deploy"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Trust a friendly paragraph"
+          },
+          {
+            "id": "d",
+            "text": "Hide the failure"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A step that always exits zero is a log."
+      },
+      {
+        "id": "gate-2",
+        "type": "multiple_choice",
+        "prompt": "Which branch is protected?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Main"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Trust a friendly paragraph"
+          },
+          {
+            "id": "d",
+            "text": "Hide the failure"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Say so. A feature branch can be looser."
+      },
+      {
+        "id": "gate-3",
+        "type": "multiple_choice",
+        "prompt": "What does every branch deploying to production mean?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "You do not have a gate"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Trust a friendly paragraph"
+          },
+          {
+            "id": "d",
+            "text": "Hide the failure"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The protection is the point."
+      },
+      {
+        "id": "gate-4",
+        "type": "multiple_choice",
+        "prompt": "What does a secret-scan failure do?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Block the merge"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Trust a friendly paragraph"
+          },
+          {
+            "id": "d",
+            "text": "Hide the failure"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A comment that skips the scan is an incident waiting."
+      },
+      {
+        "id": "gate-5",
+        "type": "multiple_choice",
+        "prompt": "What stays after the gates?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The deploy step"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Trust a friendly paragraph"
+          },
+          {
+            "id": "d",
+            "text": "Hide the failure"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Pushing the image first lets a bad build run."
+      },
+      {
+        "id": "gate-6",
+        "type": "multiple_choice",
+        "prompt": "What does the reviewer read?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The command, the branch, and what a red job means"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Trust a friendly paragraph"
+          },
+          {
+            "id": "d",
+            "text": "Hide the failure"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "That line is the policy."
+      },
+      {
+        "id": "gate-7",
+        "type": "multiple_choice",
+        "prompt": "What is not a gate?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A green button with no failing command"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Trust a friendly paragraph"
+          },
+          {
+            "id": "d",
+            "text": "Hide the failure"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The exit code is the gate."
+      },
+      {
+        "id": "gate-8",
+        "type": "multiple_choice",
+        "prompt": "What does the scan look for?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A token shape"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Trust a friendly paragraph"
+          },
+          {
+            "id": "d",
+            "text": "Hide the failure"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Not the word password in a lesson."
+      },
+      {
+        "id": "gate-9",
+        "type": "short_answer",
+        "prompt": "What has to be true of a gate command?",
+        "rubric": "A non-zero exit stops the deploy.",
+        "sampleAnswer": "Expected reply: A gate command stops the deploy when it exits non-zero.",
+        "keywords": [
+          "exit",
+          "deploy"
+        ],
+        "explanation": "Zero every time is a log."
+      },
+      {
+        "id": "gate-10",
+        "type": "short_answer",
+        "prompt": "What order do deploy and gates use?",
+        "rubric": "Gates first, then deploy.",
+        "sampleAnswer": "Expected reply: Run the gates before the deploy step.",
+        "keywords": [
+          "gates",
+          "deploy"
+        ],
+        "explanation": "Otherwise production runs a rejected build."
+      }
+    ]
+  }
+}

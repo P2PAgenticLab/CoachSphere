@@ -110,3 +110,4 @@
 - Pega CSA adds a final: the class, the view that finishes the step, and the route. The lesson has a 10-question bank and a Pega Academy link.
 - AI engineer adds a final fixture: an allowed tool, a forbidden tool, and a phrase that must not appear. The lesson has a 10-question bank.
 - Python backend adds a response contract and a Python backend final. Each lesson has two browser coding labs and a 10-question bank.
+- Cloud and DevOps adds a pipeline gate and a Friday rollout checkpoint. Each lesson has a 10-question bank.

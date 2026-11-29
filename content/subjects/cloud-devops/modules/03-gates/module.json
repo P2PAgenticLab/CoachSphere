@@ -1,0 +1,10 @@
+{
+  "id": "gates",
+  "title": "Cloud gates",
+  "summary": "A pipeline gate and a rollout checkpoint.",
+  "status": "published",
+  "lessons": [
+    "pipeline-gate",
+    "rollout-checkpoint"
+  ]
+}
