@@ -79,5 +79,5 @@ test("Telugu and Hindi render on intake and the dashboard", async ({ page }) => 
   await expect(page.getByRole("heading", { name: "पहले भूमिका बताइए, फिर तकनीकें." })).toBeVisible();
 
   await page.goto("/dashboard");
-  await expect(page.getByText("प्रमाणपत्र")).toBeVisible();
+  await expect(page.getByLabel("प्रमाणपत्र ट्रैक")).toBeVisible();
 });
