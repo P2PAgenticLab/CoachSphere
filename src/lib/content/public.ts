@@ -58,6 +58,7 @@ export function toLessonSummary(lesson: Catalog["subjects"][number]["modules"][n
     skillIds: lesson.skillIds,
     status: lesson.status,
     lab: lesson.lab,
+    hasWorkedExample: lesson.status === "published" && /^## Worked example\s*$/m.test(lesson.body),
   };
 }
 

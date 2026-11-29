@@ -194,3 +194,4 @@
 - A published Python lesson teaches exceptions, else, finally, and with, with a ten-question quiz.
 - The lesson coach quotes a Worked example section when the learner asks for one, and says when the page has none.
 - A published Pega lesson teaches service levels: goal, deadline, passed deadline, and where the clock sits.
+- What dbt is includes a worked example, and a personal plan tells the learner to read that example before the quiz.

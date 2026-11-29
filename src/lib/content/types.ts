@@ -105,6 +105,7 @@ export type OutlinedLesson = LessonBase & {
 
 export type LessonSummary = LessonBase & {
   status: "published" | "outlined";
+  hasWorkedExample?: boolean;
 };
 
 export type AnyLesson = PublishedLesson | OutlinedLesson;

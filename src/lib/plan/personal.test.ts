@@ -47,6 +47,33 @@ describe("personalized skill plan", () => {
     assert.match(interview.style, /mix/);
   });
 
+  it("points a lesson task at the worked example when the page has one", () => {
+    const interview = finishInterview({
+      profileText: "Consultant who has not used dbt.",
+      currentTitle: "Consultant",
+      targetJob: "Analytics engineer using dbt and Snowflake",
+    });
+    const marked = structuredClone(catalog);
+    const subject = marked.subjects.find((item) => item.id === "data-engineering");
+    assert.ok(subject);
+    for (const courseModule of subject.modules) {
+      for (const lesson of courseModule.lessons) lesson.hasWorkedExample = true;
+    }
+    const plan = buildPersonalPlan({
+      catalog: marked,
+      interview,
+      trackId: "student",
+      weeks: 4,
+      createdAt: "2026-11-28T00:00:00.000Z",
+    });
+    const lessonTask = plan.sprints.flatMap((sprint) => sprint.tasks).find((task) => task.kind === "lesson");
+    const quizTask = plan.sprints.flatMap((sprint) => sprint.tasks).find((task) => task.kind === "quiz");
+    assert.ok(lessonTask);
+    assert.ok(quizTask);
+    assert.match(lessonTask.detail, /worked example/);
+    assert.match(quizTask.detail, /worked example/);
+  });
+
   it("builds a four-sprint plan with lessons, practice, a project, and a checkpoint", () => {
     const interview = finishInterview({
       profileText: "Consultant who has not used dbt.",
