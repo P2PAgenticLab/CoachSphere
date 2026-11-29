@@ -64,7 +64,7 @@
 - A cohort leaderboard shows streak and completion only for learners who opt in, and only inside their own organization.
 - CI runs npm audit, pip-audit, and bandit, and scans the tree for credential shapes. Dependabot opens weekly update checks. PyJWT is bumped to 2.15.0. Pytest and Starlette stay pinned, with those advisories listed in backend/security-ignore.txt.
 - The active sprint plan can be downloaded as an iCalendar file with one all-day event per study day.
-- Dependabot ignores semver-major updates. Majors are upgraded on purpose, and that policy is written in docs/dependencies.md.
+- Dependabot ignores semver-major updates. Majors are upgraded on purpose, and that policy is written in docs/dependencies.md. Existing major pull requests closed when the ignore rule landed and can be reopened from GitHub.
 - The landing page names the P2P Softtek tracks and certificates. A first-run tour walks through a lesson, the plan, and the certificate, and it stays dismissed after Skip.
 - Admins can read a cohort funnel from sign-up through intake, plan, first quiz, checkpoint, and certificate, and download it as CSV. The counts stay inside the admin's organization.
 - SQLAlchemy is 2.1.9 with the asyncio extra, so greenlet is installed and the async engine can start.
