@@ -1,5 +1,5 @@
 import secrets
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 
 import httpx
 import jwt
@@ -25,6 +25,7 @@ from app.models import (
     MentorAssignment,
     MentorComment,
     QuizResult,
+    ReviewCard,
     StudySession,
     User,
 )
@@ -66,12 +67,19 @@ class PlanIn(BaseModel):
     days: list[PlanDayIn]
 
 
+class MissedQuestion(BaseModel):
+    question_id: str = Field(min_length=1, max_length=80)
+    lesson_id: str = Field(min_length=1, max_length=80)
+    prompt: str = Field(min_length=1, max_length=500)
+
+
 class QuizIn(BaseModel):
     topic: str
     correct: int = Field(ge=0)
     total: int = Field(default=10, ge=1)
     day_label: str
     taken_on: date | None = None
+    missed: list[MissedQuestion] = Field(default_factory=list)
 
 
 class LabIn(BaseModel):
@@ -340,8 +348,60 @@ async def save_quiz(body: QuizIn, user: User = Depends(current_user), db: AsyncS
         taken_on=body.taken_on or date.today(),
     )
     db.add(result)
+    for missed in body.missed:
+        existing = await db.scalar(
+            select(ReviewCard).where(ReviewCard.user_id == user.id, ReviewCard.question_id == missed.question_id)
+        )
+        if existing is None:
+            db.add(
+                ReviewCard(
+                    user_id=user.id,
+                    question_id=missed.question_id,
+                    lesson_id=missed.lesson_id,
+                    prompt=missed.prompt,
+                    interval_days=1,
+                    due_on=date.today(),
+                )
+            )
     await db.commit()
     return {"id": result.id, "score": result.score}
+
+
+@router.get("/me/reviews")
+async def due_reviews(user: User = Depends(current_user), db: AsyncSession = Depends(get_db)) -> dict:
+    rows = list(
+        await db.scalars(
+            select(ReviewCard).where(ReviewCard.user_id == user.id, ReviewCard.due_on <= date.today())
+        )
+    )
+    return {
+        "cards": [
+            {"id": row.id, "questionId": row.question_id, "lessonId": row.lesson_id, "prompt": row.prompt, "dueOn": row.due_on.isoformat()}
+            for row in rows
+        ]
+    }
+
+
+@router.post("/me/reviews/{card_id}")
+async def grade_review(
+    card_id: str,
+    body: dict,
+    user: User = Depends(current_user),
+    db: AsyncSession = Depends(get_db),
+) -> dict:
+    card = await db.get(ReviewCard, card_id)
+    if card is None or card.user_id != user.id:
+        raise HTTPException(status_code=404, detail="That card is not in your deck")
+    grade = str(body.get("grade") or "")
+    if grade not in {"again", "good"}:
+        raise HTTPException(status_code=422, detail="Grade the card again or good")
+    if grade == "again":
+        card.interval_days = 1
+    else:
+        card.interval_days = max(1, card.interval_days) * 2
+    card.due_on = date.today() + timedelta(days=card.interval_days)
+    await db.commit()
+    return {"id": card.id, "dueOn": card.due_on.isoformat(), "intervalDays": card.interval_days}
 
 
 @router.post("/me/labs", status_code=201)
@@ -600,7 +660,7 @@ async def _delete_account(db: AsyncSession, user: User) -> None:
     intake = await db.get(Intake, user.id)
     if intake is not None:
         await db.delete(intake)
-    for model in (LearningPlan, QuizResult, StudySession, LabResult, LlmUsage, Certificate, Capstone):
+    for model in (LearningPlan, QuizResult, StudySession, LabResult, LlmUsage, Certificate, Capstone, ReviewCard):
         rows = list(await db.scalars(select(model).where(model.user_id == user.id)))
         for row in rows:
             await db.delete(row)
