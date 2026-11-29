@@ -1,0 +1,149 @@
+{
+  "id": "field-types",
+  "title": "Field types and data references",
+  "summary": "Single values, page lists, embedded copies, and a data reference for records many cases share.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Pick a page list instead of a comma-separated text field",
+    "Reference shared data instead of copying it onto every case"
+  ],
+  "exercise": false,
+  "checkpoint": false,
+  "skillIds": ["pega-data-model"],
+  "trackNotes": {
+    "employee": "On a P2P delivery, a comma-separated applicant field fails the first report. Model a page list before the sprint demo.",
+    "client": "For your team, the amount on this application is embedded. The customer record is a reference. Mixing them makes the case lie after the next address change.",
+    "student": "A hiring loop will ask when a field is embedded and when it is a data reference. Give one case and one field of each."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "field-types-1",
+        "type": "multiple_choice",
+        "prompt": "Which field type fits a single loan amount on one case?",
+        "choices": [
+          {"id": "a", "text": "A single value"},
+          {"id": "b", "text": "A page list"},
+          {"id": "c", "text": "A value group of every product"},
+          {"id": "d", "text": "A data page scope"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "One case, one amount. That is a single value."
+      },
+      {
+        "id": "field-types-2",
+        "type": "multiple_choice",
+        "prompt": "Which field type fits several applicants on one case?",
+        "choices": [
+          {"id": "a", "text": "A page list"},
+          {"id": "b", "text": "One text field with commas"},
+          {"id": "c", "text": "The case id"},
+          {"id": "d", "text": "A node-scoped data page"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A page list is an ordered list of pages with the same fields. A comma string cannot be reported cleanly."
+      },
+      {
+        "id": "field-types-3",
+        "type": "multiple_choice",
+        "prompt": "What is a value group for?",
+        "choices": [
+          {"id": "a", "text": "Named slots, such as home phone and work phone"},
+          {"id": "b", "text": "An ordered queue of applicants"},
+          {"id": "c", "text": "The case status"},
+          {"id": "d", "text": "A shared product catalog"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A value group is named, not ordered. A page list is the ordered queue."
+      },
+      {
+        "id": "field-types-4",
+        "type": "multiple_choice",
+        "prompt": "When should a field be embedded on the case?",
+        "choices": [
+          {"id": "a", "text": "When the fact belongs to this work and should not track a later master-record change"},
+          {"id": "b", "text": "When every case in the application shares it"},
+          {"id": "c", "text": "When it is a product catalog"},
+          {"id": "d", "text": "When the screen is blank"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The amount requested is this application. It stays embedded."
+      },
+      {
+        "id": "field-types-5",
+        "type": "multiple_choice",
+        "prompt": "When should the case store a data reference instead of a copy?",
+        "choices": [
+          {"id": "a", "text": "When many cases share a record that has its own source"},
+          {"id": "b", "text": "When the value is a single integer"},
+          {"id": "c", "text": "When you want the case to freeze a comma-separated list"},
+          {"id": "d", "text": "When the field is the case status"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A product or a customer lives once. The case stores the identifier and reads the current page."
+      },
+      {
+        "id": "field-types-6",
+        "type": "scenario",
+        "scenario": "A loan case needs the amount the customer asked for and the product they picked.",
+        "prompt": "Which pair matches that split?",
+        "choices": [
+          {"id": "a", "text": "Embed the amount. Reference the product."},
+          {"id": "b", "text": "Embed a full copy of the product catalog on every case."},
+          {"id": "c", "text": "Store both as one comma-separated text field."},
+          {"id": "d", "text": "Put the amount only on a node-scoped page."}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The amount is this application. The product is shared reference data."
+      },
+      {
+        "id": "field-types-7",
+        "type": "multiple_choice",
+        "prompt": "What goes wrong if applicants are one text field of comma-separated names?",
+        "choices": [
+          {"id": "a", "text": "A report cannot treat the second applicant as its own row"},
+          {"id": "b", "text": "The case id changes"},
+          {"id": "c", "text": "Data pages stop loading"},
+          {"id": "d", "text": "The stage name is erased"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A string is one value. A page list gives each applicant fields a report can filter."
+      },
+      {
+        "id": "field-types-8",
+        "type": "short_answer",
+        "prompt": "Why is a product a data reference rather than an embedded copy on every loan?",
+        "rubric": "Many cases share one product record, so the case stores the identifier.",
+        "sampleAnswer": "The product is shared. The case stores the id and reads the current product instead of a private copy that goes stale.",
+        "keywords": ["shared", "stale"],
+        "explanation": "A copy on every case drifts from the product record."
+      },
+      {
+        "id": "field-types-9",
+        "type": "multiple_choice",
+        "prompt": "What does the case store for a data reference?",
+        "choices": [
+          {"id": "a", "text": "The identifier, while the data page loads the record"},
+          {"id": "b", "text": "A full duplicate of every related row"},
+          {"id": "c", "text": "The operator’s password"},
+          {"id": "d", "text": "The stage color"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The identifier points at the source. The page fills the rest."
+      },
+      {
+        "id": "field-types-10",
+        "type": "multiple_choice",
+        "prompt": "The product rate changes tomorrow. What stays fixed on the case?",
+        "choices": [
+          {"id": "a", "text": "The embedded amount the customer requested"},
+          {"id": "b", "text": "Every other case’s product name"},
+          {"id": "c", "text": "The node cache of all products"},
+          {"id": "d", "text": "The access role"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The requested amount is this work. The rate is read from the product, under the refresh you chose."
+      }
+    ]
+  }
+}

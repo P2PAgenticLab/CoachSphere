@@ -5,6 +5,7 @@
   "status": "published",
   "lessons": [
     "data-pages",
+    "field-types",
     "checkpoint-data"
   ]
 }
