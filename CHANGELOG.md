@@ -134,3 +134,4 @@
 - Pega BSA month 2 adds eight more lesson days, from duplicates through what done means for a stage. Each has a 10-question bank and a Pega Academy link.
 - Pega BSA month 2 adds four Friday checkpoints and an advanced final. Each lesson has a 10-question bank and a Pega Academy link.
 - Python developer month 2 adds eight advanced lesson days, from errors as values through a paged list. Each has two browser labs and a 10-question bank.
+- Python developer month 2 adds eight more lesson days, from a required field through the review checklist. Each has two browser labs and a 10-question bank.
