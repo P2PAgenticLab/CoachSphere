@@ -248,6 +248,7 @@ function loadPublishedLesson(
     durationMinutes: parsed.durationMinutes,
     exercise: parsed.exercise,
     checkpoint: parsed.checkpoint ?? false,
+    planMonth: parsed.planMonth === 2 ? 2 : 1,
     skillIds: parsed.skillIds ?? [],
     status: "published",
     objectives: parsed.objectives,

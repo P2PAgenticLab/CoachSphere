@@ -17,6 +17,7 @@ from app.export import learners_to_csv
 from app.linkedin import authorize_url, build_state, fetch_basic_profile, linkedin_configured, read_state
 from app.audit import record_audit
 from app.notify import notify
+from app.month2 import MONTH2_CERTIFICATES, month2_plan
 from app.models import (
     Capstone,
     Certificate,
@@ -320,6 +321,31 @@ async def save_plan(body: PlanIn, user: User = Depends(current_user), db: AsyncS
     db.add(plan)
     await db.commit()
     return {"id": plan.id, "title": plan.title}
+
+
+class Month2In(BaseModel):
+    role: str = Field(pattern="^(pega-bsa|python-developer)$")
+
+
+@router.post("/me/plan/month2", status_code=201)
+async def save_month2_plan(body: Month2In, user: User = Depends(current_user), db: AsyncSession = Depends(get_db)) -> dict:
+    required = MONTH2_CERTIFICATES[body.role]
+    titles = set(await db.scalars(select(Certificate.title).where(Certificate.user_id == user.id)))
+    if required not in titles:
+        raise HTTPException(status_code=403, detail="Month 2 opens after the month 1 certificate")
+    built = month2_plan(get_settings().content_path(), body.role)
+    existing = await db.scalars(select(LearningPlan).where(LearningPlan.user_id == user.id, LearningPlan.active.is_(True)))
+    for plan in existing:
+        plan.active = False
+    plan = LearningPlan(
+        user_id=user.id,
+        title=built["title"],
+        body={"title": built["title"], "days": built["days"], "month": 2, "role": body.role},
+        active=True,
+    )
+    db.add(plan)
+    await db.commit()
+    return {"id": plan.id, "title": plan.title, "distinct": built["distinct"], "days": built["days"]}
 
 
 @router.get("/me/plan.ics")

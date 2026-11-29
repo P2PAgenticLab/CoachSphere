@@ -19,6 +19,11 @@ export const COVERAGE_ROLES = [
   { id: "data-engineer", label: "Analytics engineer" },
 ] as const;
 
+export const MONTH2_ROLES = [
+  { id: "pega-bsa", label: "Pega BSA" },
+  { id: "python-developer", label: "Python developer" },
+] as const;
+
 export type RoleCoverage = {
   id: string;
   label: string;
@@ -30,7 +35,7 @@ export type RoleCoverage = {
   finalGap: number;
 };
 
-type TaggedLesson = { id: string; title: string; checkpoint: boolean; skillIds: string[] };
+type TaggedLesson = { id: string; title: string; checkpoint: boolean; skillIds: string[]; planMonth: 1 | 2 };
 
 function isFinal(lesson: TaggedLesson): boolean {
   return /\bfinal\b/i.test(lesson.id) || /\bfinal\b/i.test(lesson.title);
@@ -40,6 +45,7 @@ export function coverRoles(
   catalog: Catalog,
   roles: RoleProfile[],
   wanted: readonly { id: string; label: string }[] = COVERAGE_ROLES,
+  month: 1 | 2 = 1,
 ): RoleCoverage[] {
   const lessons: TaggedLesson[] = [];
   for (const subject of catalog.subjects) {
@@ -52,6 +58,7 @@ export function coverRoles(
           title: lesson.title,
           checkpoint: Boolean(lesson.checkpoint),
           skillIds: lesson.skillIds ?? [],
+          planMonth: lesson.planMonth === 2 ? 2 : 1,
         });
       }
     }
@@ -59,7 +66,9 @@ export function coverRoles(
   return wanted.map((item) => {
     const role = roles.find((candidate) => candidate.id === item.id);
     const skills = new Set(role?.skills.map((skill) => skill.id) ?? []);
-    const matched = lessons.filter((lesson) => lesson.skillIds.some((id) => skills.has(id)));
+    const matched = lessons.filter(
+      (lesson) => lesson.planMonth === month && lesson.skillIds.some((id) => skills.has(id)),
+    );
     const finals = matched.filter((lesson) => isFinal(lesson) && !lesson.checkpoint);
     const checkpoints = matched.filter((lesson) => lesson.checkpoint);
     const learn = matched.filter((lesson) => !lesson.checkpoint && !isFinal(lesson));
@@ -87,5 +96,9 @@ export function coverageTable(rows: RoleCoverage[]): string {
 }
 
 export function reportCoverage(): string {
-  return coverageTable(coverRoles(loadCatalog(), loadTaxonomy().roles));
+  const catalog = loadCatalog();
+  const roles = loadTaxonomy().roles;
+  const month1 = coverageTable(coverRoles(catalog, roles));
+  const month2 = coverageTable(coverRoles(catalog, roles, MONTH2_ROLES, 2));
+  return `${month1}\n\nMonth 2 advanced, after the month 1 certificate\n${month2}`;
 }

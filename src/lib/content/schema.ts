@@ -60,6 +60,7 @@ export const lessonFileSchema = z
     objectives: z.array(z.string().min(1)).min(2),
     exercise: z.boolean(),
     checkpoint: z.boolean().optional(),
+    planMonth: z.union([z.literal(1), z.literal(2)]).optional(),
     skillIds: z.array(z.string().min(1)).min(1).optional(),
     trackNotes: z.object({
       employee: z.string().min(1),

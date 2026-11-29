@@ -28,6 +28,8 @@ export function DashboardScreen() {
   const [board, setBoard] = useState<Dashboard | null>(null);
   const [error, setError] = useState("");
   const [track, setTrack] = useState("pega-bsa");
+  const [month2Role, setMonth2Role] = useState("pega-bsa");
+  const [month2Note, setMonth2Note] = useState("");
 
   useEffect(() => {
     apiFetch("/v1/me/dashboard")
@@ -247,6 +249,41 @@ export function DashboardScreen() {
         >
           Issue certificate
         </button>
+        <label className="mt-4 block text-sm font-semibold" htmlFor="month2-role">
+          Month 2
+          <select
+            id="month2-role"
+            aria-label="Month 2 role"
+            value={month2Role}
+            onChange={(event) => setMonth2Role(event.target.value)}
+            className="mt-1 block rounded-xl border border-line bg-paper px-3 py-2"
+          >
+            <option value="pega-bsa">Pega BSA</option>
+            <option value="python-developer">Python developer</option>
+          </select>
+        </label>
+        <button
+          type="button"
+          className="mt-3 rounded-full border border-line px-4 py-2 text-sm font-semibold"
+          onClick={async () => {
+            setMonth2Note("");
+            const response = await apiFetch("/v1/me/plan/month2", {
+              method: "POST",
+              body: JSON.stringify({ role: month2Role }),
+            });
+            const payload = (await response.json()) as { title?: string; detail?: string };
+            if (!response.ok) {
+              setMonth2Note(typeof payload.detail === "string" ? payload.detail : "Month 2 is not open yet.");
+              return;
+            }
+            setMonth2Note(payload.title ?? "Month 2 plan saved.");
+            const refreshed = await apiFetch("/v1/me/dashboard");
+            if (refreshed.ok) setBoard((await refreshed.json()) as Dashboard);
+          }}
+        >
+          Start month 2
+        </button>
+        {month2Note ? <p className="mt-2">{month2Note}</p> : null}
         <Link href="/plan" className="mt-3 inline-block font-semibold text-copper-deep">
           Open the plan builder
         </Link>

@@ -85,6 +85,7 @@ export type LessonBase = {
   durationMinutes: number;
   exercise: boolean;
   checkpoint?: boolean;
+  planMonth?: 1 | 2;
   skillIds?: string[];
   lab?: LabPlan;
   codingLabs?: CodingLab[];
