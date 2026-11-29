@@ -74,7 +74,7 @@
       {
         "id": "cpba-prep-3",
         "type": "multiple_choice",
-        "prompt": "When are you early for the exam?",
+        "prompt": "When are you early for the CPBA exam?",
         "choices": [
           {
             "id": "a",

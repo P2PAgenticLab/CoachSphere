@@ -9,6 +9,8 @@ describe("pull request CI", () => {
   it("runs the Node suite, lint, and the API tests on every pull request", () => {
     assert.match(workflow, /pull_request:/);
     assert.match(workflow, /npm test/);
+    assert.match(workflow, /Content quality gate/);
+    assert.match(workflow, /src\/lib\/content\/quality\.test\.ts/);
     assert.match(workflow, /npm run lint/);
     assert.match(workflow, /python -m pytest/);
     assert.match(workflow, /node-version: 22/);

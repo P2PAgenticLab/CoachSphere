@@ -47,7 +47,7 @@
       {
         "id": "fastapi-capstone-2",
         "type": "multiple_choice",
-        "prompt": "What does a useful test assert?",
+        "prompt": "What does a useful FastAPI test assert?",
         "choices": [
           {
             "id": "a",
@@ -234,7 +234,7 @@
       {
         "id": "fastapi-capstone-10",
         "type": "short_answer",
-        "prompt": "What does the test assert?",
+        "prompt": "What does the capstone test assert?",
         "rubric": "The answer names the decision and uses both keywords.",
         "sampleAnswer": "The test asserts the expected result, including the empty input.",
         "keywords": [

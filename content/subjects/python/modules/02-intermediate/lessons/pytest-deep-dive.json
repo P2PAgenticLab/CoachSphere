@@ -23,7 +23,7 @@
       {
         "id": "pytest-deep-dive-1",
         "type": "multiple_choice",
-        "prompt": "What does pytest discover?",
+        "prompt": "What does pytest discover in a package?",
         "choices": [
           {
             "id": "a",
@@ -48,7 +48,7 @@
       {
         "id": "pytest-deep-dive-2",
         "type": "multiple_choice",
-        "prompt": "Which test is weak?",
+        "prompt": "Which pytest is a weak test?",
         "choices": [
           {
             "id": "a",
@@ -223,7 +223,7 @@
       {
         "id": "pytest-deep-dive-9",
         "type": "short_answer",
-        "prompt": "What does a useful test assert?",
+        "prompt": "What does a useful pytest assert?",
         "rubric": "An input and an expected result.",
         "sampleAnswer": "Call the function with a known input and check the count you expect.",
         "keywords": [

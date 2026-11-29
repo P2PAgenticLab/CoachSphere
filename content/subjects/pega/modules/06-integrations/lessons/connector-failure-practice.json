@@ -234,7 +234,7 @@
       {
         "id": "connector-failure-practice-10",
         "type": "short_answer",
-        "prompt": "What do you refuse to do on a timeout?",
+        "prompt": "What do you refuse to do when a connector times out?",
         "rubric": "Continue with an empty payload.",
         "sampleAnswer": "Refuse to continue the happy path. Wait or stop in a status a person can find.",
         "keywords": [

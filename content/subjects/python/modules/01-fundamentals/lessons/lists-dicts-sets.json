@@ -22,7 +22,7 @@
       {
         "id": "lists-dicts-sets-1",
         "type": "multiple_choice",
-        "prompt": "Which structure keeps order and allows duplicates?",
+        "prompt": "Which structure keeps arrival order and still allows duplicates?",
         "choices": [
           {
             "id": "a",
@@ -47,7 +47,7 @@
       {
         "id": "lists-dicts-sets-2",
         "type": "multiple_choice",
-        "prompt": "When is a set the honest structure?",
+        "prompt": "When is a set the honest structure for membership?",
         "choices": [
           {
             "id": "a",

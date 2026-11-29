@@ -233,7 +233,7 @@
       {
         "id": "snapshots-10",
         "type": "short_answer",
-        "prompt": "When is a snapshot the wrong tool?",
+        "prompt": "When is a snapshot the wrong tool for a late-arriving change?",
         "rubric": "The answer uses the keywords and names the decision.",
         "sampleAnswer": "A snapshot is the wrong tool when you only need the latest row or the source already stores each change as an event.",
         "keywords": [

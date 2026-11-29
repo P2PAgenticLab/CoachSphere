@@ -85,7 +85,7 @@
       {
         "id": "async-typing-performance-4",
         "type": "multiple_choice",
-        "prompt": "What is async for?",
+        "prompt": "What is async for in a typed service?",
         "choices": [
           {
             "id": "a",
