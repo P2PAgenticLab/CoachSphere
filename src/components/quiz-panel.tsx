@@ -80,7 +80,7 @@ export function QuizPanel({
   return (
     <form onSubmit={submit} className="space-y-6">
       <div>
-        <h2 className="font-serif text-3xl tracking-tight">Check this lesson</h2>
+        <h2 className="font-serif text-3xl tracking-tight">{translate(locale, "lessonCheck")}</h2>
         <p className="mt-2 text-sm leading-6 text-muted">
           Multiple choice is scored exactly. Short answers are graded by the coach when a model key is set, and by the lesson rubric in demo mode.
         </p>

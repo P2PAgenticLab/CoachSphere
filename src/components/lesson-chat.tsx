@@ -4,6 +4,8 @@ import { useState, type Dispatch, type SetStateAction } from "react";
 import { apiBase, readToken } from "@/lib/auth/client";
 import type { PublicLesson } from "@/lib/content/types";
 import { consumeSse, type SseEvent } from "@/lib/tutor/sse";
+import { translate } from "@/lib/i18n/messages";
+import { useLocale } from "@/lib/i18n/use-locale";
 
 type Citation = { lessonId: string; title: string; excerpt: string };
 type Turn = { id: string; role: "user" | "coach"; text: string; citations: Citation[] };
@@ -17,6 +19,7 @@ export function LessonChat({
   trackId: string;
   displayName: string;
 }) {
+  const locale = useLocale();
   const [turns, setTurns] = useState<Turn[]>([]);
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
@@ -73,10 +76,10 @@ export function LessonChat({
   }
 
   return (
-    <section aria-label="Lesson coach" className="flex min-h-[32rem] flex-col rounded-[1.4rem] border border-line bg-card lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)]">
+    <section aria-label={translate(locale, "lessonCoach")} className="flex min-h-[32rem] flex-col rounded-[1.4rem] border border-line bg-card lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)]">
       <header className="border-b border-line px-4 py-3">
         <div className="flex items-center justify-between gap-3">
-          <h2 className="font-serif text-2xl tracking-tight">Coach</h2>
+          <h2 className="font-serif text-2xl tracking-tight">{translate(locale, "coachTitle")}</h2>
           <span className="rounded-full bg-mist px-2 py-0.5 text-xs font-semibold text-spruce">
             {mode === "live" ? "Live model" : mode === "demo" ? "Demo mode" : "This lesson"}
           </span>
@@ -123,7 +126,7 @@ export function LessonChat({
         }}
       >
         <label htmlFor="lesson-coach-message" className="text-sm font-semibold">
-          Message the coach
+          {translate(locale, "chatMessage")}
         </label>
         <div className="mt-2 flex gap-2">
           <input
@@ -133,7 +136,7 @@ export function LessonChat({
             className="min-w-0 flex-1 rounded-xl border border-line bg-paper px-3 py-2"
           />
             <button type="submit" disabled={busy} className="rounded-full bg-spruce px-4 py-2 text-sm font-semibold text-paper disabled:opacity-50">
-              Send
+              {translate(locale, "chatSend")}
             </button>
           </div>
         </form>

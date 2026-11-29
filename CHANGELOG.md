@@ -151,3 +151,4 @@
 - Cloud and DevOps month 2 adds 16 lesson days, four Friday checkpoints, and an advanced final. Each lesson has a 10-question bank.
 - Analytics engineer month 2 adds 16 lesson days, four Friday checkpoints, and an advanced final. Each lesson has a 10-question bank.
 - Playwright checks that a mentor grade shows the rubric on the learner dashboard, and that Telugu and Hindi render on intake and the dashboard.
+- Telugu and Hindi catalogs now cover the lesson, coach chat, review deck, profile, and admin screens. A missing key still fails the test.

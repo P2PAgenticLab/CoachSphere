@@ -3,6 +3,8 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { apiFetch } from "@/lib/auth/client";
+import { translate } from "@/lib/i18n/messages";
+import { useLocale } from "@/lib/i18n/use-locale";
 
 type Usage = {
   email: string;
@@ -24,6 +26,7 @@ type Row = {
 
 export function AdminScreen() {
   const router = useRouter();
+  const locale = useLocale();
   const [rows, setRows] = useState<Row[] | null>(null);
   const [usage, setUsage] = useState<Usage[] | null>(null);
   const [error, setError] = useState("");
@@ -55,7 +58,7 @@ export function AdminScreen() {
 
   return (
     <main className="mx-auto max-w-5xl px-4 py-8">
-      <h1 className="font-serif text-4xl tracking-tight">Learners</h1>
+      <h1 className="font-serif text-4xl tracking-tight">{translate(locale, "adminLearners")}</h1>
       <p className="mt-2 text-muted">Progress for every account. Admins are the addresses in ADMIN_EMAILS.</p>
       <button
         type="button"

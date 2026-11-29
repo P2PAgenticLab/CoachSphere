@@ -9,6 +9,8 @@ import { TopBar } from "./top-bar";
 import { LessonChat } from "./lesson-chat";
 import { PythonLab } from "./python-lab";
 import { useLearner } from "./use-learner";
+import { translate } from "@/lib/i18n/messages";
+import { useLocale } from "@/lib/i18n/use-locale";
 import { OFFLINE_KEY, readOfflineLessons, saveOfflineLesson } from "@/lib/pwa/offline";
 
 export function LessonStudio({
@@ -18,6 +20,7 @@ export function LessonStudio({
   catalog: PublicCatalog;
   lesson: PublicLesson;
 }) {
+  const locale = useLocale();
   const learner = useLearner();
   const { profile, ready, update } = learner;
   const [tab, setTab] = useState<"lesson" | "quiz">("lesson");
@@ -34,7 +37,7 @@ export function LessonStudio({
   if (!profile) {
     return (
       <main className="mx-auto max-w-xl px-6 py-16">
-        <h1 className="font-serif text-4xl">Choose a track first</h1>
+        <h1 className="font-serif text-4xl">{translate(locale, "intakeSetup")}</h1>
         <p className="mt-3 text-muted">The coach uses your track to pick examples.</p>
         <Link href="/" className="mt-6 inline-block rounded-full bg-copper px-5 py-2.5 font-semibold text-paper">
           Back to the desk
@@ -50,7 +53,7 @@ export function LessonStudio({
     <>
       <TopBar catalog={catalog} profile={profile} onTrackChange={learner.setTrack} />
       <div className="mx-auto grid max-w-[90rem] gap-4 px-4 py-4 lg:grid-cols-[16.5rem_minmax(0,1fr)_22rem] lg:px-6">
-        <nav aria-label="Curriculum" className="space-y-3 lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto">
+        <nav aria-label={translate(locale, "curriculum")} className="space-y-3 lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto">
           {subject?.modules.map((module) => (
             <details key={module.id} open={module.id === lesson.moduleId} className="rounded-2xl border border-line bg-card px-3 py-2">
               <summary className="cursor-pointer font-semibold">{module.title}</summary>
@@ -99,11 +102,11 @@ export function LessonStudio({
                 setSavedNote("Saved for offline");
               }}
             >
-              Save for offline
+              {translate(locale, "saveOffline")}
             </button>
             {savedNote ? <span className="normal-case tracking-normal">{savedNote}</span> : null}
           </div>
-          <div role="tablist" aria-label="Lesson sections" className="mt-4 flex gap-2">
+          <div role="tablist" aria-label={translate(locale, "lessonCheck")} className="mt-4 flex gap-2">
             {(["lesson", "quiz"] as const).map((value) => (
               <button
                 key={value}
@@ -121,7 +124,7 @@ export function LessonStudio({
                 }}
                 className={`rounded-full px-4 py-1.5 text-sm font-semibold ${tab === value ? "bg-spruce text-paper" : "bg-paper text-ink"}`}
               >
-                {value === "lesson" ? "Lesson" : "Quiz"}
+                {value === "lesson" ? translate(locale, "lessonTab") : translate(locale, "quizTab")}
               </button>
             ))}
           </div>
