@@ -1,0 +1,249 @@
+{
+  "id": "bsa-m2-dependency",
+  "title": "The other team you are waiting on",
+  "summary": "A dependency names the team, the thing they owe, and the date you will stop waiting. An unnamed wait is a slip.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Name the failure before you call the day done",
+    "Leave a sentence someone else can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "planMonth": 2,
+  "skillIds": [
+    "pega-cpba"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, this month 2 day stays off the month 1 case.",
+    "client": "A reviewer repeats the check without you.",
+    "student": "Write the four beats, then one failure."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "bb7-1",
+        "type": "multiple_choice",
+        "prompt": "What is the first check in The other team you are waiting on?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "the check named by The other team you are waiting on"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy last month's answer"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "the check named by The other team you are waiting on"
+      },
+      {
+        "id": "bb7-2",
+        "type": "multiple_choice",
+        "prompt": "What do you write down before you extend The other team you are waiting on?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The failure someone else can rerun"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy last month's answer"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The failure someone else can rerun"
+      },
+      {
+        "id": "bb7-3",
+        "type": "multiple_choice",
+        "prompt": "What makes The other team you are waiting on finished for the day?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "One sentence a reviewer can repeat"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy last month's answer"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "One sentence a reviewer can repeat"
+      },
+      {
+        "id": "bb7-4",
+        "type": "multiple_choice",
+        "prompt": "What do you refuse to add to The other team you are waiting on?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A second topic that hides the check"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy last month's answer"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A second topic that hides the check"
+      },
+      {
+        "id": "bb7-5",
+        "type": "multiple_choice",
+        "prompt": "Who is The other team you are waiting on for?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The next person who was not in the room"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy last month's answer"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The next person who was not in the room"
+      },
+      {
+        "id": "bb7-6",
+        "type": "multiple_choice",
+        "prompt": "When do you stop The other team you are waiting on?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When the check and the failure are both written"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy last month's answer"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "When the check and the failure are both written"
+      },
+      {
+        "id": "bb7-7",
+        "type": "multiple_choice",
+        "prompt": "What is not evidence for The other team you are waiting on?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A screenshot with no sentence"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy last month's answer"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A screenshot with no sentence"
+      },
+      {
+        "id": "bb7-8",
+        "type": "multiple_choice",
+        "prompt": "What belongs in the note for The other team you are waiting on?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "the check named by The other team you are waiting on"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy last month's answer"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "the check named by The other team you are waiting on"
+      },
+      {
+        "id": "bb7-9",
+        "type": "short_answer",
+        "prompt": "What check does The other team you are waiting on demand?",
+        "rubric": "The failure and the sentence a reviewer can repeat.",
+        "sampleAnswer": "Expected reply: The failure and the sentence a reviewer can repeat.",
+        "keywords": [
+          "failure",
+          "reviewer"
+        ],
+        "explanation": "The failure and the sentence a reviewer can repeat."
+      },
+      {
+        "id": "bb7-10",
+        "type": "short_answer",
+        "prompt": "What do you leave out of The other team you are waiting on?",
+        "rubric": "A second topic that the day did not name.",
+        "sampleAnswer": "Expected reply: A second topic that the day did not name.",
+        "keywords": [
+          "second",
+          "topic"
+        ],
+        "explanation": "A second topic that the day did not name."
+      }
+    ]
+  }
+}
