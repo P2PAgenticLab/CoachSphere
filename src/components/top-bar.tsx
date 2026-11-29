@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { apiFetch, readToken } from "@/lib/auth/client";
 import type { PublicCatalog } from "@/lib/content/types";
 import type { LearnerProfile } from "@/lib/progress/profile";
 import { isLocale, translate } from "@/lib/i18n/messages";
@@ -20,9 +21,20 @@ export function TopBar({
     ? `/learn/${profile.lastSubjectId}/${profile.lastLessonId}`
     : firstLessonHref(catalog);
   const locale = useLocale();
+  const [dueReviews, setDueReviews] = useState<number | null>(null);
   useEffect(() => {
     document.documentElement.lang = locale;
   }, [locale]);
+  useEffect(() => {
+    if (!readToken()) return;
+    apiFetch("/v1/me/reviews")
+      .then(async (response) => {
+        if (!response.ok) return;
+        const body = (await response.json()) as { cards: unknown[] };
+        setDueReviews(body.cards.length);
+      })
+      .catch(() => setDueReviews(null));
+  }, []);
 
   return (
     <header className="sticky top-0 z-20 border-b border-line/80 bg-paper/90 backdrop-blur">
@@ -55,6 +67,9 @@ export function TopBar({
           </Link>
           <Link href="/dashboard" className="hover:text-copper-deep">
             Dashboard
+          </Link>
+          <Link href="/reviews" className="hover:text-copper-deep">
+            {dueReviews ? `Reviews (${dueReviews})` : "Reviews"}
           </Link>
           <Link href="/notifications" className="hover:text-copper-deep">
             Notifications

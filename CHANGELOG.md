@@ -183,3 +183,4 @@
 - Review cards use a named two-box interval. ADR 0002 cites Leitner and Cepeda et al. (2006) and says this is not SM-2.
 - Retro 03 records features 5 and 6. The learning skill now says to open due items immediately and to show the explanation after the attempt.
 - Notifications can be marked read all at once. Each item can still be marked on its own.
+- The lesson navigation links to Reviews and shows how many cards are due.
