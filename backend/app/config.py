@@ -14,6 +14,8 @@ class Settings(BaseSettings):
     chat_rate_limit: int = 30
     quiz_rate_limit: int = 60
     database_url: str = "sqlite+aiosqlite:///./data/coachsphere.sqlite"
+    db_pool_size: int = 2
+    db_max_overflow: int = 0
     jwt_secret: str = "dev-only-change-me"
     admin_emails: str = ""
     content_root: str = ""
@@ -50,7 +52,9 @@ class Settings(BaseSettings):
 
     @property
     def sync_database_url(self) -> str:
-        return self.database_url.replace("postgresql+asyncpg://", "postgresql+psycopg://")
+        from app.db import sync_database_url
+
+        return sync_database_url(self.database_url)
 
     @property
     def demo_mode(self) -> bool:

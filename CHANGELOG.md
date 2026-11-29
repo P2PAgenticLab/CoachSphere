@@ -158,3 +158,4 @@
 - `GET /healthz` stays a liveness check. `GET /readyz` checks the database and that migrations are at the current head for Cloud Run readiness.
 - Password reset and email verification issue a one-time link. SMTP stays off unless SMTP_HOST is set. In development the link is logged and returned. Production login waits until the email is verified.
 - The content quality gate covers every month 2 lesson, and axe-core checks those lesson pages plus the interview track.
+- Postgres URLs may use sslmode=require for Neon or Supabase. The pool stays small (DB_POOL_SIZE, DB_MAX_OVERFLOW) and checks connections before use. A $0 budget alert is documented for Cloud Run with min-instances at 0.
