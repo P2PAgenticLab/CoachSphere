@@ -197,3 +197,4 @@
 - What dbt is includes a worked example, and a personal plan tells the learner to read that example before the quiz.
 - Retro 07 records features 13 and 14. The builder skills now cover a worked example plus a ten-question quiz, a coach intent that quotes that section without the key, and the coding-lab requirement for a Python lesson.
 - Retro 08 records features 15 and 16. The builder skills now cover a visible plan sentence for the worked example, showing that sentence beside the lesson link, and testing the screen when it can hide the sentence.
+- A published Python lesson teaches functions, return values, and why a default list is shared.

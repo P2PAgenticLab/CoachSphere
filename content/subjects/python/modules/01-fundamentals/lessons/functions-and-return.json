@@ -1,0 +1,149 @@
+{
+  "id": "functions-and-return",
+  "title": "Functions and return",
+  "summary": "Parameters, defaults, and a return value on every path, including the empty one.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Return a value instead of printing it",
+    "Avoid a mutable object as a default argument"
+  ],
+  "exercise": false,
+  "checkpoint": false,
+  "skillIds": ["python"],
+  "trackNotes": {
+    "employee": "On a P2P service, a function that prints and also returns makes the log and the caller disagree. Return the value. Let the edge print.",
+    "client": "For your team, a helper that returns None on one path and a number on another will break the next calculation. Pick one and test it.",
+    "student": "A hiring loop will ask what a function returns when you forget return, and why a default list is shared across calls."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "functions-and-return-1",
+        "type": "multiple_choice",
+        "prompt": "What does a function return when the body has no return statement?",
+        "choices": [
+          {"id": "a", "text": "None"},
+          {"id": "b", "text": "0"},
+          {"id": "c", "text": "An empty string"},
+          {"id": "d", "text": "The last assigned name"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "No return means None. That is not the number 0."
+      },
+      {
+        "id": "functions-and-return-2",
+        "type": "multiple_choice",
+        "prompt": "Why should a function that computes a count not also print it?",
+        "choices": [
+          {"id": "a", "text": "The caller and the tests need the value, not a side effect"},
+          {"id": "b", "text": "print is slower than return"},
+          {"id": "c", "text": "print forbids a default argument"},
+          {"id": "d", "text": "A function may not call print"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Return the value. The caller decides whether to print it."
+      },
+      {
+        "id": "functions-and-return-3",
+        "type": "multiple_choice",
+        "prompt": "What is wrong with def add_item(item, bucket=[]):?",
+        "choices": [
+          {"id": "a", "text": "The default list is created once and shared by later calls"},
+          {"id": "b", "text": "A list cannot be a parameter"},
+          {"id": "c", "text": "return is forbidden after append"},
+          {"id": "d", "text": "The function cannot have two parameters"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Mutable defaults persist across calls. Use None and create the list inside."
+      },
+      {
+        "id": "functions-and-return-4",
+        "type": "multiple_choice",
+        "prompt": "When does a default argument get used?",
+        "choices": [
+          {"id": "a", "text": "When the caller omits that argument"},
+          {"id": "b", "text": "When the argument is zero"},
+          {"id": "c", "text": "On every call, after the caller’s value"},
+          {"id": "d", "text": "Only if the function returns None"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The default fills in a missing argument. A value the caller passed wins."
+      },
+      {
+        "id": "functions-and-return-5",
+        "type": "multiple_choice",
+        "prompt": "What should passing_count([]) return if the empty list means zero passes?",
+        "choices": [
+          {"id": "a", "text": "0"},
+          {"id": "b", "text": "None"},
+          {"id": "c", "text": "An empty list"},
+          {"id": "d", "text": "The default bar"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "If the caller will add the result, return 0 for the empty case. None breaks the arithmetic."
+      },
+      {
+        "id": "functions-and-return-6",
+        "type": "scenario",
+        "scenario": "parse_port(\"north\") should not crash and should not print.",
+        "prompt": "Which return matches that job?",
+        "choices": [
+          {"id": "a", "text": "return None after catching ValueError"},
+          {"id": "b", "text": "print the word and fall off the end"},
+          {"id": "c", "text": "return the original text"},
+          {"id": "d", "text": "raise a new Exception with no message"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A narrow except and a return of None gives the caller a value it can test."
+      },
+      {
+        "id": "functions-and-return-7",
+        "type": "multiple_choice",
+        "prompt": "What does a good function name tell the caller?",
+        "choices": [
+          {"id": "a", "text": "What the return value is"},
+          {"id": "b", "text": "Which line the def is on"},
+          {"id": "c", "text": "The file’s encoding"},
+          {"id": "d", "text": "The author’s initials"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "passing_count says a number comes back. do_stuff does not."
+      },
+      {
+        "id": "functions-and-return-8",
+        "type": "short_answer",
+        "prompt": "Why is a default list shared across calls?",
+        "rubric": "The default object is created once, when the function is defined.",
+        "sampleAnswer": "Python builds the default list once at definition time, so later calls append to the same list.",
+        "keywords": ["once", "shared"],
+        "explanation": "The default is not rebuilt on each call."
+      },
+      {
+        "id": "functions-and-return-9",
+        "type": "multiple_choice",
+        "prompt": "How do you give each call its own list when the argument is optional?",
+        "choices": [
+          {"id": "a", "text": "Default the parameter to None and create the list inside the function"},
+          {"id": "b", "text": "Default it to [] and call clear at the end"},
+          {"id": "c", "text": "Print the list instead of returning it"},
+          {"id": "d", "text": "Use a global list"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "None is immutable as a sentinel. The list is built on the call that needs it."
+      },
+      {
+        "id": "functions-and-return-10",
+        "type": "multiple_choice",
+        "prompt": "A caller writes total = total + passing_count(scores). What must every path return?",
+        "choices": [
+          {"id": "a", "text": "A number"},
+          {"id": "b", "text": "None on the empty path and a number otherwise"},
+          {"id": "c", "text": "A printed line"},
+          {"id": "d", "text": "The scores list"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Adding None raises TypeError. Return 0 when nothing passed."
+      }
+    ]
+  }
+}

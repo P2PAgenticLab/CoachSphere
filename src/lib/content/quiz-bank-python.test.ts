@@ -10,7 +10,7 @@ describe("Python fundamentals quiz bank", () => {
     assert.ok(basics);
     assert.deepEqual(
       basics.lessons.map((lesson) => lesson.id),
-      ["first-programs", "exceptions-and-with", "checkpoint-fundamentals", "lists-dicts-sets"],
+      ["first-programs", "exceptions-and-with", "functions-and-return", "checkpoint-fundamentals", "lists-dicts-sets"],
     );
     for (const lesson of basics.lessons) {
       assert.equal(lesson.status, "published");
