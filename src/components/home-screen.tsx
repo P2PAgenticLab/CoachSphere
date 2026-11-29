@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import type { PublicCatalog, TrackId } from "@/lib/content/types";
+import { GuidedTour } from "./guided-tour";
 import { TopBar, firstLessonHref, publishedLessons } from "./top-bar";
 import { Mark } from "./top-bar";
 import { useLearner } from "./use-learner";
@@ -45,6 +46,7 @@ export function HomeScreen({ catalog }: { catalog: PublicCatalog }) {
     <>
       <TopBar catalog={catalog} profile={profile} onTrackChange={learner.setTrack} />
       <main className="mx-auto max-w-[90rem] px-4 py-8 lg:px-6">
+        <GuidedTour />
         <section className="grid gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(18rem,0.8fr)]">
           <div className="rounded-[1.6rem] bg-spruce px-7 py-8 text-paper shadow-sm">
             <p className="text-xs uppercase tracking-[0.18em] text-paper/70">{track.name}</p>
@@ -203,7 +205,12 @@ function Onboarding({
             onStart(name.trim(), trackId);
           }}
         >
-          <h2 className="font-serif text-4xl tracking-tight">Who is learning?</h2>
+          <p className="text-xs uppercase tracking-[0.16em] text-muted">P2P Softtek LLC</p>
+          <h2 className="mt-2 font-serif text-4xl tracking-tight">Tracks and certificates</h2>
+          <p className="mt-3 text-sm leading-6 text-muted">
+            Python, Pega BSA, Pega CSA, and Agentic AI each end in a P2P Softtek certificate after an 80 percent final. Cloud and DevOps and dbt have the same path. A passing capstone is averaged into that track score.
+          </p>
+          <h3 className="mt-8 font-serif text-3xl tracking-tight">Who is learning?</h3>
           <label className="mt-8 block text-sm font-semibold" htmlFor="learner-name">
             Name
           </label>
