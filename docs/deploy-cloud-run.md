@@ -48,7 +48,7 @@ Cloud Run's disk is ephemeral. Use Cloud SQL Postgres for `DATABASE_URL` before 
 gcloud run services describe coachsphere-api --region us-central1 --format 'value(status.url)'
 ```
 
-`GET /healthz` returns `{"status":"ok"}`.
+`GET /healthz` returns `{"status":"ok"}` and does not touch the database. Use it as the Cloud Run liveness probe. `GET /readyz` checks a database connection and that `alembic_version` matches the migration head. Use it as the readiness probe. A database error or a migration that is behind returns 503.
 
 ## Cloud SQL
 

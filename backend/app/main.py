@@ -3,7 +3,10 @@ from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import Depends, FastAPI
+from alembic.config import Config
+from alembic.script import ScriptDirectory
+from fastapi import Depends, FastAPI, HTTPException
+from sqlalchemy import text
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.requests import Request
@@ -93,9 +96,35 @@ app.include_router(notifications_router)
 app.include_router(profile_router)
 
 
+def _migration_head() -> str:
+    backend = Path(__file__).resolve().parents[1]
+    cfg = Config(str(backend / "alembic.ini"))
+    cfg.set_main_option("script_location", str(backend / "alembic"))
+    heads = ScriptDirectory.from_config(cfg).get_heads()
+    if len(heads) != 1:
+        raise RuntimeError("migrations have more than one head")
+    return heads[0]
+
+
 @app.get("/healthz")
 async def healthz() -> dict:
     return {"status": "ok"}
+
+
+@app.get("/readyz")
+async def readyz(db: AsyncSession = Depends(get_db)) -> dict:
+    try:
+        await db.execute(text("SELECT 1"))
+        current = await db.scalar(text("SELECT version_num FROM alembic_version"))
+        head = _migration_head()
+    except Exception as error:
+        raise HTTPException(status_code=503, detail={"status": "not_ready", "database": False}) from error
+    if str(current) != head:
+        raise HTTPException(
+            status_code=503,
+            detail={"status": "not_ready", "database": True, "migrations": "behind"},
+        )
+    return {"status": "ready", "database": True, "migrations": str(current)}
 
 
 @app.get("/metrics")
