@@ -38,6 +38,7 @@ from app.models import (
 )
 from app.reminders import deliver_reminder
 from app.rate_limit import allow
+from app.review_schedule import next_interval_days
 from app.seed import DEMO_PASSWORD
 from app.security import create_token, current_admin, current_user, hash_password, verify_password
 
@@ -509,10 +510,7 @@ async def grade_review(
     grade = str(body.get("grade") or "")
     if grade not in {"again", "good"}:
         raise HTTPException(status_code=422, detail="Grade the card again or good")
-    if grade == "again":
-        card.interval_days = 1
-    else:
-        card.interval_days = max(1, card.interval_days) * 2
+    card.interval_days = next_interval_days(card.interval_days, remembered=grade == "good")
     card.due_on = date.today() + timedelta(days=card.interval_days)
     await db.commit()
     return {"id": card.id, "dueOn": card.due_on.isoformat(), "intervalDays": card.interval_days}

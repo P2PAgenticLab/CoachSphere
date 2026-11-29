@@ -180,3 +180,4 @@
 - The review page loads due cards when it opens. Show due cards still reloads the list.
 - A review card stores the lesson explanation and shows it after the learner asks for the answer.
 - ADR 0003 records the coach filter as lexical. A unit test locks each current injection pattern.
+- Review cards use a named two-box interval. ADR 0002 cites Leitner and Cepeda et al. (2006) and says this is not SM-2.
