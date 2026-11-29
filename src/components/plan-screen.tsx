@@ -1,36 +1,81 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import type { PublicCatalog, PublicQuestion } from "@/lib/content/types";
 import type { AcademyCourse } from "@/lib/plan/academy";
 import {
   buildSkillPlan,
   currentStep,
-  listPlanGoals,
+  listLearnerGoals,
   planStats,
   withProgress,
   PLAN_EVENT,
   type SkillPlan,
 } from "@/lib/plan/build";
+import { apiFetch } from "@/lib/auth/client";
+import {
+  defaultLearnerGoalId,
+  orderedGroups,
+  rolesUnlockedByCertificate,
+  type RoleGoalSource,
+} from "@/lib/plan/role-goals";
 import { createBrowserPlanStore } from "@/lib/plan/storage";
 import { PersonalPlanStudio } from "./personal-plan";
 import { TopBar } from "./top-bar";
 import { useLearner } from "./use-learner";
 
+const INTAKE_KEY = "coachsphere.intake.v1";
+
+function readIntakeRole(): { roleId?: string; roleTitle?: string } {
+  if (typeof window === "undefined") return {};
+  try {
+    const data = JSON.parse(window.localStorage.getItem(INTAKE_KEY) ?? "null") as {
+      roleId?: string;
+      roleTitle?: string;
+    } | null;
+    return { roleId: data?.roleId, roleTitle: data?.roleTitle };
+  } catch {
+    return {};
+  }
+}
+
 export function PlanScreen({
   catalog,
   academy = [],
   quizzes = {},
+  roleSources,
 }: {
   catalog: PublicCatalog;
   academy?: AcademyCourse[];
   quizzes?: Record<string, PublicQuestion[]>;
+  roleSources: RoleGoalSource[];
 }) {
   const learner = useLearner();
   const [plan, setPlan] = useState<SkillPlan | null | undefined>(undefined);
-  const goals = listPlanGoals(catalog);
-  const [goalId, setGoalId] = useState(goals[0]?.id ?? "data-engineering");
+  const [unlockedRoleIds, setUnlockedRoleIds] = useState<string[]>([]);
+  const intakeGoal = useSyncExternalStore(
+    () => () => undefined,
+    () => defaultLearnerGoalId(readIntakeRole()),
+    () => "pega-bsa",
+  );
+  const goals = listLearnerGoals(roleSources, unlockedRoleIds);
+  const [chosenGoalId, setChosenGoalId] = useState<string | null>(null);
+  const goalId = chosenGoalId ?? intakeGoal;
+
+  useEffect(() => {
+    let cancelled = false;
+    apiFetch("/v1/me/dashboard")
+      .then(async (response) => {
+        if (!response.ok || cancelled) return;
+        const body = (await response.json()) as { certificate?: { title?: string } | null };
+        if (!cancelled) setUnlockedRoleIds(rolesUnlockedByCertificate(body.certificate?.title));
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     const store = createBrowserPlanStore();
@@ -68,10 +113,10 @@ export function PlanScreen({
       <TopBar catalog={catalog} profile={profile} onTrackChange={learner.setTrack} />
       <main className="mx-auto max-w-4xl px-4 py-8 lg:px-6">
         <PersonalPlanStudio catalog={catalog} trackId={profile.trackId} academy={academy} quizzes={quizzes} />
-        <p className="mt-12 text-xs uppercase tracking-[0.16em] text-muted">Module path</p>
-        <h2 className="mt-2 font-serif text-3xl tracking-tight">Or follow a subject in order</h2>
+        <p className="mt-12 text-xs uppercase tracking-[0.16em] text-muted">Role plan</p>
+        <h2 className="mt-2 font-serif text-3xl tracking-tight">Follow a role</h2>
         <p className="mt-3 max-w-2xl text-muted">
-          A plan is an ordered set of lessons for one goal. Finished lessons stay done. The first unfinished published lesson is the one the coach treats as current.
+          Pick the role you are studying. Month 2 appears after the month 1 certificate for that role. Finished lessons stay done. The first unfinished published lesson is the one the coach treats as current.
         </p>
 
         <form
@@ -82,6 +127,7 @@ export function PlanScreen({
               catalog,
               trackId: profile.trackId,
               goalId,
+              roleSources,
               completedLessonIds: profile.completedLessonIds,
             });
             createBrowserPlanStore().write(next);
@@ -93,13 +139,19 @@ export function PlanScreen({
           <select
             id="plan-goal"
             value={goalId}
-            onChange={(event) => setGoalId(event.target.value)}
+            onChange={(event) => setChosenGoalId(event.target.value)}
             className="mt-2 w-full rounded-xl border border-line bg-paper px-3 py-2"
           >
-            {goals.map((goal) => (
-              <option key={goal.id} value={goal.id}>
-                {goal.title}
-              </option>
+            {orderedGroups(goals).map((group) => (
+              <optgroup key={group} label={group}>
+                {goals
+                  .filter((goal) => goal.group === group)
+                  .map((goal) => (
+                    <option key={goal.id} value={goal.id}>
+                      {goal.title}
+                    </option>
+                  ))}
+              </optgroup>
             ))}
           </select>
           <p className="mt-2 text-sm text-muted">{goals.find((goal) => goal.id === goalId)?.summary}</p>

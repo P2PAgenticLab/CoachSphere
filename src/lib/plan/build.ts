@@ -1,4 +1,5 @@
 import type { PublicCatalog, TrackId } from "../content/types";
+import type { RoleGoalSource } from "./role-goals";
 
 export const PLAN_STORAGE_KEY = "coachsphere.plan.v1";
 export const PLAN_EVENT = "coachsphere-plan";
@@ -33,9 +34,35 @@ export type PlanGoal = {
   summary: string;
   subjectId: string;
   moduleId?: string;
+  group?: string;
+  skillIds?: string[];
+  advanced?: boolean;
 };
 
-export function listPlanGoals(catalog: PublicCatalog): PlanGoal[] {
+export function listLearnerGoals(sources: RoleGoalSource[], unlockedRoleIds: readonly string[] = []): PlanGoal[] {
+  const unlocked = new Set(unlockedRoleIds);
+  const goals: PlanGoal[] = [];
+  for (const source of sources) {
+    const base = {
+      summary: source.summary,
+      subjectId: source.subjectId,
+      group: source.group,
+      skillIds: source.skillIds,
+    };
+    goals.push({ ...base, id: source.id, title: source.label, advanced: false });
+    if (unlocked.has(source.id)) {
+      goals.push({
+        ...base,
+        id: `${source.id}:advanced`,
+        title: `${source.label} advanced`,
+        advanced: true,
+      });
+    }
+  }
+  return goals;
+}
+
+export function listModuleGoals(catalog: PublicCatalog): PlanGoal[] {
   const goals: PlanGoal[] = [];
   for (const subject of catalog.subjects) {
     goals.push({
@@ -57,41 +84,75 @@ export function listPlanGoals(catalog: PublicCatalog): PlanGoal[] {
   return goals;
 }
 
+export function listPlanGoals(
+  catalog: PublicCatalog,
+  options?: { includeModules?: boolean; sources?: RoleGoalSource[]; unlockedRoleIds?: readonly string[] },
+): PlanGoal[] {
+  const roles = listLearnerGoals(options?.sources ?? [], options?.unlockedRoleIds ?? []);
+  if (!options?.includeModules) return roles;
+  return [...roles, ...listModuleGoals(catalog)];
+}
+
+function stepFromLesson(lesson: {
+  id: string;
+  subjectId: string;
+  moduleId: string;
+  title: string;
+  summary: string;
+  status: "published" | "outlined";
+  exercise: boolean;
+  durationMinutes: number;
+}): PlanStep {
+  return {
+    id: `${lesson.subjectId}/${lesson.id}`,
+    subjectId: lesson.subjectId,
+    moduleId: lesson.moduleId,
+    lessonId: lesson.id,
+    title: lesson.title,
+    summary: lesson.summary,
+    lessonStatus: lesson.status,
+    exercise: lesson.exercise,
+    durationMinutes: lesson.durationMinutes,
+    state: "upcoming",
+  };
+}
+
 export function buildSkillPlan(input: {
   catalog: PublicCatalog;
   trackId: TrackId;
   goalId: string;
   completedLessonIds: string[];
   createdAt?: string;
+  roleSources?: RoleGoalSource[];
 }): SkillPlan {
-  const goal = listPlanGoals(input.catalog).find((item) => item.id === input.goalId);
+  const roleGoals = listLearnerGoals(input.roleSources ?? [], (input.roleSources ?? []).map((role) => role.id));
+  const goal = roleGoals.find((item) => item.id === input.goalId) ?? listModuleGoals(input.catalog).find((item) => item.id === input.goalId);
   if (!goal) {
     throw new Error(`Unknown plan goal "${input.goalId}"`);
   }
 
-  const subject = input.catalog.subjects.find((item) => item.id === goal.subjectId);
-  if (!subject) {
-    throw new Error(`Unknown subject "${goal.subjectId}"`);
+  let steps: PlanStep[];
+  if (goal.skillIds?.length) {
+    const skills = new Set(goal.skillIds);
+    steps = [];
+    for (const subject of input.catalog.subjects) {
+      for (const courseModule of subject.modules) {
+        for (const lesson of courseModule.lessons) {
+          const month = lesson.planMonth === 2 ? 2 : 1;
+          if (goal.advanced ? month !== 2 : month === 2) continue;
+          if (!(lesson.skillIds ?? []).some((id) => skills.has(id))) continue;
+          steps.push(stepFromLesson(lesson));
+        }
+      }
+    }
+  } else {
+    const subject = input.catalog.subjects.find((item) => item.id === goal.subjectId);
+    if (!subject) {
+      throw new Error(`Unknown subject "${goal.subjectId}"`);
+    }
+    const modules = goal.moduleId ? subject.modules.filter((courseModule) => courseModule.id === goal.moduleId) : subject.modules;
+    steps = modules.flatMap((courseModule) => courseModule.lessons.map((lesson) => stepFromLesson(lesson)));
   }
-
-  const modules = goal.moduleId
-    ? subject.modules.filter((module) => module.id === goal.moduleId)
-    : subject.modules;
-
-  const steps: PlanStep[] = modules.flatMap((module) =>
-    module.lessons.map((lesson) => ({
-      id: `${lesson.subjectId}/${lesson.id}`,
-      subjectId: lesson.subjectId,
-      moduleId: lesson.moduleId,
-      lessonId: lesson.id,
-      title: lesson.title,
-      summary: lesson.summary,
-      lessonStatus: lesson.status,
-      exercise: lesson.exercise,
-      durationMinutes: lesson.durationMinutes,
-      state: "upcoming" as const,
-    })),
-  );
 
   return withProgress(
     {

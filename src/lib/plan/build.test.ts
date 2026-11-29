@@ -2,16 +2,67 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { loadCatalog } from "../content/load";
 import { toPublicCatalog } from "../content/public";
-import { buildSkillPlan, currentStep, listPlanGoals, planStats } from "./build";
+import { loadTaxonomy } from "../taxonomy/load";
+import { LEARNER_ROLES } from "./role-goals";
+import { buildSkillPlan, currentStep, listLearnerGoals, listPlanGoals, planStats } from "./build";
+
+const roleSources = LEARNER_ROLES.map((role) => {
+  const found = loadTaxonomy().roles.find((item) => item.id === role.id);
+  return {
+    ...role,
+    summary: found?.summary ?? "",
+    skillIds: found?.skills.map((skill) => skill.id) ?? [],
+  };
+});
 
 const catalog = toPublicCatalog(loadCatalog());
 
 describe("skill plan builder", () => {
-  it("offers the full path and each module as a goal", () => {
-    const goals = listPlanGoals(catalog);
-    assert.ok(goals.some((goal) => goal.id === "data-engineering"));
-    assert.ok(goals.some((goal) => goal.id === "data-engineering:dbt-fundamentals"));
-    assert.ok(goals.some((goal) => goal.id === "data-engineering:snowflake-fundamentals"));
+  it("offers role plans and hides internal content modules", () => {
+    const goals = listPlanGoals(catalog, { sources: roleSources });
+    assert.deepEqual(
+      goals.map((goal) => goal.id),
+      LEARNER_ROLES.map((role) => role.id),
+    );
+    assert.equal(goals.some((goal) => /outcome|scope|stories|studio|checkpoint/i.test(goal.title)), false);
+    assert.equal(goals.some((goal) => goal.id.includes(":")), false);
+    const unlocked = listLearnerGoals(roleSources, ["pega-bsa"]);
+    assert.ok(unlocked.some((goal) => goal.id === "pega-bsa:advanced" && goal.group === "Pega"));
+    assert.equal(unlocked.some((goal) => goal.id === "python-developer:advanced"), false);
+    const modules = listPlanGoals(catalog, { includeModules: true, sources: roleSources });
+    assert.ok(modules.some((goal) => goal.id === "data-engineering:snowflake-fundamentals"));
+  });
+
+  it("builds a month 1 role plan and keeps month 2 for the advanced goal", () => {
+    const month1 = buildSkillPlan({
+      catalog,
+      trackId: "employee",
+      goalId: "pega-bsa",
+      roleSources,
+      completedLessonIds: [],
+      createdAt: "2026-11-28T00:00:00.000Z",
+    });
+    const monthOf = (lessonId: string) => {
+      for (const subject of catalog.subjects) {
+        for (const courseModule of subject.modules) {
+          const lesson = courseModule.lessons.find((item) => item.id === lessonId);
+          if (lesson) return lesson.planMonth === 2 ? 2 : 1;
+        }
+      }
+      return 1;
+    };
+    assert.ok(month1.steps.length > 0);
+    assert.ok(month1.steps.every((step) => monthOf(step.lessonId) === 1));
+    const month2 = buildSkillPlan({
+      catalog,
+      trackId: "employee",
+      goalId: "pega-bsa:advanced",
+      roleSources,
+      completedLessonIds: [],
+      createdAt: "2026-11-28T00:00:00.000Z",
+    });
+    assert.ok(month2.steps.length > 0);
+    assert.ok(month2.steps.every((step) => catalog.subjects.some((subject) => subject.modules.some((courseModule) => courseModule.lessons.some((lesson) => lesson.id === step.lessonId && lesson.planMonth === 2)))));
   });
 
   it("orders the full data engineering path and marks the first unfinished lesson current", () => {

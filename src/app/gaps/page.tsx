@@ -14,6 +14,7 @@ type Gap = {
 
 type GapReport = {
   mode: string;
+  roleId: string;
   roleTitle: string;
   gaps: Gap[];
   intake: { text: string; roleTitle: string; inferences: { skillId: string; level: string }[] };
@@ -64,7 +65,7 @@ export default function GapsPage() {
 
   function useInPlan() {
     if (!report) return;
-    window.localStorage.setItem(INTAKE_KEY, JSON.stringify(report.intake));
+    window.localStorage.setItem(INTAKE_KEY, JSON.stringify({ ...report.intake, roleId: report.roleId }));
   }
 
   return (
