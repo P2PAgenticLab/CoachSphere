@@ -783,5 +783,81 @@
         }
       ]
     }
+  ],
+  "python-script-shape": [
+    {
+      "id": "count-rows",
+      "title": "Count records",
+      "prompt": "Write count_records(rows) so it returns how many records were passed. An empty list returns 0.",
+      "starter": "def count_records(rows):\n    return -1\n",
+      "tests": [
+        {
+          "id": "two",
+          "name": "Two records",
+          "code": "assert count_records([{'id':1},{'id':2}])==2"
+        },
+        {
+          "id": "zero",
+          "name": "Empty",
+          "code": "assert count_records([])==0"
+        }
+      ]
+    },
+    {
+      "id": "need-field",
+      "title": "Name a missing field",
+      "prompt": "Write require_field(row, name) so it returns the value when the name is present and 'missing '+name otherwise.",
+      "starter": "def require_field(row, name):\n    return row.get(name)\n",
+      "tests": [
+        {
+          "id": "present",
+          "name": "Returns the value",
+          "code": "assert require_field({'id':'a'},'id')=='a'"
+        },
+        {
+          "id": "absent",
+          "name": "Names the field",
+          "code": "assert require_field({},'id')=='missing id'"
+        }
+      ]
+    }
+  ],
+  "python-developer-final": [
+    {
+      "id": "happy-count",
+      "title": "Happy count",
+      "prompt": "Write kept(rows) so it returns how many rows have a non-empty id.",
+      "starter": "def kept(rows):\n    return 0\n",
+      "tests": [
+        {
+          "id": "two",
+          "name": "Keeps two",
+          "code": "assert kept([{'id':'a'},{'id':''},{'id':'b'}])==2"
+        },
+        {
+          "id": "none",
+          "name": "Keeps none",
+          "code": "assert kept([{'id':''}])==0"
+        }
+      ]
+    },
+    {
+      "id": "empty-msg",
+      "title": "Empty message",
+      "prompt": "Write empty_message() so it returns the exact words 'no rows'.",
+      "starter": "def empty_message():\n    return ''\n",
+      "tests": [
+        {
+          "id": "words",
+          "name": "Says no rows",
+          "code": "assert empty_message()=='no rows'"
+        },
+        {
+          "id": "again",
+          "name": "Same words again",
+          "code": "assert empty_message()=='no rows'"
+        }
+      ]
+    }
   ]
 }
