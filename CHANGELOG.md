@@ -96,3 +96,4 @@
 - Python adds ETL with pandas and SQL, and testing data pipelines. Pega BSA adds interview scenarios for a case and for scope. Each lesson has a 10-question bank.
 - CI prints a coverage table for each role: distinct lesson days, checkpoints, and a final, against the 16 lesson days, 4 checkpoints, and final in a 4-week plan.
 - A 4-week plan uses a different lesson on every Monday through Thursday, and a different checkpoint topic each Friday, when at least 20 lessons are available.
+- Pega BSA adds two lessons on naming the outcome before the rule type and tracing the happy path. Each has a 10-question bank and a Pega Academy link.
