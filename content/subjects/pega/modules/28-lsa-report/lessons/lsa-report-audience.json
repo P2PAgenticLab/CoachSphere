@@ -1,0 +1,248 @@
+{
+  "id": "lsa-report-audience",
+  "title": "Who the report is for",
+  "summary": "Name the audience, the decision they make, and the column you would drop.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Name the failure before you call the work done",
+    "Leave a check someone else can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "pega-reporting"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name the check and what this week will not ship.",
+    "client": "A reviewer should rerun the check without you in the room.",
+    "student": "Define the check, then give one example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "aud-1",
+        "type": "multiple_choice",
+        "prompt": "Who belongs in an LSA report title?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The audience and the decision they make"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The audience and the decision they make"
+      },
+      {
+        "id": "aud-2",
+        "type": "multiple_choice",
+        "prompt": "What column do you drop from an LSA report?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A field the audience does not use to act"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A field the audience does not use to act"
+      },
+      {
+        "id": "aud-3",
+        "type": "multiple_choice",
+        "prompt": "What do you say about an LSA report filter?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Whether the audience can clear it"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Whether the audience can clear it"
+      },
+      {
+        "id": "aud-4",
+        "type": "multiple_choice",
+        "prompt": "What does an empty LSA report say?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A sentence that separates no rows from an error"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A sentence that separates no rows from an error"
+      },
+      {
+        "id": "aud-5",
+        "type": "multiple_choice",
+        "prompt": "When do you schedule an LSA report?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When a named person is waiting for it"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "When a named person is waiting for it"
+      },
+      {
+        "id": "aud-6",
+        "type": "multiple_choice",
+        "prompt": "What is the decision the columns support?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The action that audience takes"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The action that audience takes"
+      },
+      {
+        "id": "aud-7",
+        "type": "multiple_choice",
+        "prompt": "What fails the empty state?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "One message for no rows and for an error"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "One message for no rows and for an error"
+      },
+      {
+        "id": "aud-8",
+        "type": "multiple_choice",
+        "prompt": "Who must you name before you send the report?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The person who reads it"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The person who reads it"
+      },
+      {
+        "id": "aud-9",
+        "type": "short_answer",
+        "prompt": "What do you put in the LSA report title?",
+        "rubric": "Write the audience and the decision they make from the report.",
+        "sampleAnswer": "Expected reply: Write the audience and the decision they make from the report.",
+        "keywords": [
+          "audience",
+          "decision"
+        ],
+        "explanation": "Write the audience and the decision they make from the report."
+      },
+      {
+        "id": "aud-10",
+        "type": "short_answer",
+        "prompt": "What do you name before a scheduled send?",
+        "rubric": "Name the person who is waiting, or do not send the report.",
+        "sampleAnswer": "Expected reply: Name the person who is waiting, or do not send the report.",
+        "keywords": [
+          "person",
+          "waiting"
+        ],
+        "explanation": "Name the person who is waiting, or do not send the report."
+      }
+    ]
+  }
+}

@@ -1,0 +1,248 @@
+{
+  "id": "lsa-subreport-key",
+  "title": "When a subreport is honest",
+  "summary": "The subreport has one join key, and a parent with no children still has a result you chose.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Name the failure before you call the work done",
+    "Leave a check someone else can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "pega-reporting"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name the check and what this week will not ship.",
+    "client": "A reviewer should rerun the check without you in the room.",
+    "student": "Define the check, then give one example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "sub-1",
+        "type": "multiple_choice",
+        "prompt": "What question justifies an LSA subreport?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "One the main report cannot answer, such as a child count"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "One the main report cannot answer, such as a child count"
+      },
+      {
+        "id": "sub-2",
+        "type": "multiple_choice",
+        "prompt": "What do you join an LSA subreport on?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "An id, not a display name"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "An id, not a display name"
+      },
+      {
+        "id": "sub-3",
+        "type": "multiple_choice",
+        "prompt": "What do you decide for a parent with no children?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Zero, or drop the parent, and you write which"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Zero, or drop the parent, and you write which"
+      },
+      {
+        "id": "sub-4",
+        "type": "multiple_choice",
+        "prompt": "What can make the numbers disagree?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A subreport filter that does not match the main filter"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A subreport filter that does not match the main filter"
+      },
+      {
+        "id": "sub-5",
+        "type": "multiple_choice",
+        "prompt": "Who owns a shared subreport?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The person you call when the definition changes"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The person you call when the definition changes"
+      },
+      {
+        "id": "sub-6",
+        "type": "multiple_choice",
+        "prompt": "When do you refuse a subreport?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When you cannot say the question it answers"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "When you cannot say the question it answers"
+      },
+      {
+        "id": "sub-7",
+        "type": "multiple_choice",
+        "prompt": "What collides if you join on a name?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Two parents with the same display name"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Two parents with the same display name"
+      },
+      {
+        "id": "sub-8",
+        "type": "multiple_choice",
+        "prompt": "What do you write beside the no-children choice?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The result you picked, zero or omitted"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The result you picked, zero or omitted"
+      },
+      {
+        "id": "sub-9",
+        "type": "short_answer",
+        "prompt": "What is the LSA subreport join key?",
+        "rubric": "Join on an id, not on a display name.",
+        "sampleAnswer": "Expected reply: Join on an id, not on a display name.",
+        "keywords": [
+          "id",
+          "name"
+        ],
+        "explanation": "Join on an id, not on a display name."
+      },
+      {
+        "id": "sub-10",
+        "type": "short_answer",
+        "prompt": "What two results can no children have?",
+        "rubric": "Either show zero or drop the parent, and write which you picked.",
+        "sampleAnswer": "Expected reply: Either show zero or drop the parent, and write which you picked.",
+        "keywords": [
+          "zero",
+          "parent"
+        ],
+        "explanation": "Either show zero or drop the parent, and write which you picked."
+      }
+    ]
+  }
+}

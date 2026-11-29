@@ -121,3 +121,4 @@
 - Pega CSSA adds a proposition you can test and a connector contract with a timeout. Each lesson has a 10-question bank and a Pega Academy link.
 - Pega CSSA adds an access condition with a passing and a failing operator, and a goal time the business named. Each lesson has a 10-question bank and a Pega Academy link.
 - Pega CSSA adds the offer you filtered out, and a final on eligibility, timeout, and who may submit. Each lesson has a 10-question bank and a Pega Academy link.
+- Pega LSA adds the audience of a report and an honest subreport. Each lesson has a 10-question bank and a Pega Academy link.
