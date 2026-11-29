@@ -1,4 +1,5 @@
 import ssl
+from urllib.parse import parse_qs, urlsplit
 
 from app.config import get_settings
 from app.db import prepare_async_engine, sync_database_url
@@ -10,7 +11,7 @@ def test_sslmode_require_is_tls_for_asyncpg_and_kept_for_alembic():
     assert async_url.startswith("postgresql+asyncpg://")
     assert "sslmode=" not in async_url
     assert "prepared_statement_cache_size=0" in async_url
-    assert "statement_cache_size" not in async_url
+    assert "statement_cache_size" not in parse_qs(urlsplit(async_url).query)
     assert kwargs["connect_args"]["statement_cache_size"] == 0
     assert kwargs["pool_pre_ping"] is True
     assert kwargs["pool_size"] == 2
