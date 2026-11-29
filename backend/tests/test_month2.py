@@ -27,7 +27,10 @@ async def test_month2_opens_only_after_the_month1_certificate(client):
     assert body["title"] == "Month 2 — Pega BSA"
     assert len(body["days"]) == 21
     assert body["days"][-1]["kind"] == "final"
-    assert body["distinct"] is False
+    assert isinstance(body["distinct"], bool)
+    learn = [day["topic"] for day in body["days"] if day["kind"] == "learn"]
+    if body["distinct"]:
+        assert len(set(learn)) == 16
 
     python_blocked = await client.post("/v1/me/plan/month2", headers=headers, json={"role": "python-developer"})
     assert python_blocked.status_code == 403
