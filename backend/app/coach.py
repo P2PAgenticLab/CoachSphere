@@ -59,6 +59,8 @@ def coach_reply(
         else:
             parts.append("Open a lesson from the data engineering subject when you want to go deeper.")
         return " ".join(parts)
+    if intent == "example":
+        return example_reply(lesson, opener)
     if intent == "quiz":
         return ask_question(lesson, opener, last_user)
     if lesson and lesson.exercise and intent in {"solution", "hint"}:
@@ -79,6 +81,8 @@ def coach_reply(
 
 def classify_intent(text: str) -> str:
     value = text.lower()
+    if re.search(r"\b(worked example|walk me through|show me how|show an example)\b", value):
+        return "example"
     if re.search(r"\b(quiz|test me|question me|check my understanding|another question)\b", value):
         return "quiz"
     if re.search(r"\b(my progress|how far|where am i|what have i finished)\b", value):
@@ -123,6 +127,32 @@ def explain(lesson: Lesson, track: Track, opener: str, intent: str) -> str:
         else "Tell me which sentence you want to unpack."
     )
     return " ".join([opener, note, first_paragraph(lesson.body), close])
+
+
+def example_reply(lesson: Lesson | None, opener: str) -> str:
+    if lesson is None:
+        return f"{opener} Open a published lesson first. A worked example has to come from the page you have open."
+    section = extract_worked_example(lesson.body)
+    if not section:
+        return (
+            f"{opener} “{lesson.title}” does not have a worked example section yet. "
+            "Ask me to quiz you, or ask me to explain the opening of the page."
+        )
+    return " ".join(
+        [
+            opener,
+            f"Worked example from “{lesson.title}”. This is a walk-through, not the quiz key.",
+            section,
+            "Tell me which line you want to change, or ask me to quiz you.",
+        ]
+    )
+
+
+def extract_worked_example(body: str) -> str:
+    match = re.search(r"^## Worked example\s*$([\s\S]*?)(?=^## |\Z)", body, re.M)
+    if not match:
+        return ""
+    return re.sub(r"\s+", " ", match.group(1)).strip()
 
 
 def ask_question(lesson: Lesson | None, opener: str, text: str) -> str:
