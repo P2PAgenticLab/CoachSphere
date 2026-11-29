@@ -1,0 +1,248 @@
+{
+  "id": "pega-lsa-final",
+  "title": "Pega LSA final",
+  "summary": "The final is a release decision: whether to split, who the report is for, and one warning you accept or refuse.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Name the failure before you call the work done",
+    "Leave a check someone else can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "pega-certification"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name the check and what this week will not ship.",
+    "client": "A reviewer should rerun the check without you in the room.",
+    "student": "Define the check, then give one example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "lsaf-1",
+        "type": "multiple_choice",
+        "prompt": "What decision is the LSA final?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Split or not, the report audience, and one guardrail"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Split or not, the report audience, and one guardrail"
+      },
+      {
+        "id": "lsaf-2",
+        "type": "multiple_choice",
+        "prompt": "What does the split answer include?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The cost of a second type, or the stages and owners that still match"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The cost of a second type, or the stages and owners that still match"
+      },
+      {
+        "id": "lsaf-3",
+        "type": "multiple_choice",
+        "prompt": "What does the LSA report answer name?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The audience and one column you would drop"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The audience and one column you would drop"
+      },
+      {
+        "id": "lsaf-4",
+        "type": "multiple_choice",
+        "prompt": "What does the guardrail answer contain?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A reason a later lead can read, or a change to the design"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A reason a later lead can read, or a change to the design"
+      },
+      {
+        "id": "lsaf-5",
+        "type": "multiple_choice",
+        "prompt": "Where does the LSA final decision come from?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The note, after you close the lead mission"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The note, after you close the lead mission"
+      },
+      {
+        "id": "lsaf-6",
+        "type": "multiple_choice",
+        "prompt": "What still matching lets you refuse the split?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Stages, owners, or reporting you can name"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Stages, owners, or reporting you can name"
+      },
+      {
+        "id": "lsaf-7",
+        "type": "multiple_choice",
+        "prompt": "What column do you drop on the final?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "One the audience does not use to act"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "One the audience does not use to act"
+      },
+      {
+        "id": "lsaf-8",
+        "type": "multiple_choice",
+        "prompt": "What fails the guardrail sentence?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "No constraint a later lead can check"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "No constraint a later lead can check"
+      },
+      {
+        "id": "lsaf-9",
+        "type": "short_answer",
+        "prompt": "What cost belongs in an LSA split answer?",
+        "rubric": "Include the cost to secure, report, and teach the second type.",
+        "sampleAnswer": "Expected reply: Include the cost to secure, report, and teach the second type.",
+        "keywords": [
+          "cost",
+          "teach"
+        ],
+        "explanation": "Include the cost to secure, report, and teach the second type."
+      },
+      {
+        "id": "lsaf-10",
+        "type": "short_answer",
+        "prompt": "What two facts does the LSA report answer need?",
+        "rubric": "Name the audience and one column you would drop.",
+        "sampleAnswer": "Expected reply: Name the audience and one column you would drop.",
+        "keywords": [
+          "audience",
+          "column"
+        ],
+        "explanation": "Name the audience and one column you would drop."
+      }
+    ]
+  }
+}

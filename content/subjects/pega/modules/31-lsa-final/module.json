@@ -1,0 +1,9 @@
+{
+  "id": "lsa-final",
+  "title": "LSA final",
+  "summary": "Split or not, the report audience, and one guardrail.",
+  "status": "published",
+  "lessons": [
+    "pega-lsa-final"
+  ]
+}
