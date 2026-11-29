@@ -1,0 +1,248 @@
+{
+  "id": "cssa-access-pair",
+  "title": "Who may act, and who may not",
+  "summary": "An access condition names a passing operator and a failing operator.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Name the failure before you call the work done",
+    "Leave a check someone else can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "pega-security"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name the check and what this week will not ship.",
+    "client": "A reviewer should rerun the check without you in the room.",
+    "student": "Define the check, then give one example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "access-1",
+        "type": "multiple_choice",
+        "prompt": "What pair does an access condition need?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "An operator who passes and an operator who fails"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "An operator who passes and an operator who fails"
+      },
+      {
+        "id": "access-2",
+        "type": "multiple_choice",
+        "prompt": "What does the condition use?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A field you can name, such as a role or a case status"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A field you can name, such as a role or a case status"
+      },
+      {
+        "id": "access-3",
+        "type": "multiple_choice",
+        "prompt": "Where does the condition sit?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "On the action it protects"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "On the action it protects"
+      },
+      {
+        "id": "access-4",
+        "type": "multiple_choice",
+        "prompt": "What does a test of two passing operators mean?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The boundary is not the one you described"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The boundary is not the one you described"
+      },
+      {
+        "id": "access-5",
+        "type": "multiple_choice",
+        "prompt": "How do you change who may act later?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "By changing this rule"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "By changing this rule"
+      },
+      {
+        "id": "access-6",
+        "type": "multiple_choice",
+        "prompt": "What access condition is too wide to trust?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A condition nobody can fail"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A condition nobody can fail"
+      },
+      {
+        "id": "access-7",
+        "type": "multiple_choice",
+        "prompt": "What is not a reviewable decision?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A long activity with the check buried inside"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A long activity with the check buried inside"
+      },
+      {
+        "id": "access-8",
+        "type": "multiple_choice",
+        "prompt": "Who is the failing operator for?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "To prove the refusal is real"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "To prove the refusal is real"
+      },
+      {
+        "id": "access-9",
+        "type": "short_answer",
+        "prompt": "What two operators do you name?",
+        "rubric": "Name the operator who may act and the operator who is refused.",
+        "sampleAnswer": "Expected reply: Name the operator who may act and the operator who is refused.",
+        "keywords": [
+          "passes",
+          "fails"
+        ],
+        "explanation": "Name the operator who may act and the operator who is refused."
+      },
+      {
+        "id": "access-10",
+        "type": "short_answer",
+        "prompt": "What do you attach the condition to?",
+        "rubric": "Put the condition on the action, not in an unreferenced rule.",
+        "sampleAnswer": "Expected reply: Put the condition on the action, not in an unreferenced rule.",
+        "keywords": [
+          "action",
+          "protects"
+        ],
+        "explanation": "Put the condition on the action, not in an unreferenced rule."
+      }
+    ]
+  }
+}

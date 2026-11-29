@@ -1,0 +1,248 @@
+{
+  "id": "cssa-goal-given",
+  "title": "A goal time the business named",
+  "summary": "The goal is a number you were given, the stage it belongs to, and who is told when it passes.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Name the failure before you call the work done",
+    "Leave a check someone else can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "pega-case-management"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name the check and what this week will not ship.",
+    "client": "A reviewer should rerun the check without you in the room.",
+    "student": "Define the check, then give one example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "goal-1",
+        "type": "multiple_choice",
+        "prompt": "What makes a goal real?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A number the business named, on a stage you can point to"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A number the business named, on a stage you can point to"
+      },
+      {
+        "id": "goal-2",
+        "type": "multiple_choice",
+        "prompt": "What do you say about the clock?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Whether it starts at assignment or at case create"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Whether it starts at assignment or at case create"
+      },
+      {
+        "id": "goal-3",
+        "type": "multiple_choice",
+        "prompt": "What happens when the goal passes?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A named person is told"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A named person is told"
+      },
+      {
+        "id": "goal-4",
+        "type": "multiple_choice",
+        "prompt": "What is a deadline relative to the goal?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A second number, written down"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A second number, written down"
+      },
+      {
+        "id": "goal-5",
+        "type": "multiple_choice",
+        "prompt": "What do you decide about a customer wait?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Whether the goal pauses"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Whether the goal pauses"
+      },
+      {
+        "id": "goal-6",
+        "type": "multiple_choice",
+        "prompt": "Where does an unconfirmed number live?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "In the assumption log, with an owner"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "In the assumption log, with an owner"
+      },
+      {
+        "id": "goal-7",
+        "type": "multiple_choice",
+        "prompt": "What is not the goal's job?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Moving the case to a new stage by itself"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Moving the case to a new stage by itself"
+      },
+      {
+        "id": "goal-8",
+        "type": "multiple_choice",
+        "prompt": "What do you write if you only have one number?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "That you have a goal and no separate deadline"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "That you have a goal and no separate deadline"
+      },
+      {
+        "id": "goal-9",
+        "type": "short_answer",
+        "prompt": "What two times can the clock start?",
+        "rubric": "Say whether the clock starts when the assignment is created or when the case is created.",
+        "sampleAnswer": "Expected reply: Say whether the clock starts when the assignment is created or when the case is created.",
+        "keywords": [
+          "assignment",
+          "created"
+        ],
+        "explanation": "Say whether the clock starts when the assignment is created or when the case is created."
+      },
+      {
+        "id": "goal-10",
+        "type": "short_answer",
+        "prompt": "What do you do with a number nobody confirmed?",
+        "rubric": "Put the unconfirmed number in the assumption log and name the owner.",
+        "sampleAnswer": "Expected reply: Put the unconfirmed number in the assumption log and name the owner.",
+        "keywords": [
+          "assumption",
+          "owner"
+        ],
+        "explanation": "Put the unconfirmed number in the assumption log and name the owner."
+      }
+    ]
+  }
+}

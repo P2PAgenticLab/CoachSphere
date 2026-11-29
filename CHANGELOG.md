@@ -119,3 +119,4 @@
 - Cloud and DevOps adds Friday checkpoints for the secret scan and for the page. Each lesson has a 10-question bank.
 - Cloud and DevOps adds a final: the digest, the secret name, the gate, and the revision you can return to. The lesson has a 10-question bank.
 - Pega CSSA adds a proposition you can test and a connector contract with a timeout. Each lesson has a 10-question bank and a Pega Academy link.
+- Pega CSSA adds an access condition with a passing and a failing operator, and a goal time the business named. Each lesson has a 10-question bank and a Pega Academy link.
