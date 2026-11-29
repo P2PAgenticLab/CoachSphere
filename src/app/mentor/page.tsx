@@ -14,6 +14,10 @@ export default function MentorGradePage() {
   const [note, setNote] = useState("");
 
   async function submit() {
+    if (!situation.trim() || !task.trim() || !action.trim() || !result.trim()) {
+      setNote("Fill situation, task, action, and result before you save.");
+      return;
+    }
     const response = await apiFetch("/v1/mentor/grades", {
       method: "POST",
       body: JSON.stringify({
@@ -77,7 +81,11 @@ export default function MentorGradePage() {
           Save grade
         </button>
       </form>
-      {note ? <p className="mt-4 text-sm">{note}</p> : null}
+      {note ? (
+        <p className="mt-4 text-sm" aria-live="polite">
+          {note}
+        </p>
+      ) : null}
     </main>
   );
 }
