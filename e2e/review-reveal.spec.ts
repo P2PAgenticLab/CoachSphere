@@ -39,4 +39,5 @@ test("a due card stays closed until the learner asks for the answer", async ({ p
   await expect(page.getByText("A value the caller can use.")).toBeVisible();
   await page.getByRole("button", { name: "Good" }).click();
   await expect(page.getByText("Nothing is due.")).toBeVisible();
+  await expect(page.getByText("This card returns in 2 days.")).toBeVisible();
 });
