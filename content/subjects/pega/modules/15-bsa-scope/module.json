@@ -1,0 +1,10 @@
+{
+  "id": "bsa-scope",
+  "title": "BSA scope",
+  "summary": "The field that decides, and the alternate that rejoins.",
+  "status": "published",
+  "lessons": [
+    "bsa-deciding-field",
+    "bsa-rejoin-alternate"
+  ]
+}
