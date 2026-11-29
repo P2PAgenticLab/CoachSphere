@@ -1,0 +1,248 @@
+{
+  "id": "runtime-account",
+  "title": "The account the service runs as",
+  "summary": "Name the runtime account and one permission you refused to add.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Name the failure before you call the work done",
+    "Leave a check someone else can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "cloud-foundations"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name the check and what this week will not ship.",
+    "client": "A reviewer should rerun the check without you in the room.",
+    "student": "Define the check, then give one example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "acct-1",
+        "type": "multiple_choice",
+        "prompt": "What account does the service run as?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A named runtime account, not the deployer"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A named runtime account, not the deployer"
+      },
+      {
+        "id": "acct-2",
+        "type": "multiple_choice",
+        "prompt": "What permission do you record as refused?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "One you cannot tie to the secret or the database"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "One you cannot tie to the secret or the database"
+      },
+      {
+        "id": "acct-3",
+        "type": "multiple_choice",
+        "prompt": "What must the runtime account not do?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Deploy the next revision"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Deploy the next revision"
+      },
+      {
+        "id": "acct-4",
+        "type": "multiple_choice",
+        "prompt": "Why are staging and production accounts different?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "So a staging experiment cannot read the production secret"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "So a staging experiment cannot read the production secret"
+      },
+      {
+        "id": "acct-5",
+        "type": "multiple_choice",
+        "prompt": "What proves a rotation happened?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The revision that started using the new key"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The revision that started using the new key"
+      },
+      {
+        "id": "acct-6",
+        "type": "multiple_choice",
+        "prompt": "Where do you write the account name?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "In the release note, beside the digest"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "In the release note, beside the digest"
+      },
+      {
+        "id": "acct-7",
+        "type": "multiple_choice",
+        "prompt": "What two jobs may the runtime account have?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Read the secret, and reach the database"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Read the secret, and reach the database"
+      },
+      {
+        "id": "acct-8",
+        "type": "multiple_choice",
+        "prompt": "What can the deployer do that the runtime must not?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Create a revision"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Create a revision"
+      },
+      {
+        "id": "acct-9",
+        "type": "short_answer",
+        "prompt": "What do you refuse to grant the runtime account?",
+        "rubric": "The runtime account does not create revisions.",
+        "sampleAnswer": "Expected reply: The runtime account does not create revisions.",
+        "keywords": [
+          "deploy",
+          "revision"
+        ],
+        "explanation": "The runtime account does not create revisions."
+      },
+      {
+        "id": "acct-10",
+        "type": "short_answer",
+        "prompt": "What sits beside the digest in the note?",
+        "rubric": "Write the account name next to the digest.",
+        "sampleAnswer": "Expected reply: Write the account name next to the digest.",
+        "keywords": [
+          "account",
+          "digest"
+        ],
+        "explanation": "Write the account name next to the digest."
+      }
+    ]
+  }
+}

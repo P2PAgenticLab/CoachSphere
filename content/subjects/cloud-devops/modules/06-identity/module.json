@@ -1,0 +1,10 @@
+{
+  "id": "identity",
+  "title": "Runtime identity",
+  "summary": "The account the service runs as, and a log that does not contain the secret.",
+  "status": "published",
+  "lessons": [
+    "runtime-account",
+    "log-without-secret"
+  ]
+}
