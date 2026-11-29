@@ -13,7 +13,7 @@ import smtplib
 from datetime import datetime, timedelta, timezone
 from email.message import EmailMessage
 
-from sqlalchemy import select
+from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import Settings, get_settings
@@ -90,15 +90,22 @@ async def issue_link(db: AsyncSession, user: User, purpose: str) -> str | None:
 
 
 async def _take(db: AsyncSession, raw: str, purpose: str) -> User | None:
+    now = datetime.now(timezone.utc)
     token = await db.scalar(select(AuthToken).where(AuthToken.token_hash == _hash(raw), AuthToken.purpose == purpose))
     if token is None or token.used_at is not None:
         return None
-    if _aware(token.expires_at) < datetime.now(timezone.utc):
+    if _aware(token.expires_at) < now:
+        return None
+    claimed = await db.execute(
+        update(AuthToken).where(AuthToken.id == token.id, AuthToken.used_at.is_(None)).values(used_at=now)
+    )
+    if claimed.rowcount != 1:
+        await db.rollback()
         return None
     user = await db.get(User, token.user_id)
     if user is None:
+        await db.rollback()
         return None
-    token.used_at = datetime.now(timezone.utc)
     return user
 
 

@@ -5,6 +5,20 @@ import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 import { apiBase } from "@/lib/auth/client";
 
+const verifications = new Map<string, Promise<boolean>>();
+
+function verifyOnce(token: string): Promise<boolean> {
+  const existing = verifications.get(token);
+  if (existing) return existing;
+  const pending = fetch(`${apiBase()}/v1/auth/verify-email`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ token }),
+  }).then((response) => response.ok);
+  verifications.set(token, pending);
+  return pending;
+}
+
 function VerifyForm() {
   const params = useSearchParams();
   const token = params.get("token") ?? "";
@@ -13,12 +27,8 @@ function VerifyForm() {
   useEffect(() => {
     let cancelled = false;
     async function run() {
-      const response = await fetch(`${apiBase()}/v1/auth/verify-email`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ token }),
-      });
-      if (!cancelled) setState(response.ok ? "done" : "failed");
+      const ok = await verifyOnce(token);
+      if (!cancelled) setState(ok ? "done" : "failed");
     }
     void run();
     return () => {
