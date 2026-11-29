@@ -10,17 +10,25 @@ from pathlib import Path
 MONTH2_CERTIFICATES = {
     "pega-bsa": "P2P Agentic AI — Pega BSA Certificate",
     "python-developer": "P2P Agentic AI — Python Certificate",
+    "pega-csa": "P2P Agentic AI — Pega CSA Certificate",
+    "backend-api-engineer": "P2P Agentic AI — Python Certificate",
+    "ai-engineer": "P2P Agentic AI — Agentic AI Certificate",
 }
 
 WEEKDAYS = ("Mon", "Tue", "Wed", "Thu", "Fri")
 
 
 def month2_title(role: str) -> str:
-    if role == "pega-bsa":
-        return "Month 2 — Pega BSA"
-    if role == "python-developer":
-        return "Month 2 — Python developer"
-    raise KeyError(role)
+    titles = {
+        "pega-bsa": "Month 2 — Pega BSA",
+        "python-developer": "Month 2 — Python developer",
+        "pega-csa": "Month 2 — Pega CSA",
+        "backend-api-engineer": "Month 2 — Python backend",
+        "ai-engineer": "Month 2 — AI engineer",
+    }
+    if role not in titles:
+        raise KeyError(role)
+    return titles[role]
 
 
 def _role_skills(content: Path, role: str) -> set[str]:

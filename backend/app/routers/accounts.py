@@ -324,7 +324,7 @@ async def save_plan(body: PlanIn, user: User = Depends(current_user), db: AsyncS
 
 
 class Month2In(BaseModel):
-    role: str = Field(pattern="^(pega-bsa|python-developer)$")
+    role: str = Field(pattern="^(pega-bsa|python-developer|pega-csa|backend-api-engineer|ai-engineer)$")
 
 
 @router.post("/me/plan/month2", status_code=201)
