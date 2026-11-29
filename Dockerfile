@@ -15,6 +15,7 @@ COPY backend/alembic.ini .
 COPY content /content
 ENV CONTENT_ROOT=/content
 ENV PORT=8080
+RUN mkdir -p /app/data && chown appuser:appuser /app/data
 USER appuser
 EXPOSE 8080
 CMD ["sh", "-c", "python -m uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8080}"]

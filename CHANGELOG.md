@@ -164,3 +164,4 @@
 - The deploy workflow builds the API and the Next standalone web image in GitHub Actions and updates the live Cloud Run services without replacing their other env vars or secrets. Project defaults are in the workflow so repository variables can still override them.
 - Playwright reads E2E_WEB_URL and E2E_API_URL. When both are set, the suite talks to that deployment and does not start local servers. A failed migration job prints its Cloud Run logs.
 - Playwright opens Forgot password from the sign-in page, follows the dev reset link, and signs in with the new password after email verification.
+- The Cloud Run migrate job runs only when DEPLOY_DB=postgres. SQLite migrations run in the API process, and Alembic creates the database directory when it is missing.
