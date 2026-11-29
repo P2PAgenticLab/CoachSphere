@@ -18,6 +18,7 @@ type Dashboard = {
   strongTopics: string[];
   weakTopics: string[];
   hoursSpent: number;
+  dueReviews?: number;
   upcoming: { title: string; topic: string; date: string }[];
   checkpoints: { title: string; completed: boolean }[];
   finalStatus: { title: string; completed: boolean } | null;
@@ -141,6 +142,13 @@ export function DashboardScreen() {
         <Stat label="Hours" value={String(board.hoursSpent)} />
         <Stat label="Today" value={board.today?.title ?? "Nothing scheduled"} />
       </section>
+      <p className="mt-4 text-sm">
+        <Link href="/reviews" className="font-semibold text-copper-deep">
+          {(board.dueReviews ?? 0) === 1
+            ? translate(locale, "dashboardDueOne")
+            : translate(locale, "dashboardDue").replace("{count}", String(board.dueReviews ?? 0))}
+        </Link>
+      </p>
       <section className="mt-8 rounded-2xl border border-line bg-card p-5">
         <h2 className="font-serif text-2xl">Python labs</h2>
         {(board.labs ?? []).length === 0 ? (

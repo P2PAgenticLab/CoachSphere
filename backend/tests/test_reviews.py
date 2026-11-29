@@ -78,3 +78,5 @@ async def test_a_blank_card_learns_its_answer(client):
     assert filled.json()["added"] == 0
     cards = (await client.get("/v1/me/reviews", headers=headers)).json()["cards"]
     assert cards[0]["answer"] == "When the condition is false."
+    board = (await client.get("/v1/me/dashboard", headers=headers)).json()
+    assert board["dueReviews"] == 1

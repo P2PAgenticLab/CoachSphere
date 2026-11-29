@@ -792,6 +792,12 @@ async def _dashboard_for(user: User, db: AsyncSession) -> dict:
         ],
     )
     board["labs"] = _latest_labs(labs)
+    due = await db.scalar(
+        select(func.count())
+        .select_from(ReviewCard)
+        .where(ReviewCard.user_id == user.id, ReviewCard.due_on <= date.today())
+    )
+    board["dueReviews"] = int(due or 0)
     return board
 
 
