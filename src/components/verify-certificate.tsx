@@ -62,22 +62,22 @@ export function VerifyCertificate({ id }: { id: string }) {
 }
 
 function LinkedInShare({ record }: { record: CertificateView }) {
-  const [href, setHref] = useState("");
-  useEffect(() => {
-    setHref(
-      linkedInAddCertificationUrl({
-        name: record.title,
-        organizationName: record.issuer,
-        issuedOn: record.issuedOn,
-        certUrl: `${window.location.origin}/verify/${record.id}`,
-        certId: record.id,
-      }),
-    );
-  }, [record]);
-  if (!href) return null;
   return (
-    <a className="font-semibold text-copper-deep" href={href} target="_blank" rel="noreferrer">
+    <button
+      type="button"
+      className="font-semibold text-copper-deep"
+      onClick={() => {
+        const href = linkedInAddCertificationUrl({
+          name: record.title,
+          organizationName: record.issuer,
+          issuedOn: record.issuedOn,
+          certUrl: `${window.location.origin}/verify/${record.id}`,
+          certId: record.id,
+        });
+        window.open(href, "_blank", "noopener,noreferrer");
+      }}
+    >
       Add to LinkedIn
-    </a>
+    </button>
   );
 }
