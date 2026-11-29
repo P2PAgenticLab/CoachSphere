@@ -30,6 +30,29 @@ jobs:
         env:
           GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
           GCP_REGION: ${{ vars.GCP_REGION }}
+      - name: Migrate before traffic shift
+        run: |
+          gcloud run jobs deploy coachsphere-migrate \
+            --image "$IMAGE" \
+            --region "$GCP_REGION" \
+            --project "$GCP_PROJECT_ID" \
+            --service-account "$GCP_RUNTIME_SERVICE_ACCOUNT" \
+            --set-secrets DATABASE_URL=DATABASE_URL:latest \
+            --command python \
+            --args=-m,alembic,upgrade,head \
+            --max-retries 0 \
+            --tasks 1 \
+            --task-timeout 300 \
+            --quiet
+          gcloud run jobs execute coachsphere-migrate \
+            --region "$GCP_REGION" \
+            --project "$GCP_PROJECT_ID" \
+            --wait
+        env:
+          GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+          GCP_REGION: ${{ vars.GCP_REGION }}
+          GCP_RUNTIME_SERVICE_ACCOUNT: ${{ vars.GCP_RUNTIME_SERVICE_ACCOUNT }}
+          IMAGE: ${{ env.IMAGE }}
       - name: Deploy to Cloud Run
         run: |
           gcloud run deploy coachsphere-api \
@@ -43,6 +66,8 @@ jobs:
             --timeout 300 \
             --port 8080 \
             --no-allow-unauthenticated \
+            --startup-probe=httpGet.path=/readyz,httpGet.port=8080,timeoutSeconds=4,periodSeconds=5,failureThreshold=12 \
+            --liveness-probe=httpGet.path=/healthz,httpGet.port=8080,timeoutSeconds=4,periodSeconds=10,failureThreshold=3 \
             --set-secrets DATABASE_URL=DATABASE_URL:latest,JWT_SECRET=JWT_SECRET:latest
         env:
           GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
