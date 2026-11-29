@@ -1,0 +1,248 @@
+{
+  "id": "csa-handoff-note",
+  "title": "A note the next owner can use",
+  "summary": "The note names what changed, what to do next, and the stage you expect.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Name the failure before you call the work done",
+    "Leave a check someone else can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "pega-case-management"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name the check and what this week will not ship.",
+    "client": "A reviewer should rerun the check without you in the room.",
+    "student": "Define the check, then give one example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "note-1",
+        "type": "multiple_choice",
+        "prompt": "What does a handoff note name?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "What changed, and what the next person should do"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "What changed, and what the next person should do"
+      },
+      {
+        "id": "note-2",
+        "type": "multiple_choice",
+        "prompt": "Where does the note live?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "On the case the next owner opens"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "On the case the next owner opens"
+      },
+      {
+        "id": "note-3",
+        "type": "multiple_choice",
+        "prompt": "What stays out of the note?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A stack trace and a customer secret"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A stack trace and a customer secret"
+      },
+      {
+        "id": "note-4",
+        "type": "multiple_choice",
+        "prompt": "What does a question in the note need?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "An owner"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "An owner"
+      },
+      {
+        "id": "note-5",
+        "type": "multiple_choice",
+        "prompt": "How does the note close?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "With the stage you expect next"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "With the stage you expect next"
+      },
+      {
+        "id": "note-6",
+        "type": "multiple_choice",
+        "prompt": "What do you name when the work moves queues?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The field or the stage that moved"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The field or the stage that moved"
+      },
+      {
+        "id": "note-7",
+        "type": "multiple_choice",
+        "prompt": "Who is the note for?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The next owner, not the person who typed it"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The next owner, not the person who typed it"
+      },
+      {
+        "id": "note-8",
+        "type": "multiple_choice",
+        "prompt": "What makes a note a surprise later?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A question with nobody named to answer it"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A question with nobody named to answer it"
+      },
+      {
+        "id": "note-9",
+        "type": "short_answer",
+        "prompt": "What three facts does the handoff include?",
+        "rubric": "Name what changed, the next action, and the stage you expect.",
+        "sampleAnswer": "Expected reply: Name what changed, the next action, and the stage you expect.",
+        "keywords": [
+          "stage",
+          "action"
+        ],
+        "explanation": "Name what changed, the next action, and the stage you expect."
+      },
+      {
+        "id": "note-10",
+        "type": "short_answer",
+        "prompt": "What two things do you refuse to paste?",
+        "rubric": "Leave out the stack trace and any customer secret.",
+        "sampleAnswer": "Expected reply: Leave out the stack trace and any customer secret.",
+        "keywords": [
+          "stack",
+          "secret"
+        ],
+        "explanation": "Leave out the stack trace and any customer secret."
+      }
+    ]
+  }
+}

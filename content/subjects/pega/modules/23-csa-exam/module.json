@@ -1,0 +1,10 @@
+{
+  "id": "csa-exam",
+  "title": "CSA practice",
+  "summary": "A missed practice item, and a case note the next owner can use.",
+  "status": "published",
+  "lessons": [
+    "csa-practice-miss",
+    "csa-handoff-note"
+  ]
+}

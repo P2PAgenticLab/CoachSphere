@@ -1,0 +1,248 @@
+{
+  "id": "csa-practice-miss",
+  "title": "What a missed practice item means",
+  "summary": "Restate the miss as a topic, then study that topic with one case you can trace.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Name the failure before you call the work done",
+    "Leave a check someone else can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "pega-certification"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name the check and what this week will not ship.",
+    "client": "A reviewer should rerun the check without you in the room.",
+    "student": "Define the check, then give one example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "miss-1",
+        "type": "multiple_choice",
+        "prompt": "What is a missed practice item?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A topic you write in the question's words"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A topic you write in the question's words"
+      },
+      {
+        "id": "miss-2",
+        "type": "multiple_choice",
+        "prompt": "What is the next study block?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "That topic, traced on one case"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "That topic, traced on one case"
+      },
+      {
+        "id": "miss-3",
+        "type": "multiple_choice",
+        "prompt": "What do two misses on one topic decide?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "That topic is the week"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "That topic is the week"
+      },
+      {
+        "id": "miss-4",
+        "type": "multiple_choice",
+        "prompt": "How do you use the mission after a miss?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "As a map to the page the miss named"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "As a map to the page the miss named"
+      },
+      {
+        "id": "miss-5",
+        "type": "multiple_choice",
+        "prompt": "What do you do before you look up the answer again?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Restate the question in your own words"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Restate the question in your own words"
+      },
+      {
+        "id": "miss-6",
+        "type": "multiple_choice",
+        "prompt": "What is not a topic?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The sentence that you already knew it"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The sentence that you already knew it"
+      },
+      {
+        "id": "miss-7",
+        "type": "multiple_choice",
+        "prompt": "What does a low overall score not justify?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Spreading the week across every chapter"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Spreading the week across every chapter"
+      },
+      {
+        "id": "miss-8",
+        "type": "multiple_choice",
+        "prompt": "What do you trace the topic on?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "One case"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "One case"
+      },
+      {
+        "id": "miss-9",
+        "type": "short_answer",
+        "prompt": "What do you write down from a miss?",
+        "rubric": "Write the topic in the words the question used.",
+        "sampleAnswer": "Expected reply: Write the topic in the words the question used.",
+        "keywords": [
+          "topic",
+          "words"
+        ],
+        "explanation": "Write the topic in the words the question used."
+      },
+      {
+        "id": "miss-10",
+        "type": "short_answer",
+        "prompt": "What tells you which page to open?",
+        "rubric": "The miss tells you which page of the mission to open.",
+        "sampleAnswer": "Expected reply: The miss tells you which page of the mission to open.",
+        "keywords": [
+          "page",
+          "mission"
+        ],
+        "explanation": "The miss tells you which page of the mission to open."
+      }
+    ]
+  }
+}
