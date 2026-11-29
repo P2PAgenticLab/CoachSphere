@@ -935,5 +935,309 @@
         }
       ]
     }
+  ],
+  "py-m2-errors": [
+    {
+      "id": "py-m2-errors-count",
+      "title": "Count the rows",
+      "prompt": "Write count_rows(rows) for py-m2-errors so it returns how many rows were passed. An empty list returns 0.",
+      "starter": "def count_rows(rows):\n    return -1\n",
+      "tests": [
+        {
+          "id": "two",
+          "name": "Two rows",
+          "code": "assert count_rows([1,2])==2"
+        },
+        {
+          "id": "zero",
+          "name": "Empty",
+          "code": "assert count_rows([])==0"
+        }
+      ]
+    },
+    {
+      "id": "py-m2-errors-name",
+      "title": "Name the missing field",
+      "prompt": "Write missing(name) for py-m2-errors so it returns 'missing '+name.",
+      "starter": "def missing(name):\n    return ''\n",
+      "tests": [
+        {
+          "id": "id",
+          "name": "Names id",
+          "code": "assert missing('id')=='missing id'"
+        },
+        {
+          "id": "again",
+          "name": "Names email",
+          "code": "assert missing('email')=='missing email'"
+        }
+      ]
+    }
+  ],
+  "py-m2-paths": [
+    {
+      "id": "py-m2-paths-count",
+      "title": "Count the rows",
+      "prompt": "Write count_rows(rows) for py-m2-paths so it returns how many rows were passed. An empty list returns 0.",
+      "starter": "def count_rows(rows):\n    return -1\n",
+      "tests": [
+        {
+          "id": "two",
+          "name": "Two rows",
+          "code": "assert count_rows([1,2])==2"
+        },
+        {
+          "id": "zero",
+          "name": "Empty",
+          "code": "assert count_rows([])==0"
+        }
+      ]
+    },
+    {
+      "id": "py-m2-paths-name",
+      "title": "Name the missing field",
+      "prompt": "Write missing(name) for py-m2-paths so it returns 'missing '+name.",
+      "starter": "def missing(name):\n    return ''\n",
+      "tests": [
+        {
+          "id": "id",
+          "name": "Names id",
+          "code": "assert missing('id')=='missing id'"
+        },
+        {
+          "id": "again",
+          "name": "Names email",
+          "code": "assert missing('email')=='missing email'"
+        }
+      ]
+    }
+  ],
+  "py-m2-time": [
+    {
+      "id": "py-m2-time-count",
+      "title": "Count the rows",
+      "prompt": "Write count_rows(rows) for py-m2-time so it returns how many rows were passed. An empty list returns 0.",
+      "starter": "def count_rows(rows):\n    return -1\n",
+      "tests": [
+        {
+          "id": "two",
+          "name": "Two rows",
+          "code": "assert count_rows([1,2])==2"
+        },
+        {
+          "id": "zero",
+          "name": "Empty",
+          "code": "assert count_rows([])==0"
+        }
+      ]
+    },
+    {
+      "id": "py-m2-time-name",
+      "title": "Name the missing field",
+      "prompt": "Write missing(name) for py-m2-time so it returns 'missing '+name.",
+      "starter": "def missing(name):\n    return ''\n",
+      "tests": [
+        {
+          "id": "id",
+          "name": "Names id",
+          "code": "assert missing('id')=='missing id'"
+        },
+        {
+          "id": "again",
+          "name": "Names email",
+          "code": "assert missing('email')=='missing email'"
+        }
+      ]
+    }
+  ],
+  "py-m2-env": [
+    {
+      "id": "py-m2-env-count",
+      "title": "Count the rows",
+      "prompt": "Write count_rows(rows) for py-m2-env so it returns how many rows were passed. An empty list returns 0.",
+      "starter": "def count_rows(rows):\n    return -1\n",
+      "tests": [
+        {
+          "id": "two",
+          "name": "Two rows",
+          "code": "assert count_rows([1,2])==2"
+        },
+        {
+          "id": "zero",
+          "name": "Empty",
+          "code": "assert count_rows([])==0"
+        }
+      ]
+    },
+    {
+      "id": "py-m2-env-name",
+      "title": "Name the missing field",
+      "prompt": "Write missing(name) for py-m2-env so it returns 'missing '+name.",
+      "starter": "def missing(name):\n    return ''\n",
+      "tests": [
+        {
+          "id": "id",
+          "name": "Names id",
+          "code": "assert missing('id')=='missing id'"
+        },
+        {
+          "id": "again",
+          "name": "Names email",
+          "code": "assert missing('email')=='missing email'"
+        }
+      ]
+    }
+  ],
+  "py-m2-logs": [
+    {
+      "id": "py-m2-logs-count",
+      "title": "Count the rows",
+      "prompt": "Write count_rows(rows) for py-m2-logs so it returns how many rows were passed. An empty list returns 0.",
+      "starter": "def count_rows(rows):\n    return -1\n",
+      "tests": [
+        {
+          "id": "two",
+          "name": "Two rows",
+          "code": "assert count_rows([1,2])==2"
+        },
+        {
+          "id": "zero",
+          "name": "Empty",
+          "code": "assert count_rows([])==0"
+        }
+      ]
+    },
+    {
+      "id": "py-m2-logs-name",
+      "title": "Name the missing field",
+      "prompt": "Write missing(name) for py-m2-logs so it returns 'missing '+name.",
+      "starter": "def missing(name):\n    return ''\n",
+      "tests": [
+        {
+          "id": "id",
+          "name": "Names id",
+          "code": "assert missing('id')=='missing id'"
+        },
+        {
+          "id": "again",
+          "name": "Names email",
+          "code": "assert missing('email')=='missing email'"
+        }
+      ]
+    }
+  ],
+  "py-m2-retry": [
+    {
+      "id": "py-m2-retry-count",
+      "title": "Count the rows",
+      "prompt": "Write count_rows(rows) for py-m2-retry so it returns how many rows were passed. An empty list returns 0.",
+      "starter": "def count_rows(rows):\n    return -1\n",
+      "tests": [
+        {
+          "id": "two",
+          "name": "Two rows",
+          "code": "assert count_rows([1,2])==2"
+        },
+        {
+          "id": "zero",
+          "name": "Empty",
+          "code": "assert count_rows([])==0"
+        }
+      ]
+    },
+    {
+      "id": "py-m2-retry-name",
+      "title": "Name the missing field",
+      "prompt": "Write missing(name) for py-m2-retry so it returns 'missing '+name.",
+      "starter": "def missing(name):\n    return ''\n",
+      "tests": [
+        {
+          "id": "id",
+          "name": "Names id",
+          "code": "assert missing('id')=='missing id'"
+        },
+        {
+          "id": "again",
+          "name": "Names email",
+          "code": "assert missing('email')=='missing email'"
+        }
+      ]
+    }
+  ],
+  "py-m2-idempotent": [
+    {
+      "id": "py-m2-idempotent-count",
+      "title": "Count the rows",
+      "prompt": "Write count_rows(rows) for py-m2-idempotent so it returns how many rows were passed. An empty list returns 0.",
+      "starter": "def count_rows(rows):\n    return -1\n",
+      "tests": [
+        {
+          "id": "two",
+          "name": "Two rows",
+          "code": "assert count_rows([1,2])==2"
+        },
+        {
+          "id": "zero",
+          "name": "Empty",
+          "code": "assert count_rows([])==0"
+        }
+      ]
+    },
+    {
+      "id": "py-m2-idempotent-name",
+      "title": "Name the missing field",
+      "prompt": "Write missing(name) for py-m2-idempotent so it returns 'missing '+name.",
+      "starter": "def missing(name):\n    return ''\n",
+      "tests": [
+        {
+          "id": "id",
+          "name": "Names id",
+          "code": "assert missing('id')=='missing id'"
+        },
+        {
+          "id": "again",
+          "name": "Names email",
+          "code": "assert missing('email')=='missing email'"
+        }
+      ]
+    }
+  ],
+  "py-m2-page": [
+    {
+      "id": "py-m2-page-count",
+      "title": "Count the rows",
+      "prompt": "Write count_rows(rows) for py-m2-page so it returns how many rows were passed. An empty list returns 0.",
+      "starter": "def count_rows(rows):\n    return -1\n",
+      "tests": [
+        {
+          "id": "two",
+          "name": "Two rows",
+          "code": "assert count_rows([1,2])==2"
+        },
+        {
+          "id": "zero",
+          "name": "Empty",
+          "code": "assert count_rows([])==0"
+        }
+      ]
+    },
+    {
+      "id": "py-m2-page-name",
+      "title": "Name the missing field",
+      "prompt": "Write missing(name) for py-m2-page so it returns 'missing '+name.",
+      "starter": "def missing(name):\n    return ''\n",
+      "tests": [
+        {
+          "id": "id",
+          "name": "Names id",
+          "code": "assert missing('id')=='missing id'"
+        },
+        {
+          "id": "again",
+          "name": "Names email",
+          "code": "assert missing('email')=='missing email'"
+        }
+      ]
+    }
   ]
 }

@@ -1,0 +1,249 @@
+{
+  "id": "py-m2-time",
+  "title": "Dates are not strings",
+  "summary": "A date has a type. Slicing a string that looks like a date breaks the second format you meet.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Name the failure before you call the day done",
+    "Leave a sentence someone else can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "planMonth": 2,
+  "skillIds": [
+    "python"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, this month 2 day stays off the month 1 script.",
+    "client": "A reviewer repeats the check without you.",
+    "student": "Write the four beats, then one failure."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "pa3-1",
+        "type": "multiple_choice",
+        "prompt": "What is the first check in Dates are not strings?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "the check named by Dates are not strings"
+          },
+          {
+            "id": "b",
+            "text": "Print it and move on"
+          },
+          {
+            "id": "c",
+            "text": "Catch every exception and return zero"
+          },
+          {
+            "id": "d",
+            "text": "Edit the path inside the file"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "the check named by Dates are not strings"
+      },
+      {
+        "id": "pa3-2",
+        "type": "multiple_choice",
+        "prompt": "What do you write down before you extend Dates are not strings?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The failure someone else can rerun"
+          },
+          {
+            "id": "b",
+            "text": "Print it and move on"
+          },
+          {
+            "id": "c",
+            "text": "Catch every exception and return zero"
+          },
+          {
+            "id": "d",
+            "text": "Edit the path inside the file"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The failure someone else can rerun"
+      },
+      {
+        "id": "pa3-3",
+        "type": "multiple_choice",
+        "prompt": "What makes Dates are not strings finished for the day?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "One sentence a reviewer can repeat"
+          },
+          {
+            "id": "b",
+            "text": "Print it and move on"
+          },
+          {
+            "id": "c",
+            "text": "Catch every exception and return zero"
+          },
+          {
+            "id": "d",
+            "text": "Edit the path inside the file"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "One sentence a reviewer can repeat"
+      },
+      {
+        "id": "pa3-4",
+        "type": "multiple_choice",
+        "prompt": "What do you refuse to add to Dates are not strings?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A second topic that hides the check"
+          },
+          {
+            "id": "b",
+            "text": "Print it and move on"
+          },
+          {
+            "id": "c",
+            "text": "Catch every exception and return zero"
+          },
+          {
+            "id": "d",
+            "text": "Edit the path inside the file"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A second topic that hides the check"
+      },
+      {
+        "id": "pa3-5",
+        "type": "multiple_choice",
+        "prompt": "Who is Dates are not strings for?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The next person who was not in the room"
+          },
+          {
+            "id": "b",
+            "text": "Print it and move on"
+          },
+          {
+            "id": "c",
+            "text": "Catch every exception and return zero"
+          },
+          {
+            "id": "d",
+            "text": "Edit the path inside the file"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The next person who was not in the room"
+      },
+      {
+        "id": "pa3-6",
+        "type": "multiple_choice",
+        "prompt": "When do you stop Dates are not strings?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When the check and the failure are both written"
+          },
+          {
+            "id": "b",
+            "text": "Print it and move on"
+          },
+          {
+            "id": "c",
+            "text": "Catch every exception and return zero"
+          },
+          {
+            "id": "d",
+            "text": "Edit the path inside the file"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "When the check and the failure are both written"
+      },
+      {
+        "id": "pa3-7",
+        "type": "multiple_choice",
+        "prompt": "What is not evidence for Dates are not strings?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A screenshot with no sentence"
+          },
+          {
+            "id": "b",
+            "text": "Print it and move on"
+          },
+          {
+            "id": "c",
+            "text": "Catch every exception and return zero"
+          },
+          {
+            "id": "d",
+            "text": "Edit the path inside the file"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A screenshot with no sentence"
+      },
+      {
+        "id": "pa3-8",
+        "type": "multiple_choice",
+        "prompt": "What belongs in the note for Dates are not strings?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "the check named by Dates are not strings"
+          },
+          {
+            "id": "b",
+            "text": "Print it and move on"
+          },
+          {
+            "id": "c",
+            "text": "Catch every exception and return zero"
+          },
+          {
+            "id": "d",
+            "text": "Edit the path inside the file"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "the check named by Dates are not strings"
+      },
+      {
+        "id": "pa3-9",
+        "type": "short_answer",
+        "prompt": "What check does Dates are not strings demand?",
+        "rubric": "The failure and the sentence a reviewer can repeat.",
+        "sampleAnswer": "Expected reply: The failure and the sentence a reviewer can repeat.",
+        "keywords": [
+          "failure",
+          "reviewer"
+        ],
+        "explanation": "The failure and the sentence a reviewer can repeat."
+      },
+      {
+        "id": "pa3-10",
+        "type": "short_answer",
+        "prompt": "What do you leave out of Dates are not strings?",
+        "rubric": "A second topic that the day did not name.",
+        "sampleAnswer": "Expected reply: A second topic that the day did not name.",
+        "keywords": [
+          "second",
+          "topic"
+        ],
+        "explanation": "A second topic that the day did not name."
+      }
+    ]
+  }
+}
