@@ -1,0 +1,149 @@
+{
+  "id": "exceptions-and-with",
+  "title": "Exceptions and with",
+  "summary": "Catch a narrow error, use else and finally on purpose, and close files with with.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Catch ValueError without hiding other bugs",
+    "Close a file with with even when the read fails"
+  ],
+  "exercise": false,
+  "checkpoint": false,
+  "skillIds": ["python"],
+  "trackNotes": {
+    "employee": "On a P2P service, a bare except hides the defect we needed in the log. Catch the error the input can actually cause.",
+    "client": "For your team, a failed int() on a config value should say the value was bad, not take down an unrelated bug.",
+    "student": "A hiring loop will ask why a bare except is worse than except ValueError, and why with is safer than close()."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "exceptions-and-with-1",
+        "type": "multiple_choice",
+        "prompt": "What does except ValueError handle from int(\"north\")?",
+        "choices": [
+          {"id": "a", "text": "Only ValueError from that conversion"},
+          {"id": "b", "text": "Every exception, including a typo in a name"},
+          {"id": "c", "text": "Only FileNotFoundError"},
+          {"id": "d", "text": "The process exit code 0"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "int() on non-numeric text raises ValueError. A narrow except leaves other bugs visible."
+      },
+      {
+        "id": "exceptions-and-with-2",
+        "type": "multiple_choice",
+        "prompt": "Why is a bare except a poor default?",
+        "choices": [
+          {"id": "a", "text": "It can hide bugs you meant to see"},
+          {"id": "b", "text": "It is slower than if"},
+          {"id": "c", "text": "It closes files twice"},
+          {"id": "d", "text": "It forbids return"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A bare except swallows unexpected errors, so the defect never reaches you."
+      },
+      {
+        "id": "exceptions-and-with-3",
+        "type": "multiple_choice",
+        "prompt": "When does the else clause on a try run?",
+        "choices": [
+          {"id": "a", "text": "When the try block did not raise"},
+          {"id": "b", "text": "When every except matched"},
+          {"id": "c", "text": "Before the try block"},
+          {"id": "d", "text": "Only when finally is absent"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "else is the success path. It does not run if an exception was raised."
+      },
+      {
+        "id": "exceptions-and-with-4",
+        "type": "multiple_choice",
+        "prompt": "What is finally for?",
+        "choices": [
+          {"id": "a", "text": "Code that must run whether or not the try raised"},
+          {"id": "b", "text": "Code that replaces except"},
+          {"id": "c", "text": "A second return value"},
+          {"id": "d", "text": "A type annotation"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "finally runs on success and on failure. That was the older way to release a resource."
+      },
+      {
+        "id": "exceptions-and-with-5",
+        "type": "multiple_choice",
+        "prompt": "What does with open(path) guarantee?",
+        "choices": [
+          {"id": "a", "text": "The file closes when the block ends, including on error"},
+          {"id": "b", "text": "The file is created if the path is missing"},
+          {"id": "c", "text": "Read errors are ignored"},
+          {"id": "d", "text": "The text is always an int"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "with calls the file’s __exit__, which closes it even when the block raises."
+      },
+      {
+        "id": "exceptions-and-with-6",
+        "type": "scenario",
+        "scenario": "A config reader should turn bad text into None and still close the file.",
+        "prompt": "Which pair of handlers matches that job?",
+        "choices": [
+          {"id": "a", "text": "except FileNotFoundError and except ValueError"},
+          {"id": "b", "text": "except Exception and pass"},
+          {"id": "c", "text": "A while loop around int()"},
+          {"id": "d", "text": "print the text and continue"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "One handler for a missing path, one for text that is not a number. with still closes the file."
+      },
+      {
+        "id": "exceptions-and-with-7",
+        "type": "multiple_choice",
+        "prompt": "What should exceptions not replace?",
+        "choices": [
+          {"id": "a", "text": "An ordinary loop ending"},
+          {"id": "b", "text": "A failed int() on user text"},
+          {"id": "c", "text": "A missing file"},
+          {"id": "d", "text": "A closed file after with"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A for loop already stops. Raising to end a loop makes the normal path look like a failure."
+      },
+      {
+        "id": "exceptions-and-with-8",
+        "type": "short_answer",
+        "prompt": "Why is except ValueError safer than a bare except when parsing a port?",
+        "rubric": "It handles bad text and lets other bugs surface.",
+        "sampleAnswer": "ValueError is the error bad text raises. A bare except would also hide typos and other bugs.",
+        "keywords": ["valueerror", "hide"],
+        "explanation": "Narrow handling keeps unexpected defects visible."
+      },
+      {
+        "id": "exceptions-and-with-9",
+        "type": "multiple_choice",
+        "prompt": "When does a context manager’s __exit__ run?",
+        "choices": [
+          {"id": "a", "text": "When the with block ends, including if it raises"},
+          {"id": "b", "text": "Only if you call close()"},
+          {"id": "c", "text": "Before the with block"},
+          {"id": "d", "text": "Only on ValueError"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "__exit__ runs as the block finishes, success or failure."
+      },
+      {
+        "id": "exceptions-and-with-10",
+        "type": "multiple_choice",
+        "prompt": "A script catches Exception and then continues. What is the main risk?",
+        "choices": [
+          {"id": "a", "text": "Real bugs disappear and the script keeps going"},
+          {"id": "b", "text": "int() stops working"},
+          {"id": "c", "text": "with can no longer open files"},
+          {"id": "d", "text": "else never runs on success"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Catching Exception hides defects. The script looks healthy while it is wrong."
+      }
+    ]
+  }
+}
