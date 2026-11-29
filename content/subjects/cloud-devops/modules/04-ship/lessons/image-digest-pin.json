@@ -1,0 +1,248 @@
+{
+  "id": "image-digest-pin",
+  "title": "Pin the image by digest",
+  "summary": "The deploy job records the digest it pushed and refuses a tag that only says latest.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Name the failure before you call the work done",
+    "Leave a check someone else can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "cicd"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name the check and what this week will not ship.",
+    "client": "A reviewer should rerun the check without you in the room.",
+    "student": "Define the check, then give one example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "pin-1",
+        "type": "multiple_choice",
+        "prompt": "What does the deploy job pin?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The image digest"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The image digest"
+      },
+      {
+        "id": "pin-2",
+        "type": "multiple_choice",
+        "prompt": "What does a rebuild of the same commit give you?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A digest you can compare"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A digest you can compare"
+      },
+      {
+        "id": "pin-3",
+        "type": "multiple_choice",
+        "prompt": "What tag does the job refuse?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A tag that is only latest"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A tag that is only latest"
+      },
+      {
+        "id": "pin-4",
+        "type": "multiple_choice",
+        "prompt": "Where does the release note copy the digest from?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The job output"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The job output"
+      },
+      {
+        "id": "pin-5",
+        "type": "multiple_choice",
+        "prompt": "How long do you keep the previous digest?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Through a peak you have watched"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Through a peak you have watched"
+      },
+      {
+        "id": "pin-6",
+        "type": "multiple_choice",
+        "prompt": "What ships if latest is accepted?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Whatever was pushed last, including a debug build"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Whatever was pushed last, including a debug build"
+      },
+      {
+        "id": "pin-7",
+        "type": "multiple_choice",
+        "prompt": "What two facts does the pipeline record?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The digest and the job that built it"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The digest and the job that built it"
+      },
+      {
+        "id": "pin-8",
+        "type": "multiple_choice",
+        "prompt": "What is not an identity for the image?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A tag someone can move"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide the failure in a note nobody reads"
+          },
+          {
+            "id": "d",
+            "text": "Copy the template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A tag someone can move"
+      },
+      {
+        "id": "pin-9",
+        "type": "short_answer",
+        "prompt": "What does the deploy job refuse to deploy?",
+        "rubric": "Refuse a tag that is only latest.",
+        "sampleAnswer": "Expected reply: Refuse a tag that is only latest.",
+        "keywords": [
+          "latest",
+          "refuse"
+        ],
+        "explanation": "Refuse a tag that is only latest."
+      },
+      {
+        "id": "pin-10",
+        "type": "short_answer",
+        "prompt": "What do you copy into the release note?",
+        "rubric": "Copy the digest from the job, not from memory.",
+        "sampleAnswer": "Expected reply: Copy the digest from the job, not from memory.",
+        "keywords": [
+          "digest",
+          "job"
+        ],
+        "explanation": "Copy the digest from the job, not from memory."
+      }
+    ]
+  }
+}

@@ -9,6 +9,7 @@
   "modules": [
     "01-starter",
     "02-production",
-    "03-gates"
+    "03-gates",
+    "04-ship"
   ]
 }
