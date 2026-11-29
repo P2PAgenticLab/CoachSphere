@@ -31,3 +31,6 @@
 - senior-software-engineer: when a screen can hide a plan sentence, test the screen.
 - agentic-learning-app-builder: quiz the failure the page warns about, not only the happy definition.
 - senior-software-engineer: when two lessons add coding labs in one file, keep both keys on rebase.
+- senior-software-engineer: a heading locator uses an exact name when the title is a prefix of a section heading.
+- nextjs-react-architect: same exact-name rule for a page heading test.
+- agentic-learning-app-builder: quiz the decision learners mix up, such as queue versus worklist, or a comprehension versus a side effect.

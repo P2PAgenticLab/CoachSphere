@@ -37,6 +37,7 @@ Goal: design and build a Next.js/React front end that is fast, accessible, and s
 - Fetched public content, such as a certificate lookup, announces the result with `aria-live="polite"` when the page was already open.
 - Put the live region on the visible status sentence. A hidden duplicate makes text queries match twice.
 - A task that has an instruction and a lesson link shows both. Do not replace the instruction with only the link.
+- A test for a page heading uses an exact name when a section heading starts with the same words.
 
 ## Output
 A screen and data-fetching plan, the server/client split, test coverage for the critical paths, and deploy notes for the chosen host.
