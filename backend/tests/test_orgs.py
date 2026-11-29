@@ -31,16 +31,11 @@ async def test_admins_only_see_their_own_org(client):
     assert client_admin.status_code == 201, client_admin.text
     assert client_admin.json()["user"]["isAdmin"] is True
 
-    p2p_view = await client.get("/v1/admin/learners", headers=admin_headers)
-    p2p_emails = {row["email"] for row in p2p_view.json()["learners"]}
+    p2p_emails = await _all_learner_emails(client, admin_headers)
     assert "p2p-learner@p2psofttek.com" in p2p_emails
     assert "acme-admin@client.com" not in p2p_emails
 
-    client_view = await client.get(
-        "/v1/admin/learners",
-        headers={"Authorization": f"Bearer {client_admin.json()['token']}"},
-    )
-    client_emails = {row["email"] for row in client_view.json()["learners"]}
+    client_emails = await _all_learner_emails(client, {"Authorization": f"Bearer {client_admin.json()['token']}"})
     assert client_emails == {"acme-admin@client.com"}
 
     bad = await client.post(
@@ -53,3 +48,16 @@ async def test_admins_only_see_their_own_org(client):
         },
     )
     assert bad.status_code == 404
+
+
+async def _all_learner_emails(client, headers) -> set[str]:
+    emails: set[str] = set()
+    offset = 0
+    while True:
+        page = await client.get(f"/v1/admin/learners?limit=100&offset={offset}", headers=headers)
+        assert page.status_code == 200, page.text
+        rows = page.json()["learners"]
+        emails.update(row["email"] for row in rows)
+        if len(rows) < 100:
+            return emails
+        offset += 100
