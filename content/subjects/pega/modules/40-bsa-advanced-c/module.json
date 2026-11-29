@@ -1,0 +1,13 @@
+{
+  "id": "bsa-advanced-c",
+  "title": "BSA month 2 checkpoints",
+  "summary": "Friday checks and the advanced final.",
+  "status": "published",
+  "lessons": [
+    "bsa-m2-friday-room",
+    "bsa-m2-friday-exception",
+    "bsa-m2-friday-measure",
+    "bsa-m2-friday-cutover",
+    "pega-bsa-advanced-final"
+  ]
+}
