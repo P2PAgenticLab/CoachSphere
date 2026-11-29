@@ -66,5 +66,5 @@ test("sign up, intake, plan, quiz, dashboard, and certificate", async ({ page, r
   await expect(page.getByRole("heading", { name: "Certificate check" })).toBeVisible();
   await expect(page.getByRole("heading", { name: /Pega BSA/ })).toBeVisible();
   await expect(page.getByText("Issued by P2P Softtek LLC")).toBeVisible();
-  await expect(page.getByText(/80 percent/)).toBeVisible();
+  await expect(page.getByText(/80 percent ·/)).toBeVisible();
 });
