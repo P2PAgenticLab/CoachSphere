@@ -20,6 +20,7 @@ class User(Base):
     org_id: Mapped[str | None] = mapped_column(String(36), ForeignKey("organizations.id"), nullable=True)
     cohort_id: Mapped[str | None] = mapped_column(String(36), ForeignKey("cohorts.id"), nullable=True)
     leaderboard_opt_in: Mapped[bool] = mapped_column(Boolean, default=False)
+    is_mentor: Mapped[bool] = mapped_column(Boolean, default=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
 
@@ -59,6 +60,27 @@ class OrgLesson(Base):
     summary: Mapped[str] = mapped_column(String(400))
     body: Mapped[str] = mapped_column(Text)
     quiz: Mapped[dict] = mapped_column(JSON)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class MentorAssignment(Base):
+    __tablename__ = "mentor_assignments"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
+    org_id: Mapped[str] = mapped_column(String(36), ForeignKey("organizations.id"), index=True)
+    mentor_id: Mapped[str] = mapped_column(String(36), ForeignKey("users.id"), index=True)
+    learner_id: Mapped[str] = mapped_column(String(36), ForeignKey("users.id"), index=True)
+
+
+class MentorComment(Base):
+    __tablename__ = "mentor_comments"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
+    org_id: Mapped[str] = mapped_column(String(36), ForeignKey("organizations.id"))
+    mentor_id: Mapped[str] = mapped_column(String(36), ForeignKey("users.id"))
+    learner_id: Mapped[str] = mapped_column(String(36), ForeignKey("users.id"), index=True)
+    target: Mapped[str] = mapped_column(String(20))
+    body: Mapped[str] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
 

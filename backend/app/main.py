@@ -18,6 +18,7 @@ from app.models import User
 from app.security import current_admin
 from app.routers.accounts import router as accounts_router
 from app.routers.capstones import router as capstones_router
+from app.routers.mentors import router as mentors_router
 from app.routers.gaps import router as gaps_router
 from app.routers.content_admin import router as content_admin_router
 from app.routers.interview import router as interview_router
@@ -66,6 +67,7 @@ app.add_middleware(
 app.add_middleware(RequestIdMiddleware)
 app.include_router(accounts_router)
 app.include_router(capstones_router)
+app.include_router(mentors_router)
 app.include_router(gaps_router)
 app.include_router(content_admin_router)
 app.include_router(interview_router)

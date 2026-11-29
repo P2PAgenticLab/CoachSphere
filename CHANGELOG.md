@@ -66,3 +66,4 @@
 - CI runs npm audit, pip-audit, and bandit, and scans the tree for credential shapes. Dependabot opens weekly update checks. PyJWT is bumped to 2.15.0. Pytest and Starlette stay pinned, with those advisories listed in backend/security-ignore.txt.
 - The active sprint plan can be downloaded as an iCalendar file with one all-day event per study day.
 - Each of Python, Pega BSA, Pega CSA, Agentic AI, Cloud/DevOps, and dbt has a capstone brief and rubric. A link or write-up is reviewed in demo mode, or by a model when one is configured. A passing capstone is averaged into that track's certificate.
+- An organization admin can name a mentor and assign learners in that organization. The mentor can see those learners and comment on a plan or a capstone.
