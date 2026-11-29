@@ -42,6 +42,7 @@ class Settings(BaseSettings):
     smtp_username: str = ""
     smtp_password: str = ""
     smtp_from: str = ""
+    auth_link_rate_limit: int = 20
 
     @property
     def cors_origin_list(self) -> list[str]:

@@ -107,6 +107,11 @@ export function AuthScreen({ mode, invite }: { mode: "signup" | "login"; invite?
             <p className="text-muted">{linkedin?.message ?? "Checking LinkedIn sign-in…"}</p>
           )}
           <p>
+            <Link href="/forgot" className="font-semibold text-copper-deep">
+              Forgot password
+            </Link>
+          </p>
+          <p>
             <Link href="/intake" className="font-semibold text-copper-deep">
               Paste a profile instead
             </Link>
