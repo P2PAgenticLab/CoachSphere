@@ -26,3 +26,6 @@
 - agentic-learning-app-builder: a new lesson has one worked example and a ten-question quiz; the coach quotes that section and says it is not the key.
 - agentic-app-architect: a worked-example request is its own intent and does not include the answer key.
 - senior-software-engineer: a published Python lesson needs two coding labs, and the module's lesson-id test includes the new id.
+- agentic-learning-app-builder: the plan says to read the worked example before the quiz, and that sentence stays visible.
+- nextjs-react-architect: show a task instruction and its lesson link together.
+- senior-software-engineer: when a screen can hide a plan sentence, test the screen.
