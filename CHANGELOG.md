@@ -165,3 +165,4 @@
 - Playwright reads E2E_WEB_URL and E2E_API_URL. When both are set, the suite talks to that deployment and does not start local servers. A failed migration job prints its Cloud Run logs.
 - Playwright opens Forgot password from the sign-in page, follows the dev reset link, and signs in with the new password after email verification.
 - The Cloud Run migrate job runs only when DEPLOY_DB=postgres. SQLite migrations run in the API process, and Alembic creates the database directory when it is missing.
+- Rate-limit responses include Retry-After: 60. The counter is still per API process.
