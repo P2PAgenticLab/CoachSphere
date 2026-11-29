@@ -16,6 +16,7 @@ from app.guard import injection_reason
 from app.llm import coaching_mode, get_llm, record_usage, tokens_used_today, usage_summary
 from app.memory import memory_text
 from app.models import LlmUsage, User
+from app.rate_limit import allow
 from app.security import current_admin, current_user
 
 router = APIRouter(prefix="/v1")
@@ -155,7 +156,14 @@ def _chunks(text: str, size: int = 24) -> list[str]:
 
 
 @router.post("/coach/chat")
-async def coach_chat(body: ChatIn, user: User = Depends(current_user), db: AsyncSession = Depends(get_db)) -> StreamingResponse:
+async def coach_chat(
+    body: ChatIn,
+    user: User = Depends(current_user),
+    db: AsyncSession = Depends(get_db),
+) -> StreamingResponse:
+    settings = get_settings()
+    if not allow(f"chat:{user.id}", settings.chat_rate_limit):
+        raise HTTPException(status_code=429, detail="Too many coach messages. Wait a minute and try again.")
     if body.trackId not in {"employee", "client", "student"}:
         raise HTTPException(status_code=422, detail="Choose a learner track.")
     reason = injection_reason(body.message)

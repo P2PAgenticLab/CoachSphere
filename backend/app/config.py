@@ -10,6 +10,9 @@ class Settings(BaseSettings):
     env: str = "development"
     port: int = 8080
     login_rate_limit: int = 20
+    signup_rate_limit: int = 40
+    chat_rate_limit: int = 30
+    quiz_rate_limit: int = 60
     database_url: str = "sqlite+aiosqlite:///./data/coachsphere.sqlite"
     jwt_secret: str = "dev-only-change-me"
     admin_emails: str = ""

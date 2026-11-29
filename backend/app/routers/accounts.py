@@ -122,12 +122,15 @@ def _normalize_email(email: str) -> str:
 
 
 @router.post("/auth/signup", status_code=201)
-async def signup(body: SignupIn, response: Response, db: AsyncSession = Depends(get_db)) -> dict:
+async def signup(body: SignupIn, request: Request, response: Response, db: AsyncSession = Depends(get_db)) -> dict:
+    settings = get_settings()
+    client_host = request.client.host if request.client else "unknown"
+    if not allow(f"signup:{client_host}", settings.signup_rate_limit):
+        raise HTTPException(status_code=429, detail="Too many signup attempts. Wait a minute and try again.")
     email = _normalize_email(body.email)
     existing = await db.scalar(select(User).where(User.email == email))
     if existing is not None:
         raise HTTPException(status_code=409, detail="An account with that email already exists")
-    settings = get_settings()
     from app.routers.orgs import membership_for_signup
 
     org_id, cohort_id, invite_admin = await membership_for_signup(db, body.invite)
@@ -365,7 +368,14 @@ async def plan_calendar(user: User = Depends(current_user), db: AsyncSession = D
 
 
 @router.post("/me/quizzes", status_code=201)
-async def save_quiz(body: QuizIn, user: User = Depends(current_user), db: AsyncSession = Depends(get_db)) -> dict:
+async def save_quiz(
+    body: QuizIn,
+    user: User = Depends(current_user),
+    db: AsyncSession = Depends(get_db),
+) -> dict:
+    settings = get_settings()
+    if not allow(f"quiz:{user.id}", settings.quiz_rate_limit):
+        raise HTTPException(status_code=429, detail="Too many quiz submissions. Wait a minute and try again.")
     if body.correct > body.total:
         raise HTTPException(status_code=422, detail="Correct answers cannot exceed the total")
     result = QuizResult(
