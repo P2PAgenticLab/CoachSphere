@@ -1,6 +1,5 @@
 import { expect, test } from "@playwright/test";
-
-const api = "http://127.0.0.1:8092";
+import { apiBase as api } from "./targets";
 
 test("a learner can export data and delete the account", async ({ page, request }) => {
   const email = `privacy-${Date.now()}@p2psofttek.com`;

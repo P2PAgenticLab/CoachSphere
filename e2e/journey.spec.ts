@@ -1,6 +1,5 @@
 import { expect, test } from "@playwright/test";
-
-const api = "http://127.0.0.1:8092";
+import { apiBase as api } from "./targets";
 
 test("sign up, intake, plan, quiz, dashboard, and certificate", async ({ page, request }) => {
   const email = `e2e-${Date.now()}@p2psofttek.com`;
