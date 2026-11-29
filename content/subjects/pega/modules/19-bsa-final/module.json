@@ -1,0 +1,9 @@
+{
+  "id": "bsa-final",
+  "title": "BSA final",
+  "summary": "One case, one scope line, one deciding field.",
+  "status": "published",
+  "lessons": [
+    "pega-bsa-final"
+  ]
+}

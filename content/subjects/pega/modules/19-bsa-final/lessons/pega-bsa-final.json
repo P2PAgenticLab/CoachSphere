@@ -1,0 +1,248 @@
+{
+  "id": "pega-bsa-final",
+  "title": "Pega BSA final",
+  "summary": "The final is one case trace, one scope boundary, and the field that chose the path.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Say what passed before you add scope",
+    "Leave a note someone else can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "pega-cpba"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name what passed and what is still out.",
+    "client": "A reviewer should rerun the check without you in the room.",
+    "student": "Define it, then one example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "bsaf-1",
+        "type": "multiple_choice",
+        "prompt": "What does the BSA final refuse to be?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A tour of App Studio"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it where nobody can test it"
+          },
+          {
+            "id": "d",
+            "text": "Copy a template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "It is a trace, a field, and a non-goal."
+      },
+      {
+        "id": "bsaf-2",
+        "type": "multiple_choice",
+        "prompt": "Whose words are the stage names?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The business's words from the note"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it where nobody can test it"
+          },
+          {
+            "id": "d",
+            "text": "Copy a template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A template stage you cannot point to is wrong."
+      },
+      {
+        "id": "bsaf-3",
+        "type": "multiple_choice",
+        "prompt": "What does the deciding field need?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Allowed values and the stage each value selects"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it where nobody can test it"
+          },
+          {
+            "id": "d",
+            "text": "Copy a template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A blank value needs a wait."
+      },
+      {
+        "id": "bsaf-4",
+        "type": "multiple_choice",
+        "prompt": "What kind of non-goal passes?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A specific system or queue the note never mentioned"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it where nobody can test it"
+          },
+          {
+            "id": "d",
+            "text": "Copy a template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "'Integrations later' is too vague."
+      },
+      {
+        "id": "bsaf-5",
+        "type": "multiple_choice",
+        "prompt": "When does the final fail on scope?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When every idea becomes scope"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it where nobody can test it"
+          },
+          {
+            "id": "d",
+            "text": "Copy a template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The boundary is part of the answer."
+      },
+      {
+        "id": "bsaf-6",
+        "type": "multiple_choice",
+        "prompt": "What do you do with the Academy mission during the final?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Use it for vocabulary, then close it"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it where nobody can test it"
+          },
+          {
+            "id": "d",
+            "text": "Copy a template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The trace comes from the note."
+      },
+      {
+        "id": "bsaf-7",
+        "type": "multiple_choice",
+        "prompt": "How many products does the final ask for?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Three: stages, the field, and the non-goal"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it where nobody can test it"
+          },
+          {
+            "id": "d",
+            "text": "Copy a template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A studio screenshot is none of them."
+      },
+      {
+        "id": "bsaf-8",
+        "type": "multiple_choice",
+        "prompt": "What makes an extra stage acceptable?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A reason you can point to in the note"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Hide it where nobody can test it"
+          },
+          {
+            "id": "d",
+            "text": "Copy a template and stop"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Otherwise drop it."
+      },
+      {
+        "id": "bsaf-9",
+        "type": "short_answer",
+        "prompt": "What three products does the final demand?",
+        "rubric": "Stages, the deciding field, and a non-goal.",
+        "sampleAnswer": "Expected reply: Produce the stages, the field that chooses a branch, and a sentence you will not build.",
+        "keywords": [
+          "field",
+          "goal"
+        ],
+        "explanation": "Three products, not a tour."
+      },
+      {
+        "id": "bsaf-10",
+        "type": "short_answer",
+        "prompt": "Where do the stage names come from?",
+        "rubric": "The business note, not a template.",
+        "sampleAnswer": "Expected reply: Use the business's words from the note, not a template you cannot point to.",
+        "keywords": [
+          "note",
+          "template"
+        ],
+        "explanation": "Point at the note."
+      }
+    ]
+  }
+}
