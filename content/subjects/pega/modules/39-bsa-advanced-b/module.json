@@ -1,0 +1,16 @@
+{
+  "id": "bsa-advanced-b",
+  "title": "BSA month 2, second half",
+  "summary": "Duplicates, cutover, and what done means.",
+  "status": "published",
+  "lessons": [
+    "bsa-m2-duplicate",
+    "bsa-m2-audit",
+    "bsa-m2-cutover",
+    "bsa-m2-training",
+    "bsa-m2-measure",
+    "bsa-m2-change",
+    "bsa-m2-dependency",
+    "bsa-m2-done"
+  ]
+}
