@@ -54,6 +54,7 @@ export function toLessonSummary(lesson: Catalog["subjects"][number]["modules"][n
     durationMinutes: lesson.durationMinutes,
     exercise: lesson.exercise,
     checkpoint: lesson.checkpoint,
+    planMonth: lesson.planMonth,
     skillIds: lesson.skillIds,
     status: lesson.status,
     lab: lesson.lab,

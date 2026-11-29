@@ -167,3 +167,4 @@
 - The Cloud Run migrate job runs only when DEPLOY_DB=postgres. SQLite migrations run in the API process, and Alembic creates the database directory when it is missing.
 - The web image build leaves Playwright out of the Next.js typecheck. `.dockerignore` already omits the `e2e` directory.
 - ADR 0001 records the current architecture and the top five risks. Pull requests use a four-level review checklist.
+- The plan Goal list is the nine role plans, grouped by subject. Month 2 is listed only after that role's month 1 certificate, and the default is the intake target role.
