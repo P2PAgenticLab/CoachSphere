@@ -1,0 +1,248 @@
+{
+  "id": "csa-data-page-scope",
+  "title": "Scope a data page",
+  "summary": "A data page says who can see it, how fresh it is, and what a miss returns.",
+  "durationMinutes": 40,
+  "objectives": [
+    "State the check before you add code",
+    "Leave a failure someone else can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "pega-data-model"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name the check and what you will not ship this week.",
+    "client": "A reviewer should rerun the check without you.",
+    "student": "Define it, then one example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "dpage-1",
+        "type": "multiple_choice",
+        "prompt": "What drives node, requestor, or thread?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Who shares the data and how long it lives"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Print it and trust the log"
+          },
+          {
+            "id": "d",
+            "text": "Copy the first example"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The wizard default is not a reason."
+      },
+      {
+        "id": "dpage-2",
+        "type": "multiple_choice",
+        "prompt": "What is freshness?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A time or an event you can say"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Print it and trust the log"
+          },
+          {
+            "id": "d",
+            "text": "Copy the first example"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A day-long cache is wrong for an hourly price."
+      },
+      {
+        "id": "dpage-3",
+        "type": "multiple_choice",
+        "prompt": "What is wrong with one empty page for every miss?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The case cannot tell a timeout from no rows"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Print it and trust the log"
+          },
+          {
+            "id": "d",
+            "text": "Copy the first example"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Those misses are different."
+      },
+      {
+        "id": "dpage-4",
+        "type": "multiple_choice",
+        "prompt": "What keeps two customers apart?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A parameter such as customer id, checked with two ids"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Print it and trust the log"
+          },
+          {
+            "id": "d",
+            "text": "Copy the first example"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A page that mixes rows is wrong."
+      },
+      {
+        "id": "dpage-5",
+        "type": "multiple_choice",
+        "prompt": "Where is the security boundary?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The scope and the load rule"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Print it and trust the log"
+          },
+          {
+            "id": "d",
+            "text": "Copy the first example"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Not a hidden clipboard property."
+      },
+      {
+        "id": "dpage-6",
+        "type": "multiple_choice",
+        "prompt": "What do you say in the same sentence as the page name?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The refresh"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Print it and trust the log"
+          },
+          {
+            "id": "d",
+            "text": "Copy the first example"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Otherwise freshness is a guess."
+      },
+      {
+        "id": "dpage-7",
+        "type": "multiple_choice",
+        "prompt": "What test uses two ids?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The test that they do not mix"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Print it and trust the log"
+          },
+          {
+            "id": "d",
+            "text": "Copy the first example"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "One id cannot show a leak."
+      },
+      {
+        "id": "dpage-8",
+        "type": "multiple_choice",
+        "prompt": "What should a timeout do?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Return a result the case can stop on"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Print it and trust the log"
+          },
+          {
+            "id": "d",
+            "text": "Copy the first example"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "An empty success lets the case continue."
+      },
+      {
+        "id": "dpage-9",
+        "type": "short_answer",
+        "prompt": "What three choices are the scope of a data page?",
+        "rubric": "Node, requestor, or thread.",
+        "sampleAnswer": "Expected reply: Choose node, requestor, or thread based on who shares the data.",
+        "keywords": [
+          "requestor",
+          "thread"
+        ],
+        "explanation": "The default is not a reason."
+      },
+      {
+        "id": "dpage-10",
+        "type": "short_answer",
+        "prompt": "What does a two-id test prove?",
+        "rubric": "Rows for one customer do not appear for the other.",
+        "sampleAnswer": "Expected reply: Two ids prove the rows do not mix.",
+        "keywords": [
+          "ids",
+          "mix"
+        ],
+        "explanation": "One id cannot show the leak."
+      }
+    ]
+  }
+}

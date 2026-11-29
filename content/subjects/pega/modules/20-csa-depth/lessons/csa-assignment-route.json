@@ -1,0 +1,248 @@
+{
+  "id": "csa-assignment-route",
+  "title": "Route an assignment on purpose",
+  "summary": "An assignment names the queue, the urgency, and what done means.",
+  "durationMinutes": 40,
+  "objectives": [
+    "State the check before you add code",
+    "Leave a failure someone else can rerun"
+  ],
+  "exercise": true,
+  "checkpoint": false,
+  "skillIds": [
+    "pega-case-management"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P delivery, name the check and what you will not ship this week.",
+    "client": "A reviewer should rerun the check without you.",
+    "student": "Define it, then one example."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "route-1",
+        "type": "multiple_choice",
+        "prompt": "Why that queue?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The team or skill that owns the step"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Print it and trust the log"
+          },
+          {
+            "id": "d",
+            "text": "Copy the first example"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The creator is not the default owner."
+      },
+      {
+        "id": "route-2",
+        "type": "multiple_choice",
+        "prompt": "When do you set a goal time?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When the business named the number"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Print it and trust the log"
+          },
+          {
+            "id": "d",
+            "text": "Copy the first example"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "An invented four-hour goal is not a design."
+      },
+      {
+        "id": "route-3",
+        "type": "multiple_choice",
+        "prompt": "What completes an assignment?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A field or a flow action the user submits"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Print it and trust the log"
+          },
+          {
+            "id": "d",
+            "text": "Copy the first example"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "'They will know' is not a condition."
+      },
+      {
+        "id": "route-4",
+        "type": "multiple_choice",
+        "prompt": "When may the route return to the creator?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Only when the creator is the owner, and you say so"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Print it and trust the log"
+          },
+          {
+            "id": "d",
+            "text": "Copy the first example"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Otherwise you hid the real owner."
+      },
+      {
+        "id": "route-5",
+        "type": "multiple_choice",
+        "prompt": "What is the review of a route?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "One case into the queue and out"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Print it and trust the log"
+          },
+          {
+            "id": "d",
+            "text": "Copy the first example"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Who had it, what they submitted, where it went."
+      },
+      {
+        "id": "route-6",
+        "type": "multiple_choice",
+        "prompt": "What do you write if you were not given a goal?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "An assumption, and leave the goal blank"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Print it and trust the log"
+          },
+          {
+            "id": "d",
+            "text": "Copy the first example"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Do not fill the field to look finished."
+      },
+      {
+        "id": "route-7",
+        "type": "multiple_choice",
+        "prompt": "What sits next to the route?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The reason"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Print it and trust the log"
+          },
+          {
+            "id": "d",
+            "text": "Copy the first example"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A route without a reason will be 'fixed' later by accident."
+      },
+      {
+        "id": "route-8",
+        "type": "multiple_choice",
+        "prompt": "What is not a done condition?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A hope that the user knows"
+          },
+          {
+            "id": "b",
+            "text": "Skip the check"
+          },
+          {
+            "id": "c",
+            "text": "Print it and trust the log"
+          },
+          {
+            "id": "d",
+            "text": "Copy the first example"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Name the action."
+      },
+      {
+        "id": "route-9",
+        "type": "short_answer",
+        "prompt": "What three facts does a route need?",
+        "rubric": "The queue, the reason, and the completing action.",
+        "sampleAnswer": "Expected reply: Name the queue, why that queue, and the action that completes the assignment.",
+        "keywords": [
+          "queue",
+          "action"
+        ],
+        "explanation": "The reason is the middle fact."
+      },
+      {
+        "id": "route-10",
+        "type": "short_answer",
+        "prompt": "What do you do with a goal time you were not given?",
+        "rubric": "Leave it blank and log the assumption.",
+        "sampleAnswer": "Expected reply: Leave the goal blank and write the assumption.",
+        "keywords": [
+          "blank",
+          "assumption"
+        ],
+        "explanation": "Do not invent the number."
+      }
+    ]
+  }
+}
