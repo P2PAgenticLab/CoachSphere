@@ -350,6 +350,10 @@
       {
         "subjectId": "python",
         "lessonId": "fastapi-service"
+      },
+      {
+        "subjectId": "python",
+        "lessonId": "fastapi-capstone"
       }
     ],
     "resources": [
@@ -2146,7 +2150,16 @@
       "connect rest",
       "connector"
     ],
-    "recommendedLessons": [],
+    "recommendedLessons": [
+      {
+        "subjectId": "pega",
+        "lessonId": "queue-processors"
+      },
+      {
+        "subjectId": "pega",
+        "lessonId": "job-schedulers"
+      }
+    ],
     "resources": [
       "https://academy.pega.com/"
     ],

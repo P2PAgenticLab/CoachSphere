@@ -1,0 +1,247 @@
+{
+  "id": "job-schedulers",
+  "title": "Job schedulers",
+  "summary": "A job scheduler runs a recurring integration on a clock, with a window and a failure you can find.",
+  "durationMinutes": 30,
+  "objectives": [
+    "Name the contract before the implementation",
+    "Point at the test or the failure path"
+  ],
+  "exercise": true,
+  "skillIds": [
+    "pega-integrations"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P review, say what the function returns and which test would fail a bad row.",
+    "client": "Your team should be able to name the contract and the failure you refuse to hide.",
+    "student": "An interview answer names the return value or the queue, not a slogan."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "job-schedulers-1",
+        "type": "multiple_choice",
+        "prompt": "When is a job scheduler the right trigger?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "When the clock should start the work, not a user click"
+          },
+          {
+            "id": "b",
+            "text": "When the user is waiting on the screen"
+          },
+          {
+            "id": "c",
+            "text": "When you want to hide a failure"
+          },
+          {
+            "id": "d",
+            "text": "When the connector should run as administrator"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The clock is the trigger. A waiting user wants a queue."
+      },
+      {
+        "id": "job-schedulers-2",
+        "type": "multiple_choice",
+        "prompt": "Why give the job a window?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "So a run ends before the next one starts"
+          },
+          {
+            "id": "b",
+            "text": "So the job can run for days"
+          },
+          {
+            "id": "c",
+            "text": "So access can be public"
+          },
+          {
+            "id": "d",
+            "text": "So the queue is skipped"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "An open-ended run collides with the next one."
+      },
+      {
+        "id": "job-schedulers-3",
+        "type": "multiple_choice",
+        "prompt": "Who should the scheduled job run as?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A service requestor that cannot edit rules"
+          },
+          {
+            "id": "b",
+            "text": "The administrator access group"
+          },
+          {
+            "id": "c",
+            "text": "The last user who logged in"
+          },
+          {
+            "id": "d",
+            "text": "Public"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Schedule the integration access, not admin."
+      },
+      {
+        "id": "job-schedulers-4",
+        "type": "multiple_choice",
+        "prompt": "A second run of the same file should do what?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Not double the count"
+          },
+          {
+            "id": "b",
+            "text": "Insert another copy"
+          },
+          {
+            "id": "c",
+            "text": "Delete the case"
+          },
+          {
+            "id": "d",
+            "text": "Grant a new role"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The job must be idempotent."
+      },
+      {
+        "id": "job-schedulers-5",
+        "type": "multiple_choice",
+        "prompt": "Where should a failed job be visible?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "In a log or case a person can find after the node log rotates"
+          },
+          {
+            "id": "b",
+            "text": "Only in a transient node log"
+          },
+          {
+            "id": "c",
+            "text": "Nowhere, if the request already returned"
+          },
+          {
+            "id": "d",
+            "text": "In the user's browser"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The failure has to outlive the node log."
+      },
+      {
+        "id": "job-schedulers-6",
+        "type": "multiple_choice",
+        "prompt": "A user waiting on a slow partner should use what?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A queue processor"
+          },
+          {
+            "id": "b",
+            "text": "A job scheduler at midnight"
+          },
+          {
+            "id": "c",
+            "text": "An administrator session"
+          },
+          {
+            "id": "d",
+            "text": "A second overlapping job"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Waiting work is a queue. Clock work is a schedule."
+      },
+      {
+        "id": "job-schedulers-7",
+        "type": "multiple_choice",
+        "prompt": "What does the scheduler not do for you?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Deduplicate a file you insert twice"
+          },
+          {
+            "id": "b",
+            "text": "Start the activity"
+          },
+          {
+            "id": "c",
+            "text": "Use the access you configured"
+          },
+          {
+            "id": "d",
+            "text": "Honor the clock"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "You own the key and the second-run behavior."
+      },
+      {
+        "id": "job-schedulers-8",
+        "type": "multiple_choice",
+        "prompt": "What belongs in the design sentence?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The clock, the access, and when it stops"
+          },
+          {
+            "id": "b",
+            "text": "Only the activity name"
+          },
+          {
+            "id": "c",
+            "text": "The production password"
+          },
+          {
+            "id": "d",
+            "text": "The screen list"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Clock, access, and the window."
+      },
+      {
+        "id": "job-schedulers-9",
+        "type": "short_answer",
+        "prompt": "What should a second overlapping run do?",
+        "rubric": "The answer names the decision and uses both keywords.",
+        "sampleAnswer": "A second overlapping run should wait, skip, or be refused so two runs do not fight over the same rows.",
+        "keywords": [
+          "second",
+          "run"
+        ],
+        "explanation": "A second overlapping run should wait, skip, or be refused so two runs do not fight over the same rows."
+      },
+      {
+        "id": "job-schedulers-10",
+        "type": "short_answer",
+        "prompt": "Who runs the scheduled job?",
+        "rubric": "The answer names the decision and uses both keywords.",
+        "sampleAnswer": "A service requestor with the integration access runs the job, not the administrator access group.",
+        "keywords": [
+          "service",
+          "access"
+        ],
+        "explanation": "A service requestor with the integration access runs the job, not the administrator access group."
+      }
+    ]
+  }
+}

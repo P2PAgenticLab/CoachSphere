@@ -1,0 +1,247 @@
+{
+  "id": "queue-processors",
+  "title": "Queue processors",
+  "summary": "A queue processor runs work off the request, with a failure you can see and retry.",
+  "durationMinutes": 30,
+  "objectives": [
+    "Name the contract before the implementation",
+    "Point at the test or the failure path"
+  ],
+  "exercise": true,
+  "skillIds": [
+    "pega-integrations"
+  ],
+  "trackNotes": {
+    "employee": "On a P2P review, say what the function returns and which test would fail a bad row.",
+    "client": "Your team should be able to name the contract and the failure you refuse to hide.",
+    "student": "An interview answer names the return value or the queue, not a slogan."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "queue-processors-1",
+        "type": "multiple_choice",
+        "prompt": "Why move a slow connector to a queue processor?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "So the user request can return while the call runs later"
+          },
+          {
+            "id": "b",
+            "text": "So the connector is skipped"
+          },
+          {
+            "id": "c",
+            "text": "So retries are impossible"
+          },
+          {
+            "id": "d",
+            "text": "So the case is deleted"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The request should not wait on the partner."
+      },
+      {
+        "id": "queue-processors-2",
+        "type": "multiple_choice",
+        "prompt": "What is wrong with an infinite retry?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The queue fills and the case never shows the failure"
+          },
+          {
+            "id": "b",
+            "text": "The request stays open"
+          },
+          {
+            "id": "c",
+            "text": "The access group shrinks"
+          },
+          {
+            "id": "d",
+            "text": "The message gets smaller"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A limit makes the failure visible."
+      },
+      {
+        "id": "queue-processors-3",
+        "type": "multiple_choice",
+        "prompt": "Two messages for one case should do what?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Run in an order you configured, not race"
+          },
+          {
+            "id": "b",
+            "text": "Always run in parallel"
+          },
+          {
+            "id": "c",
+            "text": "Drop the second"
+          },
+          {
+            "id": "d",
+            "text": "Grant admin to finish faster"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Serialize work for one case when order matters."
+      },
+      {
+        "id": "queue-processors-4",
+        "type": "multiple_choice",
+        "prompt": "What belongs in the message?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "An identifier the processor can load"
+          },
+          {
+            "id": "b",
+            "text": "Every clipboard page"
+          },
+          {
+            "id": "c",
+            "text": "The administrator password"
+          },
+          {
+            "id": "d",
+            "text": "The user's browser session"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A small contract stays current."
+      },
+      {
+        "id": "queue-processors-5",
+        "type": "multiple_choice",
+        "prompt": "Who should the processor run as?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "A service requestor with the access the call needs"
+          },
+          {
+            "id": "b",
+            "text": "The administrator access group"
+          },
+          {
+            "id": "c",
+            "text": "Whichever operator is logged in"
+          },
+          {
+            "id": "d",
+            "text": "Public"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Do not widen access to make the call work."
+      },
+      {
+        "id": "queue-processors-6",
+        "type": "multiple_choice",
+        "prompt": "After the retry limit, the case should do what?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Show the failure"
+          },
+          {
+            "id": "b",
+            "text": "Stay on the happy-path status"
+          },
+          {
+            "id": "c",
+            "text": "Delete the queue"
+          },
+          {
+            "id": "d",
+            "text": "Retry forever in the background"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The status is how a person sees the failure."
+      },
+      {
+        "id": "queue-processors-7",
+        "type": "multiple_choice",
+        "prompt": "A fat message copied an hour ago is risky because?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The case may have changed"
+          },
+          {
+            "id": "b",
+            "text": "Queues cannot store strings"
+          },
+          {
+            "id": "c",
+            "text": "The processor cannot read the case"
+          },
+          {
+            "id": "d",
+            "text": "Retries require a fat message"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Load the current case unless the snapshot is the contract."
+      },
+      {
+        "id": "queue-processors-8",
+        "type": "multiple_choice",
+        "prompt": "The user request should return when?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "After the message is queued"
+          },
+          {
+            "id": "b",
+            "text": "After the partner responds"
+          },
+          {
+            "id": "c",
+            "text": "After every retry"
+          },
+          {
+            "id": "d",
+            "text": "Never, if a queue is used"
+          }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Queue, then return."
+      },
+      {
+        "id": "queue-processors-9",
+        "type": "short_answer",
+        "prompt": "What limit do you name on a queued connector?",
+        "rubric": "The answer names the decision and uses both keywords.",
+        "sampleAnswer": "Name the retry limit, and show a failure status when that limit is spent.",
+        "keywords": [
+          "retry",
+          "failure"
+        ],
+        "explanation": "Name the retry limit, and show a failure status when that limit is spent."
+      },
+      {
+        "id": "queue-processors-10",
+        "type": "short_answer",
+        "prompt": "What should the message carry?",
+        "rubric": "The answer names the decision and uses both keywords.",
+        "sampleAnswer": "The message should carry an identifier the processor can load, not a full copy of the case.",
+        "keywords": [
+          "identifier",
+          "case"
+        ],
+        "explanation": "The message should carry an identifier the processor can load, not a full copy of the case."
+      }
+    ]
+  }
+}

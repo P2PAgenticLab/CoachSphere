@@ -6,6 +6,8 @@
   "lessons": [
     "rest-connectors",
     "checkpoint-integrations",
-    "connector-failure-practice"
+    "connector-failure-practice",
+    "queue-processors",
+    "job-schedulers"
   ]
 }
