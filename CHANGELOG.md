@@ -101,3 +101,4 @@
 - Pega BSA adds lessons on slicing a user story and keeping an assumption log. Each has a 10-question bank and a Pega Academy link.
 - Pega BSA adds lessons on the App Studio boundary and Constellation vocabulary. Each has a 10-question bank and a Pega Academy link.
 - Pega BSA adds Friday checkpoints for one case trace and the scope line. Each has a 10-question bank and a Pega Academy link.
+- Pega BSA adds a final that asks for one case, the deciding field, and a non-goal. The lesson has a 10-question bank and a Pega Academy link.
