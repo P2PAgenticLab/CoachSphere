@@ -2,9 +2,10 @@ from datetime import datetime, timedelta, timezone
 
 from sqlalchemy import select
 
+from app import db
 from app.assessments import get_assessment
-from app.db import _sessionmaker, init_db
-from app.models import AssessmentAttempt, User
+from app.db import dispose_db, init_db
+from app.models import AssessmentAttempt
 from tests.conftest import signup
 
 BSA = "pega-bsa-assessment"
@@ -15,21 +16,14 @@ def _headers(account: dict) -> dict:
 
 
 async def _make_admin(client, email: str, name: str) -> dict:
-    """Sign up and promote in the database.
+    """Sign up with an address on the test ADMIN_EMAILS list.
 
-    Every address in the test ADMIN_EMAILS list already belongs to another
-    test file, and the database is shared across the session, so these tests
-    promote their own users instead of spending a listed address.
+    Signup itself grants admin to listed addresses, the same pattern every
+    other test file uses. Promoting through the global sessionmaker instead
+    breaks on Postgres: the engine's asyncpg connections stay bound to the
+    event loop that created them, and each test module runs on a new loop.
     """
-    account = await signup(client, email, name=name)
-    init_db()
-    assert _sessionmaker is not None
-    async with _sessionmaker() as session:
-        user = await session.scalar(select(User).where(User.email == email))
-        assert user is not None
-        user.is_admin = True
-        await session.commit()
-    return account
+    return await signup(client, email, name=name)
 
 
 def _perfect_answers(assessment_id: str) -> dict:
@@ -140,9 +134,13 @@ async def test_a_submitted_attempt_cannot_be_resubmitted(client):
 async def test_a_late_submission_is_scored_but_cannot_pass(client):
     learner = await signup(client, "assess-late@p2psofttek.com")
     started = await _start(client, learner)
+    # Rebind the engine to this test's event loop before touching the
+    # database directly; on Postgres the pooled asyncpg connections belong
+    # to the loop that created them (see test_engine_loops.py).
+    await dispose_db()
     init_db()
-    assert _sessionmaker is not None
-    async with _sessionmaker() as session:
+    assert db._sessionmaker is not None
+    async with db._sessionmaker() as session:
         attempt = await session.scalar(select(AssessmentAttempt).where(AssessmentAttempt.id == started["attemptId"]))
         assert attempt is not None
         attempt.started_at = datetime.now(timezone.utc) - timedelta(hours=2)
