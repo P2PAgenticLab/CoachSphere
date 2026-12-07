@@ -5,6 +5,7 @@
   "status": "published",
   "lessons": [
     "bsa-outcome-first",
-    "bsa-happy-path"
+    "bsa-happy-path",
+    "bsa-case-onepager"
   ]
 }
