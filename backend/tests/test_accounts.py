@@ -1,3 +1,5 @@
+from datetime import date, timedelta
+
 from sqlalchemy import select
 
 from app.db import init_db
@@ -70,20 +72,25 @@ async def test_dashboard_rolls_up_plan_quizzes_and_study_time(client):
         },
     )
     assert plan.status_code == 201
+    # Streak is counted back from today, so the quiz and study dates must be
+    # relative to the run date — fixed calendar dates go stale and the
+    # streak assertion below starts failing a week later.
+    today = date.today()
+    yesterday = today - timedelta(days=1)
     await client.post(
         "/v1/me/quizzes",
         headers=headers,
-        json={"topic": "case design", "correct": 10, "total": 10, "day_label": "Week 1 Monday", "taken_on": "2026-11-27"},
+        json={"topic": "case design", "correct": 10, "total": 10, "day_label": "Week 1 Monday", "taken_on": yesterday.isoformat()},
     )
     await client.post(
         "/v1/me/quizzes",
         headers=headers,
-        json={"topic": "case design", "correct": 2, "total": 10, "day_label": "Week 1 Tuesday", "taken_on": "2026-11-28"},
+        json={"topic": "case design", "correct": 2, "total": 10, "day_label": "Week 1 Tuesday", "taken_on": today.isoformat()},
     )
     await client.post(
         "/v1/me/study",
         headers=headers,
-        json={"topic": "case design", "minutes": 90, "studied_on": "2026-11-28"},
+        json={"topic": "case design", "minutes": 90, "studied_on": today.isoformat()},
     )
     board = (await client.get("/v1/me/dashboard", headers=headers)).json()
     assert board["planTitle"] == "4-week Pega BSA"
