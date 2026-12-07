@@ -16,7 +16,7 @@ from app.guard import injection_reason
 from app.llm import coaching_mode, get_llm, record_usage, tokens_used_today, usage_summary
 from app.memory import memory_text
 from app.models import LlmUsage, User
-from app.rate_limit import allow
+from app.rate_limit import allow, too_many
 from app.security import current_admin, current_user
 
 router = APIRouter(prefix="/v1")
@@ -103,7 +103,7 @@ async def _require_cap(db: AsyncSession, user: User) -> None:
     settings = get_settings()
     used = await tokens_used_today(db, user.id)
     if used >= settings.token_limit_per_day:
-        raise HTTPException(status_code=429, detail="Daily coaching token cap reached.")
+        raise too_many("Daily coaching token cap reached.")
 
 
 @router.post("/coach/plan")
@@ -163,7 +163,7 @@ async def coach_chat(
 ) -> StreamingResponse:
     settings = get_settings()
     if not allow(f"chat:{user.id}", settings.chat_rate_limit):
-        raise HTTPException(status_code=429, detail="Too many coach messages. Wait a minute and try again.")
+        raise too_many("Too many coach messages. Wait a minute and try again.")
     if body.trackId not in {"employee", "client", "student"}:
         raise HTTPException(status_code=422, detail="Choose a learner track.")
     reason = injection_reason(body.message)
