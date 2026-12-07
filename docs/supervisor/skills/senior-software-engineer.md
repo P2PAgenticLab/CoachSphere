@@ -37,6 +37,7 @@ Goal: write, review, and plan code that is clear, tested, and safe to merge. App
 - A published Python lesson needs the two coding labs the catalog loader requires. Add the new lesson id to the test that lists that module. Quiz prompts stay unique within the subject.
 - If a screen can hide a sentence the plan object contains, the test has to open that screen. A unit test of the object is not the learner-facing check.
 - When two lessons add coding labs in the same JSON file, keep both keys on rebase. Dropping one key makes that lesson fail catalog load.
+- If the lesson title is a prefix of a section heading, the heading locator needs an exact name. "Comprehensions" also matches "List comprehensions".
 
 ## Output
 Working code, tests, and a short note of risks or follow-ups. In review, a clear pass/fail with evidence (commands run, cases covered).
