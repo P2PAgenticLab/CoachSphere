@@ -16,6 +16,14 @@ _hasher = PasswordHasher()
 _bearer = HTTPBearer(auto_error=False)
 
 
+def require_runtime_secret(env: str, jwt_secret: str) -> None:
+    """Staging and production must not keep the published development secret."""
+    if env.lower() not in {"staging", "production"}:
+        return
+    if jwt_secret.strip() in {"", "dev-only-change-me"}:
+        raise RuntimeError("JWT_SECRET must be set to a unique value when ENV is staging or production")
+
+
 def hash_password(password: str) -> str:
     return _hasher.hash(password)
 

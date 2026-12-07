@@ -1,0 +1,149 @@
+{
+  "id": "constellation-views",
+  "title": "Constellation views",
+  "summary": "A view is the step's screen: the fields that step needs, and the actions that move the case.",
+  "durationMinutes": 40,
+  "objectives": [
+    "Put only the fields this step needs on the view",
+    "Keep an action on the assignment view"
+  ],
+  "exercise": false,
+  "checkpoint": false,
+  "skillIds": ["pega-ui"],
+  "trackNotes": {
+    "employee": "On a P2P delivery, an editable amount on a review view is a defect. The reviewer should not silently change the request.",
+    "client": "For your team, intake edits the request. Review reads it and records a decision.",
+    "student": "A hiring loop will ask what a Constellation view is bound to. The answer is the step, not a harness."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "constellation-views-1",
+        "type": "multiple_choice",
+        "prompt": "What is a Constellation view bound to?",
+        "choices": [
+          {"id": "a", "text": "The step a person is doing"},
+          {"id": "b", "text": "A harness layout grid"},
+          {"id": "c", "text": "The case id prefix"},
+          {"id": "d", "text": "An access role"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The view is the screen for that step. It is not a section dropped on a harness."
+      },
+      {
+        "id": "constellation-views-2",
+        "type": "multiple_choice",
+        "prompt": "Which fields belong on a view?",
+        "choices": [
+          {"id": "a", "text": "The fields this step's user needs"},
+          {"id": "b", "text": "Every property on the case type"},
+          {"id": "c", "text": "Only the case id"},
+          {"id": "d", "text": "The operator password"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A fraud reviewer does not need a marketing opt-in. Add a field because the step needs it."
+      },
+      {
+        "id": "constellation-views-3",
+        "type": "multiple_choice",
+        "prompt": "Why is the requested amount read-only on review?",
+        "choices": [
+          {"id": "a", "text": "A reviewer should not change the request without a record"},
+          {"id": "b", "text": "Constellation cannot show numbers"},
+          {"id": "c", "text": "Read-only fields skip the route"},
+          {"id": "d", "text": "The amount is a work queue"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Intake edits the request. Review reads it and records a decision."
+      },
+      {
+        "id": "constellation-views-4",
+        "type": "multiple_choice",
+        "prompt": "Where does Submit belong?",
+        "choices": [
+          {"id": "a", "text": "On the assignment view for that step"},
+          {"id": "b", "text": "On a read-only summary with no assignment"},
+          {"id": "c", "text": "On the case id"},
+          {"id": "d", "text": "On a data page"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The action moves the case. It belongs where a person owns the step."
+      },
+      {
+        "id": "constellation-views-5",
+        "type": "multiple_choice",
+        "prompt": "What is a partial view for?",
+        "choices": [
+          {"id": "a", "text": "A group of fields you reuse, such as an address"},
+          {"id": "b", "text": "The route to a work queue"},
+          {"id": "c", "text": "The case status"},
+          {"id": "d", "text": "A service-level clock"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A partial is a reusable group. The address block can sit on intake and stay off review."
+      },
+      {
+        "id": "constellation-views-6",
+        "type": "scenario",
+        "scenario": "Intake collects the amount. Review records a decision and must not change the amount.",
+        "prompt": "Which pair matches those views?",
+        "choices": [
+          {"id": "a", "text": "Amount editable on intake, read-only on review"},
+          {"id": "b", "text": "Amount editable on both"},
+          {"id": "c", "text": "Amount hidden on intake and editable on review"},
+          {"id": "d", "text": "Amount stored only on the work queue"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The customer sets the request. The reviewer reads it."
+      },
+      {
+        "id": "constellation-views-7",
+        "type": "multiple_choice",
+        "prompt": "What is wrong with a button on a read-only summary that has no assignment?",
+        "choices": [
+          {"id": "a", "text": "The case does not know who clicked it"},
+          {"id": "b", "text": "The view cannot be read-only"},
+          {"id": "c", "text": "Partial views are forbidden"},
+          {"id": "d", "text": "The product reference breaks"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "An action needs an owner. That owner is the assignment."
+      },
+      {
+        "id": "constellation-views-8",
+        "type": "short_answer",
+        "prompt": "Why not put every case property on the intake view?",
+        "rubric": "The step's user does not need every fact, and extra fields hide the ones that matter.",
+        "sampleAnswer": "The person on that step only needs some facts. Extra fields hide the ones that matter.",
+        "keywords": ["step", "need"],
+        "explanation": "A view is the fields this step needs, not the whole case type."
+      },
+      {
+        "id": "constellation-views-9",
+        "type": "multiple_choice",
+        "prompt": "Who places the fields on a Constellation view?",
+        "choices": [
+          {"id": "a", "text": "The design system, after you pick the fields"},
+          {"id": "b", "text": "A hand-drawn layout grid on a harness"},
+          {"id": "c", "text": "The work queue"},
+          {"id": "d", "text": "The service level"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "You choose the fields. The design system places them. You do not draw the grid."
+      },
+      {
+        "id": "constellation-views-10",
+        "type": "multiple_choice",
+        "prompt": "The address partial is on intake and not on review. What does that mean?",
+        "choices": [
+          {"id": "a", "text": "The reviewer does not retype the address"},
+          {"id": "b", "text": "The address is deleted from the case"},
+          {"id": "c", "text": "Intake cannot see the address"},
+          {"id": "d", "text": "The route changes"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Reuse the partial where the step needs it. Leave it off the step that should not edit it."
+      }
+    ]
+  }
+}
