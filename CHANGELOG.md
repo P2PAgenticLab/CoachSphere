@@ -59,6 +59,7 @@
 - A Pega BSA lesson on microjourneys: a learner can name the persona, draw that persona's slice of the case, and state the outcome that ends it.
 - Admins and managers can open one learner's progress dashboard from the admin page: the learner list gains a plan column and a View button per row, opening the same dashboard the learner sees — plan title, percent complete, streak, hours, weak topics, reviews due, and certificate — through an admin-only, org-scoped endpoint.
 - A timed candidate assessment per profile (Pega BSA, Pega CSA, Python backend, behavioral) sits beside the practice interview: ten questions, a 45-minute server-side deadline, and a 70 percent pass bar at /assess. Multiple choice scores exactly and short answers score by the interview bank's keyword rule; a paper handed in late is scored and flagged but cannot pass. Attempts are stored, and managers read the submitted results for their own org from the admin assessments endpoint.
+- A Pega BSA lesson on the Friday timed case drill: one case traced against a ten-minute clock so the slow stage shows itself.
 - GitHub Actions runs the Node test suite, ESLint, and the FastAPI pytest suite on every pull request.
 - The two Pega case-management lessons now have 10-question quiz banks.
 - The two Pega platform-basics lessons now have 10-question quiz banks.
