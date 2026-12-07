@@ -86,7 +86,9 @@ describe("personalized skill plan", () => {
       assert.ok(plan.gaps.length > 0);
       for (const sprint of plan.sprints) {
         assert.ok(sprint.goal.length > 0);
-        assert.ok(sprint.tasks.some((task) => task.kind === "lesson" && task.lessonId));
+        const lessonTask = sprint.tasks.find((task) => task.kind === "lesson" && task.lessonId);
+        assert.ok(lessonTask);
+        assert.match(lessonTask.detail, /^\d+ minutes\./);
         assert.ok(sprint.tasks.some((task) => task.kind === "quiz"));
         assert.ok(sprint.tasks.some((task) => task.kind === "practice"));
         assert.ok(sprint.project.length > 10);

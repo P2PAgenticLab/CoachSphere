@@ -432,6 +432,44 @@
       ]
     }
   ],
+  "generators": [
+    {
+      "id": "upto-yield",
+      "title": "Count up",
+      "prompt": "Write upto(n) so it yields 0, 1, ..., n-1. Return a generator, not a list.",
+      "starter": "def upto(n):\n    return list(range(n))\n",
+      "tests": [
+        {
+          "id": "values",
+          "name": "Three numbers",
+          "code": "assert list(upto(3)) == [0, 1, 2]"
+        },
+        {
+          "id": "kind",
+          "name": "The call returns a generator",
+          "code": "assert type(upto(0)).__name__ == 'generator'"
+        }
+      ]
+    },
+    {
+      "id": "error-lines",
+      "title": "Error lines",
+      "prompt": "Write error_lines(lines) so it yields each line that starts with ERROR, without the trailing newline. Do not return a list.",
+      "starter": "def error_lines(lines):\n    return []\n",
+      "tests": [
+        {
+          "id": "one",
+          "name": "One error",
+          "code": "assert list(error_lines(['INFO ok\\n', 'ERROR disk\\n'])) == ['ERROR disk']"
+        },
+        {
+          "id": "kind",
+          "name": "The call returns a generator",
+          "code": "assert type(error_lines([])).__name__ == 'generator'"
+        }
+      ]
+    }
+  ],
   "async-typing-performance": [
     {
       "id": "typed-pair",
