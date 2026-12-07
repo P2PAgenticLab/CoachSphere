@@ -209,3 +209,10 @@
 - Retro 09 records features 17 and 18. The builder skills now cover quizzing the failure a page warns about, and keeping both coding-lab keys when two lessons edit the same file.
 - Retro 10 records features 19 and 20. The builder skills now cover an exact heading name when the title is a prefix of a section, and quizzing the decision learners mix up.
 - `/readyz` reports storage as ephemeral for SQLite and durable for Postgres. Staging and production log one warning when the database is SQLite.
+- Rate-limit responses include Retry-After: 60. The counter is still per API process.
+- Staging and production refuse to start when JWT_SECRET is still the published development value.
+- ADMIN_BOOTSTRAP_EMAIL makes the first account with that address an administrator. Production refuses the variable once an administrator already exists.
+- A published Pega lesson teaches case locking: the update lock, why a report must not take it, and why two editors means two assignments.
+- A published Python lesson teaches generators: yield pauses, a second walk yields nothing, and a side effect that must run should not hide behind yield.
+- A published Pega lesson teaches Constellation views: the fields a step needs, and the action that moves the case.
+- A personal-plan lesson task starts with how many minutes the page takes.

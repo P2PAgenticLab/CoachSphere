@@ -37,7 +37,7 @@ from app.models import (
     User,
 )
 from app.reminders import deliver_reminder
-from app.rate_limit import allow
+from app.rate_limit import allow, too_many
 from app.review_schedule import next_interval_days
 from app.seed import DEMO_PASSWORD
 from app.security import create_token, current_admin, current_user, hash_password, verify_password
@@ -131,7 +131,7 @@ async def signup(body: SignupIn, request: Request, response: Response, db: Async
     settings = get_settings()
     client_host = request.client.host if request.client else "unknown"
     if not allow(f"signup:{client_host}", settings.signup_rate_limit):
-        raise HTTPException(status_code=429, detail="Too many signup attempts. Wait a minute and try again.")
+        raise too_many("Too many signup attempts. Wait a minute and try again.")
     email = _normalize_email(body.email)
     existing = await db.scalar(select(User).where(User.email == email))
     if existing is not None:
@@ -139,11 +139,13 @@ async def signup(body: SignupIn, request: Request, response: Response, db: Async
     from app.routers.orgs import membership_for_signup
 
     org_id, cohort_id, invite_admin = await membership_for_signup(db, body.invite)
+    from app.bootstrap import bootstrap_makes_admin
+
     user = User(
         email=email,
         password_hash=hash_password(body.password),
         display_name=body.display_name.strip(),
-        is_admin=email in settings.admin_email_set or invite_admin,
+        is_admin=email in settings.admin_email_set or invite_admin or await bootstrap_makes_admin(db, email),
         org_id=org_id,
         cohort_id=cohort_id,
         email_verified=False,
@@ -165,7 +167,7 @@ async def login(body: LoginIn, request: Request, response: Response, db: AsyncSe
     settings = get_settings()
     client_host = request.client.host if request.client else "unknown"
     if not allow(f"login:{client_host}", settings.login_rate_limit):
-        raise HTTPException(status_code=429, detail="Too many login attempts. Wait a minute and try again.")
+        raise too_many("Too many login attempts. Wait a minute and try again.")
     if settings.env.lower() == "production" and body.password == DEMO_PASSWORD:
         raise HTTPException(status_code=401, detail="Email or password is wrong")
     email = _normalize_email(body.email)
@@ -422,7 +424,7 @@ async def save_quiz(
 ) -> dict:
     settings = get_settings()
     if not allow(f"quiz:{user.id}", settings.quiz_rate_limit):
-        raise HTTPException(status_code=429, detail="Too many quiz submissions. Wait a minute and try again.")
+        raise too_many("Too many quiz submissions. Wait a minute and try again.")
     if body.correct > body.total:
         raise HTTPException(status_code=422, detail="Correct answers cannot exceed the total")
     result = QuizResult(

@@ -1,0 +1,149 @@
+{
+  "id": "case-locking",
+  "title": "Case locking",
+  "summary": "The first update holds the case. A second save waits. A report does not lock the rows.",
+  "durationMinutes": 35,
+  "objectives": [
+    "Keep the default update lock instead of turning it off",
+    "Leave reports and read-only screens unlocked"
+  ],
+  "exercise": false,
+  "checkpoint": false,
+  "skillIds": ["pega-case-management"],
+  "trackNotes": {
+    "employee": "On a P2P delivery, turning off the case lock so two people can type is a design defect. Split the work.",
+    "client": "For your team, the person who is editing holds the case. Everyone else can look. A report does not lock the queue.",
+    "student": "A hiring loop will ask what a pessimistic lock stops, and why a report must not take that lock."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "case-locking-1",
+        "type": "multiple_choice",
+        "prompt": "What does the default case lock stop?",
+        "choices": [
+          {"id": "a", "text": "A second save while the first person is still editing"},
+          {"id": "b", "text": "Anyone from opening the case to read it"},
+          {"id": "c", "text": "Get Next Work"},
+          {"id": "d", "text": "The case id from changing"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The second person can look. They cannot save over the first person's open edit."
+      },
+      {
+        "id": "case-locking-2",
+        "type": "multiple_choice",
+        "prompt": "When should you turn the case lock off?",
+        "choices": [
+          {"id": "a", "text": "Almost never. Split the work instead of sharing one unlocked case"},
+          {"id": "b", "text": "Whenever a demo needs two browsers"},
+          {"id": "c", "text": "On every report"},
+          {"id": "d", "text": "On the create stage"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Two editors at once is a design problem. Two assignments, or a child case, is the fix."
+      },
+      {
+        "id": "case-locking-3",
+        "type": "multiple_choice",
+        "prompt": "Which open takes the update lock?",
+        "choices": [
+          {"id": "a", "text": "A form that can save"},
+          {"id": "b", "text": "A report that lists cases"},
+          {"id": "c", "text": "A read-only review that cannot save"},
+          {"id": "d", "text": "The case id prefix"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Saving needs the lock. Looking, and listing, do not."
+      },
+      {
+        "id": "case-locking-4",
+        "type": "multiple_choice",
+        "prompt": "What is wrong with a report that locks every row?",
+        "choices": [
+          {"id": "a", "text": "The work queue freezes because nobody else can save"},
+          {"id": "b", "text": "The report runs faster"},
+          {"id": "c", "text": "The case status is cleared"},
+          {"id": "d", "text": "Get Next Work ignores urgency"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A list is a read. Locking each row blocks the people who need to work those cases."
+      },
+      {
+        "id": "case-locking-5",
+        "type": "multiple_choice",
+        "prompt": "A lock survives a closed browser. What is the timeout for?",
+        "choices": [
+          {"id": "a", "text": "Releasing a lock the flow forgot to commit"},
+          {"id": "b", "text": "Choosing the route"},
+          {"id": "c", "text": "Raising urgency"},
+          {"id": "d", "text": "Creating the case id"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The timeout is a safety valve. It is not a reason to leave a flow that never commits."
+      },
+      {
+        "id": "case-locking-6",
+        "type": "scenario",
+        "scenario": "Two underwriters must type on the same loan at the same time.",
+        "prompt": "What is the sound design?",
+        "choices": [
+          {"id": "a", "text": "Two assignments, or a child case, each with its own lock"},
+          {"id": "b", "text": "Turn the lock off on the loan"},
+          {"id": "c", "text": "Lock the report instead"},
+          {"id": "d", "text": "Raise the timeout to a day"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Each person holds their own work. One unlocked case hides a lost save."
+      },
+      {
+        "id": "case-locking-7",
+        "type": "multiple_choice",
+        "prompt": "The second operator opens a locked case. What can they do?",
+        "choices": [
+          {"id": "a", "text": "Read it, and not save"},
+          {"id": "b", "text": "Save over the first edit"},
+          {"id": "c", "text": "Delete the lock by refreshing"},
+          {"id": "d", "text": "Change the route"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "The lock blocks the second save. It does not hide the case."
+      },
+      {
+        "id": "case-locking-8",
+        "type": "short_answer",
+        "prompt": "Why is a lost update the reason for the default lock?",
+        "rubric": "Without the lock, the second save replaces the first person's work.",
+        "sampleAnswer": "The second save would overwrite the first edit, and that work would be gone.",
+        "keywords": ["overwrite", "save"],
+        "explanation": "The lock exists so one save cannot quietly erase the other."
+      },
+      {
+        "id": "case-locking-9",
+        "type": "multiple_choice",
+        "prompt": "When does the update lock release?",
+        "choices": [
+          {"id": "a", "text": "When the holder commits or cancels, or when the timeout fires"},
+          {"id": "b", "text": "When a report runs"},
+          {"id": "c", "text": "When the case id is read"},
+          {"id": "d", "text": "When urgency changes"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Commit and cancel are the normal release. The timeout covers a flow that forgot."
+      },
+      {
+        "id": "case-locking-10",
+        "type": "multiple_choice",
+        "prompt": "A manager's list of open loans should do what with locks?",
+        "choices": [
+          {"id": "a", "text": "Read the rows and take no locks"},
+          {"id": "b", "text": "Lock every loan on the list"},
+          {"id": "c", "text": "Turn locking off for the case type"},
+          {"id": "d", "text": "Route each loan to the manager"}
+        ],
+        "correctChoiceId": "a",
+        "explanation": "A report is a read. It must not hold the cases the team is trying to work."
+      }
+    ]
+  }
+}
