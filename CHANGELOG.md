@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Fixed
+- Bumped cross-spawn to 7.1.2 and minimatch to 11.0.10 in the lockfile, clearing the high-severity cross-spawn advisory (GHSA-w3gc-668g-rf8f) that failed the security audit on main and every open pull request.
 - The dashboard roll-up test now dates its quizzes and study relative to the run date. Fixed November 2026 dates went stale a week later and the streak assertion failed on main and every open pull request.
 - The lesson sidebar, home page, and progress page list lessons by role plan (Pega BSA, Pega CSA, Python developer, and so on) under subject headings, with the intake role marked and opened. Internal content module names such as "BSA scope" no longer appear to learners. A plan saved on an old module goal asks the learner to rebuild it from a role.
 
