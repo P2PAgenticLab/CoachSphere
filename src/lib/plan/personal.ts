@@ -208,9 +208,11 @@ export function buildPersonalPlan(input: {
       tasks.push({
         id: `w${week}-lesson-${lesson.lessonId}`,
         title: lesson.title,
-        detail: lesson.hasWorkedExample
-          ? "Read the worked example on this page, then take its quiz."
-          : "Study the CoachSphere lesson and take its quiz.",
+        detail: `${lesson.durationMinutes} minutes. ${
+          lesson.hasWorkedExample
+            ? "Read the worked example on this page, then take its quiz."
+            : "Study the CoachSphere lesson and take its quiz."
+        }`,
         kind: "lesson",
         subjectId: lesson.subjectId,
         lessonId: lesson.lessonId,
@@ -382,6 +384,7 @@ function lessonsForGaps(catalog: PublicCatalog, gaps: SkillGap[]) {
           subjectId: subject.id,
           lessonId: lesson.id,
           title: lesson.title,
+          durationMinutes: lesson.durationMinutes,
           hasWorkedExample: lesson.hasWorkedExample === true,
         });
       }
