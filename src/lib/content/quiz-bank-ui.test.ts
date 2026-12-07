@@ -10,7 +10,7 @@ describe("UI quiz bank", () => {
     assert.ok(ui);
     assert.deepEqual(
       ui.lessons.map((lesson) => lesson.id),
-      ["sections-and-constellation", "checkpoint-ui"],
+      ["sections-and-constellation", "constellation-views", "checkpoint-ui"],
     );
     for (const lesson of ui.lessons) {
       assert.equal(lesson.status, "published");

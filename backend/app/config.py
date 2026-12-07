@@ -18,6 +18,7 @@ class Settings(BaseSettings):
     db_max_overflow: int = 0
     jwt_secret: str = "dev-only-change-me"
     admin_emails: str = ""
+    admin_bootstrap_email: str = ""
     content_root: str = ""
     allow_dev_auth: bool = False
     firebase_project_id: str = ""
