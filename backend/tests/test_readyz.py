@@ -1,7 +1,10 @@
+import os
 from pathlib import Path
 
 from alembic.config import Config
 from alembic.script import ScriptDirectory
+
+from app.db import sync_database_url
 
 
 def _head() -> str:
@@ -23,4 +26,9 @@ async def test_healthz_is_liveness_and_readyz_checks_the_database(client):
     assert body["status"] == "ready"
     assert body["database"] is True
     assert body["migrations"] == _head()
-    assert body["storage"] == "ephemeral"
+    expected_storage = (
+        "ephemeral"
+        if sync_database_url(os.environ["DATABASE_URL"]).startswith("sqlite")
+        else "durable"
+    )
+    assert body["storage"] == expected_storage
