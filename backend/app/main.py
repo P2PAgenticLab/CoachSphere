@@ -70,6 +70,13 @@ async def _lifespan(_app: FastAPI) -> AsyncIterator[None]:
         assert _sessionmaker is not None
         async with _sessionmaker() as session:
             await seed_demo(session)
+    if get_settings().admin_bootstrap_email.strip():
+        from app.bootstrap import apply_bootstrap
+        from app.db import _sessionmaker
+
+        assert _sessionmaker is not None
+        async with _sessionmaker() as session:
+            await apply_bootstrap(session)
     yield
 
 
