@@ -5,6 +5,7 @@
   "status": "published",
   "lessons": [
     "bsa-story-slice",
-    "bsa-assumption-log"
+    "bsa-assumption-log",
+    "bsa-story-mapping"
   ]
 }
