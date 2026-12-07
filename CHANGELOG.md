@@ -8,6 +8,7 @@
 - The lesson sidebar, home page, and progress page list lessons by role plan (Pega BSA, Pega CSA, Python developer, and so on) under subject headings, with the intake role marked and opened. Internal content module names such as "BSA scope" no longer appear to learners. A plan saved on an old module goal asks the learner to rebuild it from a role.
 
 ### Added
+- A Pega BSA lesson on defensible views: a learner can answer, for every field on a view, who needs it, at this step, to do what.
 - GitHub Actions runs the Node test suite, ESLint, and the FastAPI pytest suite on every pull request.
 - The two Pega case-management lessons now have 10-question quiz banks.
 - The two Pega platform-basics lessons now have 10-question quiz banks.
