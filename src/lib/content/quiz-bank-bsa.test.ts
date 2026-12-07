@@ -10,7 +10,7 @@ describe("Pega BSA quiz bank", () => {
     assert.ok(course);
     assert.deepEqual(
       course.lessons.map((lesson) => lesson.id),
-      ["bsa-case-and-dco", "checkpoint-bsa", "app-studio-for-bsa", "user-stories-for-bsa", "constellation-for-bsa", "cpba-prep", "requirements-workshop", "dco-practice", "bsa-interview-case", "bsa-interview-scope"],
+      ["bsa-case-and-dco", "checkpoint-bsa", "app-studio-for-bsa", "user-stories-for-bsa", "constellation-for-bsa", "cpba-prep", "requirements-workshop", "dco-practice", "bsa-interview-case", "bsa-interview-scope", "bsa-dco-standard"],
     );
     for (const lesson of course.lessons) {
       assert.equal(lesson.status, "published");
