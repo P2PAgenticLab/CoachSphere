@@ -18,10 +18,24 @@ type Row = {
   id: string;
   email: string;
   displayName: string;
+  planTitle: string | null;
   percentComplete: number;
   streak: number;
   hoursSpent: number;
   certificate: string | null;
+};
+
+type LearnerDashboard = {
+  id: string;
+  email: string;
+  displayName: string;
+  planTitle: string | null;
+  percentComplete: number;
+  streak: number;
+  hoursSpent: number;
+  weakTopics: string[];
+  dueReviews: number;
+  certificate: { title: string; score: number; issuedOn: string } | null;
 };
 
 export function AdminScreen() {
@@ -32,6 +46,27 @@ export function AdminScreen() {
   const [error, setError] = useState("");
   const [inviteCsv, setInviteCsv] = useState("email\n");
   const [inviteResult, setInviteResult] = useState("");
+  const [detail, setDetail] = useState<LearnerDashboard | null>(null);
+  const [detailId, setDetailId] = useState<string | null>(null);
+  const [detailError, setDetailError] = useState("");
+
+  async function openProgress(row: Row) {
+    setDetail(null);
+    setDetailError("");
+    setDetailId(row.id);
+    const response = await apiFetch(`/v1/admin/learners/${row.id}/dashboard`);
+    if (!response.ok) {
+      setDetailError("That learner's progress could not be loaded.");
+      return;
+    }
+    setDetail((await response.json()) as LearnerDashboard);
+  }
+
+  function closeProgress() {
+    setDetail(null);
+    setDetailId(null);
+    setDetailError("");
+  }
 
   useEffect(() => {
     apiFetch("/v1/admin/learners")
@@ -119,10 +154,12 @@ export function AdminScreen() {
           <thead>
             <tr className="border-b border-line text-left">
               <th className="py-2">Learner</th>
+              <th>Plan</th>
               <th>Complete</th>
               <th>Streak</th>
               <th>Hours</th>
               <th>Certificate</th>
+              <th>Progress</th>
             </tr>
           </thead>
           <tbody>
@@ -132,14 +169,71 @@ export function AdminScreen() {
                   {row.displayName}
                   <span className="block text-muted">{row.email}</span>
                 </td>
+                <td>{row.planTitle ?? "—"}</td>
                 <td>{Math.round(row.percentComplete * 100)}%</td>
                 <td>{row.streak}</td>
                 <td>{row.hoursSpent}</td>
                 <td>{row.certificate ?? "—"}</td>
+                <td>
+                  <button
+                    type="button"
+                    className="rounded-full border border-line px-3 py-1 text-sm font-semibold"
+                    onClick={() => openProgress(row)}
+                  >
+                    View
+                  </button>
+                </td>
               </tr>
             ))}
           </tbody>
         </table>
+      ) : null}
+      {detailError ? <p className="mt-6 text-bad">{detailError}</p> : null}
+      {detailId && !detail && !detailError ? <p className="mt-6 text-muted">Loading progress…</p> : null}
+      {detail ? (
+        <section className="mt-8 rounded-xl border border-line p-4" aria-label={`Progress for ${detail.displayName}`}>
+          <div className="flex items-baseline justify-between gap-4">
+            <h2 className="font-serif text-3xl">{detail.displayName}</h2>
+            <button
+              type="button"
+              className="rounded-full border border-line px-4 py-2 text-sm font-semibold"
+              onClick={closeProgress}
+            >
+              Close
+            </button>
+          </div>
+          <p className="mt-1 text-muted">{detail.email}</p>
+          <dl className="mt-4 grid grid-cols-2 gap-4 text-sm sm:grid-cols-3">
+            <div>
+              <dt className="font-semibold">Plan</dt>
+              <dd className="mt-1">{detail.planTitle ?? "—"}</dd>
+            </div>
+            <div>
+              <dt className="font-semibold">Complete</dt>
+              <dd className="mt-1">{Math.round(detail.percentComplete * 100)}%</dd>
+            </div>
+            <div>
+              <dt className="font-semibold">Streak</dt>
+              <dd className="mt-1">{detail.streak}</dd>
+            </div>
+            <div>
+              <dt className="font-semibold">Hours</dt>
+              <dd className="mt-1">{detail.hoursSpent}</dd>
+            </div>
+            <div>
+              <dt className="font-semibold">Reviews due</dt>
+              <dd className="mt-1">{detail.dueReviews}</dd>
+            </div>
+            <div>
+              <dt className="font-semibold">Certificate</dt>
+              <dd className="mt-1">{detail.certificate ? detail.certificate.title : "—"}</dd>
+            </div>
+          </dl>
+          <p className="mt-4 text-sm">
+            <span className="font-semibold">Weak topics:</span>{" "}
+            {detail.weakTopics.length > 0 ? detail.weakTopics.join(", ") : "None yet"}
+          </p>
+        </section>
       ) : null}
       <h2 className="mt-10 font-serif text-3xl">Tokens and cost</h2>
       <p className="mt-2 text-muted">Live coach calls, per learner per day. Demo mode does not spend tokens.</p>
