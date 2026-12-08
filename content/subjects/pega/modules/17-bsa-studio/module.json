@@ -6,6 +6,10 @@
   "lessons": [
     "bsa-app-studio-boundary",
     "bsa-constellation-words",
-    "bsa-view-language"
+    "bsa-view-language",
+    "bsa-naming-standard",
+    "checkpoint-bsa-studio",
+    "bsa-studio-data",
+    "bsa-defensible-views"
   ]
 }
