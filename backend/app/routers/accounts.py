@@ -726,6 +726,7 @@ async def _learner_page(
                 "id": user.id,
                 "email": user.email,
                 "displayName": user.display_name,
+                "planTitle": dashboard["planTitle"],
                 "percentComplete": dashboard["percentComplete"],
                 "streak": dashboard["streak"],
                 "hoursSpent": dashboard["hoursSpent"],
@@ -744,6 +745,22 @@ async def admin_learners(
 ) -> dict:
     rows, total = await _learner_page(db, admin.org_id, limit, offset)
     return {"learners": rows, "total": total, "limit": limit, "offset": offset}
+
+
+@router.get("/admin/learners/{learner_id}/dashboard")
+async def admin_learner_dashboard(
+    learner_id: str,
+    admin: User = Depends(current_admin),
+    db: AsyncSession = Depends(get_db),
+) -> dict:
+    learner = await db.get(User, learner_id)
+    if learner is None or (admin.org_id is not None and learner.org_id != admin.org_id):
+        raise HTTPException(status_code=404, detail="Learner not found")
+    board = await _dashboard_for(learner, db)
+    board["id"] = learner.id
+    board["email"] = learner.email
+    board["displayName"] = learner.display_name
+    return board
 
 
 @router.get("/admin/learners.csv")
