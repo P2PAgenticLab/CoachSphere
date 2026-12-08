@@ -8,6 +8,7 @@
 - The lesson sidebar, home page, and progress page list lessons by role plan (Pega BSA, Pega CSA, Python developer, and so on) under subject headings, with the intake role marked and opened. Internal content module names such as "BSA scope" no longer appear to learners. A plan saved on an old module goal asks the learner to rebuild it from a role.
 
 ### Added
+- A Pega BSA lesson on estimating BSA work: count personas, integrations, and unsettled rules first, then give a range with the assumption that would move it.
 - A Pega BSA lesson on stakeholder conflict: a drill that separates positions from protected outcomes and closes the argument with a decision record.
 - A Pega BSA lesson on story misses: a drill that runs five checks in a fixed order and repairs the miss inside the story, before the demo finds it.
 - A Pega BSA lesson on case design misses: a timed drill that trains spotting outcome stages, person routing, and data-copy child cases before a review does.
