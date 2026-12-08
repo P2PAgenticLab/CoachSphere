@@ -8,6 +8,7 @@
 - The lesson sidebar, home page, and progress page list lessons by role plan (Pega BSA, Pega CSA, Python developer, and so on) under subject headings, with the intake role marked and opened. Internal content module names such as "BSA scope" no longer appear to learners. A plan saved on an old module goal asks the learner to rebuild it from a role.
 
 ### Added
+- A Pega BSA lesson on plain language in views: labels, instructions, and errors written in the persona's words, with every error naming the field and the fix.
 - A Pega BSA lesson on the case one-pager standard: six blocks on one page that a sponsor can approve, challenge, or kill in one reading.
 - A Pega BSA lesson on naming cases, stages, and steps: business nouns for cases, standing words for stages, and verbs for steps.
 - A Pega BSA lesson on the traceability standard: every requirement chained to an outcome, a stage, a story, and a test, proven by walking both directions.
