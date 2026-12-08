@@ -8,6 +8,7 @@
 - The lesson sidebar, home page, and progress page list lessons by role plan (Pega BSA, Pega CSA, Python developer, and so on) under subject headings, with the intake role marked and opened. Internal content module names such as "BSA scope" no longer appear to learners. A plan saved on an old module goal asks the learner to rebuild it from a role.
 
 ### Added
+- A Pega BSA lesson on an intake capstone: one repairs intake case carried end to end through outcome, life cycle, deciding field, stories, and the scope line.
 - A Pega BSA lesson on the escalation standard: escalate only risks that threaten a committed outcome and cannot be removed in the room, carrying the outcome, the decision, and the date.
 - A Pega BSA lesson on plain language in views: labels, instructions, and errors written in the persona's words, with every error naming the field and the fix.
 - A Pega BSA lesson on the case one-pager standard: six blocks on one page that a sponsor can approve, challenge, or kill in one reading.
