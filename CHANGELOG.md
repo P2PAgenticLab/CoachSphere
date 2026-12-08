@@ -9,6 +9,36 @@
 
 ### Added
 - A Pega BSA lesson on handling sponsor objections with evidence: classify the objection as fact, forecast, or value, and answer each kind with its matching evidence.
+- A Pega BSA lesson on handing a case design to the build team: a four-part package and a walkthrough that tests it, so gaps surface before the first build week.
+- A Pega BSA lesson on the Friday stakeholder update: what moved, what is blocked and who can unblock it, and what decision is needed by when.
+- A Pega BSA lesson on the Friday retro: run the hour off three measures the case already produces and close with one change, one owner, and one check date.
+- A Pega BSA lesson on turning demo feedback into stories: sort every comment into defect, story, taste, or question, and give each sort a next action with an owner.
+- A Pega BSA lesson on negotiating scope in the room: every addition enters with a named exit or a named date cost, and the trade is written on the case while the room watches.
+- A Pega BSA lesson on estimating BSA work: count personas, integrations, and unsettled rules first, then give a range with the assumption that would move it.
+- A Pega BSA lesson on stakeholder conflict: a drill that separates positions from protected outcomes and closes the argument with a decision record.
+- A Pega BSA lesson on story misses: a drill that runs five checks in a fixed order and repairs the miss inside the story, before the demo finds it.
+- A Pega BSA lesson on case design misses: a timed drill that trains spotting outcome stages, person routing, and data-copy child cases before a review does.
+- A Pega BSA lesson on the requirements misses drill: the three miss shapes, no stage, no value, no measure, hunted and rewritten against the bar.
+- A Pega BSA checkpoint on CPBA mock exam B: a fresh note under the same conditions, compared with mock A by topic.
+- A Pega BSA checkpoint on CPBA mock exam A: a timed, closed-book rehearsal whose score is read by topic before the real final.
+- A Pega BSA checkpoint on App Studio: the case type is compared with the scope record, and each view is read against its step.
+- A Pega BSA checkpoint on stories: each story must name one persona, one stage, and one outcome a team can demo.
+- A Pega BSA checkpoint on scope: the scope line is read aloud, the deciding field is tested, and every alternate must rejoin or be cut.
+- A Pega BSA checkpoint on outcomes: each outcome must name a measure, a place the sponsor can see it, and a baseline.
+- A Pega BSA lesson on UAT readiness: a case enters user acceptance only when its personas can sign in, its data is seeded, and every story has a pass line.
+- A Pega BSA lesson on sprint review evidence: the review shows a traced case and the measures the business named instead of slides of opinion.
+- A Pega BSA lesson on App Studio data modelling: a learner can sort each fact the case needs into own, group, or point, with one definition per fact.
+- A Pega BSA lesson on defensible views: a learner can answer, for every field on a view, who needs it, at this step, to do what.
+- A Pega BSA lesson on story mapping: a learner can lay stories under their stages, read the gaps, and cut a walking skeleton release.
+- A Pega BSA lesson on acceptance criteria: a learner can write a criterion a tester can run, including the negative case.
+- A Pega BSA lesson on out-of-scope statements: a learner can write an exclusion that names the item, the reason, and where the work goes instead.
+- A Pega BSA lesson on scope change control: a learner can write, price, trade, and record any change that arrives after DCO.
+- A Pega BSA lesson on prioritizing outcomes: a learner can rank outcomes by measure and cost of delay and name what waits for the next release.
+- A Pega BSA lesson on outcome measures: a learner can write a measure with a baseline, a target, and the case field it comes from.
+- A Pega BSA lesson on data requirements: a learner can write, for any field, the stage that needs it, the source, the required state, and the check.
+- A Pega BSA lesson on microjourneys: a learner can name the persona, draw that persona's slice of the case, and state the outcome that ends it.
+- Admins and managers can open one learner's progress dashboard from the admin page: the learner list gains a plan column and a View button per row, opening the same dashboard the learner sees — plan title, percent complete, streak, hours, weak topics, reviews due, and certificate — through an admin-only, org-scoped endpoint.
+- A timed candidate assessment per profile (Pega BSA, Pega CSA, Python backend, behavioral) sits beside the practice interview: ten questions, a 45-minute server-side deadline, and a 70 percent pass bar at /assess. Multiple choice scores exactly and short answers score by the interview bank's keyword rule; a paper handed in late is scored and flagged but cannot pass. Attempts are stored, and managers read the submitted results for their own org from the admin assessments endpoint.
 - GitHub Actions runs the Node test suite, ESLint, and the FastAPI pytest suite on every pull request.
 - The two Pega case-management lessons now have 10-question quiz banks.
 - The two Pega platform-basics lessons now have 10-question quiz banks.
