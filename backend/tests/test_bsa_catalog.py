@@ -16,6 +16,8 @@ def test_bsa_module_has_ten_question_banks():
         "dco-practice",
         "bsa-interview-case",
         "bsa-interview-scope",
+        "bsa-data-requirements",
+        "bsa-microjourneys",
     ]
     for lesson in module.lessons:
         assert lesson.status == "published"
