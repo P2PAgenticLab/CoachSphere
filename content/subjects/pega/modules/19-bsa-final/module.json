@@ -4,6 +4,11 @@
   "summary": "One case, one scope line, one deciding field.",
   "status": "published",
   "lessons": [
-    "pega-bsa-final"
+    "pega-bsa-final",
+    "bsa-portfolio",
+    "bsa-capstone-claims",
+    "bsa-capstone-intake",
+    "bsa-mock-exam-b",
+    "bsa-mock-exam-a"
   ]
 }
