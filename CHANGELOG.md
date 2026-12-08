@@ -9,6 +9,14 @@
 
 ### Added
 - A Pega BSA lesson on acceptance criteria: a learner can write a criterion a tester can run, including the negative case.
+- A Pega BSA lesson on out-of-scope statements: a learner can write an exclusion that names the item, the reason, and where the work goes instead.
+- A Pega BSA lesson on scope change control: a learner can write, price, trade, and record any change that arrives after DCO.
+- A Pega BSA lesson on prioritizing outcomes: a learner can rank outcomes by measure and cost of delay and name what waits for the next release.
+- A Pega BSA lesson on outcome measures: a learner can write a measure with a baseline, a target, and the case field it comes from.
+- A Pega BSA lesson on data requirements: a learner can write, for any field, the stage that needs it, the source, the required state, and the check.
+- A Pega BSA lesson on microjourneys: a learner can name the persona, draw that persona's slice of the case, and state the outcome that ends it.
+- Admins and managers can open one learner's progress dashboard from the admin page: the learner list gains a plan column and a View button per row, opening the same dashboard the learner sees — plan title, percent complete, streak, hours, weak topics, reviews due, and certificate — through an admin-only, org-scoped endpoint.
+- A timed candidate assessment per profile (Pega BSA, Pega CSA, Python backend, behavioral) sits beside the practice interview: ten questions, a 45-minute server-side deadline, and a 70 percent pass bar at /assess. Multiple choice scores exactly and short answers score by the interview bank's keyword rule; a paper handed in late is scored and flagged but cannot pass. Attempts are stored, and managers read the submitted results for their own org from the admin assessments endpoint.
 - GitHub Actions runs the Node test suite, ESLint, and the FastAPI pytest suite on every pull request.
 - The two Pega case-management lessons now have 10-question quiz banks.
 - The two Pega platform-basics lessons now have 10-question quiz banks.
