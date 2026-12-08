@@ -13,6 +13,10 @@
     "requirements-workshop",
     "dco-practice",
     "bsa-interview-case",
-    "bsa-interview-scope"
+    "bsa-interview-scope",
+    "bsa-drill-case-design",
+    "bsa-drill-requirements",
+    "bsa-data-requirements",
+    "bsa-microjourneys"
   ]
 }
