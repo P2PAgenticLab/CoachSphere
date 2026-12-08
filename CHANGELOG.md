@@ -8,6 +8,7 @@
 - The lesson sidebar, home page, and progress page list lessons by role plan (Pega BSA, Pega CSA, Python developer, and so on) under subject headings, with the intake role marked and opened. Internal content module names such as "BSA scope" no longer appear to learners. A plan saved on an old module goal asks the learner to rebuild it from a role.
 
 ### Added
+- A Pega BSA checkpoint on CPBA mock exam B: a fresh note under the same conditions, compared with mock A by topic.
 - A Pega BSA checkpoint on CPBA mock exam A: a timed, closed-book rehearsal whose score is read by topic before the real final.
 - A Pega BSA checkpoint on App Studio: the case type is compared with the scope record, and each view is read against its step.
 - A Pega BSA checkpoint on stories: each story must name one persona, one stage, and one outcome a team can demo.
