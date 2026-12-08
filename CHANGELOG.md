@@ -8,6 +8,7 @@
 - The lesson sidebar, home page, and progress page list lessons by role plan (Pega BSA, Pega CSA, Python developer, and so on) under subject headings, with the intake role marked and opened. Internal content module names such as "BSA scope" no longer appear to learners. A plan saved on an old module goal asks the learner to rebuild it from a role.
 
 ### Added
+- A Pega BSA lesson on working with the lead system architect: the boundary drawn by artefact, and constraints traded as evidence in both directions.
 - A Pega BSA lesson on the Friday capstone clinic: one capstone checked in build order, every break named as a fact about the work and sent out with a repair and an owner.
 - A Pega BSA lesson on STAR stories from case work: the four beats as a grading standard, with the result stated as a measure the sponsor would recognise.
 - A Pega BSA lesson on the evidence portfolio: a one-pager, a trace, a decision log, and a repair, labelled honestly and kept small enough to check.
