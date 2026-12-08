@@ -12,6 +12,8 @@
     "bsa-m2-persona",
     "bsa-m2-approval",
     "bsa-m2-child",
-    "bsa-m2-handoff"
+    "bsa-m2-handoff",
+    "bsa-m2-estimation",
+    "bsa-m2-conflict"
   ]
 }
