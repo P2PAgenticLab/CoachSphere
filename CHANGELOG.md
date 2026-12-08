@@ -8,6 +8,7 @@
 - The lesson sidebar, home page, and progress page list lessons by role plan (Pega BSA, Pega CSA, Python developer, and so on) under subject headings, with the intake role marked and opened. Internal content module names such as "BSA scope" no longer appear to learners. A plan saved on an old module goal asks the learner to rebuild it from a role.
 
 ### Added
+- A Pega BSA lesson on handling sponsor objections with evidence: classify the objection as fact, forecast, or value, and answer each kind with its matching evidence.
 - A Pega BSA lesson on handing a case design to the build team: a four-part package and a walkthrough that tests it, so gaps surface before the first build week.
 - A Pega BSA lesson on the Friday stakeholder update: what moved, what is blocked and who can unblock it, and what decision is needed by when.
 - A Pega BSA lesson on the Friday retro: run the hour off three measures the case already produces and close with one change, one owner, and one check date.
