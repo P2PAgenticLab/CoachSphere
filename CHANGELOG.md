@@ -8,6 +8,7 @@
 - The lesson sidebar, home page, and progress page list lessons by role plan (Pega BSA, Pega CSA, Python developer, and so on) under subject headings, with the intake role marked and opened. Internal content module names such as "BSA scope" no longer appear to learners. A plan saved on an old module goal asks the learner to rebuild it from a role.
 
 ### Added
+- A Pega BSA lesson on defensible views: a learner can answer, for every field on a view, who needs it, at this step, to do what.
 - A Pega BSA lesson on story mapping: a learner can lay stories under their stages, read the gaps, and cut a walking skeleton release.
 - A Pega BSA lesson on acceptance criteria: a learner can write a criterion a tester can run, including the negative case.
 - A Pega BSA lesson on out-of-scope statements: a learner can write an exclusion that names the item, the reason, and where the work goes instead.
