@@ -6,6 +6,7 @@
   "lessons": [
     "bsa-story-slice",
     "bsa-assumption-log",
+    "bsa-drill-stories",
     "checkpoint-bsa-stories",
     "bsa-story-mapping",
     "bsa-acceptance-criteria"
