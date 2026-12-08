@@ -6,6 +6,10 @@
   "lessons": [
     "bsa-deciding-field",
     "bsa-rejoin-alternate",
-    "bsa-escalation"
+    "bsa-escalation",
+    "bsa-traceability",
+    "checkpoint-bsa-scope",
+    "bsa-out-of-scope",
+    "bsa-scope-change"
   ]
 }
