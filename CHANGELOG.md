@@ -8,6 +8,7 @@
 - The lesson sidebar, home page, and progress page list lessons by role plan (Pega BSA, Pega CSA, Python developer, and so on) under subject headings, with the intake role marked and opened. Internal content module names such as "BSA scope" no longer appear to learners. A plan saved on an old module goal asks the learner to rebuild it from a role.
 
 ### Added
+- A Pega BSA checkpoint on stories: each story must name one persona, one stage, and one outcome a team can demo.
 - A Pega BSA checkpoint on scope: the scope line is read aloud, the deciding field is tested, and every alternate must rejoin or be cut.
 - A Pega BSA checkpoint on outcomes: each outcome must name a measure, a place the sponsor can see it, and a baseline.
 - A Pega BSA lesson on UAT readiness: a case enters user acceptance only when its personas can sign in, its data is seeded, and every story has a pass line.
