@@ -6,6 +6,8 @@
   "lessons": [
     "bsa-deciding-field",
     "bsa-rejoin-alternate",
-    "checkpoint-bsa-scope"
+    "checkpoint-bsa-scope",
+    "bsa-out-of-scope",
+    "bsa-scope-change"
   ]
 }

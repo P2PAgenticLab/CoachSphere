@@ -5,6 +5,8 @@
   "status": "published",
   "lessons": [
     "bsa-app-studio-boundary",
-    "bsa-constellation-words"
+    "bsa-constellation-words",
+    "bsa-studio-data",
+    "bsa-defensible-views"
   ]
 }
