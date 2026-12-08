@@ -26,6 +26,7 @@ from app.routers.capstones import router as capstones_router
 from app.routers.mentors import router as mentors_router
 from app.routers.gaps import router as gaps_router
 from app.routers.content_admin import router as content_admin_router
+from app.routers.assessments import router as assessments_router
 from app.routers.interview import router as interview_router
 from app.routers.interview_track import router as interview_track_router
 from app.routers.orgs import router as orgs_router
@@ -118,6 +119,7 @@ app.include_router(mentors_router)
 app.include_router(gaps_router)
 app.include_router(content_admin_router)
 app.include_router(interview_router)
+app.include_router(assessments_router)
 app.include_router(interview_track_router)
 app.include_router(orgs_router)
 app.include_router(coach_router)
