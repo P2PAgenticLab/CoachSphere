@@ -29,7 +29,7 @@ test("an admin opens a learner's progress dashboard from the list", async ({ pag
 
   await page.goto("/signup");
   await page.getByLabel("Name").fill("Progress Admin");
-  await page.getByLabel("Email").fill("e2e-admin@p2psofttek.com");
+  await page.getByLabel("Email").fill("e2e-progress-admin@p2psofttek.com");
   await page.getByLabel("Password").fill("super-secret");
   await page.getByRole("button", { name: "Create account" }).click();
   await expect(page).toHaveURL(/dashboard/);

@@ -22,7 +22,7 @@ export default defineConfig({
             JWT_SECRET: "e2e-secret",
             DATABASE_URL: "sqlite+aiosqlite:///./data/e2e.sqlite",
             CORS_ORIGINS: webBase,
-            ADMIN_EMAILS: "e2e-admin@p2psofttek.com,e2e-grade-admin@p2psofttek.com",
+            ADMIN_EMAILS: "e2e-admin@p2psofttek.com,e2e-grade-admin@p2psofttek.com,e2e-progress-admin@p2psofttek.com",
           },
         },
         {
