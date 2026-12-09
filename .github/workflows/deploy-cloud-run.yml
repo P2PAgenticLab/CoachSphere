@@ -67,6 +67,10 @@ jobs:
           fi
       - name: Deploy the API
         run: |
+          SECRETS="JWT_SECRET=JWT_SECRET:latest"
+          if [ "${DEPLOY_DB}" = "postgres" ]; then
+            SECRETS="$SECRETS,DATABASE_URL=DATABASE_URL:latest"
+          fi
           gcloud run deploy coachsphere-api \
             --image "$IMAGE" \
             --region "$GCP_REGION" \
@@ -82,7 +86,7 @@ jobs:
             --startup-probe=httpGet.path=/readyz,httpGet.port=8080,timeoutSeconds=4,periodSeconds=5,failureThreshold=12 \
             --liveness-probe=httpGet.path=/healthz,httpGet.port=8080,timeoutSeconds=4,periodSeconds=10,failureThreshold=3 \
             --update-env-vars "^@^ENV=staging@CORS_ORIGINS=https://coachsphere-web-1000591324586.us-west1.run.app,https://coachsphere-web-vhp5dfxu5q-uw.a.run.app,http://localhost:3012,http://127.0.0.1:3012" \
-            --update-secrets JWT_SECRET=JWT_SECRET:latest
+            --update-secrets "$SECRETS"
       - name: Build and push the web image
         run: |
           WEB_IMAGE="${GCP_REGION}-docker.pkg.dev/${GCP_PROJECT_ID}/coachsphere/web:${GITHUB_SHA}"
