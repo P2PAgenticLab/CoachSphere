@@ -40,7 +40,9 @@ describe("Cloud Run packaging", () => {
     assert.match(workflow, /--memory 512Mi/);
     assert.match(workflow, /--no-invoker-iam-check/);
     assert.match(workflow, /--update-env-vars/);
-    assert.match(workflow, /--update-secrets JWT_SECRET=JWT_SECRET:latest/);
+    assert.match(workflow, /SECRETS="JWT_SECRET=JWT_SECRET:latest"/);
+    assert.match(workflow, /SECRETS="\$SECRETS,DATABASE_URL=DATABASE_URL:latest"/);
+    assert.match(workflow, /--update-secrets "\$SECRETS"/);
     assert.match(workflow, /ENV=staging/);
     assert.match(workflow, /https:\/\/coachsphere-web-1000591324586\.us-west1\.run\.app/);
     assert.match(workflow, /https:\/\/coachsphere-web-vhp5dfxu5q-uw\.a\.run\.app/);
